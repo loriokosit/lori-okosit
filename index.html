@@ -433,7 +433,7 @@ const TOP={
   say:'Az erdőben a fák, a bokrok, a virágok, az állatok és a gombák együtt élnek.',body:`<p><b>Fák:</b> tölgy, bükk (lombhullatók, termésük a makk), fenyő (örökzöld, magjai a tobozban).</p><p><b>Szintek:</b> lombkorona → fatörzs és odvak → cserjék → avar és talaj.</p><p><b>Táplálkozás:</b> növényevők (őz), mindenevők (vaddisznó, mókus), ragadozók (róka, karvaly).</p>`}
 };
 const MATH10=['tizezer','helyiertek','sorrend','kerekites','fejszam','szorzas'],MERES=['hossz','kerulet','terulet','tomeg','urtartalom'];
-const zaro=(ids,t)=>({t,E:[...new Set(ids.flatMap(k=>TOP[k].E))],M:[...new Set(ids.flatMap(k=>TOP[k].M))],H:[...new Set(ids.flatMap(k=>TOP[k].H))],say:'Itt minden előkerül, amit ebben a témakörben tanultál.',body:`<p>${ids.map(k=>TOP[k].t).join(' · ')} – vegyesen.</p>`,zaro:1});
+const zaro=(ids,t)=>({t,E:[...new Set(ids.flatMap(k=>TOP[k].E))],M:[...new Set(ids.flatMap(k=>TOP[k].M))],H:[...new Set(ids.flatMap(k=>TOP[k].H))],say:'Itt minden előkerül, amit ebben a témakörben tanultál.',body:`<p>${ids.map(k=>TOP[k].t).join(' · ')} – vegyesen.</p>`,zaro:1,ids});
 TOP.zaro10000=zaro(MATH10,'Témakörzáró: Számolás 10 000-ig');TOP.zaromeres=zaro(MERES,'Témakörzáró: Mérések');
 
 /* osztály → tantárgy → témakör → téma (szöveg = még készül) */
@@ -1610,7 +1610,7 @@ const posName=(w,l)=>{const L=letters(w),i=L.indexOf(l);return i===0?'az elején
 const POS=['az elején','a közepén','a végén'];
 const learned=k=>BGROUP.slice(0,k+1).flat();
 const aL=l=>(VOW.includes(l[0])?'az':'a')+' „'+l+'”';
-function letterGens(k){const g=BGROUP[k],prev=learned(k);const others=()=>shuffle(BETUK.filter(x=>!g.includes(x)&&(prev.includes(x)||Math.random()<.3))).slice(0,2);
+function letterGens(k){const g=BGROUP[k],prev=learned(k);const others=()=>{const o=shuffle(BETUK.filter(x=>!g.includes(x)&&(prev.includes(x)||Math.random()<.3))).slice(0,2);return o.length>=2?o:shuffle(BETUK.filter(x=>!g.includes(x))).slice(0,2)};
   const id=`b1_${k}`;
   def(id+'h','Hol hallod?',()=>{const l=pick(g);const ws=W1.filter(w=>hasL(w,l)&&letters(w).filter(x=>x===l).length===1);const w=pick(ws.length?ws:['alma']);const p=posName(w,l);return{kind:'choice',q:`Hol hallod ${aL(l)} hangot?`,big:w,opts:POS,ans:POS.indexOf(p),ex:`${cap(w)}: ${aL(l)} hang ${p} van.`,say:[`Hol hallod ${aL(l)} hangot?`,w]}});
   def(id+'n','Kis- és nagybetű',()=>{const l=pick(g);const c=choice([capL(l),...others().map(capL)]);return{kind:'choice',q:`Melyik ${aL(l)} nagybetűs párja?`,big:l,...c,ex:`${l} – ${capL(l)}`,say:[`Melyik ${aL(l)} nagybetűs párja?`]}});
@@ -1886,17 +1886,19 @@ function buildQueue(){
   const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
   const banks=all.filter(g=>G[g]&&G[g].bank),gens=all.filter(g=>!(G[g]&&G[g].bank));
   banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=JSON.stringify(it);if(seen.has(key))return;seen.add(key);q.push({g,i})}));
-  const nGen=gens.length?Math.max(15-q.length,banks.length?Math.min(10,gens.length*3):15):0;
-  for(let n=0;n<nGen;n++)q.push({g:null});
+  /* csak generátoros téma: 20 kérdés; témakörzáró: résztémánként 8, 30–40 kérdés */
+  const subs=T.zaro&&T.ids?T.ids.filter(k=>TOP[k]&&[...TOP[k].E,...TOP[k].M,...TOP[k].H].some(g=>G[g]&&!G[g].bank)):[];
+  const nGen=!gens.length?0:T.zaro?Math.max(30-q.length,Math.min(40,subs.length*8)):Math.max(20-q.length,banks.length?Math.min(10,gens.length*3):20);
+  for(let n=0;n<nGen;n++)q.push(subs.length?{g:null,sub:subs[n%subs.length]}:{g:null});
   const r=shuffle(q);return T.zaro?r.slice(0,40):r;
 }
 function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set()};S.total=S.queue.length;nextPrac()}
-function genSlot(){const T=TOP[CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=poolOf(S.lvl).filter(g=>gens.includes(g));if(!pool.length)pool=gens;let t=S.miss.length&&Math.random()<.5?pick(S.miss):pick(pool);return t}
+function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=[null,T.E,T.M,T.H][S.lvl].filter(g=>gens.includes(g));if(!pool.length)pool=gens;const m=S.miss.filter(g=>gens.includes(g));return m.length&&Math.random()<.5?pick(m):pick(pool)}
 function nextPrac(){
   if(!S.queue.length)return pracDone();
   S.slot=S.queue.shift();let q,i=0;
   if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl})}
-  else do{const t=S.slot.gg||genSlot();S.slot.gg=t;q=gen(t,S.lvl)}while(sig(q)===S.last&&++i<6);
+  else do{const t=S.slot.gg||genSlot(S.slot.sub);S.slot.gg=t;q=gen(t,S.lvl)}while(sig(q)===S.last&&++i<6);
   S.q=q;S.last=sig(q);S.done=false;drawPrac();
 }
 function drawPrac(){
@@ -2001,4 +2003,7 @@ if(!location.hash&&DB.grade&&CURR[DB.grade])location.hash='o'+DB.grade;else rout
 Object.assign(AUD,{"A buszon": "audio/0001.mp3", "A fán": "audio/0002.mp3", "A háromszög kék.": "audio/0003.mp3", "A háromszög piros.": "audio/0004.mp3", "A hosszúság mérése": "audio/0005.mp3", "A jó válasz:": "audio/0006.mp3", "A kosárban": "audio/0007.mp3", "A kör piros.": "audio/0008.mp3", "A kör zöld.": "audio/0009.mp3", "a közepén": "audio/0010.mp3", "A minták ismétlődnek. Figyeld meg, mi jön!": "audio/0011.mp3", "A négyzet kék.": "audio/0012.mp3", "A négyzet sárga.": "audio/0013.mp3", "A számok nulla-tól tíz-ig": "audio/0014.mp3", "A tömeg mérése": "audio/0015.mp3", "a végén": "audio/0016.mp3", "a, A": "audio/0017.mp3", "á, Á": "audio/0018.mp3", "almája van, Kavics papa ad neki még": "audio/0019.mp3", "almát. Hány almája lesz Kövecskének?": "audio/0020.mp3", "Április": "audio/0021.mp3", "Augusztus": "audio/0022.mp3", "az elején": "audio/0023.mp3", "Az idő: évszak, hónap, hét, óra": "audio/0024.mp3", "Az összeadás és a kivonás tagjai": "audio/0025.mp3", "Az űrtartalom mérése": "audio/0026.mp3", "Bontsd fel!": "audio/0028.mp3", "December": "audio/0032.mp3", "e, E": "audio/0034.mp3", "é, É": "audio/0035.mp3", "elrepül. Hány madár marad a fán?": "audio/0036.mp3", "eltörik. Hány ép tojás marad?": "audio/0037.mp3", "Értelmes szó ez?": "audio/0038.mp3", "Értelmes szó vagy halandzsa?": "audio/0039.mp3", "Ez az!": "audio/0040.mp3", "Ez most nehéz volt. Nézd meg a megoldásokat, gyakorolj, és próbáld újra!": "audio/0041.mp3", "Február": "audio/0043.mp3", "Figyelj: a szó elején, közepén vagy végén?": "audio/0044.mp3", "gombát talált, aztán még": "audio/0046.mp3", "gombát. Hány gombát talált összesen?": "audio/0047.mp3", "Ha a válaszokra koppintasz, felolvasom őket.": "audio/0050.mp3", "Hallgasd meg figyelmesen, mi történik!": "audio/0051.mp3", "Hallgasd meg, gondold végig, számold ki!": "audio/0052.mp3"});
 
 }
-</script><script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}</script></body></html>
+</script><script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){const sw=navigator.serviceWorker,had=!!sw.controller;let upd=0;
+ const go=()=>{if(upd&&!/^(prac|test)$/.test(S.v))location.reload()};
+ sw.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){go();r.update()}})});
+ sw.addEventListener('controllerchange',()=>{if(had){upd=1;go()}});}}catch(e){}</script></body></html>
