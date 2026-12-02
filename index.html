@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}.fb{animation:pop .35s}
 @media(prefers-reduced-motion:reduce){.fb{animation:none}}
-.lcard{text-align:center}.lic{font-size:64px;line-height:1;margin:6px 0 10px}.ltx{font-size:20px;line-height:1.55;text-align:left;margin:12px auto 18px;max-width:640px}.ltx b{color:var(--blue,#1f4fd6)}.ltx ul{padding-left:22px;margin:8px 0}.ltx li{margin:4px 0}.lcard .row{justify-content:center}a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.step h3{font-size:24px;display:flex;align-items:center;gap:10px}.stn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue,#1f4fd6);color:#fff;font-size:20px;flex:none}.lcard{text-align:center}.lic{font-size:64px;line-height:1;margin:6px 0 10px}.ltx{font-size:20px;line-height:1.55;text-align:left;margin:12px auto 18px;max-width:640px}.ltx b{color:var(--blue,#1f4fd6)}.ltx ul{padding-left:22px;margin:8px 0}.ltx li{margin:4px 0}.lcard .row{justify-content:center}a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <main id="app"><p>Betöltés…</p></main>
@@ -1837,11 +1837,9 @@ function topic(id){
   app.innerHTML=(w?crumbs([['Osztályok','start'],[`${w.g}. osztály`,`o${w.g}`],[SUBN[w.s],`o${w.g}-${w.s}`],[w.u]]):'')+`
   <section class="card"><h2 style="font-size:clamp(26px,5.5vw,38px)">${T.t}</h2>
   <div class="say" style="margin-top:14px">${pebble('kavics')}<div class="bubble">${T.say}${isVoice()?spk:''}</div></div>${T.body}</section>
-  ${T.learn||T.video?`<section class="card"><h3 style="font-size:24px">Okosodj!</h3><div class="row">${T.learn?`<button class="btn blue" data-act="learn">📖 Tanuld meg! (${T.learn.length} kártya)</button>`:''}${T.video?`<a class="btn" href="${T.video}" target="_blank" rel="noopener">▶ Nézd meg a videót</a>`:''}</div></section>`:''}
-  <section class="card"><h3 style="font-size:24px">Mit csinálsz?</h3>
-  <p><b>Gyakorlás:</b> sorra jönnek a kérdések. Ha valamit eltévesztesz, az később visszajön, amíg meg nem tanulod. A kör végén megtudod, mennyit tudtál elsőre.</p>
-  <p><b>Dolgozat:</b> 10 feladat, könnyűtől a nehézig. Az eredményt csak a végén látod. Minden dolgozat más.</p>
-  <div class="row"><button class="btn blue" data-act="prac">Gyakorlás</button><button class="btn" data-act="test">Dolgozat</button></div></section>`;
+  ${T.learn||T.video?`<section class="card step"><h3><span class="stn">1</span> Tanuld meg!</h3><p>Először nézd át a kártyákat${T.video?' vagy a videót':''}. Ha valami nem világos, lapozz vissza nyugodtan.</p><div class="row">${T.learn?`<button class="btn blue" data-act="learn">📖 Okosító kártyák (${T.learn.length})</button>`:''}${T.video?`<a class="btn" href="${T.video}" target="_blank" rel="noopener">▶ Nézd meg a videót</a>`:''}</div></section>`:''}
+  <section class="card step"><h3><span class="stn">${T.learn||T.video?2:1}</span> Gyakorolj!</h3><p>Sorra jönnek a kérdések. Amit eltévesztesz, az később visszajön, amíg meg nem tanulod.</p><div class="row"><button class="btn ${T.learn?'':'blue'}" data-act="prac">✏️ Gyakorlás</button></div></section>
+  <section class="card step"><h3><span class="stn">${T.learn||T.video?3:2}</span> Ellenőrizd magad!</h3><p>Ha már jól megy, írj dolgozatot: 10 feladat, könnyűtől a nehézig. Az eredményt a végén látod.</p><div class="row"><button class="btn" data-act="test">📝 Dolgozat</button></div></section>`;
   window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),'Ha a válaszokra koppintasz, felolvasom őket.']);
 }
 function route(){
@@ -1873,7 +1871,9 @@ const isOk=(q,a)=>a==null?false:q.kind==='fields'?a.every((x,i)=>x===q.ans[i]):a
 const txt=(q,a)=>a==null?'nincs válasz':q.kind==='choice'?q.opts[a]:q.kind==='fields'?a.map((x,i)=>`${fmt(x)} (${q.fields[i]})`).join(', '):fmt(a);
 const focusIn=()=>{const i=app.querySelector('.ans');if(i)i.focus({preventScroll:true})};
 const poolOf=l=>[null,TOP[CUR].E,TOP[CUR].M,TOP[CUR].H][l];
-const sig=q=>q.q+'|'+(q.big||'')+'|'+(q.html||'').length+'|'+(q.opts||[]).join();
+const sig=q=>(q.q||'')+'|'+(q.big||'')+'|'+(q.html||'')+'|'+[...(q.opts||[])].sort().join();
+/* hány különböző kérdést tud adni egy generátorlista (becslés) */
+const capOf=gs=>{const u=new Set();gs.forEach(g=>{for(const l of [1,2,3])for(let k=0;k<25;k++){try{u.add(sig(gen(g,l)))}catch(e){}}});return u.size};
 
 function learn(i){
   const L=TOP[CUR].learn;S={v:'learn',i:Math.max(0,Math.min(i||0,L.length-1))};const c=L[S.i],last=S.i===L.length-1;
@@ -1889,17 +1889,19 @@ function buildQueue(){
   /* csak generátoros téma: 20 kérdés; témakörzáró: résztémánként 8, 30–40 kérdés */
   const subs=T.zaro&&T.ids?T.ids.filter(k=>TOP[k]&&[...TOP[k].E,...TOP[k].M,...TOP[k].H].some(g=>G[g]&&!G[g].bank)):[];
   const nGen=!gens.length?0:T.zaro?Math.max(30-q.length,Math.min(40,subs.length*8)):Math.max(20-q.length,banks.length?Math.min(10,gens.length*3):20);
-  for(let n=0;n<nGen;n++)q.push(subs.length?{g:null,sub:subs[n%subs.length]}:{g:null});
+  const room=nGen?Math.max(5,Math.floor(capOf(gens)*.8)):0;
+  for(let n=0;n<Math.min(nGen,room);n++)q.push(subs.length?{g:null,sub:subs[n%subs.length]}:{g:null});
   const r=shuffle(q);return T.zaro?r.slice(0,40):r;
 }
-function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set()};S.total=S.queue.length;nextPrac()}
+function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set()};S.total=S.queue.length;nextPrac()}
 function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=[null,T.E,T.M,T.H][S.lvl].filter(g=>gens.includes(g));if(!pool.length)pool=gens;const m=S.miss.filter(g=>gens.includes(g));return m.length&&Math.random()<.5?pick(m):pick(pool)}
 function nextPrac(){
   if(!S.queue.length)return pracDone();
   S.slot=S.queue.shift();let q,i=0;
   if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl})}
-  else do{const t=S.slot.gg||genSlot(S.slot.sub);S.slot.gg=t;q=gen(t,S.lvl)}while(sig(q)===S.last&&++i<6);
-  S.q=q;S.last=sig(q);S.done=false;drawPrac();
+  else if(S.slot.failed&&S.slot.q)q=S.slot.q;
+  else{do{const t=(S.slot.gg&&i<10)?S.slot.gg:i<20?genSlot(S.slot.sub):(()=>{const X=TOP[S.slot.sub||CUR];return pick([...new Set([...X.E,...X.M,...X.H])].filter(g=>!(G[g]&&G[g].bank)))})();q=gen(t,S.lvl)}while((S.seen.has(sig(q))||sig(q)===S.last)&&++i<40);S.slot.gg=q.t}
+  S.slot.q=q;S.seen.add(sig(q));S.q=q;S.last=sig(q);S.done=false;drawPrac();
 }
 function drawPrac(){
   const left=S.queue.length+1;
@@ -1932,7 +1934,7 @@ function checkPrac(){
 }
 function test(){
   const T=TOP[CUR],qs=[],seen=new Set();
-  const take=(arr,k,l)=>{const ts=shuffle([...new Set(arr)]);while(ts.length<k)ts.push(pick(arr));ts.slice(0,k).forEach(t=>{let q,i=0;do{q=gen(t,l)}while(seen.has(sig(q))&&++i<8);seen.add(sig(q));qs.push(q)})};
+  const take=(arr,k,l)=>{const ts=shuffle([...new Set(arr)]);while(ts.length<k)ts.push(pick(arr));ts.slice(0,k).forEach(t=>{let q,i=0;do{q=gen(t,l)}while(seen.has(sig(q))&&++i<40);seen.add(sig(q));qs.push(q)})};
   take(T.E,4,1);take(T.M,4,2);take(T.H,2,3);
   S={v:'test',qs,i:0,a:[]};drawTest();
 }
