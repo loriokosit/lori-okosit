@@ -430,7 +430,7 @@ const TOP={
   say:'Az erdőben a fák, a bokrok, a virágok, az állatok és a gombák együtt élnek.',body:`<p><b>Fák:</b> tölgy, bükk (lombhullatók, termésük a makk), fenyő (örökzöld, magjai a tobozban).</p><p><b>Szintek:</b> lombkorona → fatörzs és odvak → cserjék → avar és talaj.</p><p><b>Táplálkozás:</b> növényevők (őz), mindenevők (vaddisznó, mókus), ragadozók (róka, karvaly).</p>`}
 };
 const MATH10=['tizezer','helyiertek','sorrend','kerekites','fejszam','szorzas'],MERES=['hossz','kerulet','terulet','tomeg','urtartalom'];
-const zaro=(ids,t)=>({t,E:[...new Set(ids.flatMap(k=>TOP[k].E))],M:[...new Set(ids.flatMap(k=>TOP[k].M))],H:[...new Set(ids.flatMap(k=>TOP[k].H))],say:'Itt minden előkerül, amit ebben a témakörben tanultunk.',body:`<p>${ids.map(k=>TOP[k].t).join(' · ')} – vegyesen.</p>`,zaro:1});
+const zaro=(ids,t)=>({t,E:[...new Set(ids.flatMap(k=>TOP[k].E))],M:[...new Set(ids.flatMap(k=>TOP[k].M))],H:[...new Set(ids.flatMap(k=>TOP[k].H))],say:'Itt minden előkerül, amit ebben a témakörben tanultál.',body:`<p>${ids.map(k=>TOP[k].t).join(' · ')} – vegyesen.</p>`,zaro:1});
 TOP.zaro10000=zaro(MATH10,'Témakörzáró: Számolás 10 000-ig');TOP.zaromeres=zaro(MERES,'Témakörzáró: Mérések');
 
 /* osztály → tantárgy → témakör → téma (szöveg = még készül) */
