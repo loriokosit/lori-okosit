@@ -380,7 +380,7 @@ const ERQ=[['Melyik fa örökzöld?','a fenyő',['a tölgy','a bükk','az akác'
  ['Mit termelnek az erdő növényei, amire nekünk is szükségünk van?','oxigént',['szén-dioxidot','ködöt','port'],'A növények oxigént termelnek, ezért fontos az erdők védelme.'],['Mi a gomba?','önálló élőlénycsoport',['növény','állat','kő'],'A gomba nem növény és nem állat: külön csoportot alkot.'],['Melyik gomba mérgező?','a gyilkos galóca',['az erdei csiperke'],'A gyilkos galóca nagyon hasonlít az ehető csiperkéhez, ezért gombát csak gombaszakértő ellenőrzése után szabad enni.'],
  ['Hol él a róka?','kotorékban',['fészekben','odúban','a lombkoronában'],'A róka a föld alatti kotorékban lakik.'],['Hogy hívjuk az őz kicsinyét?','gida',['borjú','csikó','malac'],'Az őzcsalád: bak (hím), suta (nőstény), gida (kicsinye).'],['Hogy hívjuk a hím őzet?','bak',['suta','gida','kos'],'A hím őz a bak, a nőstény a suta.'],['Mi segít az őzgidának elrejtőzni?','a pettyes szőre',['a hosszú farka','a nagy agancsa','a hangos hangja'],'A pettyes szőr rejtőszín.'],
  ['Miért nem szabad megközelíteni a szelídnek tűnő rókát?','mert beteg, veszett lehet',['mert megsértődik','mert elszalad','mert alszik'],'A veszett róka harapása veszélyes betegséget okoz.'],['Hány évet tölt a föld alatt a cserebogár lárvája?','két évet',['két napot','két hetet','tíz évet'],'A lárvák két évig a növények gyökerét rágják.'],['Hol tölti a téli álmát a sün?','az avarban',['a fa tetején','a vízben','a fészekben'],'A sün az avar alatt vészeli át a telet.'],
- ['Kik eszik meg az elhullott állatok testét?','a dögevők',['a növényevők','a fák','a gombák magjai'],'A dögevők eltakarítják a maradékot.'],['Melyik nagyobb a karvalyoknál?','a nőstény',['a hím','egyformák'],'A karvalynál a nőstény a nagyobb testű.'],['Milyen színű a hím fekete rigó?','fényes fekete',['barnás, foltos','zöld','piros'],'A hím fényes fekete, a tojó barnás, foltos.']];
+ ['Kik eszik meg az elhullott állatok testét?','a dögevők',['a növényevők','a fák','a gombák magjai'],'A dögevők eltakarítják a maradékot.'],['A karvalyoknál melyik a nagyobb?','a nőstény',['a hím','egyformák'],'A karvalynál a nőstény a nagyobb testű.'],['Milyen színű a hím fekete rigó?','fényes fekete',['barnás, foltos','zöld','piros'],'A hím fényes fekete, a tojó barnás, foltos.']];
 def('er_kerdes','Erdei kérdések',()=>{const q=pick(ERQ);const c=choice([q[1],...q[2]]);return{kind:'choice',q:q[0],...c,ex:q[3]}});
 const ETEL=[['őz','növényevő'],['szarvas','növényevő'],['csiga','növényevő'],['erdei egér','növényevő'],['pele','növényevő'],['mókus','mindenevő'],['vaddisznó','mindenevő'],['borz','mindenevő'],['róka','ragadozó'],['hiúz','ragadozó'],['farkas','ragadozó'],['karvaly','ragadozó'],['erdei fülesbagoly','ragadozó'],['nyest','ragadozó']];
 def('er_etel','Mit eszik?',()=>{const a=pick(ETEL);return{kind:'choice',q:'Milyen állat?',big:cap(a[0]),f:1,opts:['növényevő','mindenevő','ragadozó'],ans:['növényevő','mindenevő','ragadozó'].indexOf(a[1]),ex:`${cap(a[0])}: ${a[1]}.`}});
@@ -988,12 +988,12 @@ kbPlus('k4_lakh',[
  ['Mi a lakcím része?','település, utca, házszám',['a kedvenc ételem','a cipőméretem','a születésnapom'],'A lakcím megmutatja, hol lakunk.'],
  ['Mi az irányítószám?','a településeket jelölő négyjegyű szám',['a telefonszámom','a házszám','a lakás emelete'],'A posta ez alapján válogatja a leveleket.'],
  ['Hány számjegyből áll a magyar irányítószám?','4',['2','6','10']],
- ['Mivel határos Magyarország?','7 országgal',['3 országgal','12 országgal','a tengerrel']],
+ ['Hány országgal határos Magyarország?','7',['3','12','4']],
  ['Van-e tengerpartja Magyarországnak?','nincs',['van, délen','van, nyugaton','van, a Balatonnál']],
  ['Melyik nem szomszédos ország?','Lengyelország',['Ausztria','Szlovákia','Románia'],'Szomszédaink: Ausztria, Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia.'],
  ['Melyik hegység öleli körül a Kárpát-medencét?','a Kárpátok',['az Alpok','a Mátra','a Mecsek']],
  ['Mi hazánk legnagyobb folyója?','a Duna',['a Tisza','a Rába','a Dráva']],
- ['Melyik a leghosszabb folyónk magyarországi szakasza alapján?','a Tisza',['a Duna','a Zala','a Sió'],'A Tisza hazai szakasza hosszabb, mint a Dunáé.'],
+ ['Melyik folyónknak a leghosszabb a magyarországi szakasza?','a Tisza',['a Duna','a Zala','a Sió'],'A Tisza hazai szakasza hosszabb, mint a Dunáé.'],
  ['Mi Közép-Európa legnagyobb tava?','a Balaton',['a Fertő','a Velencei-tó','a Tisza-tó']],
  ['Mit jelent a „település”?','olyan hely, ahol emberek tartósan laknak',['egy erdő','egy autópálya','egy hegycsúcs']],
  ['Mit találsz egy település címerén?','a település jelképeit',['az időjárást','a lakosok nevét','a buszmenetrendet']],
@@ -1043,7 +1043,7 @@ kbPlus('k4_alfold',[
  ['Az Alföldön sok magas hegy van.',false,'Az Alföld síkság.']]);
 kbPlus('k4_kisalf',[
  ['Melyik folyó vízéből alakult ki a Szigetköz?','a Duna (Mosoni-Duna és Öreg-Duna között)',['a Tisza','a Körös','a Sajó']],
- ['Melyik város a Kisalföldön van?','Győr',['Debrecen','Miskolc','Kecskemét']],
+ ['Melyik város van a Kisalföldön?','Győr',['Debrecen','Miskolc','Kecskemét']],
  ['Melyik vízimadár él a Fertő nádasában?','a nagy kócsag',['a pingvin','a struccmadár','a házi veréb']],
  ['Mi borítja nagyrészt a Fertő tavat?','nád',['jég egész évben','homok','erdő']],
  ['Melyik nemzeti park védi a Fertőt?','a Fertő–Hanság Nemzeti Park',['a Hortobágyi Nemzeti Park','a Bükki Nemzeti Park','a Kiskunsági Nemzeti Park']],
@@ -1072,7 +1072,7 @@ kbPlus('k4_mezo',[
  ['Melyik rovar ugrik nagyokat a réten?','a sáska (szöcske)',['a hangya','a csiga','a giliszta']],
  ['Melyik madár énekel magasan a mező fölött repülve?','a mezei pacsirta',['a gólya','a holló','a tyúk']],
  ['Melyik állat ás járatokat a föld alatt a réten?','a vakond',['a nyúl','a fácán','az őz']],
- ['Melyik rágcsáló a mezőgazdaság kártevője?','a mezei pocok',['a sün','a katica','a vakond']],
+ ['Melyik rágcsáló kártevő a földeken?','a mezei pocok',['a sün','a katica','a vakond']],
  ['Melyik állat ragadozója a mezei pocoknak?','a róka és az egerészölyv',['a nyúl','a méh','a giliszta']],
  ['Milyen tápláléklánc helyes?','fű → mezei nyúl → róka',['róka → fű → nyúl','nyúl → róka → fű','fű → róka → nyúl']],
  ['Mi a gyom?','nem kívánt növény a termesztett növények között',['gyümölcsfa','zöldség','gabona']],
@@ -1136,7 +1136,7 @@ kbPlus('k4_mozg',[
  ['Mi védi a szívet és a tüdőt?','a mellkas (bordák)',['a koponya','a térdkalács','a medence']],
  ['Mi tartja egyenesen a törzset?','a gerincoszlop',['a kulcscsont','a bordák','a koponya']],
  ['Hány csontja van egy felnőtt embernek nagyjából?','kb. 200',['kb. 20','kb. 2000','kb. 10']],
- ['Melyik ízület a kar és a törzs között van?','a vállízület',['a térdízület','a bokaízület','a csuklóízület']],
+ ['Melyik ízület van a kar és a törzs között?','a vállízület',['a térdízület','a bokaízület','a csuklóízület']],
  ['Mi történik az izommal, ha összehúzódik?','megrövidül és mozgatja a csontot',['eltűnik','megnyúlik és elernyed','csonttá válik']],
  ['Mit jelent a helyes testtartás?','egyenes háttal ülünk, állunk',['görnyedten ülünk','oldalra dőlünk','mindig fekszünk']],
  ['Miért fontos a bemelegítés sport előtt?','hogy ne sérüljenek meg az izmok',['hogy fáradtabbak legyünk','hogy éhesek legyünk','nem fontos']],
@@ -1191,9 +1191,9 @@ kbPlus('k4_eg',[
  ['A láz a szervezet védekezésének jele.',true],
  ['Betegen is minden nap edzésre kell menni.',false,'Betegen pihenni kell.']]);
 kbPlus('k4_bal',[
- ['Melyik szám a mentőké?','104',['105','107','106'],'Mentők: 104, tűzoltók: 105, rendőrség: 107; általános: 112.'],
- ['Melyik szám a tűzoltóké?','105',['104','107','100']],
- ['Melyik szám a rendőrségé?','107',['104','105','106']],
+ ['Mi a mentők telefonszáma?','104',['105','107','106'],'Mentők: 104, tűzoltók: 105, rendőrség: 107; általános: 112.'],
+ ['Mi a tűzoltók telefonszáma?','105',['104','107','100']],
+ ['Mi a rendőrség telefonszáma?','107',['104','105','106']],
  ['Mit mondj el, ha segítséget hívsz?','mi történt, hol, és hány sérült van',['a kedvenc ételedet','a jegyeidet','semmit, csak tedd le']],
  ['Mit tegyél, ha piros a gyalogos lámpa?','várj',['fuss át','sétálj át lassan','kerékpározz át']],
  ['Hol szabad fürödni?','kijelölt fürdőhelyen, felnőtt felügyeletével',['bárhol a Dunában','befagyott tavon','tiltott helyen']],
