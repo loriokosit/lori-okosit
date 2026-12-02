@@ -1598,6 +1598,442 @@ kbPlus('k4_bal',[
  ['A buszon az ajtónál állva kell utazni, még menet közben is kapaszkodás nélkül.',false,'Kapaszkodj, és ne állj az ajtóhoz menet közben!'],
  ['A zöld lámpánál is körül kell nézni.',true]]);
 
+/* ---- 3. osztályos környezetismeret: bővített kérdésbankok (OH-KOR03TA témái szerint, saját megfogalmazás) ---- */
+const kbAdd=(id,items)=>{(KB[id]||G[id].bank).push(...items)};
+
+kbAdd('k3_erz',[
+ ['Hány érzékszervünk van?','öt',['három','hét','tíz'],'Látás, hallás, szaglás, ízlelés, tapintás: öt érzékszerv.'],
+ ['Melyik érzékszervünk a legnagyobb?','a bőr',['a szem','a fül','az orr'],'A bőr az egész testünket borítja.'],
+ ['Mivel ellenőrzöd, hogy a pirítós ropogós-e?','a fogammal és a fülemmel is',['csak a szememmel','csak az orrommal','a könyökömmel'],'Több érzékszervünk is segít egyszerre.'],
+ ['Melyik íz jellemző a citromra?','savanyú',['édes','sós','keserű']],
+ ['Melyik íz jellemző a mézre?','édes',['savanyú','keserű','sós']],
+ ['Melyik íz jellemző a sósperecre?','sós',['édes','savanyú','keserű']],
+ ['Mit érzel meg az orroddal?','a sült kalács illatát',['a labda színét','a madárcsicsergést','a kő keménységét']],
+ ['Melyik tárgy kemény?','a kavics',['a vattacukor','a szivacs','a párna']],
+ ['Melyik tárgy puha?','a plüssmaci',['a tégla','a kőkocka','a vasszög']],
+ ['Melyik tárgy érdes?','a dörzspapír',['az üvegpohár','a jégkocka','a tükör']],
+ ['Melyik tárgy sima?','a tükör',['a fakéreg','a dörzspapír','a tobozpikkely']],
+ ['Melyik anyag úszik a vízen?','a fa',['a vas','a kő','az üveggolyó'],'A fa könnyebb, mint ugyanakkora víz, ezért fennmarad.'],
+ ['Melyik anyag merül el a vízben?','a vasgolyó',['a parafadugó','a falevél','a műanyag kacsa']],
+ ['Melyik tárgy törékeny?','az üvegváza',['a gumilabda','a plüssmaci','a fakocka']],
+ ['Melyik anyag oldódik fel a vízben?','a cukor',['a homok','a kavics','a fadarab'],'A cukor feloldódik, a homok leülepszik.'],
+ ['Melyik tárgyat nem vonzza a mágnes?','a fakanalat',['a vasszöget','a gemkapcsot','a vasreszelék']],
+ ['Mivel védjük a fülünket?','nem hallgatunk túl hangos zenét',['bekenjük krémmel','sokat nézünk tévét','fülbe dugjuk a ceruzát']],
+ ['Mivel védjük a szemünket?','nem nézünk közvetlenül a Napba',['közelről nézzük a tévét','sötétben olvasunk','dörzsöljük piszkos kézzel']],
+ ['A szemünkkel színeket, formákat és nagyságot látunk.',true],
+ ['A hideg vizet a fülünkkel érezzük.',false,'A meleget és a hideget a bőrünkkel érezzük.'],
+ ['A kutyák szaglása sokkal jobb, mint az emberé.',true,'Ezért segítenek a mentésben és a keresésben.'],
+ ['Melyik érzékszerv segít a vakoknak az olvasásban?','az ujjhegyük (tapintás)',['a fülük','az orruk','a nyelvük'],'A vakírás kidomborodó pontjait ujjal tapintják ki.']
+]);
+
+kbAdd('k3_mozg',[
+ ['Mi mozgatja a szélmalom vitorláit?','a szél',['a víz','a mágnes','a hó']],
+ ['Mi hajtja a vízimalom kerekét?','a folyó vize',['a szél','a villám','a homok']],
+ ['Mi kell ahhoz, hogy egy labda elguruljon?','meg kell lökni',['meg kell festeni','várni kell','be kell csomagolni'],'A tárgyak magukoktól nem indulnak el: erő kell hozzá.'],
+ ['Melyik mozgás egyenes vonalú?','a lejtőn leguruló golyó',['a hinta','a körhinta','a forgó búgócsiga']],
+ ['Melyik mozgás körbe forog?','a körhinta',['a csúszdán lecsúszó gyerek','a leeső alma','a lejtőn guruló golyó']],
+ ['Miért esik le a feldobott labda?','a Föld vonzza',['elfárad','a szél lenyomja','a Nap tolja']],
+ ['Hol csúszik jobban a szánkó?','a jeges havon',['a homokon','a füvön','a betonon'],'A jégen kicsi a súrlódás.'],
+ ['Miért szórnak homokot télen a jeges járdára?','hogy ne csússzunk el',['hogy szép legyen','hogy elolvadjon a hó','hogy a madarak egyenek']],
+ ['Melyik állat mozog a leglassabban?','a csiga',['a nyúl','a fecske','a ló']],
+ ['Melyik állat úszik?','a ponty',['a vakond','a cinege','a mókus']],
+ ['Melyik állat kúszik?','a kígyó',['a ló','a veréb','a szöcske']],
+ ['Mivel mozognak a madarak a levegőben?','a szárnyukkal',['a csőrükkel','a farkukkal','a karmukkal']],
+ ['Mi lassítja a lehulló ejtőernyőst?','a levegő',['a fény','a hang','a mágnes'],'A nagy ernyő sok levegőt fog fel.'],
+ ['Melyik jármű halad síneken?','a vonat',['a busz','a kerékpár','a hajó']],
+ ['Melyik közlekedési eszköz a vízen halad?','a hajó',['a villamos','a roller','a teherautó']],
+ ['Mi történik a homokozóban a lendülő hintával, ha senki nem hajtja?','egyre kisebbet leng, majd megáll',['egyre magasabbra száll','örökké leng','elrepül'],'A súrlódás és a levegő lassan megállítja.'],
+ ['A gyorsabban haladó jármű ugyanannyi idő alatt hosszabb utat tesz meg.',true],
+ ['A súrlódás mindig gyorsítja a mozgást.',false,'A súrlódás lassít.'],
+ ['Az izmaink nélkül nem tudnánk futni.',true],
+ ['Melyik nehezebb: lejtőn fölfelé vagy lefelé tolni a babakocsit?','fölfelé',['lefelé','egyforma','soha nem nehéz']]
+]);
+
+kbAdd('k3_eges',[
+ ['Mit termel az égés?','hőt és fényt',['hideget','vizet és jeget','csendet']],
+ ['Mivel lehet eloltani a kis tüzet?','letakarással, vízzel vagy homokkal',['legyezéssel','újabb fával','fújással, ha nagy a láng']],
+ ['Miért fújjuk el a gyertyát?','a fúvás lehűti a lángot',['mert elfogy a víz','mert megnő a láng','mert sötét lesz']],
+ ['Mi a teendő, ha füstöt látsz a lépcsőházban?','szólok egy felnőttnek, és hívjuk a 112-t',['elbújok az ágy alá','kinyitom a gázt','megyek megnézni közelről']],
+ ['Mit ne tegyél, ha ég a lakás?','ne bújj el a szekrénybe',['ne kiabálj segítségért','ne menj ki a szabadba','ne szólj a felnőttnek'],'Ha elbújsz, a tűzoltók nem találnak meg.'],
+ ['Hogyan haladj a füstös helyiségben?','lehajolva, a padlóhoz közel',['felállva, magasan','háttal futva','a szekrény tetején']],
+ ['Ki használhat gyufát és öngyújtót?','csak felnőtt',['bárki','az óvodások','a kisebb testvér']],
+ ['Mi lesz a fából, amikor elég?','hamu és füst',['kő','jég','homok']],
+ ['Melyik anyag gyúlékony?','a papír',['a kő','a víz','a homok']],
+ ['Mit jelent a gyúlékony szó?','könnyen meggyullad',['nehéz','vízálló','nagyon hideg']],
+ ['Hol szabad tüzet rakni kiránduláskor?','csak a kijelölt tűzrakóhelyen, felnőttel',['a száraz fűben','az erdő közepén','a sátor mellett']],
+ ['Mit kell tenni a tűzrakás után?','teljesen eloltani a parazsat is',['otthagyni égve','fát rakni rá és elmenni','betakarni levelekkel']],
+ ['Milyen színű a tűzoltóautó?','piros',['kék','zöld','sárga']],
+ ['Mi a 104-es telefonszám?','a mentők',['a tűzoltók','a rendőrség','a posta']],
+ ['Mi a 107-es telefonszám?','a rendőrség',['a mentők','a tűzoltók','a kórház']],
+ ['Mit mondj, ha a 112-t hívod?','mi történt, hol vagy, és a neved',['csak azt, hogy szia','egy mesét','semmit, leteszem']],
+ ['Mi kell a gyertya égéséhez a viaszon és a kanócon kívül?','levegő',['víz','homok','jég']],
+ ['A füst is veszélyes, nemcsak a láng.',true,'A füst belélegezve nagyon káros.'],
+ ['Az elektromos tüzet vízzel kell eloltani.',false,'Az áram miatt életveszélyes! Előbb áramtalanítani kell.'],
+ ['A füstérzékelő hangos jelzéssel figyelmeztet a tűzre.',true]
+]);
+
+kbAdd('k3_viz',[
+ ['Milyen halmazállapotú a vízgőz?','légnemű',['szilárd','folyékony','kemény']],
+ ['Milyen halmazállapotú a tej?','folyékony',['szilárd','légnemű','kemény']],
+ ['Mi a halmazállapot-változás neve, amikor a jég vízzé válik?','olvadás',['fagyás','forrás','lecsapódás']],
+ ['Mi a neve, amikor a víz jéggé válik?','fagyás',['olvadás','párolgás','forrás']],
+ ['Mi a neve, amikor a pára vízcseppé válik a hideg felületen?','lecsapódás',['olvadás','fagyás','forrás']],
+ ['Hol párolog el gyorsabban a pocsolya?','a napos, szeles helyen',['a hűvös pincében','az árnyékban, szélcsendben','a hűtőszekrényben']],
+ ['Mitől szárad meg a kiteregetett ruha?','elpárolog belőle a víz',['megfagy a víz','a szél elviszi a ruhát','eltűnik a festék']],
+ ['Milyen alakú a folyékony víz?','felveszi az edény alakját',['mindig kocka alakú','gömb alakú','csillag alakú']],
+ ['Mi a víz színe, szaga és íze?','színtelen, szagtalan, íztelen',['kék, édes, illatos','zöld, sós, büdös','fehér, savanyú, keserű']],
+ ['Miért nem iszunk a patakból?','szennyezett lehet, megbetegíthet',['túl hideg','túl édes','tilos nézni']],
+ ['Honnan kapjuk az ivóvizet otthon?','a vízvezetékből, a csapból',['a felhőből közvetlenül','a pocsolyából','a tengerből']],
+ ['Mivel takarékoskodunk a vízzel?','fogmosás közben elzárjuk a csapot',['folyatjuk a vizet egész nap','a kádat háromszor töltjük','nyitva hagyjuk a slagot']],
+ ['Mi lesz a jégkockával a meleg teában?','elolvad',['megnő','kővé válik','elpárolog egy pillanat alatt']],
+ ['Miért reped el télen a vízzel teli üveg a fagyban?','a víz megfagyva kitágul',['összezsugorodik','elpárolog','felforr']],
+ ['Mit látunk a forró fazék fölött?','a lecsapódó párát',['füstöt','port','havat']],
+ ['A jég úszik a víz tetején.',true,'Ezért fagynak be a tavak felülről.'],
+ ['A víz minden hőmérsékleten folyékony.',false,'0 °C alatt megfagy, 100 °C-on forr.'],
+ ['A felhő apró vízcseppekből áll.',true],
+ ['A hó is víz, csak szilárd halmazállapotú.',true]
+]);
+
+kbAdd('k3_halm',[['homok','szilárd'],['kréta','szilárd'],['radír','szilárd'],['hógolyó','szilárd'],['jégcsap','szilárd'],['kenyér','szilárd'],['ceruza','szilárd'],['üvegpohár','szilárd'],
+ ['tea','folyékony'],['szörp','folyékony'],['ecet','folyékony'],['eső','folyékony'],['tinta','folyékony'],['étolaj','folyékony'],['tejföl','folyékony'],['szappanos víz','folyékony'],
+ ['pára','légnemű'],['a szél','légnemű'],['a szappanbuborékban lévő levegő','légnemű'],['a felfújt matracban lévő levegő','légnemű'],['a szódavíz buborékja','légnemű']]);
+
+kbAdd('k3_korf',[
+ ['Mi melegíti a tavak, tengerek vizét, hogy elpárologjon?','a Nap',['a Hold','a szél','a hó']],
+ ['Mi történik a párával magasan, a hideg levegőben?','apró vízcseppekké sűrűsödik',['kővé válik','eltűnik','felforr']],
+ ['Mi lesz a felhőből, ha a vízcseppek megnőnek?','eső',['köd','szél','szivárvány']],
+ ['Milyen csapadék hullik télen, ha nagyon hideg van?','hó',['harmat','eső','köd']],
+ ['Mi a harmat?','reggel a fűszálakon lecsapódott vízcseppek',['éjjeli eső','a fák nedve','olvadó hó']],
+ ['Mi a dér?','a hideg felületre fagyott pára',['jégeső','fagyott eső','hótakaró']],
+ ['Mi a köd?','a talaj közelében lebegő felhő',['füst','por','szél']],
+ ['Hová szivárog az eső egy része?','a talajba',['a felhőbe vissza azonnal','a Napba','a levegőbe']],
+ ['Mi táplálja a forrásokat?','a talajba szivárgott víz',['a szél','a homok','a fény']],
+ ['Mi a víz körforgásának „motorja”?','a Nap melege',['a Hold','a szivárvány','az autók']],
+ ['Melyik nem csapadék?','a szél',['az eső','a hó','a jégeső']],
+ ['Mi ad vizet a növényeknek?','az eső és a talaj nedvessége',['a szél','a köd mindig','a hold fénye']],
+ ['Miért fontos a víz körforgása?','újra és újra friss édesvíz jut a szárazföldre',['mert szép','mert hideg lesz tőle','mert eltünteti a hegyeket']],
+ ['Melyik a helyes sorrend?','eső → patak → folyó → tenger',['tenger → patak → eső → folyó','folyó → eső → tenger → patak']],
+ ['A víz körforgása soha nem áll meg.',true],
+ ['A felhők vízcseppjeit a szél is továbbviheti messzire.',true],
+ ['Az elpárolgott víz végleg eltűnik a Földről.',false,'A víz körbejár: elpárolog, majd csapadékként visszahull.'],
+ ['A tenger sós vizéből elpárolgó pára sós.',false,'A só a tengerben marad, a pára édesvíz.'],
+ ['Mikor van a legtöbb harmat?','hűvös nyári reggeleken',['forró délben','viharos éjjel','télen délben']],
+ ['Mi lesz a hóból tavasszal?','víz, amely a patakokba folyik',['por','kő','felhő azonnal']]
+]);
+
+kbAdd('k3_elo',[['nyúl','élőlény'],['pitypang','élőlény'],['tölgyfa','élőlény'],['hangya','élőlény'],['csiga','élőlény'],['moha','élőlény'],['gólya','élőlény'],['ember','élőlény'],['ponty','élőlény'],['penész','élőlény'],
+ ['homok','élettelen'],['levegő','élettelen'],['napsugár','élettelen'],['labda','élettelen'],['szék','élettelen'],['jégcsap','élettelen'],['tégla','élettelen'],['robot','élettelen'],['esőcsepp','élettelen'],['kavics','élettelen']]);
+
+kbAdd('k3_elet',[
+ ['Mire van szüksége minden élőlénynek?','táplálékra, vízre és levegőre',['csak fényre','csak homokra','semmire']],
+ ['Melyik életjelenség: a kiscica egyre nagyobb lesz?','a növekedés',['a légzés','a mozgás','az alvás']],
+ ['Melyik életjelenség: a tyúk tojást rak, kiscsibe kel ki?','a szaporodás',['a táplálkozás','a növekedés','a légzés']],
+ ['Mivel táplálkoznak a növények?','vizet és tápanyagot vesznek fel, a napfény segítségével táplálékot készítenek',['legyeket fognak mind','nem táplálkoznak','csak cukrot esznek']],
+ ['Melyik növény fordul a fény felé?','a napraforgó',['a kő','a homok','a víz']],
+ ['Mi lesz a növénnyel sokáig víz nélkül?','elhervad, elszárad',['megnő','kivirágzik','elkezd úszni']],
+ ['Melyik élőlény nem tud helyet változtatni?','a fa',['a mókus','a csiga','a hal']],
+ ['Mi történik a meghalt élőlénnyel idővel?','lebomlik, a talajt táplálja',['kővé válik','örökké ugyanolyan marad','elrepül']],
+ ['Melyik élőlény készít magának táplálékot a napfény segítségével?','a zöld növény',['a róka','a gomba','a giliszta']],
+ ['Mivel veszi fel a levegőt az ember?','a tüdejével',['a gyomrával','a szívével','a hajával']],
+ ['Mire válaszol a csiga, ha megérintjük a szarvát?','behúzza: érzékeli a környezetét',['nevetni kezd','énekel','megnő']],
+ ['Melyik nem élőlény, bár mozog?','a felhő',['a madár','a hal','a csiga']],
+ ['Melyik élőlény a gomba?','külön csoport, nem növény és nem állat',['élettelen tárgy','állat','kő']],
+ ['A növények is lélegeznek.',true],
+ ['Az élőlények egész életükben ugyanakkorák maradnak.',false,'Növekednek és változnak.'],
+ ['A kő azért élettelen, mert nem táplálkozik, nem nő és nem szaporodik.',true],
+ ['Minden élőlény egyszer elpusztul.',true],
+ ['Mitől lesz életképes a kiskert palántája?','fény, víz, jó talaj és gondozás kell neki',['sötétség és szárazság','csak beszélni kell hozzá','csak dísz kell']],
+ ['Melyik az életjelenség?','a táplálkozás',['a rozsdásodás','az olvadás','a gurulás']],
+ ['Melyik állat alszik téli álmot?','a medve',['a veréb','a kutya','a ló']]
+]);
+
+kbAdd('k3_noveny',[
+ ['Mi a levél feladata?','táplálékot készít a napfény segítségével',['vizet szív a talajból','rögzít a földben','magot rejt']],
+ ['Mi a gyökér két fő feladata?','rögzít és vizet szív fel',['virágzik és illatozik','repül és úszik','fényt termel']],
+ ['Mi a virág feladata?','belőle fejlődik a termés',['rögzít','vizet szív','védi a gyökeret']],
+ ['Melyik a fa szára?','a törzs',['a gyökér','a lomb','a toboz']],
+ ['Mit nevezünk lombkoronának?','a fa ágainak és leveleinek összességét',['a fa gyökerét','a fa kérgét','a makkot']],
+ ['Melyik cserje?','a mogyoró',['a tölgy','a búza','a pitypang'],'A cserje több ágból álló bokor.'],
+ ['Melyik zöldségnek a gyökerét esszük?','a sárgarépa',['a saláta','a borsó','a paradicsom']],
+ ['Melyik zöldségnek a levelét esszük?','a saláta',['a retek','a burgonya','a borsó']],
+ ['Melyik növénynek a termését esszük?','a paradicsom',['a sárgarépa','a saláta','a hagyma levele']],
+ ['Melyik növénynek a magját esszük?','a bab',['a retek','a káposzta','a zeller levele']],
+ ['Mi a burgonya ehető része?','a gumó (megvastagodott földbeli szár)',['a virága','a bogyója','a levele'],'A krumpli zöld bogyója mérgező!'],
+ ['Hogyan szóródik szét a pitypang magja?','a szél viszi',['a víz alatt úszik','felrobban','a hal viszi']],
+ ['Ki segíti a virágok beporzását?','a méhek és más rovarok',['a halak','a kövek','a csigák mindig']],
+ ['Melyik növény örökzöld?','a fenyő',['a tölgy','a nyárfa','a hárs']],
+ ['Mikor hullatják le a lombhullató fák a levelüket?','ősszel',['tavasszal','nyáron','csak éjjel']],
+ ['Mi az egynyári növény?','egy év alatt kikel, virágzik, termést hoz és elpusztul',['mindig zöld','száz évig él','soha nem virágzik']],
+ ['Melyik évelő növény?','a tulipán',['a búza','a napraforgó','a bab'],'A tulipán hagymája évről évre kihajt.'],
+ ['A fás szárú növény szára kemény és vastagszik.',true],
+ ['A lágy szárú növény télen is vastagodik, mint a fa.',false],
+ ['A gomba is növény.',false,'A gomba külön élőlénycsoport.'],
+ ['Mi a termés?','a virágból fejlődő rész, benne a magokkal',['a gyökér vége','a fa kérge','a levél ere']]
+]);
+
+kbAdd('k3_allat',[
+ ['Mi borítja a hüllők testét?','pikkelyes bőr',['toll','szőr','csupasz nyálkás bőr']],
+ ['Mi borítja a béka testét?','csupasz, nyálkás bőr',['toll','szőr','páncél']],
+ ['Mi a gerinces állatok közös tulajdonsága?','van gerincoszlopuk',['mind repül','mind a vízben él','nincs csontjuk']],
+ ['Melyik gerinctelen állat?','a csiga',['a ponty','a veréb','a macska']],
+ ['Melyik növényevő?','a nyúl',['a róka','a farkas','a sas']],
+ ['Melyik ragadozó?','a róka',['a nyúl','az őz','a tehén']],
+ ['Melyik mindenevő?','a vaddisznó',['a nyúl','a sas','a szarvasmarha']],
+ ['Mit eszik a ragadozó?','más állatokat',['csak füvet','csak vizet','homokot']],
+ ['Melyik háziállat?','a tehén',['a farkas','az őz','a vaddisznó']],
+ ['Melyik vadon élő állat?','a borz',['a kecske','a kacsa','a juh']],
+ ['Mire használja a sün a tüskéit?','védekezésre',['repülésre','úszásra','evésre']],
+ ['Hogyan védekezik a teknős?','behúzódik a páncéljába',['elrepül','kiabál','tüskéket lő']],
+ ['Mi segít a kaméleonnak elrejtőzni?','változtatja a színét',['ugat','úszik','hosszú fülei vannak']],
+ ['Hogyan vészeli át a telet a fecske?','elköltözik melegebb tájakra',['téli álmot alszik','befagy a jégbe','bújik a kéménybe']],
+ ['Melyik állat alszik téli álmot?','a sün',['a cinege','a róka','a nyúl']],
+ ['Melyik állat költözik el télre?','a gólya',['a veréb','a cinege','a varjú']],
+ ['A bálna hal.',false,'A bálna emlős: tüdővel lélegzik és szoptat.'],
+ ['A pók rovar.',false,'A póknak 8 lába van, nem rovar.'],
+ ['A kutya gerinces állat.',true],
+ ['Melyik állat lakik odúban?','a harkály',['a ponty','a vakond','a tehén']],
+ ['Melyik állat lakik a föld alatt?','a vakond',['a gólya','a mókus','a fecske']]
+]);
+
+kbAdd('k3_emlmad',[
+ ['Mivel lélegeznek az emlősök?','tüdővel',['kopoltyúval','bőrrel','szárnnyal']],
+ ['Mivel lélegeznek a madarak?','tüdővel',['kopoltyúval','tollal','csőrrel']],
+ ['Mi a madarak szájának neve?','csőr',['ormány','agyar','pofa']],
+ ['Mit csinál a madár a tojással, mielőtt kikel a fióka?','kotlik rajta, melegen tartja',['eldugja a homokba','vízbe dobja','megeszi']],
+ ['Hol nevelik a legtöbb madár a fiókáit?','fészekben',['kotorékban','vízben','barlangban']],
+ ['Melyik madár nem tud repülni?','a strucc',['a fecske','a sas','a veréb']],
+ ['Melyik madár úszik ügyesen?','a kacsa',['a tyúk','a veréb','a harkály']],
+ ['Mi a madár testének különlegessége a repüléshez?','könnyű, üreges csontjai vannak',['nehéz csontjai vannak','pikkelyei vannak','kopoltyúja van']],
+ ['Melyik emlős tojást rak?','a kacsacsőrű emlős',['a kutya','a ló','a nyúl'],'Különleges kivétel: Ausztráliában él.'],
+ ['Melyik emlős él a tengerben?','a bálna',['a cápa','a polip','a tengeri csillag']],
+ ['Mi a kutya kicsinyének neve?','kölyök',['fióka','csikó','gida']],
+ ['Mi a ló kicsinyének neve?','csikó',['borjú','bárány','malac']],
+ ['Mi a juh kicsinyének neve?','bárány',['kecskegida','borjú','csibe']],
+ ['Mi a sertés kicsinyének neve?','malac',['csikó','borjú','kölyök']],
+ ['Melyik ragadozó madár?','a sas',['a galamb','a tyúk','a kacsa']],
+ ['Mivel ragadja meg a zsákmányát a sas?','éles karmaival',['a farkával','a csőre hegyével csak','a tollával']],
+ ['Mi segíti a harkályt a táplálékszerzésben?','erős, véső alakú csőre',['hosszú fülei','uszonyai','páncélja']],
+ ['Az emlősök kicsinyei anyatejjel táplálkoznak.',true],
+ ['Minden madár tud repülni.',false,'A strucc és a pingvin nem repül.'],
+ ['A denevér madár.',false,'A denevér emlős: szőrös, és szoptatja a kicsinyét.'],
+ ['A madarak testhőmérséklete állandó, mint az emlősöké.',true]
+]);
+
+kbAdd('k3_hal',[
+ ['Hol élnek a halak?','vízben',['fák tetején','sivatagban','föld alatt']],
+ ['Mit csinál a béka télen?','téli álmot alszik az iszapban',['elrepül délre','víz alatt énekel','fészket rak']],
+ ['Mivel lélegzik a kifejlett béka?','tüdővel és a bőrével',['csak kopoltyúval','szárnnyal','uszonnyal']],
+ ['Mivel lélegzik az ebihal?','kopoltyúval',['tüdővel','szárnnyal','csőrrel']],
+ ['Hova rakja petéit a béka?','a vízbe',['fészekbe','a homokba','a fára']],
+ ['Hova rakja a tojásait a teknős?','a homokba, a szárazföldre',['a víz alá','a fára','a felhőbe']],
+ ['Melyik hüllő?','a gyík',['a béka','a ponty','a gőte']],
+ ['Melyik kétéltű?','a gőte',['a gyík','a kígyó','a teknős']],
+ ['Melyik hal?','a harcsa',['a delfin','a béka','a teknős']],
+ ['Mit csinál a kígyó, amikor kinő a bőréből?','levedli',['megeszi','festi','elássa']],
+ ['Miért melegszik a gyík a napon?','a teste felveszi a környezet hőmérsékletét',['mert fázik a farka','mert napozni szeret, nincs oka','mert úszni akar']],
+ ['Mi az uszony feladata?','irányítja a hal mozgását',['lélegzik vele','eszik vele','lát vele']],
+ ['Melyik hazai mérges kígyó?','a vipera',['a vízisikló','az erdei sikló','a fali gyík'],'A viperát ne zavard, és ne nyúlj hozzá!'],
+ ['Mi a hal ikrája?','a hal petéje',['a hal uszonya','a hal pikkelye','a hal kopoltyúja']],
+ ['A hüllők tojásai héjasak.',true],
+ ['A béka kicsinyei pontosan olyanok, mint a szüleik.',false,'Az ebihal átalakul békává.'],
+ ['A halak kopoltyúval a vízben oldott oxigént veszik fel.',true],
+ ['A teknős páncélja része a testének.',true],
+ ['Melyik állat fejlődik át (vízben él, majd szárazföldön is)?','a béka',['a ponty','a gyík','a kígyó']],
+ ['Mivel fogja meg a béka a legyet?','hosszú, ragadós nyelvével',['a lábával','a farkával','a szárnyával']]
+]);
+
+kbAdd('k3_rovar',[
+ ['Hány szárnya van a legtöbb rovarnak?','4',['2','6','8']],
+ ['Melyik rovar?','a szöcske',['a pók','a csiga','a földigiliszta']],
+ ['Melyik nem rovar?','a pók',['a hangya','a méh','a katica']],
+ ['Hogyan nevezzük a hangyák közösségét?','boly',['fészek','csorda','raj']],
+ ['Mi a méhek lakóhelye?','a kaptár (kas)',['a boly','a kotorék','a fészek']],
+ ['Mivel szívja a lepke a virágok nektárját?','a pödörnyelvével',['a csápjával','a lábával','a szárnyával']],
+ ['Mi a cserebogár lárvájának neve?','pajor',['hernyó','ebihal','báb']],
+ ['Mi a katica kedvenc tápláléka?','a levéltetvek',['a méz','a gomba','a kő']],
+ ['Miért hasznos a katica a kertben?','megeszi a kártevő levéltetveket',['megrágja a virágot','elhordja a földet','tönkreteszi a fát']],
+ ['Mit készítenek a méhek a viaszból?','lépet',['fészket','sátrat','kaptárt']],
+ ['Mit visz haza a méh a lábán?','virágport',['homokot','vizet','levelet']],
+ ['Melyik rovar zümmögve repül és csíphet?','a darázs',['a katica','a hangya','a szöcske']],
+ ['Melyik rovar tud nagyot ugrani?','a szöcske',['a hangya','a katica','a lepke']],
+ ['Melyik rovar világít éjjel?','a szentjánosbogár',['a méh','a légy','a szúnyog']],
+ ['Mivel lát a rovar?','összetett szemével',['a csápjával','a lábával','a potrohával']],
+ ['Hol található a rovarok lába?','a toron',['a fején','a potrohán','a csápján']],
+ ['Mi történik a bábban?','a hernyóból lepke alakul',['a lepke petét rak','a hernyó alszik örökre','méz készül']],
+ ['Hasznos vagy kártevő a burgonyabogár?','kártevő',['hasznos','mindkettő egyformán','egyik sem']],
+ ['A rovarok gerinctelen állatok.',true],
+ ['A hangyák egyedül, magányosan élnek.',false,'Nagy közösségben, bolyban élnek.'],
+ ['A lepke szárnyát apró pikkelyek borítják.',true]
+]);
+
+kbAdd('k3_csop',[['macska','emlős'],['ló','emlős'],['bálna','emlős'],['sün','emlős'],['vakond','emlős'],['mókus','emlős'],
+ ['fecske','madár'],['cinege','madár'],['sas','madár'],['kacsa','madár'],['strucc','madár'],['harkály','madár'],
+ ['harcsa','hal'],['süllő','hal'],['pisztráng','hal'],['cápa','hal'],
+ ['varangy','kétéltű'],['szalamandra','kétéltű'],['levelibéka','kétéltű'],
+ ['vipera','hüllő'],['krokodil','hüllő'],['zöld gyík','hüllő'],
+ ['szöcske','rovar'],['szúnyog','rovar'],['cserebogár','rovar'],['darázs','rovar']]);
+
+kbAdd('k3_fold',[
+ ['Milyen alakú a Föld?','gömbölyű',['lapos, mint a tányér','kocka alakú','háromszög alakú']],
+ ['Mi a Föld tengelye?','képzeletbeli egyenes, amely körül forog',['egy nagy rúd','egy folyó','a Hold pályája']],
+ ['Mi kering a Föld körül?','a Hold',['a Nap','a Mars','a csillagok']],
+ ['Mennyi idő alatt kerüli meg a Hold a Földet?','kb. egy hónap alatt',['egy nap alatt','egy év alatt','egy óra alatt']],
+ ['Miért van ott nappal, ahol a Föld a Nap felé fordul?','oda süt a Nap',['ott alszik a Hold','ott több a felhő','ott hidegebb van']],
+ ['Mi a Nap?','egy csillag, amely fényt és hőt ad',['egy bolygó','egy hold','egy felhő']],
+ ['Hány nap van egy (nem szökő) évben?','365',['100','30','7']],
+ ['Hány nap van a szökőévben?','366',['365','360','400']],
+ ['Melyik napszakban van a Nap a legmagasabban?','délben',['reggel','este','éjjel']],
+ ['Mikor a leghosszabb az árnyékunk napsütésben?','reggel és este',['délben','soha','éjjel']],
+ ['Mi okozza az évszakok váltakozását?','a Föld Nap körüli keringése és a ferde tengely',['a Hold','a szél','a felhők']],
+ ['Mikor sötét van, mert a Föld ott a Nappal ellentétes oldalra fordult?','éjszaka',['délben','délután','délelőtt']],
+ ['Melyik bolygón élünk?','a Földön',['a Marson','a Holdon','a Napon']],
+ ['Mit látunk az éjszakai égbolton a Holdon kívül?','csillagokat',['szivárványt','felhőtlen Napot','napfogyatkozást mindig']],
+ ['A Föld forog és közben a Nap körül kering.',true],
+ ['A Nap kering a Föld körül.',false,'A Föld kering a Nap körül.'],
+ ['A Hold saját fénnyel világít.',false,'A Hold a Nap fényét veri vissza.'],
+ ['Egy nap 24 órából áll.',true],
+ ['Melyik égitest a legközelebbi a Földhöz?','a Hold',['a Nap','a Mars','a Sarkcsillag']],
+ ['Milyen alakúnak látjuk a teliholdat?','kerek korongnak',['vékony sarlónak','csillagnak','négyzetnek']]
+]);
+
+kbAdd('k3_ism',[
+ ['Melyik napszak jön a reggel után?','a délelőtt',['a délután','az este','az éjszaka']],
+ ['Melyik napszak jön az este után?','az éjszaka',['a reggel','a dél','a délelőtt']],
+ ['Mi a napszakok helyes sorrendje?','reggel, délelőtt, dél, délután, este, éjszaka',['este, reggel, dél, éjszaka','dél, reggel, éjszaka, este']],
+ ['Melyik évszak jön a nyár után?','az ősz',['a tél','a tavasz','újra a nyár']],
+ ['Melyik évszak jön az ősz után?','a tél',['a tavasz','a nyár','az ősz']],
+ ['Melyik évszakban nyílik a hóvirág?','tél végén, kora tavasszal',['nyár közepén','ősszel','soha']],
+ ['Melyik évszakban érik a cseresznye?','nyár elején',['télen','ősszel','tavasz elején']],
+ ['Melyik évszakban szüretelik a szőlőt?','ősszel',['tavasszal','télen','nyár elején']],
+ ['Melyik a hét első munkanapja?','hétfő',['vasárnap','szerda','péntek']],
+ ['Milyen nap van a szerda után?','csütörtök',['kedd','péntek','szombat']],
+ ['Melyik a hétvége két napja?','szombat és vasárnap',['hétfő és kedd','péntek és szombat','szerda és csütörtök']],
+ ['Hány hónap van egy évben?','12',['10','7','4']],
+ ['Melyik az év első hónapja?','január',['március','szeptember','december']],
+ ['Melyik az év utolsó hónapja?','december',['január','november','október']],
+ ['Melyik téli hónap?','január',['július','május','szeptember']],
+ ['Melyik nyári hónap?','július',['november','február','március']],
+ ['Hány évszak van?','4',['2','6','12']],
+ ['Minden évben ugyanabban a sorrendben követik egymást az évszakok.',true],
+ ['Az éjszaka után a délután következik.',false,'Az éjszaka után reggel jön.'],
+ ['Télen rövidebbek a nappalok, mint nyáron.',true]
+]);
+
+kbAdd('k3_eletsz',[
+ ['Mi a csecsemő?','újszülött, egészen kicsi baba',['iskolás gyerek','nagymama','felnőtt']],
+ ['Mikor jár iskolába a gyermek?','gyermekkorban',['csecsemőkorban','időskorban','soha']],
+ ['Mi történik serdülőkorban?','gyorsan nő a test, és felnőtté válik',['újra kisbaba lesz','megáll a növekedés örökre','elkezd tojást rakni']],
+ ['Mi a lepke fejlődésének sorrendje?','pete → hernyó → báb → lepke',['lepke → báb → pete → hernyó','báb → pete → lepke → hernyó']],
+ ['Mi a kacsa kicsinyének neve?','kiskacsa (kacsafióka)',['csikó','gida','borjú']],
+ ['Mi a kecske kicsinyének neve?','gida',['csikó','malac','borjú']],
+ ['Mi a macska kicsinyének neve?','kiscica',['csikó','bárány','borjú']],
+ ['Mi kell a mag csírázásához?','víz, levegő és megfelelő meleg',['sötét, száraz szekrény','só és cukor','jég']],
+ ['Mi bújik ki először a csírázó babból?','a gyökérke',['a virág','a termés','a toboz']],
+ ['Mi lesz a makkból, ha kicsírázik és felnő?','tölgyfa',['fenyőfa','almafa','bükkfa']],
+ ['Mi lesz az almavirágból?','alma',['dió','szilva','eper']],
+ ['Mi a béka kicsinyének első formája a petéből kibújva?','ebihal',['béka','kölyök','hernyó']],
+ ['Mennyi ideig tart nagyjából a gyermekkor?','kb. 12-14 éves korig',['egy évig','60 évig','csak egy hónapig']],
+ ['Melyik életszakaszban vagy most?','gyermekkorban',['időskorban','csecsemőkorban','felnőttkorban']],
+ ['Ki a legidősebb a családban többnyire?','a dédi vagy a nagyszülő',['a kistestvér','az unokatestvér babája','a csecsemő']],
+ ['A kiscsibe tojásból kel ki.',true],
+ ['A kutya kölyke tojásból kel ki.',false,'A kutya emlős: a kölykei elevenen születnek.'],
+ ['A fák is idősödnek: törzsükön évgyűrűk mutatják a korukat.',true],
+ ['Minden élőlény születik (kikel, kicsírázik), növekszik, és egyszer elpusztul.',true],
+ ['Mi a helyes sorrend?','mag → csíra → fiatal növény → virágzó növény',['virág → mag → csíra → termés','csíra → virág → mag → fiatal növény']]
+]);
+
+kbAdd('k3_felsz',[
+ ['Mi a domb?','a síkságnál magasabb, a hegynél alacsonyabb kiemelkedés',['nagyon mély völgy','egy tó','egy folyó']],
+ ['Mi a völgy?','két hegy vagy domb közötti mélyedés',['a hegy csúcsa','egy nagy tó','a síkság közepe']],
+ ['Mi a hegy legmagasabb pontja?','a csúcs',['a lejtő','a völgy','a láb']],
+ ['Mi a hegy oldala?','a lejtő',['a csúcs','a torkolat','a meder']],
+ ['Mi a meder?','a mélyedés, amelyben a folyó folyik',['a folyó vize','a hegy teteje','a tó partja']],
+ ['Mi a folyó két oldalán lévő terület?','a part',['a csúcs','a forrás','a torkolat']],
+ ['Mi a különbség a patak és a folyó között?','a folyó nagyobb és több vizet szállít',['a patak nagyobb','nincs különbség','a folyó állóvíz']],
+ ['Melyik állóvíz?','a Balaton',['a Duna','a Tisza','a patak']],
+ ['Melyik folyóvíz?','a Duna',['a Balaton','a Velencei-tó','a halastó']],
+ ['Mi a mesterséges tó?','ember által kialakított tó',['magától keletkezett tó','folyó','tenger']],
+ ['Melyik mesterséges?','a csatorna',['a forrás','a patak','a hegy']],
+ ['Mi a mocsár?','sekély, növényekkel benőtt vizes terület',['magas hegy','sivatag','száraz mező']],
+ ['Mi a mellékfolyó?','egy nagyobb folyóba ömlő folyó',['a tenger része','a tó partja','a hegy lejtője']],
+ ['Melyik felszínforma a leglaposabb?','a síkság',['a hegy','a domb','a hegység']],
+ ['Mi a hegység?','sok hegy együtt',['egyetlen domb','egy völgy','egy folyó']],
+ ['A forrásnál ered a patak.',true],
+ ['A tó vize folyik, mint a folyóé.',false,'A tó állóvíz.'],
+ ['A folyó a torkolatnál ömlik egy másik vízbe.',true],
+ ['Hogyan nevezzük a folyó kanyarulatát?','kanyar (kanyarulat)',['csúcs','fennsík','kráter']],
+ ['Mi a sziget?','vízzel körülvett szárazföld',['víz alatti hegy','folyó forrása','hegy lejtője']]
+]);
+
+kbAdd('k3_vilt',[
+ ['Ha délre nézel, merre van a hátad mögött?','észak',['kelet','nyugat','dél']],
+ ['Ha északra nézel, merre van balra?','nyugat',['kelet','dél','észak']],
+ ['Ha keletre nézel, merre van a hátad mögött?','nyugat',['észak','dél','kelet']],
+ ['Merre kel fel a Nap?','keleten',['nyugaton','északon','délen']],
+ ['Merre nyugszik le a Nap?','nyugaton',['keleten','északon','délen']],
+ ['Melyik égtáj betűjele É?','észak',['kelet','dél','nyugat']],
+ ['Melyik égtáj betűjele Ny?','nyugat',['kelet','észak','dél']],
+ ['Mi a mellékvilágtáj északnyugat?','észak és nyugat között',['dél és kelet között','csak észak','csak nyugat']],
+ ['Melyik mellékvilágtáj van dél és kelet között?','délkelet',['északnyugat','délnyugat','északkelet']],
+ ['Mivel lehet tájékozódni az erdőben iránytű nélkül?','a Nap járásával, a fák mohás oldalával',['a felhők színével','a madárdallal','a kavicsok számával']],
+ ['Mi a tájolás?','a térkép vagy magunk elfordítása az égtájak szerint',['a térkép összehajtása','a rajzolás','az iránytű festése']],
+ ['Mi az iránytű tűje?','mágnes',['fa','üveg','gumi']],
+ ['Mit csinálunk, mielőtt leolvassuk az iránytűt?','vízszintesen tartjuk és megvárjuk, hogy megálljon a tű',['megrázzuk','vízbe tesszük','fejjel lefelé tartjuk']],
+ ['Melyik égtáj felé esik a Sarkcsillag?','észak',['dél','kelet','nyugat']],
+ ['Ha keletre nézel, merre van jobbra?','dél',['észak','nyugat','kelet']],
+ ['Az iránytű tűje mindig északra mutat.',true],
+ ['A Nap északon kel fel.',false,'A Nap keleten kel fel.'],
+ ['Négy fő és négy mellékvilágtáj van.',true],
+ ['Hol jár a Nap este?','nyugaton',['keleten','délen','északon']],
+ ['Hol jár a Nap reggel?','keleten',['nyugaton','északon','délen']]
+]);
+
+kbAdd('k3_alapr',[
+ ['Hogyan látszik felülről egy négyszögletes asztal?','téglalapnak',['körnek','háromszögnek','csillagnak']],
+ ['Hogyan látszik felülről egy labda?','körnek',['négyzetnek','téglalapnak','háromszögnek']],
+ ['Hogyan látszik felülről egy dobókocka?','négyzetnek',['körnek','háromszögnek','oválisnak']],
+ ['Mi a felülnézet?','ahogyan egy tárgy felülről látszik',['ahogyan oldalról látszik','ahogyan alulról látszik','a tárgy hangja']],
+ ['Mit jelölnek az alaprajzon a falak közötti rések?','ajtókat és ablakokat',['virágokat','szőnyeget','lámpákat']],
+ ['Mire jó az osztályterem alaprajza?','megmutatja, hol vannak a padok, a tábla, az ajtó',['megmutatja a tanító nevét','megmutatja az időjárást','megmutatja az órarendet']],
+ ['Mit jelent, hogy kicsinyített?','minden kisebb, de az arányok ugyanazok',['minden nagyobb','minden más alakú','minden színes']],
+ ['Mi a méretarány?','megmutatja, hányszor kisebb a rajz a valóságnál',['a ceruza hossza','a lap színe','a szoba ára']],
+ ['Mit jelölnek a kis jelek az alaprajzon?','a tárgyakat (ágy, asztal, szekrény)',['a hangokat','az illatokat','a napszakot']],
+ ['Mit érdemes először berajzolni a szobád alaprajzába?','a falakat',['a játékokat','a függönyt','a lámpaernyő mintáját']],
+ ['Hogyan látszik felülről egy henger alakú kuka?','körnek',['téglalapnak','háromszögnek','szívnek']],
+ ['Melyik az alaprajz?','a ház felülről nézett rajza',['a ház homlokzatának képe','a ház fényképe oldalról','a ház makettje']],
+ ['Az alaprajz ugyanakkora, mint a valódi szoba.',false,'Az alaprajz kicsinyített rajz.'],
+ ['Az alaprajzon felülről látjuk a berendezést.',true],
+ ['A térkép is egyfajta felülnézeti rajz.',true],
+ ['Hogyan látszik felülről a tolltartó?','téglalapnak',['körnek','háromszögnek','oválisnak']],
+ ['Mit mutat meg az alaprajz a lakásról?','a helyiségek egymáshoz viszonyított helyét',['a lakók nevét','a tévéműsort','a hőmérsékletet']],
+ ['Ha a szobád 4 m hosszú, és a rajzon 4 cm, hányszor kisebb a rajz?','100-szor',['4-szer','10-szer','1000-szer'],'4 m = 400 cm, és 400 cm : 4 cm = 100.'],
+ ['Mivel rajzoljunk pontos alaprajzot?','vonalzóval',['ecsettel szabadkézzel','zsírkrétával csukott szemmel','ujjal homokban']],
+ ['Hogyan látszik felülről egy ágy?','téglalapnak',['körnek','háromszögnek','csillagnak']]
+]);
+
+kbAdd('k3_terkep',[
+ ['Milyen színű a térképen a magas hegység?','sötétbarna',['világoszöld','kék','fehér']],
+ ['Milyen színű a térképen a dombság?','világosbarna vagy sárgás',['kék','sötétzöld','lila']],
+ ['Mi a jelmagyarázat?','a térkép jeleinek és színeinek a magyarázata',['a térkép címe','a térkép ára','a térkép széle']],
+ ['Mit jelöl a térképen a kék vonal?','folyót vagy patakot',['utat','vasutat','határt']],
+ ['Mit jelöl a térképen a kék folt?','tavat',['erdőt','várost','hegyet']],
+ ['Mit jelöl a térképen a kör vagy pont?','települést',['hegycsúcsot mindig','tavat','erdőt']],
+ ['Mit jelöl a háromszög a térképen?','hegycsúcsot',['várost','folyót','tavat']],
+ ['Merre van a térképen a jobb oldal?','kelet',['nyugat','dél','észak']],
+ ['Merre van a térképen a bal oldal?','nyugat',['kelet','észak','dél']],
+ ['Merre van a térkép alja?','dél',['észak','kelet','nyugat']],
+ ['Mi a domborzati térkép?','a felszín magasságát színekkel mutató térkép',['csak az utakat mutató térkép','a csillagok térképe','a város buszjáratai']],
+ ['Miért kicsinyített a térkép?','hogy egy nagy terület ráférjen a papírra',['mert drága a papír','mert szebb','mert kötelező']],
+ ['Mi a földgömb?','a Föld kicsinyített gömb alakú mása',['egy labda','egy csillagtérkép','egy alaprajz']],
+ ['Mit mutat meg a település térképe?','az utcákat, tereket, fontos épületeket',['a hegyek magasságát csak','a tenger mélységét','a felhőket']],
+ ['A térképen a víz kék.',true],
+ ['A síkság a térképen barna.',false,'A síkság zöld, a hegység barna.'],
+ ['A térkép teteje általában észak.',true],
+ ['Mit jelöl a térképen a piros vonal gyakran?','főutat',['folyót','tavat','erdőt']],
+ ['Milyen színű a Balaton a térképen?','kék',['zöld','barna','piros']],
+ ['Milyen színű az Alföld a térképen?','zöld',['barna','kék','fehér']]
+]);
+
 
 /* ================= OLVASÁS 1–4. OSZTÁLY ================= */
 /* ---- 1. osztály: betűk ---- */
@@ -1770,8 +2206,599 @@ T('o3tavasznap','Tavaszi és nyári ünnepek',['o3_tavasznap'],['o3_tavasznap'],
 T('o3nyar','Nyári történetek',['o3_nyar'],['o3_nyar'],['o3_nyar'],'Augusztus 20., nyári tábor.','');
 CURR[3].olvasas=[['Ősz',['o3osz','o3oszinfo','o3osznap']],['Mesék, mondák, tanmesék',['o3mese']],['Tél',['o3tel','o3telnap']],['Tavasz',['o3tavasz','o3tavasznap']],['Nyár',['o3nyar']],['Nyelvi kincseink',['o3vers','o3szolas','o3szokincs']]];
 
+/* ---- Olvasás 2–4.: több saját szöveg; a gyakorlás minden szöveg minden kérdésén végigmegy ---- */
+const szB=texts=>{const bank=[];texts.forEach((T0,ti)=>T0.q.forEach((_,qi)=>bank.push([ti,qi])));
+  const at=i=>{const[ti,qi]=bank[i],T0=texts[ti],qq=T0.q[qi];return{kind:'choice',q:qq[0],html:`<p class="txt">${T0.t}</p>`,...choice([qq[1],...qq[2]]),ex:`A helyes válasz: ${qq[1]}. Keresd meg a szövegben, hol olvastad!`}};
+  let deck=[];const f=()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));return at(deck.pop())};f.bank=bank;f.at=at;return f};
+
+/* ===== 2. osztály ===== */
+T2.osz.push(
+ {t:'Bence a parkban gesztenyét gyűjtött. Hazavitte, és Kavics papával gesztenyeemberkéket készített. Gyufaszál helyett fogpiszkálóval tűzték össze őket. Lett egy kutya, egy ló és egy kis ember.',q:[['Mit gyűjtött Bence?','gesztenyét',['makkot','diót','kavicsot']],['Mivel tűzték össze az emberkéket?','fogpiszkálóval',['ragasztóval','szöggel','cérnával']],['Melyik állatot készítették el?','lovat',['halat','madarat','macskát']]]},
+ {t:'Kövecske új hátizsákot kapott az iskolakezdésre. Kék színű volt, egy mosolygós napocskával. Belepakolta a tolltartóját, a füzeteit és az uzsonnás dobozát. Alig várta a hétfőt.',q:[['Mit kapott Kövecske?','új hátizsákot',['új cipőt','új labdát','új biciklit']],['Mi volt a hátizsákon?','egy mosolygós napocska',['egy kutya','egy autó','egy csillag']],['Melyik napot várta?','a hétfőt',['a vasárnapot','a pénteket','a szerdát']]]},
+ {t:'Ősszel sokat esik az eső. Lili felhúzta a piros gumicsizmáját, és kiment az udvarra. Minden pocsolyába beleugrott. Anya nevetett, amikor meglátta a sáros nadrágját.',q:[['Milyen színű Lili gumicsizmája?','piros',['sárga','zöld','kék']],['Hová ugrott bele Lili?','a pocsolyákba',['a kupacba','a homokozóba','a vízbe a tóban']],['Mit csinált anya?','nevetett',['sírt','haragudott','énekelt']]]},
+ {t:'A szél erősen fújt a dombon. Bence és Kövecske papírsárkányt eregetett. A sárkány magasra szállt, a farka vidáman lobogott. Estig ott maradtak a dombon.',q:[['Mit eregettek a fiúk?','papírsárkányt',['lufit','papírhajót','labdát']],['Hol voltak?','a dombon',['a strandon','az iskolában','a pincében']],['Meddig maradtak?','estig',['délig','egy percig','reggelig']]]},
+ {t:'Szombaton almás pitét sütött nagymama. Az egész ház fahéjillatú lett. Kövecske a sütő üvegajtaján át figyelte, ahogy a pite szépen megpirul. Amikor kihűlt, mindenki kapott egy szeletet.',q:[['Mit sütött nagymama?','almás pitét',['kenyeret','pogácsát','tortát']],['Milyen illatú lett a ház?','fahéjillatú',['virágillatú','füstszagú','citromillatú']],['Mikor kaptak a pitéből?','amikor kihűlt',['amikor még forró volt','másnap','soha']]]},
+ {t:'Lili osztálya az állatkertbe látogatott. Látták a zsiráfot, amely a fák tetejéről evett. A majmok vidáman ugráltak. Lilinek a kis pingvinek tetszettek a legjobban.',q:[['Hová látogatott Lili osztálya?','az állatkertbe',['a cirkuszba','a múzeumba','a piacra']],['Honnan evett a zsiráf?','a fák tetejéről',['a földről','a vízből','a kosárból']],['Mi tetszett Lilinek a legjobban?','a kis pingvinek',['a majmok','a zsiráf','az oroszlán']]]}
+);
+T2.oszinfo.push(
+ {t:'A mókus ősszel makkot és diót gyűjt. Elrejti őket a földbe és a fák odújába. Télen előkeresi az eleségét. Amit elfelejt, abból néha új fa nő.',q:[['Mit gyűjt a mókus ősszel?','makkot és diót',['almát és körtét','bogarakat','halakat']],['Hová rejti az eleséget?','a földbe és az odúba',['a vízbe','a fészkekbe','a házakba']],['Mi lesz az elfelejtett magból?','néha új fa',['kő','gomba','hó']]]},
+ {t:'Ősszel a fák levelei sárgák, pirosak és barnák lesznek. Aztán lehullanak. A lehullott levelekből lesz az avar. Az avar alatt sok kis állat telel.',q:[['Milyen színűek lesznek a levelek?','sárgák, pirosak, barnák',['kékek','fehérek','lilák']],['Mi lesz a lehullott levelekből?','avar',['homok','hó','fű']],['Ki telel az avar alatt?','sok kis állat',['a gólyák','a halak','a tehenek']]]},
+ {t:'A gombák az erdőben nőnek, főleg esős idő után. Vannak ehető és mérgező gombák. Gombát csak gombaszakértő megnézése után szabad megenni. A gombát nem szabad csak úgy megkóstolni.',q:[['Mikor nő sok gomba?','esős idő után',['nagy szárazságban','télen','a tengerben']],['Milyen gombák vannak?','ehetők és mérgezők',['csak ehetők','csak kékek','csak kicsik']],['Ki nézze meg a gombát evés előtt?','a gombaszakértő',['a postás','a szomszéd gyerek','senki']]]},
+ {t:'A vadlibák ősszel V alakban repülnek dél felé. Az elöl repülő madár töri a szelet. Ha elfárad, hátrébb megy, és egy másik lép a helyére. Így messzire eljutnak.',q:[['Milyen alakban repülnek a vadlibák?','V alakban',['kör alakban','egyenes sorban','négyzetben']],['Mit csinál az elöl repülő madár?','töri a szelet',['énekel','alszik','eszik']],['Mi történik, ha elfárad?','hátrébb megy, más lép a helyére',['leesik','hazarepül','megáll a levegőben']]]},
+ {t:'A szüret a szőlő leszedése. Ősszel érik meg a szőlő. A fürtöket kosárba gyűjtik. A szőlőből must és szőlőlé készül.',q:[['Mi a szüret?','a szőlő leszedése',['a búza aratása','a fák ültetése','a hó eltakarítása']],['Mikor érik a szőlő?','ősszel',['tavasszal','télen','nyár elején']],['Mi készül a szőlőből?','must és szőlőlé',['tej és sajt','kenyér','méz']]]},
+ {t:'A sündisznó éjjel jár élelem után. Csigát, gilisztát és bogarat eszik. Ha veszélyt érez, gombóccá gömbölyödik. A tüskéi megvédik az ellenségtől.',q:[['Mikor jár élelem után a sün?','éjjel',['délben','reggel','soha']],['Mit csinál, ha veszélyt érez?','gombóccá gömbölyödik',['elrepül','beugrik a vízbe','ugatni kezd']],['Mi védi meg?','a tüskéi',['a farka','a szárnya','a csőre']]]}
+);
+T2.tel.push(
+ {t:'Kövecske és Lili hógolyózott az udvaron. Lili ügyesen célzott, de Kövecske gyorsan elbújt a fa mögé. Végül mindketten nevetve hemperegtek a hóban. Otthon forró teát ittak.',q:[['Mit csináltak az udvaron?','hógolyóztak',['fociztak','biciklitek','hintáztak']],['Hová bújt Kövecske?','a fa mögé',['a ház mögé','az autó alá','a hóember mögé']],['Mit ittak otthon?','forró teát',['hideg limonádét','szörpöt','vizet']]]},
+ {t:'December 6-án reggel Bence izgatottan nézett az ablakba. A kitisztított csizmájában szaloncukor, mandarin és egy kis virgács volt. A virgácson piros szalag lógott.',q:[['Melyik napon történt?','december 6-án',['december 24-én','január 1-jén','március 15-én']],['Hol volt az ajándék?','a csizmában',['a fa alatt','a táskában','a postaládában']],['Mi lógott a virgácson?','piros szalag',['csengő','kesztyű','gyertya']]]},
+ {t:'A tó befagyott. Kavics papa megnézte, elég vastag-e a jég. Csak utána mehetett rá Lili a korcsolyájával. Lili óvatosan siklott, és egyszer sem esett el.',q:[['Mi fagyott be?','a tó',['a patak','a tenger','a kút']],['Mit nézett meg Kavics papa?','elég vastag-e a jég',['hány óra van','hol a korcsolya','milyen az idő']],['Elesett Lili?','nem, egyszer sem',['igen, sokszor','igen, egyszer','nem korcsolyázott']]]},
+ {t:'Karácsony előtt a család együtt díszítette a fenyőfát. Kövecske akasztotta fel a szaloncukrokat. A fa tetejére csillag került. Este meggyújtották a gyertyákat, és énekeltek.',q:[['Mit díszítettek?','a fenyőfát',['a házat kívül','az ablakot','a kertet']],['Mit akasztott fel Kövecske?','szaloncukrokat',['gömböket','égőket','angyalkát']],['Mi került a fa tetejére?','csillag',['szalag','alma','harang']]]},
+ {t:'A cinegék télen az etetőhöz járnak. Napraforgót és faggyút esznek. Kövecske minden reggel megnézi, maradt-e eleség. Ha kell, nagymama segítségével újra tölti.',q:[['Hová járnak a cinegék?','az etetőhöz',['a tóhoz','az iskolába','a boltba']],['Mit esznek?','napraforgót és faggyút',['kenyérhéjat és tejet','csokit','halat']],['Ki segít újratölteni az etetőt?','nagymama',['Bence','a postás','a tanító néni']]]},
+ {t:'Szilveszter este Lili sokáig fennmaradhatott. Éjfélkor a család koccintott gyerekpezsgővel. Az ablakból nézték a tűzijátékot. Lili azt kívánta, hogy az új év is vidám legyen.',q:[['Melyik estén történt?','szilveszter este',['karácsony este','húsvétkor','a születésnapján']],['Mivel koccintottak?','gyerekpezsgővel',['teával','tejjel','vízzel']],['Mit kívánt Lili?','hogy vidám legyen az új év',['egy kutyát','hogy havazzon','hogy ne legyen iskola']]]}
+);
+T2.tavasz.push(
+ {t:'Tavasszal Kövecske és Kavics papa madárodút szereltek a fára. Pár nap múlva egy cinegepár költözött bele. Hamarosan halk csipogás hallatszott. Kövecske messziről figyelte őket, hogy ne zavarja a fiókákat.',q:[['Mit szereltek a fára?','madárodút',['hintát','lámpát','etetőt']],['Ki költözött bele?','egy cinegepár',['egy mókus','egy bagoly','egy veréb']],['Miért figyelte Kövecske messziről?','hogy ne zavarja a fiókákat',['mert félt','mert esett','mert nem látott']]]},
+ {t:'Március 15-én Lili kokárdát tűzött a kabátjára. A kokárda piros, fehér és zöld. Az iskolában verset mondtak a hősökről. Lili büszke volt, hogy ő is szavalhatott.',q:[['Mit tűzött Lili a kabátjára?','kokárdát',['virágot','csillagot','szalagot']],['Milyen színű a kokárda?','piros, fehér, zöld',['kék, sárga','fekete, fehér','piros, kék']],['Mit csináltak az iskolában?','verset mondtak',['táncoltak','tornáztak','festettek']]]},
+ {t:'Bence tavasszal magokat ültetett egy cserépbe. Minden nap meglocsolta. Egy hét múlva kibújt két apró zöld levélke. Bence nagyon örült a kis babnövénynek.',q:[['Hová ültetett Bence?','egy cserépbe',['a homokozóba','a parkba','egy dobozba']],['Mikor bújtak ki a levelek?','egy hét múlva',['másnap','egy év múlva','egy óra múlva']],['Milyen növény nőtt?','bab',['tulipán','napraforgó','paradicsom']]]},
+ {t:'A gólyák tavasszal visszajönnek Afrikából. A kéményen vagy a villanyoszlopon lévő régi fészküket rendbe teszik. Kelepelnek, ha egymásnak örülnek. Nyáron fiókákat nevelnek.',q:[['Honnan jönnek vissza a gólyák?','Afrikából',['Ázsiából','a hegyekből','a tengerből']],['Hol van a fészkük?','a kéményen vagy a villanyoszlopon',['a föld alatt','a vízben','a fa odújában']],['Mit csinálnak, ha örülnek egymásnak?','kelepelnek',['huhognak','ugatnak','dalolnak']]]},
+ {t:'Húsvét hétfőn Bence és Kövecske locsolkodni mentek. Rövid verset mondtak, és kölnivel meglocsolták a lányokat. Cserébe festett tojást és csokinyuszit kaptak.',q:[['Melyik napon mentek locsolkodni?','húsvét hétfőn',['karácsonykor','farsangkor','szilveszterkor']],['Mivel locsoltak?','kölnivel',['vödör vízzel','tejjel','teával']],['Mit kaptak cserébe?','festett tojást és csokinyuszit',['pénzt','könyvet','labdát']]]},
+ {t:'A réten kinyílt a pitypang. Sárga virágából később fehér, puha gömb lesz. Lili belefújt a gömbbe, és a kis ernyők szétrepültek. A szél messzire vitte a magokat.',q:[['Milyen színű a pitypang virága?','sárga',['kék','piros','lila']],['Mi lesz a virágból később?','fehér, puha gömb',['piros bogyó','dió','toboz']],['Mi vitte el a magokat?','a szél',['a patak','a madár','a méh']]]}
+);
+T2.nyar.push(
+ {t:'Nyáron Kövecske a játszótéren töltötte a délutánokat. Hintázott, homokvárat épített, és sokat csúszdázott. A homokvárra egy kis zászlót is tűzött. Este fáradtan, de boldogan ment haza.',q:[['Hol töltötte a délutánokat Kövecske?','a játszótéren',['a könyvtárban','a moziban','a boltban']],['Mit tűzött a homokvárra?','egy kis zászlót',['egy virágot','egy gyertyát','egy pálcikát']],['Hogyan ment haza?','fáradtan, de boldogan',['szomorúan','dühösen','éhesen és sírva']]]},
+ {t:'Lili a nagyszüleinél nyaralt falun. Reggelente segített megetetni a tyúkokat. A tojásokat óvatosan kosárba gyűjtötte. Délután a patakban mezítláb gázolt.',q:[['Hol nyaralt Lili?','a nagyszüleinél falun',['a tengerparton','a városban','táborban']],['Mit etetett meg reggelente?','a tyúkokat',['a halakat','a lovakat','a nyulakat']],['Hol gázolt délután?','a patakban',['a sárban','a homokban','a tóban']]]},
+ {t:'A nyári vihar hirtelen érkezett. Sötét felhők gyűltek, villámlott és mennydörgött. Bence és apa gyorsan behúzódtak egy fedett padra. Vihar után szivárvány jelent meg az égen.',q:[['Milyen volt a vihar érkezése?','hirtelen',['lassú','várt','csendes']],['Hová húzódtak be?','egy fedett padra',['egy fa alá','a tóba','egy sátorba']],['Mi jelent meg a vihar után?','szivárvány',['hó','köd','hold']]]},
+ {t:'Augusztusban Kövecske a strandon tanult úszni. Kavics papa fogta a kezét, és együtt számolták a karcsapásokat. A végén már egyedül is úszott három métert. Mindenki megtapsolta.',q:[['Mit tanult Kövecske a strandon?','úszni',['biciklizni','korcsolyázni','fára mászni']],['Ki segített neki?','Kavics papa',['Lili','Bence','az úszómester']],['Hány métert úszott egyedül?','hármat',['tízet','egyet','ötvenet']]]},
+ {t:'A szentjánosbogarak nyári estéken világítanak. Apró fényük ki-be kapcsol a sötétben. Lili és Bence a kertből nézték őket. Olyanok voltak, mint a kis csillagok.',q:[['Mikor világítanak a szentjánosbogarak?','nyári estéken',['téli reggeleken','délben','tavasszal délután']],['Honnan nézték őket a gyerekek?','a kertből',['a tetőről','a buszból','az iskolából']],['Mihez hasonlítottak?','kis csillagokhoz',['lámpákhoz','gyöngyökhöz','szikrákhoz']]]},
+ {t:'A nyári szünet utolsó napján Bence összepakolta a táskáját. Kihegyezte a ceruzáit, és becsomagolta a könyveit. Kicsit szomorú volt, de várta a barátait. Másnap kezdődött az iskola.',q:[['Melyik napon pakolt Bence?','a nyári szünet utolsó napján',['az első napon','karácsonykor','a születésnapján']],['Mit hegyezett ki?','a ceruzáit',['a krétáit','a botját','a ceruzatartóját']],['Mit várt Bence?','a barátait',['a hóesést','a nyaralást','a vakációt']]]}
+);
+
+/* ===== 3. osztály ===== */
+T3.osz.push(
+ {t:'Szeptember végén Kavics papa és Kövecske a kertben dolgozott: Kavics papa a krumplit ásta ki, Kövecske pedig vödörbe szedte a gumókat. Egy-egy tőn nyolc-tíz krumpli is volt. A kicsiket külön kosárba tették, ezekből lett a vetőgumó a következő évre.',q:[['Mit ásott ki Kavics papa?','a krumplit',['a répát','a hagymát','a szőlőt']],['Mi lett a kicsi krumplikból?','vetőgumó a következő évre',['krumplipüré aznap','takarmány a tyúkoknak','semmi, kidobták']],['Hány krumpli volt egy-egy tövön?','nyolc-tíz',['egy-kettő','húsz-harminc','száz']]]},
+ {t:'Lili osztálya a múzeumba ment. Egy régi tanterem berendezését nézték meg: fapadokat, palatáblát és kalamárist. A teremőr elmesélte, hogy régen a gyerekek tollal és tintával írtak. Lili kipróbálhatta a palavesszőt is.',q:[['Hová ment Lili osztálya?','a múzeumba',['a színházba','a cirkuszba','a piacra']],['Mivel írtak régen a gyerekek?','tollal és tintával',['golyóstollal','számítógéppel','krétával a padra']],['Mit próbálhatott ki Lili?','a palavesszőt',['a régi hegedűt','egy páncélt','a régi kenyérsütőt']]]},
+ {t:'Bence édesapja autószerelő. Egy őszi szombaton Bence vele tartott a műhelybe. Megtanulta, hogyan kell ellenőrizni a kerék levegőjét. Este elhatározta, hogy ő is szerelő lesz, ha felnő.',q:[['Mi Bence édesapjának a foglalkozása?','autószerelő',['pék','orvos','tanító']],['Mit tanult meg Bence?','ellenőrizni a kerék levegőjét',['autót vezetni','kereket festeni','motort építeni']],['Mit határozott el?','hogy ő is szerelő lesz',['hogy pék lesz','hogy soha nem megy oda','hogy pilóta lesz']]]},
+ {t:'Október elején a falu főterén terményünnepet tartottak. A standokon tök, kukorica, alma és méz sorakozott. Kövecske egy hatalmas tököt csodált meg, amely nehezebb volt, mint ő. A gyerekek tökfaragó versenyen is részt vehettek.',q:[['Hol tartották az ünnepet?','a falu főterén',['az iskolában','az erdőben','a strandon']],['Mit csodált meg Kövecske?','egy hatalmas tököt',['egy lovat','egy traktort','egy almafát']],['Milyen versenyen vehettek részt a gyerekek?','tökfaragó versenyen',['futóversenyen','úszóversenyen','szavalóversenyen']]]},
+ {t:'Egy ködös reggelen Lili alig látta a buszmegállót. A lámpák fénye homályos foltnak tűnt. A busz is lassabban jött, mert a sofőr óvatosan vezetett. Mire az iskolához értek, a köd felszállt, és kisütött a nap.',q:[['Milyen idő volt reggel?','ködös',['havas','viharos','forró']],['Miért jött lassabban a busz?','a sofőr óvatosan vezetett a köd miatt',['elromlott','sok utas volt','eltévedt']],['Mi történt, mire az iskolához értek?','felszállt a köd, kisütött a nap',['elkezdett havazni','sötét lett','eleredt az eső']]]},
+ {t:'Bence és Kövecske gesztenyét sütött Kavics papával a kertben. Előtte minden gesztenye héját bevágták, hogy ne pattanjon szét. Amikor elkészült, papírzacskóba töltötték, és meleg kézzel hámozták. A szobát betöltötte a sült gesztenye illata.',q:[['Ki segített a gesztenyesütésnél?','Kavics papa',['a szomszéd','a tanító néni','Lili']],['Miért vágták be a héjat?','hogy ne pattanjon szét',['hogy szebb legyen','hogy gyorsabban hűljön','hogy könnyebb legyen']],['Mibe töltötték a kész gesztenyét?','papírzacskóba',['üvegbe','fazékba','dobozba']]]},
+ {t:'Október 23-án Lili a családjával zászlót tűzött ki az erkélyre. Apa elmesélte, hogy 1956-ban ezen a napon kezdődött a forradalom, amikor a magyarok szabadságot követeltek. Este gyertyát gyújtottak az ablakban az emlékezés jeléül.',q:[['Hová tűzték ki a zászlót?','az erkélyre',['a kapura','az autóra','a fa tetejére']],['Melyik évben kezdődött a forradalom?','1956-ban',['1848-ban','1000-ben','2000-ben']],['Mit gyújtottak este az ablakban?','gyertyát',['lámpást','tüzet','csillagszórót']]]}
+);
+T3.oszinfo.push(
+ {t:'A pókok ősszel hosszú selyemszálakat eresztenek, és a szél magával viszi őket. Ezek a szálak csillognak a napfényben, ezt nevezzük ökörnyálnak. A pók így juthat el új lakóhelyre. A pók nem rovar, hanem nyolclábú ízeltlábú.',q:[['Mit nevezünk ökörnyálnak?','a pókok szálló selyemszálait',['az ökör nyálát','a ködöt','a harmatot']],['Mire jó a póknak a szálló szál?','új lakóhelyre jut el vele',['halat fog vele','meleget tart','énekel vele']],['Hány lába van a póknak?','nyolc',['hat','négy','tíz']]]},
+ {t:'A szelídgesztenye termése ehető, a vadgesztenyéé viszont nem. A vadgesztenye burka ritkán tüskés, a szelídgesztenyéé sűrűn, szúrósan. A vadgesztenyét a vadak, például az őzek és a szarvasok télen szívesen megeszik.',q:[['Melyik gesztenye termése ehető az embernek?','a szelídgesztenyéé',['a vadgesztenyéé','mindkettőé','egyiké sem']],['Melyik burka sűrűn tüskés?','a szelídgesztenyéé',['a vadgesztenyéé','egyiké sem','a dióé']],['Kik eszik meg a vadgesztenyét?','az őzek és a szarvasok',['a halak','a fecskék','a pókok']]]},
+ {t:'A mezei pocok kicsi rágcsáló. Ősszel sok magot gyűjt a föld alatti járataiba. Ha túl sok pocok van, kárt tesz a gabonában. A pockot a bagoly, az egerészölyv és a róka is vadássza, így a természet egyensúlyban marad.',q:[['Hová gyűjt magot a pocok?','föld alatti járataiba',['a fák tetejére','a vízbe','a fészkekbe']],['Mikor tesz kárt a pocok?','ha túl sok van belőle',['ha esik','ha alszik','soha']],['Melyik vadássza a pockot?','a bagoly',['a tehén','a nyúl','a csiga']]]},
+ {t:'Ősszel a madarak egy része elvonul. A fecske, a gólya és a gyurgyalag Afrikába repül. Más madarak, például a cinege és a veréb, itthon telelnek. Hozzánk északról is érkeznek madarak telelni, például a csonttollú.',q:[['Hová repül a gólya ősszel?','Afrikába',['északra','a hegyekbe','a Balatonra']],['Melyik madár telel itthon?','a cinege',['a fecske','a gólya','a gyurgyalag']],['Honnan érkezik hozzánk a csonttollú?','északról',['Afrikából','délről','keletről']]]},
+ {t:'A szőlő a napos domboldalakat szereti. A szüret után a fürtöket kipréselik, így lesz belőlük must. A szőlőt nemcsak levének, hanem csemegének is termesztik. A mazsola szárított szőlőszem.',q:[['Milyen helyet szeret a szőlő?','napos domboldalakat',['árnyékos völgyeket','vizes réteket','sötét erdőket']],['Mi lesz a kipréselt szőlőből?','must',['tej','olaj','liszt']],['Mi a mazsola?','szárított szőlőszem',['kis dió','savanyú cukorka','aszalt szilva']]]},
+ {t:'Az avar nemcsak a lehullott levelek kupaca. Gombák, giliszták és apró ízeltlábúak bontják le, így lesz belőle tápanyagban gazdag talaj. Ezért nem jó, ha az erdőből elhordjuk az avart. A sün és sok rovar is ebben telel.',q:[['Kik bontják le az avart?','gombák, giliszták, apró ízeltlábúak',['madarak','halak','szarvasok']],['Mi lesz a lebomlott avarból?','tápanyagban gazdag talaj',['homok','kő','víz']],['Ki telel az avarban?','a sün',['a gólya','a ponty','a fecske']]]},
+ {t:'A dió érett termése zöld, húsos burokban van. Ősszel a burok megreped és megbarnul, a dió lepottyan. A burok festékanyagot tartalmaz, ezért a kéz megbarnul tőle. Régen ezzel festették a fonalat barnára.',q:[['Milyen a dió burka érés előtt?','zöld, húsos',['kék, kemény','tüskés, piros','fehér, puha']],['Mit tartalmaz a burok?','festékanyagot',['mézet','olajat','cukrot']],['Mit festettek régen vele?','a fonalat',['a házat','a tojást','a kerítést']]]}
+);
+T3.mese.push(
+ {t:'A nyúl kinevette a teknőst, mert lassú. Versenyre hívták egymást. A nyúl elfutott, majd lefeküdt aludni egy fa alá. A teknős lassan, de kitartóan haladt, és ő ért be elsőnek. A nyúl későn ébredt fel.',q:[['Miért nevette ki a nyúl a teknőst?','mert lassú',['mert kicsi','mert szomorú','mert éhes']],['Mit csinált verseny közben a nyúl?','lefeküdt aludni',['segített a teknősnek','visszafordult','énekelt']],['Mi a mese tanulsága?','a kitartás győz a gőg felett',['aki gyors, mindig nyer','aludni jó','ne versenyezz soha']]]},
+ {t:'Egyszer egy szegény ember talált egy aranyhalat. A hal megszólalt: „Engedj el, és teljesítem három kívánságodat!” Az ember elengedte. A felesége egyre többet kívánt, végül mindent elvesztettek, és újra a régi kunyhóban éltek.',q:[['Mit talált a szegény ember?','egy aranyhalat',['egy kincsesládát','egy varázspálcát','egy arany tojást']],['Hány kívánságot ígért a hal?','hármat',['egyet','hetet','százat']],['Miért vesztettek el mindent?','mert a feleség egyre többet kívánt',['mert a hal hazudott','mert elfelejtettek kívánni','mert ellopták']]]},
+ {t:'Mátyás király álruhában járta az országot. Egyszer egy szegény favágóval találkozott, aki panaszkodott, hogy a király nem törődik a szegényekkel. Mátyás nem árulta el, ki ő. Másnap a palotába hívatta a favágót, és megajándékozta.',q:[['Hogyan járta Mátyás az országot?','álruhában',['hintón, koronával','katonákkal','repülővel']],['Kivel találkozott?','egy favágóval',['egy pékkel','egy lovaggal','egy boszorkánnyal']],['Milyen fajta szöveg ez?','monda',['állatmese','vers','újsághír']]]},
+ {t:'A róka meglátta a magasan lógó szőlőfürtöket. Ugrált, de nem érte el őket. Végül legyintett: „Úgyis savanyú!” – mondta, és elment. Pedig a szőlő édes volt.',q:[['Mit akart megszerezni a róka?','a szőlőt',['a sajtot','a tyúkot','a halat']],['Miért mondta, hogy savanyú?','mert nem érte el',['mert megkóstolta','mert zöld volt','mert a holló mondta']],['Milyen mese ez?','tanmese (fabula)',['tündérmese','monda','legenda']]]},
+ {t:'A legkisebb királyfi útnak indult, hogy megkeresse a tűzmadarat. Útközben megosztotta kenyerét egy öregemberrel. Az öreg cserébe tanácsot adott neki: „Hetedik fánál fordulj jobbra!” A királyfi megfogadta, és megtalálta a madarat.',q:[['Mit keresett a királyfi?','a tűzmadarat',['az aranyalmát','a kardját','a lovát']],['Mit adott a királyfi az öregnek?','a kenyeréből',['aranyat','a lovát','a kardját']],['Melyik mesei szám szerepel a tanácsban?','hét',['tíz','kettő','húsz']]]},
+ {t:'Egyszer a szél és a nap fogadtak, melyikük tudja levenni a vándor kabátját. A szél erősen fújt, de a vándor csak szorosabban fogta a kabátot. Aztán a nap melegen sütött, és a vándor magától levette a kabátját.',q:[['Min fogadott a szél és a nap?','ki tudja levenni a vándor kabátját',['ki a gyorsabb','ki a nagyobb','ki a hangosabb']],['Mit tett a vándor, amikor a szél fújt?','szorosabban fogta a kabátját',['levette','eldobta','elfutott']],['Ki nyert?','a nap',['a szél','senki','a vándor']]]}
+);
+T3.tel.push(
+ {t:'December 13-án, Luca napján Kavics papa búzát vetett egy tányérba. Elmondta, hogy ha karácsonyig szépen kizöldül, jó termés lesz jövőre. Kövecske minden nap megöntözte. Karácsonyra a búza zöld és dús lett, a fa alá tették.',q:[['Melyik napon vetettek búzát?','Luca napján, december 13-án',['karácsonykor','szilveszterkor','március 15-én']],['Mit jelent a hagyomány szerint, ha kizöldül?','jó termés lesz jövőre',['sok hó lesz','hosszú lesz a tél','eljön a Mikulás']],['Hová tették karácsonyra?','a fa alá',['az ablakba','a pincébe','a kertbe']]]},
+ {t:'Egy hideg januári reggelen jégvirágok borították az ablakot. Lili megérintette, és ujja nyomán kis lyuk olvadt a jégen. Rajta keresztül látta, hogy a kertet friss hó takarja. Az egész család hóembert épített.',q:[['Mi borította az ablakot?','jégvirágok',['falevelek','esőcseppek','por']],['Mi történt, amikor Lili megérintette?','kis lyuk olvadt a jégen',['eltört az ablak','megfagyott az ujja','semmi']],['Mit csinált a család?','hóembert épített',['szánkózott a tóban','fürdött','kirándult a hegyre']]]},
+ {t:'Bence a téli szünetben a nagyapjával a magaslesre ment. Csendben ültek, és figyeltek. Egyszer csak egy szarvascsapat lépett ki az erdő széléről. A bika büszkén emelte fel agancsos fejét. Bence még levegőt is alig mert venni.',q:[['Hová ment Bence a nagyapjával?','a magaslesre',['a moziba','a piacra','a tóra']],['Mi lépett ki az erdőből?','egy szarvascsapat',['egy medve','egy vaddisznó','egy róka']],['Mivel emelte fel a fejét a bika?','agancsos fejét',['szarvas sapkával','koronával','tollakkal']]]},
+ {t:'Farsangkor a busójárás a mohácsi hagyomány. A busók ijesztő faálarcot és bundát viselnek. A mondák szerint a nagy zajjal a telet akarják elűzni. Ma már világhírű ünnep, sok turista megnézi.',q:[['Melyik városhoz kötődik a busójárás?','Mohácshoz',['Szegedhez','Pécshez','Győrhöz']],['Mit viselnek a busók?','faálarcot és bundát',['koronát és palástot','sisakot és páncélt','szalmakalapot']],['Mit akarnak elűzni?','a telet',['a nyarat','a gólyákat','a vendégeket']]]},
+ {t:'Kövecske nagymamánál vendégeskedett, és együtt megnézték a régi fényképalbumot. Volt benne egy kép, amelyen Kavics papa még kisfiúként szánkózik. Kövecske nevetett, mert ugyanolyan sapkát viselt, mint ő most. Nagymama megígérte, hogy ezt a képet bekereteztetik.',q:[['Mit néztek meg nagymamával?','a régi fényképalbumot',['a tévét','a térképet','a szakácskönyvet']],['Mit csinált a képen kisfiúként Kavics papa?','szánkózott',['úszott','focizott','biciklizett']],['Miért nevetett Kövecske?','ugyanolyan sapkát viselt, mint ő',['mert vicces volt a szánkó','mert esett a hó','mert elesett papa']]]},
+ {t:'A Vízkereszt, január 6-a a karácsonyi ünnepkör vége. Ekkor szedik le a karácsonyfát. Ezzel a nappal kezdődik a farsang, a vidám bálok ideje, amely húshagyókeddig tart.',q:[['Melyik dátum a Vízkereszt?','január 6.',['december 6.','február 14.','március 15.']],['Mit szednek le ekkor?','a karácsonyfát',['a zászlókat','a gyümölcsöt','a madárodút']],['Mi kezdődik vele?','a farsang',['a nyári szünet','a húsvét','a szüret']]]}
+);
+T3.tavasz.push(
+ {t:'Áprilisban Lili osztálya a Föld napján fát ültetett az iskolaudvaron. A tanító néni elmagyarázta, hogy a fák oxigént termelnek, és árnyékot adnak. Minden gyerek egy lapát földet szórt a csemete köré. Lili elhatározta, hogy nyáron is meglocsolja.',q:[['Melyik napon ültettek fát?','a Föld napján',['anyák napján','a gyereknapon','Luca napján']],['Mit termelnek a fák?','oxigént',['füstöt','port','szén-dioxidot']],['Mit határozott el Lili?','hogy nyáron is meglocsolja',['hogy kivágja','hogy lefesti','hogy elfelejti']]]},
+ {t:'A pacsirta a mezők madara. Kora tavasszal már hallani, ahogy magasan a levegőben énekel. Fészkét a földre, a fűbe rejti. Ezért fontos, hogy a mezőn ne tapossuk le a füvet.',q:[['Hol él a pacsirta?','a mezőkön',['a városi parkban','a tengerparton','a barlangban']],['Hol énekel?','magasan a levegőben',['a föld alatt','a vízben','a kéményen']],['Hová rakja a fészkét?','a földre, a fűbe',['a fa tetejére','a házfalra','a sziklára']]]},
+ {t:'Bence a nagyszüleinél segített a palántázásban. Paprika- és paradicsompalántát ültettek. Kavics papa megmutatta, milyen mélyre kell tenni a gyökeret, és hogy utána alaposan be kell öntözni. Egy hónap múlva a palánták már térdig értek.',q:[['Mit ültettek?','paprika- és paradicsompalántát',['fákat','virághagymát','búzát']],['Mit kell tenni ültetés után?','alaposan beöntözni',['letaposni','betakarni hóval','kivágni']],['Meddig értek a palánták egy hónap múlva?','térdig',['bokáig','a fejükig','a tetőig']]]},
+ {t:'Május első vasárnapja anyák napja. Kövecske verset tanult édesanyjának, és rajzolt egy virágcsokrot. Reggel korán felkelt, és az ágy mellé tette az ajándékot. Anya meghatódott, és megölelte.',q:[['Mikor van anyák napja?','május első vasárnapján',['március 15-én','karácsonykor','szeptember 1-jén']],['Mit rajzolt Kövecske?','egy virágcsokrot',['egy házat','egy autót','egy kutyát']],['Hogyan reagált anya?','meghatódott és megölelte',['nem vette észre','haragudott','aludt tovább']]]},
+ {t:'Pünkösdkor régen pünkösdi királyt választottak a legények. Versenyeztek, és aki nyert, egy évig ő lehetett a király. Innen ered a mondás: „Rövid, mint a pünkösdi királyság.” Ezt arra mondjuk, ami csak rövid ideig tart.',q:[['Mit választottak régen pünkösdkor?','pünkösdi királyt',['polgármestert','farsangi herceget','tavaszi tündért']],['Meddig volt király a győztes?','egy évig',['egész életében','egy hétig','egy napig']],['Mit jelent a mondás?','ami rövid ideig tart',['ami nagyon hosszú','ami szép','ami drága']]]},
+ {t:'A fecske tavasszal sárból rakja a fészkét az eresz alá. Csőrében viszi a nedves sárgolyókat, és nyállal ragasztja össze őket. Egy fészekhez több száz sárgolyó kell. A fecske hasznos: sok szúnyogot és legyet fog.',q:[['Miből rakja a fészkét a fecske?','sárból',['ágakból','kőből','szalmából csak']],['Hová építi a fészkét?','az eresz alá',['a földre','a víz alá','a fák tetejére']],['Miért hasznos a fecske?','sok szúnyogot és legyet fog',['mézet készít','tojást ad nekünk','füvet nyír']]]}
+);
+T3.nyar.push(
+ {t:'A nyári táborban Lili íjászkodni tanult. Az oktató megmutatta, hogyan kell helyesen állni és célozni. Az első nyilak még messze szálltak a céltáblától. A hét végére Lili háromszor is eltalálta a közepét.',q:[['Mit tanult Lili a táborban?','íjászkodni',['vitorlázni','lovagolni','úszni']],['Hol szálltak az első nyilak?','messze a céltáblától',['pont a közepébe','a fa tetejére','a tóba']],['Hányszor találta el a közepét a hét végére?','háromszor',['egyszer sem','tízszer','egyszer']]]},
+ {t:'Aratáskor a kombájn learatja a búzát. A szemeket a tartályába gyűjti, a szalmát pedig hátul kiszórja. A búzát malomba viszik, ahol lisztet őrölnek belőle. A lisztből a pék kenyeret süt.',q:[['Mi aratja le a búzát?','a kombájn',['a traktor egyedül','az eke','a tehén']],['Hová viszik a búzát?','a malomba',['a pékségbe rögtön','az iskolába','a piacra']],['Ki süt kenyeret a lisztből?','a pék',['a molnár','a gazda','a postás']]]},
+ {t:'Kövecske és Bence nyáron horgászni ment Kavics papával a tópartra. Hajnalban indultak, mert akkor jobban kapnak a halak. Bence fogott egy kárászt, Kövecske pedig egy kis keszeget. A halakat visszaengedték a vízbe.',q:[['Mikor indultak horgászni?','hajnalban',['délben','este','éjjel']],['Milyen halat fogott Bence?','kárászt',['harcsát','pontyot','keszeget']],['Mi lett a halakkal?','visszaengedték őket',['hazavitték','eladták','megsütötték']]]},
+ {t:'A Hortobágyon a pásztorok szürke marhát, rackajuhot és lovakat legeltetnek. A puszta hatalmas, sík terület, ahol messzire ellátni. Nyáron néha délibáb tűnik fel: mintha víz lenne a távolban, pedig csak a forró levegő játéka.',q:[['Milyen terület a puszta?','hatalmas, sík',['magas hegyvidék','sűrű erdő','tengerpart']],['Milyen juhot legeltetnek?','rackajuhot',['merinót','kecskét','lámát']],['Mi a délibáb?','a forró levegő játéka, látszólagos víz',['igazi tó','eső','szivárvány']]]},
+ {t:'Június első vasárnapja a pedagógusnap. Ezen a napon a tanítókat és tanárokat köszöntjük. Lili osztálya közösen egy nagy képet rajzolt a tanító néninek, és mindenki ráírta a nevét. A tanító néni a tanterem falára tűzte.',q:[['Kiket köszöntünk pedagógusnapon?','a tanítókat és tanárokat',['az orvosokat','a postásokat','a nagyszülőket']],['Mit készített Lili osztálya?','egy nagy képet',['egy tortát','egy szobrot','egy dalt']],['Hová tette a képet a tanító néni?','a tanterem falára',['a táskájába','a fiókba','az ablakba']]]}
+);
+
+/* a szövegértés-témák minden kérdésen végigmennek */
+Object.entries(T2).forEach(([k,v])=>def('o2_'+k,'Szövegértés',szB(v)));
+Object.entries(T3).forEach(([k,v])=>def('o3_'+k,'Szövegértés',szB(v)));
+
+/* ===== ünnepek, mesék, versek, szólások, szókincs ===== */
+kbAdd('o2_osznap',[
+ ['Melyik napon kezdődik az iskola?','szeptember 1-jén',['január 1-jén','június 15-én','december 24-én']],
+ ['Mit ünneplünk szeptember 30-án?','a magyar népmese napját',['a Mikulást','a farsangot','anyák napját']],
+ ['Kinek a születésnapján van a népmese napja?','Benedek Eleké',['Petőfi Sándoré','Szent Istváné','Mátyás királyé']],
+ ['Mi a Márton-napi lámpás?','a gyerekek által készített, világító lámpás felvonuláshoz',['egy utcai villanykörte','egy zseblámpa','egy gyertyatartó']],
+ ['Mikor van Márton-nap?','november 11-én',['október 6-án','december 6-án','szeptember 1-jén']],
+ ['Mit jósoltak a régiek a Márton-napi liba csontjából?','milyen lesz a tél',['ki lesz a király','mennyi pénzük lesz','ki nyer a versenyen']],
+ ['Mit tűzünk ki október 23-án?','nemzeti zászlót',['karácsonyfadíszt','húsvéti tojást','farsangi álarcot']],
+ ['Milyen színű a magyar zászló?','piros, fehér, zöld',['kék, sárga','piros, fehér, kék','fekete, piros, sárga']],
+ ['Mit csinálunk október 6-án?','csendben emlékezünk, gyászolunk',['jelmezbe öltözünk','tojást festünk','tűzijátékot nézünk']],
+ ['Mi a tökfaragás?','tökből lámpást faragunk',['tököt főzünk','tököt ültetünk','tököt festünk kékre']],
+ ['Mit ünneplünk az állatok világnapján, október 4-én?','az állatokat, a róluk való gondoskodást',['a fák ültetését','a hóembereket','a királyt']],
+ ['Mikor van mindenszentek?','november 1-jén',['október 23-án','december 24-én','január 6-án']],
+ ['Mit viszünk halottak napján a temetőbe?','virágot és mécsest',['tortát','labdát','jelmezt']],
+ ['Mire emlékeztet a szüreti felvonulás?','a szőlő leszedésének örömére',['a tél végére','a király születésére','a vizsgákra']],
+ ['Mi a takarékossági világnap üzenete?','tegyünk félre, ne pazaroljunk',['költsünk el mindent','vegyünk sok cukrot','dobjuk ki a régit']],
+ ['Mikor van a takarékossági világnap?','október 31-én',['március 15-én','december 31-én','május 1-jén']]
+]);
+kbAdd('o2_telnap',[
+ ['Mit teszünk ki az ablakba Mikulás előtt?','kitisztított csizmát',['karácsonyfát','húsvéti kosarat','farsangi álarcot']],
+ ['Mit hoz a Mikulás a rossz gyerekeknek a mesék szerint?','virgácsot',['biciklit','tortát','kutyát']],
+ ['Hányadik héten gyújtjuk meg mind a négy adventi gyertyát?','a negyediken',['az elsőn','a másodikon','a harmadikon']],
+ ['Mikor kezdődik az advent?','karácsony előtt négy héttel',['húsvét után','nyáron','január 1-jén']],
+ ['Mit ünneplünk karácsonykor?','Jézus születését',['a tavasz érkezését','a szüretet','a király születésnapját']],
+ ['Mit díszítünk fel karácsonykor?','a fenyőfát',['a tölgyfát','a kerítést','a pincét']],
+ ['Mi az édesség, amely a karácsonyfán lóg?','a szaloncukor',['a kifli','a fánk','a perec']],
+ ['Mit kívánunk újév napján?','boldog új évet',['jó étvágyat','jó éjszakát','kellemes húsvétot']],
+ ['Mi lesz a Luca-széken a monda szerint?','aki éjfélkor rááll, meglátja a boszorkányokat',['repülni kezd','aranyat talál','hó esik rá']],
+ ['Mikor kell elkészülnie a Luca-széknek?','karácsonyra',['húsvétra','nyárra','farsangra']],
+ ['Mit szokás vetni Luca-napon?','búzát egy tányérba',['krumplit a kertbe','virágot a hóba','almát a fára']],
+ ['Mit csinálnak a kántálók?','házról házra járva énekelnek',['jelmezben táncolnak','tojást gyűjtenek','fát vágnak']],
+ ['Mivel búcsúztatják az óévet szilveszterkor?','zajjal, tűzijátékkal, jókívánságokkal',['csenddel és alvással','tojásfestéssel','locsolással']],
+ ['Mit szokás enni újévkor a hagyomány szerint, hogy sok pénz legyen?','lencsét',['libát','tortát','fánkot']],
+ ['Mi a betlehem?','Jézus születésének jelenete kis figurákkal',['egy karácsonyi sütemény','egy hóember','egy adventi gyertya']]
+]);
+kbAdd('o2_tavasznap',[
+ ['Mit esznek farsangkor hagyományosan?','farsangi fánkot',['libát','bejglit','lencsét']],
+ ['Mit égetnek el farsang végén a kiszebáb-szokásban?','szalmabábut, hogy vigye el a telet',['karácsonyfát','húsvéti tojást','kokárdát']],
+ ['Ki írta a Nemzeti dalt?','Petőfi Sándor',['Arany János','Kölcsey Ferenc','Benedek Elek']],
+ ['Milyen színű a kokárda?','piros, fehér, zöld',['kék, sárga','fekete, fehér','piros, kék, fehér']],
+ ['Mivel festik a tojást a hagyomány szerint?','hagymahéjjal és más természetes festékkel',['tintával','olajjal','krétával']],
+ ['Mi a hímes tojás?','díszesen mintázott tojás',['nyers tojás','tojásrántotta','csoki tojás csak']],
+ ['Ki hozza a mese szerint a húsvéti ajándékot?','a húsvéti nyuszi',['a Mikulás','a Jézuska','a gólya']],
+ ['Mit mondanak a locsolók?','locsolóverset',['karácsonyi éneket','Himnuszt','mesét']],
+ ['Mit adunk anyák napján?','virágot, verset, saját készítésű ajándékot',['virgácsot','kokárdát','szaloncukrot']],
+ ['Mit ünneplünk a gyereknapon, május utolsó vasárnapján?','a gyerekeket',['a nagyszülőket','a tanárokat','az állatokat']],
+ ['Mi a pünkösdi királyné?','a pünkösdi szokásban a lányok által választott kislány',['egy igazi királyné','egy virág','egy madár']],
+ ['Mit állítanak a legények május 1-jén a lányok háza elé?','májusfát',['karácsonyfát','hóembert','szalmabábut']],
+ ['Mit ünneplünk a madarak és fák napján, május 10-én?','a madarakat és a fákat, a természetet',['a farsangot','a királyt','a Mikulást']],
+ ['Mikor van a víz világnapja?','március 22-én',['december 6-án','október 23-án','augusztus 20-án']],
+ ['Mire figyelmeztet a víz világnapja?','takarékoskodjunk a tiszta vízzel',['igyunk több üdítőt','ne mossunk kezet','öntözzük a járdát']]
+]);
+kbAdd('o2_mese',[
+ ['Ki a gonosz szereplő sok mesében?','a sárkány vagy a boszorkány',['a legkisebb királyfi','a jó tündér','a segítő öreg']],
+ ['Milyen állat a mesékben gyakran ravasz?','a róka',['a nyúl','a medve','a bárány']],
+ ['Milyen állat a mesékben gyakran ügyetlen, de erős?','a medve',['a róka','a szarka','a hangya']],
+ ['Mit csinál a segítő állat a mesében?','bajban megsegíti a hőst',['ellopja a kincset','elalszik','elfut']],
+ ['Mi a mese tanulsága?','amit a mese megtanít nekünk',['a mese címe','a mese szerzője','a mese első mondata']],
+ ['Mi a népmesék gyakori jutalma a hősnek?','fele királyság és a királylány keze',['egy új bicikli','egy kutya','egy iskolatáska']],
+ ['Mi a hétmérföldes csizma?','olyan csizma, amellyel egy lépés hét mérföld',['nagyon régi csizma','hét pár csizma','esőcsizma']],
+ ['Mi a terülj, terülj asztalkám?','varázsasztal, amely magától megterít',['egy kicsi asztal','egy recept','egy étterem neve']],
+ ['Melyik mesei szám is gyakori a 3 mellett?','7',['4','100','2']],
+ ['Mi az üveghegy a mesében?','csúszós, nehezen megmászható csodahegy',['egy igazi hegy Budán','egy üvegbolt','egy játszótér']],
+ ['Milyen a mesében a legkisebb fiú?','jószívű, ügyes',['lusta és gonosz','mindig a legerősebb','gazdag']],
+ ['Miért nem igaz történet a népmese?','csodás, kitalált elemek vannak benne',['mert rövid','mert vers','mert újságban jelent meg']],
+ ['Ki a mesemondó?','aki elmeséli a mesét',['aki megeszi a mesét','aki rajzol','aki mindig hallgat']],
+ ['Melyik mese tréfás?','amelyen nevetünk, mert vicces dolgok történnek benne',['amelyben mindenki szomorú','amelyik igaz történet','amelyik vers']],
+ ['Mi a mese szereplőinek neve együtt?','a mese szereplői',['a mese rímei','a mese sorai','a mese oldalai']]
+]);
+kbAdd('o2_vers',[
+ ['Mi rímel erre: tó?','só',['tél','ház','kert']],
+ ['Mi rímel erre: ház?','gáz',['fa','kút','tó']],
+ ['Mi rímel erre: kert?','vert',['fa','ló','nap']],
+ ['Mi rímel erre: hold?','bolt',['csillag','ég','nap']],
+ ['Mi rímel erre: cica?','mica',['kutya','egér','madár']],
+ ['Mi rímel erre: alma?','szalma',['körte','szilva','dió']],
+ ['Mi a verssor?','a vers egy sora',['a vers címe','a vers szerzője','a vers összes szava']],
+ ['Ki írja a verset?','a költő',['a festő','a pék','a zenész csak']],
+ ['Mi a vers címe?','a vers neve, a vers fölött áll',['az utolsó sor','a költő neve','a rím']],
+ ['Hogyan olvassuk a verset?','ritmusosan, a sorvégeken kis szünettel',['hadarva, levegő nélkül','csak a szavak felét','visszafelé']],
+ ['Mi a népdal?','szájhagyomány útján terjedő, ismeretlen szerzőjű dal',['egy új sláger','egy vers rím nélkül','egy mese']],
+ ['Mi a kiszámoló?','mondóka, amellyel kiválasztjuk, ki lesz a fogó',['számolási feladat','egy dal címe','egy vers címe']],
+ ['Melyik szópár rímel?','fa – ma',['nap – hold','víz – tűz','kő – fa']],
+ ['Melyik szópár nem rímel?','kutya – macska',['hó – ló','ház – gáz','kár – vár']]
+]);
+
+kbAdd('o3_osznap',[
+ ['Kik voltak az aradi vértanúk?','a szabadságharc 13 kivégzett honvédtisztje',['királyok','költők','tudósok']],
+ ['Melyik évben végezték ki az aradi vértanúkat?','1849-ben',['1956-ban','1848-ban','1000-ben']],
+ ['Mire emlékezünk október 23-án?','az 1956-os forradalomra és szabadságharcra',['a honfoglalásra','az államalapításra','a Mikulásra']],
+ ['Mit szoktak tenni október 23-án az emlékművekhez?','koszorút és virágot',['húsvéti tojást','karácsonyfát','farsangi fánkot']],
+ ['Mikor van halottak napja?','november 2-án',['november 1-jén','október 6-án','december 31-én']],
+ ['Mit gyújtunk a sírokon?','mécsest',['tűzijátékot','csillagszórót','tábortüzet']],
+ ['Mi Márton-nap hagyományos étele?','a liba',['a kalács','a lencse','a fánk']],
+ ['Kiről szól a Márton-napi legenda?','Szent Mártonról, aki elrejtőzött a libák között',['Mátyás királyról','Szent Istvánról','Petőfiről']],
+ ['Mit árultak el a libák a legenda szerint?','gágogásukkal Márton rejtekhelyét',['hol a kincs','milyen lesz az idő','ki a király']],
+ ['Mikor van a zene világnapja?','október 1-jén',['március 15-én','december 24-én','augusztus 20-án']],
+ ['Mit ünneplünk a zene világnapján?','a zenét és a zenészeket',['a vizet','a fákat','a madarakat']],
+ ['Mikor van a takarékossági világnap?','október utolsó napján',['szeptember első napján','január 1-jén','május 1-jén']],
+ ['Mit jelent a reformáció napja (október 31.)?','a protestáns egyházak ünnepe',['a farsang kezdete','a szüret vége','a tanév vége']],
+ ['Melyik ünnep nem ősszel van?','március 15.',['október 6.','október 23.','november 11.']],
+ ['Mire figyelmeztet az állatok világnapja?','gondoskodjunk az állatokról',['ne etessük a madarakat','vágjunk ki fákat','tartsunk sok vadállatot']],
+ ['Ki volt Benedek Elek?','a „nagy mesemondó”, népmesegyűjtő író',['király','festő','hadvezér']],
+ ['Mi a szüreti bál?','a szüret befejezését ünneplő mulatság',['farsangi jelmezbál','karácsonyi vacsora','iskolai ballagás']]
+]);
+kbAdd('o3_telnap',[
+ ['Mit ünneplünk a magyar kultúra napján?','a magyar irodalmat, zenét, művészetet',['a sportot','a gyümölcsöket','a téli álmot']],
+ ['Miért január 22. a magyar kultúra napja?','Kölcsey ezen a napon fejezte be a Himnuszt',['ekkor született Petőfi','ekkor volt a honfoglalás','ekkor van a farsang']],
+ ['Ki zenésítette meg a Himnuszt?','Erkel Ferenc',['Kodály Zoltán','Liszt Ferenc','Bartók Béla']],
+ ['Mi a magyar nemzet himnusza?','Kölcsey Ferenc: Himnusz',['Petőfi: Nemzeti dal','Vörösmarty: Szózat','Arany: Toldi']],
+ ['Mi a busójárás?','farsangi télűző szokás Mohácson',['karácsonyi ének','húsvéti locsolás','aratóünnep']],
+ ['Mi a Vízkereszt dátuma?','január 6.',['december 6.','február 2.','március 15.']],
+ ['Mit mond a hagyomány a gyertyaszentelő (február 2.) medvéjéről?','ha meglátja az árnyékát, visszabújik, és hosszú lesz a tél',['a medve tojást fest','a medve elköltözik','a medve meggyújtja a gyertyát']],
+ ['Mikor van a farsang utolsó napja?','húshagyókedden',['húsvétvasárnap','karácsony előtt','május 1-jén']],
+ ['Mivel kezdődik a nagyböjt?','hamvazószerdával',['vízkereszttel','pünkösddel','Márton-nappal']],
+ ['Mit csinálnak a betlehemesek?','eljátsszák Jézus születésének történetét',['jelmezes bált tartanak','tojást festenek','zöld ágat visznek']],
+ ['Mi a regölés?','téli jókívánság-mondó szokás',['nyári aratás','tavaszi ültetés','őszi szüret']],
+ ['Mit ünneplünk február 14-én?','a szeretet, a barátság napját (Bálint-nap)',['a farsang kezdetét','a tél kezdetét','a tanév végét']],
+ ['Mikor van a téli napforduló?','december 21-22. körül',['június 21.','március 21.','szeptember 23.']],
+ ['Mi történik a téli napfordulón?','ekkor a legrövidebb a nappal',['ekkor a leghosszabb a nappal','ekkor kezdődik a nyár','ekkor van húsvét']],
+ ['Ki írta a Szózatot?','Vörösmarty Mihály',['Kölcsey Ferenc','Petőfi Sándor','Arany János']],
+ ['Mit jelképez az adventi koszorú négy gyertyája?','a karácsonyig hátralévő négy hetet',['négy évszakot','négy égtájat','négy királyt']]
+]);
+kbAdd('o3_tavasznap',[
+ ['Mit követeltek a márciusi ifjak?','a 12 pontot, szabadságot',['több fagylaltot','új királyt','hosszabb szünetet']],
+ ['Hol szavalta el Petőfi a Nemzeti dalt a hagyomány szerint?','a Nemzeti Múzeum lépcsőjén',['a Parlamentben','a Balatonnál','Debrecenben']],
+ ['Melyik nyomdában nyomtatták ki a 12 pontot?','Landerer és Heckenast nyomdájában',['egy mai nyomdában','Mátyás király nyomdájában','az iskolában']],
+ ['Mit ünneplünk húsvétkor?','Jézus feltámadását',['Jézus születését','a szüretet','a honfoglalást']],
+ ['Mi a nagyhét?','a húsvét előtti hét',['a karácsony előtti hét','a nyári szünet első hete','a farsang hete']],
+ ['Mit jelképez a tojás húsvétkor?','az új életet',['a telet','a királyságot','a háborút']],
+ ['Mikor van a madarak és fák napja?','május 10-én',['április 22-én','október 4-én','december 13-án']],
+ ['Mire figyelmeztet a Föld napja?','vigyázzunk a bolygónkra',['ne járjunk iskolába','ne ültessünk fát','szemeteljünk többet']],
+ ['Ki volt Szent István?','az első magyar király, az államalapító',['egy költő','egy feltaláló','egy honfoglaló fejedelem csak']],
+ ['Mi a pünkösd?','egyházi ünnep húsvét után 50 nappal',['karácsony előtti nap','a tanév első napja','farsang vége']],
+ ['Mi a nemzeti összetartozás napja (június 4.)?','emléknap a trianoni békeszerződésről',['a nyári szünet kezdete','a víz napja','a fák napja']],
+ ['Mit ünneplünk a hősök napján (május utolsó vasárnapja)?','a hazáért életüket adó hősöket',['az anyákat','a gyerekeket','a tanárokat']],
+ ['Ki volt Kossuth Lajos?','az 1848–49-es szabadságharc vezető politikusa',['egy mesehős','egy király','egy festő']],
+ ['Melyik napon van a költészet napja?','április 11-én, József Attila születésnapján',['január 22-én','október 6-án','december 24-én']],
+ ['Mit csinálunk a költészet napján?','verseket olvasunk, mondunk',['fát ültetünk','tojást festünk','jelmezbe öltözünk']],
+ ['Mikor van a nyári napforduló?','június 21. körül',['december 21.','március 15.','október 23.']],
+ ['Mit csinálnak a Szent Iván-éji (június 24.) hagyomány szerint?','tüzet ugranak át, a nyár közepét ünneplik',['karácsonyfát állítanak','tojást festenek','libát esznek']]
+]);
+kbAdd('o3_mesefaj',[
+ ['Mi a legenda?','szentekről, csodás tettekről szóló történet',['vicces állatmese','újsághír','szakácskönyv']],
+ ['Mi a fabula másik neve?','tanmese',['tündérmese','monda','eposz']],
+ ['Ki írta a Lúdas Matyit?','Fazekas Mihály',['Arany János','Benedek Elek','Petőfi Sándor']],
+ ['Ki volt La Fontaine?','francia tanmeseíró',['magyar király','festő','zeneszerző']],
+ ['Milyen állat a holló a holló és a róka meséjében?','hiú, akit hízelgéssel becsapnak',['okos, és győz','gonosz varázsló','segítő barát']],
+ ['Mi a tanulsága a tücsök és a hangya meséjének?','dolgos előrelátással felkészülünk a nehéz időkre',['a zene a legfontosabb','nem kell dolgozni','a tücsök a legokosabb']],
+ ['Mi a különbség a monda és a népmese között?','a monda valós helyhez, személyhez kötődik',['a monda mindig vers','a népmese igaz','nincs különbség']],
+ ['Melyik monda szól a magyarok eredetéről?','a csodaszarvas mondája',['Hamupipőke','A róka és a holló','Piroska és a farkas']],
+ ['Kik követték a csodaszarvast a monda szerint?','Hunor és Magor',['Mátyás és Beatrix','Toldi és Bence','Csaba és Attila']],
+ ['Mi a mondák gyakori szereplője Mátyás király mellett?','Szent László',['Hamupipőke','Lúdas Matyi csak','Pinokkió']],
+ ['Mi a meseregény?','hosszabb, fejezetekre osztott mese',['egy rövid vers','egy szólás','egy mondóka']],
+ ['Ki írta a Mátyás király meséket feldolgozó gyűjteményeket?','sok gyűjtő, például Benedek Elek',['Petőfi Sándor','Kölcsey Ferenc','Fekete István']],
+ ['Mi a „füllentős” mese másik neve?','hazugságmese',['tanmese','monda','legenda']],
+ ['Mi a mese csúcspontja?','a legizgalmasabb rész, ahol eldől minden',['a mese címe','az első mondat','a mese szerzője']],
+ ['Mi a mesei próba?','nehéz feladat, amelyet a hősnek teljesítenie kell',['iskolai dolgozat','mese vége','a mese rímje']]
+]);
+kbAdd('o_szolas',[
+ ['Mit jelent: „Ajtóstul ront a házba.”','rögtön a lényegre tér, nem kertel',['bezúzza az ajtót','eltéved','kopogtat']],
+ ['Mit jelent: „Bagoly mondja verébnek, hogy nagyfejű.”','más hibáját kifogásolja, pedig neki is ugyanaz a hibája',['a bagoly okos','a veréb kicsi','a madarak beszélgetnek']],
+ ['Mit jelent: „Ég a keze alatt a munka.”','gyorsan és ügyesen dolgozik',['megégette a kezét','lassan dolgozik','tűzoltó']],
+ ['Mit jelent: „Kutyából nem lesz szalonna.”','a rossz természet nehezen változik meg',['a kutya nem eszik szalonnát','a kutya kövér','a szalonna drága']],
+ ['Mit jelent: „Sok beszédnek sok az alja.”','aki sokat beszél, sok butaságot is mond',['a beszéd hasznos','sokat kell beszélni','a beszéd nehéz']],
+ ['Mit jelent: „Aki másnak vermet ás, maga esik bele.”','aki rosszat akar másnak, maga jár pórul',['a gödörásás veszélyes','vigyázz a lyukakra','az ásás jó sport']],
+ ['Mit jelent: „Lóvá tesz valakit.”','becsapja',['lovat ajándékoz','lovagolni tanít','megdicséri']],
+ ['Mit jelent: „Hallgatni arany.”','néha jobb csendben maradni',['a csend drága','hallgass zenét','aranyat találsz']],
+ ['Mit jelent: „Nem zörög a haraszt, ha a szél nem fújja.”','minden szóbeszédnek van valami alapja',['nincs szél','a falevelek zajosak','az erdő csendes']],
+ ['Mit jelent: „Leesett az álla.”','nagyon meglepődött',['elesett','fáj a foga','éhes']],
+ ['Mit jelent: „Égnek áll a haja.”','nagyon megijedt vagy felháborodott',['fodrásznál volt','nagy szél fúj','zuhanyozott']],
+ ['Mit jelent: „Kákán is csomót keres.”','ott is hibát talál, ahol nincs',['jól köt csomót','a tóparton sétál','horgászik']],
+ ['Mit jelent: „Eben gubát cserél.”','rossz cserét csinál',['kutyát vesz','ruhát mos','jó vásárt csinál']],
+ ['Mit jelent: „Egy fecske nem csinál nyarat.”','egyetlen jel még nem bizonyít semmit',['a fecske meleget hoz','a nyár rövid','madarat kell etetni']],
+ ['Mit jelent: „Itt van a kutya elásva.”','itt a dolog lényege, a baj oka',['itt lakik a kutya','itt kell ásni','itt egy kincs van']],
+ ['Mit jelent: „Hegyet hord.”','nagyokat mond, túloz',['építkezik','túrázik','nehéz zsákot cipel']],
+ ['Mit jelent: „Szemet huny valami fölött.”','úgy tesz, mintha nem látná, elnézi',['elalszik','fáj a szeme','napozik']],
+ ['Mit jelent: „Jó pap holtig tanul.”','tanulni egész életünkben lehet és kell',['a pap sokat ír','csak a felnőttek tanulnak','nem kell tanulni']],
+ ['Mit jelent: „Ki mint vet, úgy arat.”','amit teszünk, annak megfelelő eredményt kapunk',['a gazda szorgalmas','a búza magas','arass sokat']],
+ ['Mit jelent: „Vak tyúk is talál szemet.”','a nem ügyes is szerencsés lehet néha',['a tyúk nem lát','a tyúk sokat eszik','a szem kicsi']]
+]);
+kbAdd('o_szokincs',[
+ ['Mit jelent: ballag?','lassan, nyugodtan megy',['gyorsan fut','ugrál','repül']],
+ ['Mit jelent: szökell?','könnyedén ugrik',['alszik','sír','lassan mászik']],
+ ['Mit jelent: suttog?','halkan beszél',['kiabál','énekel','nevet']],
+ ['Mit jelent: kiabál?','hangosan szól',['suttog','hallgat','alszik']],
+ ['Mit jelent: liget?','kis erdő, fás terület',['nagy tó','hegycsúcs','szántóföld']],
+ ['Mit jelent: tisztás?','fák nélküli rész az erdőben',['tiszta szoba','patak','szikla']],
+ ['Mit jelent: szérű?','a gabona cséplésére szolgáló hely régen',['szép virág','tészta fajta','kút']],
+ ['Mit jelent: kaszál?','kaszával levágja a füvet',['ételt főz','fát vág','vizet hord']],
+ ['Mit jelent: vánszorog?','fáradtan, nehezen megy',['gyorsan szalad','táncol','úszik']],
+ ['Mit jelent: deleléskor?','déli pihenőkor',['éjfélkor','reggel','télen']],
+ ['Mit jelent: furfangos?','ravasz, leleményes',['lusta','buta','szomorú']],
+ ['Mit jelent: kelekótya?','kicsit bolondos, szeleburdi',['nagyon komoly','nagyon okos','beteg']],
+ ['Mit jelent: szirom?','a virág színes levele',['a fa gyökere','a madár tolla','a hal pikkelye']],
+ ['Mit jelent: csacsi?','szamár (kedvesen: buta)',['ló','kecske','juh']],
+ ['Mit jelent: üget?','a ló gyorsabban jár, de nem vágtat',['a ló alszik','a ló eszik','a ló áll']],
+ ['Mit jelent: tarisznya?','vállon hordható vászontáska',['kalap','kabát','cipő']],
+ ['Mit jelent: guzsaly?','a fonásnál használt régi eszköz',['egy étel','egy hangszer','egy madár']],
+ ['Mit jelent: pitymallik?','hajnalodik',['sötétedik','esik az eső','fúj a szél']],
+ ['Mit jelent: illan?','gyorsan, észrevétlenül eltűnik',['lassan jön','sokáig marad','hangosan érkezik']],
+ ['Mit jelent: zsémbes?','folyton zsörtölődő, mogorva',['vidám','kedves','csendes']]
+]);
+kbAdd('o_mese',[
+ ['Mi a meseforma?','a mese szokásos kezdése és befejezése',['a mese címe','a mese papírja','a mese rajzai']],
+ ['Mi a tündérmese gyakori helyszíne?','az Óperenciás-tengeren túl',['a város piacán','az iskolában','a kórházban']],
+ ['Mi a sárkány a mesékben?','a gonosz, legyőzendő ellenfél',['segítő barát','a király','egy háziállat']],
+ ['Mi a csodás tárgy?','varázserejű tárgy, amely segít a hősnek',['egy egyszerű kő','egy tankönyv','egy kanál']],
+ ['Melyik csodás tárgy?','a terülj, terülj asztalkám',['a ceruza','a kréta','a szék']],
+ ['Mi az állatmese főszereplője?','beszélő állat',['király','tündér','sárkány']],
+ ['Ki szokta segíteni a hőst a tündérmesében?','tündér, táltos, segítő állat',['a gonosz boszorkány','a sárkány','az irigy testvérek']],
+ ['Mi a mesei hármasság?','a mesékben sok minden háromszor ismétlődik',['a mese háromoldalas','a mesének három címe van','három mesélő van']],
+ ['Mi jellemző a mesék idejére?','„egyszer volt”, nem tudjuk pontosan, mikor',['pontos dátum van','mindig ma történik','mindig jövőben']],
+ ['Ki győzi le a hét fejű sárkányt?','a legkisebb királyfi',['a király','a sárkány anyja','a boszorkány']],
+ ['Mi a mese két fő szereplőtípusa?','jó és gonosz szereplők',['kicsi és nagy','öreg és fiatal','gazdag és szegény csak']],
+ ['Mi a táltos?','csodás képességű lény, például beszélő ló',['egy étel','egy hangszer','egy iskola']],
+ ['Mi a mese tanulsága általában?','a jó elnyeri jutalmát, a rossz büntetését',['mindig a gonosz győz','nincs tanulsága','mindenki szomorú']],
+ ['Miben különbözik a műmese a népmesétől?','a műmesének ismert írója van',['a műmese mindig vers','a népmesének író neve van','semmiben']],
+ ['Ki írt sok híres műmesét Dániában?','Andersen',['Benedek Elek','Mátyás király','Petőfi']],
+ ['Ki gyűjtött meséket Németországban?','a Grimm testvérek',['Andersen','Arany János','La Fontaine']]
+]);
+kbAdd('o_unnep',[
+ ['Mikor van a magyar kultúra napja?','január 22-én',['március 15-én','október 6-án','augusztus 20-án']],
+ ['Mit ünneplünk augusztus 20-án még az államalapításon kívül?','az új kenyér ünnepét',['a farsangot','a szüretet','a Mikulást']],
+ ['Mit szokás augusztus 20-án este nézni?','tűzijátékot',['betlehemest','busójárást','májusfát']],
+ ['Mit tűzünk ki március 15-én?','kokárdát',['virgácsot','hímes tojást','szaloncukrot']],
+ ['Melyik napon szavalta el Petőfi a Nemzeti dalt?','1848. március 15-én',['1956. október 23-án','1849. október 6-án','1000. augusztus 20-án']],
+ ['Mikor van karácsony?','december 25–26-án',['december 6-án','január 1-jén','december 31-én']],
+ ['Mikor van húsvét?','tavasszal, változó napon',['mindig április 1-jén','nyáron','télen']],
+ ['Mi a pünkösd?','húsvét utáni ötvenedik nap ünnepe',['karácsony másnapja','a tanév vége','a farsang vége']],
+ ['Mit ünneplünk anyák napján?','az édesanyákat, nagymamákat',['a tanárokat','a gyerekeket','a katonákat']],
+ ['Mikor van a gyereknap?','május utolsó vasárnapján',['december 6-án','szeptember 1-jén','január 1-jén']],
+ ['Mit jelent a szüret?','a szőlő betakarítása',['a búza aratása','a fák ültetése','a hó eltakarítása']],
+ ['Mi az aratóünnep?','a gabona betakarításának ünnepe',['karácsonyi vacsora','a szüreti bál','farsangi mulatság']],
+ ['Mit jelképez a karácsonyi gyertya fénye?','a reményt, a szeretetet',['a félelmet','a haragot','a telet']],
+ ['Mi a nemzeti ünnep?','az egész nemzet közös ünnepe',['egy család ünnepe','egy iskola ünnepe','egy születésnap']],
+ ['Hány nemzeti ünnepünk van?','három: március 15., augusztus 20., október 23.',['egy','tíz','öt']],
+ ['Mi a nemzeti gyásznap október 6.?','az aradi vértanúk emléknapja',['a forradalom kezdete','a király születése','a tanév első napja']],
+ ['Mit csinálunk a nemzeti ünnepeken az iskolában?','ünnepi műsort tartunk, emlékezünk',['dolgozatot írunk','tojást festünk','szánkózunk']]
+]);
+
+/* ===== 4. osztály: hosszabb történetek és ismeretterjesztő szövegek ===== */
+const SZT4S=[SZT[4][1],
+ {t:'Bence és Kövecske a parkban fociztak, amikor a labda átgurult a kerítésen egy idős néni kertjébe. Kövecske szégyenlősen becsengetett. A néni nem haragudott: visszaadta a labdát, és megkérdezte, segítenének-e neki összegereblyézni a leveleket. A fiúk szívesen segítettek, a néni pedig egy-egy almával köszönte meg. Azóta minden héten benéznek hozzá.',q:[['Hová gurult a labda?','egy idős néni kertjébe',['a tóba','az útra','a fa tetejére']],['Hogyan viselkedett a néni?','kedvesen, nem haragudott',['dühösen kiabált','elvette a labdát','elbújt']],['Mit kért a néni a fiúktól?','gereblyézzék össze a leveleket',['vigyenek neki kenyeret','fessék le a kerítést','menjenek el']],['Mi a történet tanulsága?','a kedvesség és a segítség barátságot szül',['ne focizz a parkban','a labda veszélyes','az almát meg kell enni']]]},
+ {t:'Lili a könyvtárban egy régi, poros könyvet talált a csillagokról. Otthon este kiment az erkélyre, és a könyv rajzai alapján megkereste a Göncölszekeret. Hét fényes csillagot látott, amelyek egy szekérre hasonlítottak. Másnap az osztályban elmesélte, mit fedezett fel, és a tanító néni megdicsérte a kíváncsiságáért.',q:[['Hol találta Lili a könyvet?','a könyvtárban',['a padláson','a boltban','az iskolapadban']],['Hány csillagból áll a Göncölszekér a szöveg szerint?','hét',['három','tíz','húsz']],['Miért dicsérte meg a tanító néni?','a kíváncsiságáért',['a szép írásáért','a futásáért','a rajzáért']],['Mit jelent a „felfedezett” szó itt?','rátalált, megismert valamit',['elvesztett','eltört','elfelejtett']]]},
+ {t:'A Kavics család hétvégén biciklitúrára indult a Tisza-tó körül. Kavics papa a térképet nézte, Kövecske a gyerekülésben ült, Lili pedig saját biciklivel tekert. A gáton haladva sok madarat láttak: gémeket, kárókatonákat és egy rétisast is. Délben egy fa árnyékában pihentek, és szendvicset ettek. Estére elfáradtak, de megfogadták, hogy jövőre is eljönnek.',q:[['Hol bicikliztek?','a Tisza-tó körül',['a Balatonnál','a Mátrában','a városban']],['Hol ült Kövecske?','a gyerekülésben',['a saját biciklijén','a kosárban','gyalog ment']],['Melyik madarat látták?','rétisast',['pingvint','papagájt','struccot']],['Mit fogadtak meg?','jövőre is eljönnek',['soha többé nem jönnek','vesznek új biciklit','nem esznek szendvicset']]]},
+ {t:'Az osztály a tavaszi szünet előtt jótékonysági vásárt rendezett. Mindenki hozott valamit: Bence saját készítésű könyvjelzőket, Lili mézes süteményt, amelyet a nagymamájával sütött, mások régi, de jó állapotú játékokat. A bevételből a közeli állatmenhely kutyáinak vettek tápot és takarókat. A gyerekek büszkék voltak, hogy segíthettek.',q:[['Mit rendezett az osztály?','jótékonysági vásárt',['jelmezbált','sportnapot','kirándulást']],['Mit hozott Bence?','saját készítésű könyvjelzőket',['süteményt','játékokat','virágot']],['Kiknek segítettek a bevételből?','a menhely kutyáinak',['egy kórháznak','a könyvtárnak','az iskolakertnek']],['Mit jelent a „bevétel” szó?','a vásáron kapott pénz',['az elveszett tárgyak','a vásár ideje','a vásárlók száma']]]},
+ {t:'Bence izgult, mert az iskolai versmondó versenyen ő következett. A színpadon remegett a lába, és egy pillanatra elfelejtette a második versszak elejét. Ekkor eszébe jutott, amit Kavics papa tanácsolt: „Vegyél egy nagy levegőt, és nézz a barátaidra!” Bence így tett, és a vers folytatódott. A végén nagy tapsot kapott, és harmadik helyezést ért el.',q:[['Milyen versenyen vett részt Bence?','versmondó versenyen',['futóversenyen','rajzversenyen','sakkversenyen']],['Mit felejtett el egy pillanatra?','a második versszak elejét',['a vers címét','a nevét','a cipőjét']],['Mi segített neki?','Kavics papa tanácsa',['a tanító súgott','abbahagyta','elolvasta papírról']],['Hányadik helyezést ért el?','harmadikat',['elsőt','ötödiket','nem kapott helyezést']]]},
+ {t:'Lili nagymamája a régi időkről mesélt. Gyerekkorában nem volt a házukban vezetékes víz, ezért a kútról vödörrel hordták a vizet. Télen a kályhában fával fűtöttek, és este petróleumlámpa mellett olvasott. Lili elcsodálkozott, mennyi minden megváltozott. Elhatározta, hogy jobban vigyáz a vízre és az áramra.',q:[['Honnan hordták a vizet régen?','a kútról',['a boltból','a csapból','a hűtőből']],['Mivel világítottak este?','petróleumlámpával',['villanykörtével','zseblámpával','tűzijátékkal']],['Mit határozott el Lili?','jobban vigyáz a vízre és az áramra',['nem olvas többet','elköltözik','kutat ás']],['Melyik cím illik a szöveghez?','Régen és most',['A kút titka','Lili kirándulása','A téli szünet']]]},
+ {t:'Kövecske a homokozóban egy apró, fényes követ talált. Gondosan megtisztította, és megmutatta Kavics papának. Papa nagyítóval megnézte, és elmondta, hogy ez egy kvarckristály, amely sok-sok évvel ezelőtt keletkezett a föld mélyén. Kövecske kis dobozt készített neki, és elnevezte „Csillámnak”. Azóta minden kirándulásról hoz egy szép követ a gyűjteményébe.',q:[['Hol találta Kövecske a követ?','a homokozóban',['a patakban','a hegyen','a zsebében']],['Milyen kő volt?','kvarckristály',['gyémánt','arany','márvány']],['Hogyan nevezte el Kövecske?','Csillámnak',['Kavicsnak','Kristálynak','Fénynek']],['Mivel foglalkozik azóta?','kőgyűjtéssel',['bélyeggyűjtéssel','festéssel','horgászattal']]]}
+];
+const SZT4T=[SZT[4][0],SZT[4][2],
+ {t:'A fecske nagyon ügyes repülő. Röptében kapja el a szúnyogokat és a legyeket, egy nap alatt akár több százat is. Ha alacsonyan repül, eső közeleg, mert ilyenkor a rovarok is a föld közelében járnak. Ősszel Afrikába vonul, és tavasszal ugyanabba a fészekbe tér vissza.',q:[['Hogyan szerzi a fecske a táplálékát?','röptében kapja el a rovarokat',['a földön keresgél','a vízből halászik','magokat szed']],['Mit jelez, ha a fecske alacsonyan repül?','eső közeleg',['nyár jön','hó esik','nincs szél']],['Miért repül alacsonyan eső előtt?','a rovarok is a föld közelében járnak',['elfáradt','fázik','fészket keres']],['Hová vonul ősszel?','Afrikába',['északra','a hegyekbe','a városba']]]},
+ {t:'A vakond a föld alatt él. Erős, lapát alakú mellső lábaival ássa a járatait. Szeme apró, alig lát, de a szaglása és a tapintása kiváló. Gilisztát, cserebogárlárvát és más talajlakó állatokat eszik. A kertben a vakondtúrás jelzi, hogy ott van.',q:[['Hol él a vakond?','a föld alatt',['a fák tetején','a vízben','az odúban']],['Mivel ássa a járatait?','lapát alakú mellső lábaival',['a fogaival','a farkával','a fejével']],['Melyik érzéke gyenge?','a látása',['a szaglása','a tapintása','a hallása']],['Mi jelzi, hogy vakond van a kertben?','a vakondtúrás',['a lábnyom','a fészek','a toll']]]},
+ {t:'A Balaton Közép-Európa legnagyobb tava. Átlagosan csak 3-4 méter mély, ezért nyáron gyorsan felmelegszik. Északi partján hegyek, a Balaton-felvidék tanúhegyei emelkednek, déli partja lapos, homokos. Télen a tó gyakran befagy. A tóban sok hal él, a legismertebb a fogas (süllő).',q:[['Milyen mély átlagosan a Balaton?','3-4 méter',['100 méter','1 méter','30 méter']],['Miért melegszik fel gyorsan?','mert sekély',['mert sós','mert kicsi','mert délen van']],['Milyen a déli part?','lapos, homokos',['hegyes, sziklás','erdős, meredek','mocsaras']],['Melyik a Balaton legismertebb hala?','a fogas (süllő)',['a cápa','a lazac','a pisztráng']]]},
+ {t:'A gyurgyalag hazánk egyik legszínesebb madara: tolla sárga, kék, zöld és barna. Löszfalakba vagy homokos partoldalakba vájja az üregét, ott költ. Méheket, darazsakat és szitakötőket fog röptében. Mielőtt lenyeli a méhet, az ágon kiveri belőle a fullánkot. Ősszel Afrikába vonul.',q:[['Milyen a gyurgyalag tolla?','sokszínű: sárga, kék, zöld, barna',['csupa fekete','csupa fehér','szürke']],['Hol költ?','löszfalba vájt üregben',['a fa tetején','a vízen úszó fészekben','a kéményben']],['Mit tesz a méh fullánkjával?','kiveri az ágon',['megeszi','elteszi','elássa']],['Melyik cím illik a szöveghez?','A színes méhészmadár',['A Balaton halai','Egy lusta madár','A téli madáretető']]]},
+ {t:'A hód a vizek mentén élő, nagy testű rágcsáló. Erős metszőfogaival fákat dönt ki, és ágakból gátat épít a patakon. A gát mögött tó keletkezik, ebben építi fel a várát, amelynek bejárata a víz alatt van. Lapos, pikkelyes farkával kormányoz úszás közben. Hazánkban sokáig nem élt, ma újra megtalálható.',q:[['Mivel dönti ki a fákat a hód?','metszőfogaival',['a farkával','a mancsával','a szarvával']],['Hol van a hódvár bejárata?','a víz alatt',['a fa tetején','a föld alatt, messze a víztől','a gát tetején']],['Mire használja a farkát?','kormányzásra úszás közben',['fák kivágására','ásásra','repülésre']],['Mit tudunk meg a hód hazai előfordulásáról?','sokáig nem élt itt, ma újra megtalálható',['mindig is nagyon sok volt','soha nem élt itt','csak állatkertben él']]]},
+ {t:'A felhők apró vízcseppekből vagy jégkristályokból állnak. A gomolyfelhő fehér, vattaszerű, szép időben látjuk. A réteges felhő szürke, egyenletes takaró, gyakran csendes esőt hoz. A zivatarfelhő magasra tornyosul, sötét alja van, villámlást és záport is hozhat. A felhők figyelésével mi is megjósolhatjuk az időt.',q:[['Miből állnak a felhők?','vízcseppekből vagy jégkristályokból',['füstből','porból','vattából']],['Milyen a gomolyfelhő?','fehér, vattaszerű',['szürke, egyenletes','fekete, lapos','zöld']],['Mit hozhat a zivatarfelhő?','villámlást és záport',['napsütést','szivárványt csak','havat nyáron']],['Mire jó a felhők figyelése?','megjósolhatjuk az időt',['meg tudjuk számolni a csillagokat','tudjuk, hány óra van','megtaláljuk az utat']]]},
+ {t:'A szarvasbogár Európa legnagyobb bogara. A hímnek hatalmas, agancsra hasonlító rágója van, ezzel küzd a többi hímmel. Lárvája öt évig is fejlődik a korhadó tölgyfákban. Mivel egyre kevesebb öreg tölgyerdő van, a szarvasbogár védett állat.',q:[['Mire hasonlít a hím szarvasbogár rágója?','agancsra',['csőrre','ollóra','szárnyra']],['Hol fejlődik a lárva?','korhadó tölgyfákban',['a vízben','a homokban','a fészkekben']],['Meddig fejlődik a lárva?','akár öt évig',['egy napig','egy hétig','egy hónapig']],['Miért védett?','mert egyre kevesebb az öreg tölgyerdő',['mert veszélyes','mert gyorsan szaporodik','mert kártevő']]]},
+ {t:'A Hortobágy hazánk első nemzeti parkja, 1973-ban alapították. Füves pusztáján régi magyar háziállatfajtákat őriznek: szürke marhát, rackajuhot, bivalyt és mangalicát. Ősszel ide gyűlnek a darvak tízezrei. A kilenclyukú híd a puszta egyik jelképe.',q:[['Mikor alapították a Hortobágyi Nemzeti Parkot?','1973-ban',['1848-ban','2000-ben','1000-ben']],['Melyik régi háziállatfajtát őrzik itt?','a szürke marhát',['a pingvint','a zebrát','a lámát']],['Melyik madár gyűlik ide ősszel nagy számban?','a daru',['a fecske','a papagáj','a strucc']],['Mi a puszta egyik jelképe?','a kilenclyukú híd',['a Lánchíd','a Kékes','a Parlament']]]}
+];
+def('o4_szt','Szövegértés',szB(SZT4S));def('o4_term','Ismeretterjesztő szöveg',szB(SZT4T));
+TOP.o4termeszet.E=['o4_term'];TOP.o4termeszet.M=['o4_term'];TOP.o4termeszet.H=['o4_term'];
+
+/* ---- Magyar és matek: bővített szó-, mondat- és kérdéskészletek (saját példák) ---- */
+
+/* 1. o. olvasás: hasonló betűk */
+HASONLO.push(['c','cs'],['s','zs'],['i','j'],['e','é'],['o','ó'],['u','ú'],['ó','ő'],['ú','ű'],['r','l'],['h','k'],['dz','dzs'],['gy','dzs'],['l','ly'],['m','ny']);
+
+/* 1. o. matek: melyik nehezebb? */
+HEAVY.push(['görögdinnye','barack'],['szekrény','szék'],['traktor','roller'],['tehén','kecske'],['kő','falevél'],['vödör víz','pohár víz'],['tök','uborka'],['medve','nyúl'],['zsák liszt','kifli'],['bicikli','labda'],['kutya','egér'],['fazék','kanál'],['tankönyv','ceruza'],['hűtőszekrény','bögre'],['malac','csibe'],['ló','kutya'],['vasgolyó','pingponglabda'],['tégla','szivacs'],['kosár alma','egy alma'],['busz','autó']);
+kb('m1_tomegkb','A tömeg',[
+ ['Mivel mérjük meg, mennyire nehéz valami?','mérleggel',['vonalzóval','órával','pohárral']],
+ ['Mi a tömeg mértékegysége?','kilogramm (kg)',['méter (m)','liter (l)','óra']],
+ ['Ha a mérleg egyik oldala lejjebb megy, az a tárgy…','nehezebb',['könnyebb','ugyanannyi','hosszabb']],
+ ['Ha a mérleg két oldala egyensúlyban van, a két tárgy…','ugyanolyan nehéz',['egyik nehezebb','egyik hosszabb','egyik nagyobb']],
+ ['Melyik könnyebb: egy toll vagy egy tégla?','a toll',['a tégla','egyforma','nem lehet tudni']],
+ ['Melyik nehezebb: 1 kg alma vagy 1 kg toll?','egyforma',['az alma','a toll','nem lehet tudni'],'Mindkettő 1 kg: ugyanolyan nehéz!'],
+ ['Mit vesz a pékségben anya kilogrammra?','kenyeret',['tejet literre','szalagot méterre','időt órára']],
+ ['Melyik nagyobb, mégis könnyebb?','a lufi',['a kavics','a vasgolyó','a tégla']],
+ ['Hány kilogramm 2 kg + 3 kg?','5 kg',['6 kg','4 kg','23 kg']],
+ ['Hány kilogramm 8 kg − 3 kg?','5 kg',['11 kg','4 kg','6 kg']],
+ ['Melyik mérleg mutatja a testünk tömegét?','a fürdőszobai mérleg',['a konyhai mérleg','a hőmérő','az óra']],
+ ['Kövecske 2 kg-os és Bence 4 kg-os tököt vitt. Kié a nehezebb?','Bencéé',['Kövecskéé','egyforma','nem lehet tudni']]
+]);
+TOP.m1tomeg.M=['g_heavy','m1_tomegkb'];TOP.m1tomeg.H=['m1_tomegkb','g_heavy'];
+
+/* 2. o. magyar: u/ú, ü/ű */
+PAIRS.uu[1].push('húsz','csúszda','szúnyog','kulcs','duda','pulóver','nyúl','gyurma','cukor','húsvét','túró','burgonya','unoka','udvar','rúd','lúd','kunyhó','dudál');
+PAIRS.üü[1].push('hűvös','sütemény','csütörtök','gyümölcs','szűk','fűrész','tücsök','fürdő','bűvész','zümmög','ügyes','csűr','süveg','gyűszű','szülő','fülke','hűség','sündisznó');
+PAIRS.ii[1].push('kifli','sípol','szirom','csibe','íj','pisztráng','csizma','kilincs','zsiráf','íróasztal');
+PAIRS.oo[1].push('ló','hold','sólyom','bolha','posta','kórház','zokni','csónak','rózsa','ostor');
+PAIRS.öö[1].push('csőr','fölött','gömb','tőr','fő','ököl','szőlő','cölöp','dögönyöz','rögtön');
+Object.values(PAIRS).forEach(p=>{p[1]=[...new Set(p[1].filter(Boolean))]});
+
+/* 2. o. magyar: rövid vagy hosszú mássalhangzó */
+RH.push(['hallgat','halgat','Csendben ___ a mesét.'],['vissza','visza','Gyere ___ hamar!'],['mellett','melett','A pad ___ egy nagy fa áll.'],['össze','öse','Szedd ___ a játékokat!'],['otthon','othon','Ma ___ maradok.'],['makk','mak','A tölgy termése a ___.'],['csöpp','csöp','Egy ___ víz sem maradt a pohárban.'],['hattyú','hatyú','A tavon egy fehér ___ úszik.'],['kakas','kakkas','A ___ hajnalban kukorékol.'],['mese','messe','Este jön a ___.'],['cica','cicca','A ___ dorombol az ölemben.'],['Lassan','Lasan','___ járj, tovább érsz!'],['nagyon','naggyon','Ma ___ hideg van.'],['tessék','tesék','___, itt a ceruzád!'],['vonat','vonnat','A ___ pontosan érkezett.'],['szappan','szapan','Mosd meg a kezed ___nal!'],['pattog','patog','A labda ___ a padlón.']);
+
+/* 2–4. o.: mondatfajták */
+MF.kijelentő.push('Lili új biciklit kapott','A gólyák tavasszal visszajönnek','Bence szereti a fagyit','Kövecske a homokozóban játszik','A vonat lassan elindult','Nagymama kertjében rózsák nyílnak','Holnap kirándulni megyünk','A sün az avarban alszik','Kavics papa felolvasta a mesét','Ma nagyon fúj a szél','A könyv a polcon van','Az órán rajzolunk');
+MF.kérdő.push('Hová mész holnap','Miért sír a kisbaba','Kié ez a sapka','Szereted a palacsintát','Mit rajzolsz','Hol lakik a nagymamád','Hány testvéred van','Ki jön velem hintázni','Mikor kezdődik a mese','Tudsz úszni','Milyen színű a kabátod','Kivel játszol szünetben');
+MF.felkiáltó.push('Jaj, de szép ez a virág','Hű, de nagy a hó','Milyen ügyes vagy','De jó, hogy itt vagy','Ó, de finom illat');
+MF.óhajtó.push('Bárcsak ma is szép idő lenne','Bárcsak tudnék repülni','Bárcsak ott lehetnék a tengernél','Jó lenne egy kicsit hintázni','Bárcsak eljönne nagymama');
+MF.felszólító.push('Tedd el a játékaidat','Kérlek, gyere ide','Figyelj rám','Öltözz fel melegen','Ne fuss a folyosón');
+
+/* 3. o. magyar: szótő */
+TOLD.push(['padon','pad'],['szekrényben','szekrény'],['kertet','kert'],['játékok','játék'],['barátom','barát'],['házunk','ház'],['kulcsot','kulcs'],['erdőben','erdő'],['mezőn','mező'],['cipőt','cipő'],['kocsiban','kocsi'],['autóval','autó'],['olvastam','olvas'],['rajzolunk','rajzol'],['szaladtak','szalad'],['énekelnek','énekel'],['sétáltunk','sétál'],['vártam','vár'],['kérdezett','kérdez'],['tanultok','tanul'],['nevetett','nevet'],['virágos','virág'],['színes','szín'],['kertész','kert'],['asztalos','asztal'],['barátság','barát'],['házikó','ház'],['szélben','szél']);
+
+/* 3–4. o. magyar: kis- vagy nagybetű */
+TUL.push(['Tisza','tisza','földrajzi név'],['Kékes','kékes','földrajzi név'],['Pécs','pécs','földrajzi név'],['Debrecen','debrecen','földrajzi név'],['Szeged','szeged','földrajzi név'],['Bakony','bakony','földrajzi név'],['Velencei-tó','velencei-tó','földrajzi név'],['Ausztria','ausztria','földrajzi név'],['Európa','európa','földrajzi név'],
+ ['Nagy Lili','nagy Lili','személynév'],['Kiss Bence','Kiss bence','személynév'],['Tóth Panna','tóth panna','személynév'],['Petőfi Sándor','petőfi Sándor','személynév'],['Mátyás király','mátyás király','személynév'],
+ ['Morzsi','morzsi','állatnév'],['Bundás','bundás','állatnév'],['Csillag','csillag','állatnév'],['Pamacs','pamacs','állatnév'],
+ ['Magyar Nemzeti Múzeum','Magyar nemzeti múzeum','intézménynév'],['Fővárosi Állat- és Növénykert','Fővárosi állat- és növénykert','intézménynév'],['Ady Endre Általános Iskola','Ady Endre általános iskola','intézménynév'],
+ ['A kis gömböc','A Kis Gömböc','cím'],['Vuk','vuk','cím'],['Lúdas Matyi','Lúdas matyi','cím'],['A Pál utcai fiúk','A Pál Utcai Fiúk','cím']);
+
+/* 4. o. magyar: a szöveg címe */
+SZOV.push(
+ ['Lili minden reggel megeteti a halait. Az akváriumban három aranyhal és egy kis csiga él. Hetente egyszer anyával kicserélik a vizet.','Lili akváriuma',['A tengerparti nyaralás','Az iskolai uzsonna']],
+ ['A tél beköszöntével leesett az első hó. A gyerekek szánkót húztak a dombra, és egész délután csúszkáltak. Estére piros lett az arcuk a hidegtől.','Az első hó',['A nyári szünet','Az őszi szüret']],
+ ['A hangyák kis, de nagyon szorgalmas rovarok. Bolyban élnek, és közösen gyűjtik az élelmet. A saját testsúlyuknál sokkal nehezebb terhet is elbírnak.','A szorgalmas hangyák',['A lusta tücsök','A méhek tánca']],
+ ['Bence a születésnapjára egy kiskutyát kapott. Elnevezte Morzsinak. Azóta minden délután együtt sétálnak a parkban.','Bence új barátja',['A születésnapi torta','Az iskolai kirándulás']],
+ ['A gólyák nyár végén gyülekezni kezdenek. Nagy csapatokban indulnak el Afrikába. Tavasszal ugyanazokba a fészkekbe térnek vissza.','A gólyák vándorlása',['A gólyafészek építése','A téli madáretetés']],
+ ['Kövecske a homokozóban egy hatalmas várat épített. Árkot is ásott köré, és vizet öntött bele. Bence egy kis zászlót tűzött a tornyára.','A homokvár',['Kövecske a strandon','A vár ostroma']],
+ ['A busz megállt a múzeum előtt. A gyerekek dinoszauruszcsontokat és régi kőeszközöket láttak. Hazafelé mindenki a T-rexről beszélt.','Kirándulás a múzeumba',['Dinoszauruszok ma','A buszvezető napja']],
+ ['Nagymama kertjében érik a cseresznye. Lili létrán állva szedi, Kövecske a kosarat tartja. Estére két kosár piros cseresznye gyűlt össze.','Cseresznyeszedés',['Almaszüret ősszel','A kert virágai']],
+ ['A tanító néni egy tojásból kikelő kiscsibéről mesélt. Először a csőrével lyukat vág a héjon. Aztán kidugja a fejét, és végül kibújik.','Így kel ki a csibe',['A tyúkól lakói','A húsvéti tojás']],
+ ['A Duna Európa egyik leghosszabb folyója. Tíz országon halad át, köztük hazánkon is. Budapesten hidak sora köti össze a két partját.','A Duna',['A Balaton','A budapesti metró']],
+ ['Bence osztálya fát ültetett az udvaron. Minden gyerek hozott egy vödör vizet. A kis fa mellé táblát is tettek a nevükkel.','Faültetés az iskolában',['Az iskolai sportnap','Az udvar takarítása']],
+ ['A mókus egész ősszel diót gyűjtött. A fák odvába és a földbe rejtette. Télen, ha éhes lett, előkereste a kincseit.','A mókus téli kamrája',['A mókus fészke','Mókusok a parkban nyáron']]
+);
+kb('n4_szovkb','A szöveg részei',[
+ ['Mi a szöveg három fő része?','bevezetés, tárgyalás, befejezés',['cím, név, dátum','eleje, vége, alja','kérdés, válasz, rím']],
+ ['Mi a bevezetés feladata?','megismertet a szereplőkkel, a helyszínnel, az idővel',['elmondja a történet végét','felsorolja a szavakat','csak címet ad']],
+ ['Melyik részben történik a legtöbb esemény?','a tárgyalásban',['a bevezetésben','a befejezésben','a címben']],
+ ['Mit tudunk meg a befejezésből?','hogyan zárult a történet',['ki a szerző','hány oldal a könyv','mi a szereplő kedvenc étele mindig']],
+ ['Mi a bekezdés?','a szöveg egy-egy összetartozó része, új sorban kezdjük',['egy szó','egy betű','a cím']],
+ ['Hogyan jelöljük a bekezdés kezdetét?','új sorban, kicsit beljebb kezdjük',['piros tollal','nagybetűvel minden szót','pont nélkül']],
+ ['Mit árul el a jó cím?','a szöveg fő gondolatát',['az író nevét','a dátumot','a sorok számát']],
+ ['Mi a kulcsszó?','a szöveg legfontosabb szava',['egy zárban lévő szó','a leghosszabb szó','a cím első betűje']],
+ ['Mi a vázlat?','a szöveg részeinek rövid, pontokba szedett felsorolása',['egy rajz','a teljes szöveg lemásolása','a szöveg címe']],
+ ['Mire jó a vázlat?','segít felépíteni vagy elmesélni a szöveget',['díszíti a füzetet','helyettesíti a címet','semmire']],
+ ['Mi az elbeszélés?','megtörtént vagy kitalált események elmondása',['egy vers','egy recept','egy térkép']],
+ ['Mi a leírás?','egy tárgy, élőlény, táj jellemzőinek bemutatása',['párbeszéd','kérdés','felsorolás csak számokkal']],
+ ['Mi a párbeszéd?','két vagy több szereplő beszélgetése',['egy ember gondolata','a cím','a vázlat']],
+ ['Mivel kezdjük a párbeszédben a szereplő szavait?','gondolatjellel',['ponttal','vesszővel','kérdőjellel']],
+ ['Mi a meghívó?','rövid szöveg, amellyel valakit eseményre hívunk',['egy mese','egy vers','egy kérdőív']],
+ ['Mit kell feltétlenül írni a meghívóra?','az esemény idejét és helyét',['a kedvenc színedet','egy verset','a cipőméretedet']]
+]);
+TOP.n4szoveg.E=['ny_cim','n4_szovkb'];TOP.n4szoveg.M=['ny_cim','n4_szovkb'];TOP.n4szoveg.H=['n4_szovkb','ny_cim'];
+
+/* 3–4. o. matek: testek, kör */
+BODY3.push(['Hány éle van a kockának?','12',['6','8','10']],['Hány csúcsa van a kockának?','8',['6','12','4']],['Milyen alakúak a téglatest lapjai?','téglalap',['kör','háromszög','ötszög']],['Melyik test lapjai mind egyforma négyzetek?','kocka',['téglatest','henger','gömb']],['Melyik testnek nincs egyetlen síklapja sem?','gömb',['kocka','henger','téglatest']],['Melyik test ilyen alakú: egy tégla?','téglatest',['gömb','kocka','henger']],['Melyik test ilyen alakú: egy narancs?','gömb',['kocka','henger','téglatest']],['Melyik test ilyen alakú: egy gyertya?','henger',['gömb','kocka','téglatest']],['Melyik test ilyen alakú: egy jégkocka?','kocka',['gömb','henger','téglatest']],['Melyik test ilyen alakú: egy könyv?','téglatest',['gömb','henger','kocka']],['Melyik test gurul, ha az oldalára fektetjük?','henger',['kocka','téglatest','egyik sem']],['Hány lapja van a hengernek?','2 síklap és egy görbe palást',['6 lap','nincs lapja','4 lap']],['Mi a test csúcsa?','ahol az élek találkoznak',['a test alja','a test színe','a lap közepe']],['Mi a test éle?','ahol két lap összeér',['a test teteje','a lap közepe','a test belseje']],['Mi a különbség a kocka és a téglatest között?','a kocka minden éle egyenlő hosszú',['a kockának több lapja van','a téglatest gurul','nincs különbség']]);
+BODY4.push(['Melyik test ilyen alakú: egy tégla?','téglatest',['gömb','kocka','henger']],['Melyik test ilyen alakú: egy narancs?','gömb',['kocka','henger','téglatest']],['Melyik test ilyen alakú: egy gyertya?','henger',['gömb','kocka','téglatest']],['Melyik test lapjai mind egyforma négyzetek?','kocka',['téglatest','henger','gömb']],['Mi a test éle?','ahol két lap összeér',['a test teteje','a lap közepe','a test belseje']],['Mi a test csúcsa?','ahol az élek találkoznak',['a test alja','a test színe','a lap közepe']],['Hány lap találkozik a kocka egy csúcsában?','3',['2','4','6']],['Hány él indul ki a kocka egy csúcsából?','3',['2','4','6']],['Melyik test hálója áll 6 egybevágó négyzetből?','kocka',['téglatest','henger','gúla']],['Mi a test hálója?','a test lapjai síkba kiterítve',['a test árnyéka','a test belseje','a test színe']],['Melyik test teteje csúcsban végződik?','gúla',['kocka','henger','téglatest']],['Melyik test alapja kör, teteje csúcs?','kúp',['henger','gömb','kocka']],['Egy kocka éle 3 cm. Mennyi az összes él hossza?','36 cm',['12 cm','18 cm','27 cm'],'12 él · 3 cm = 36 cm.'],['Hány négyzet alakú lapja van egy nem kocka alakú, négyzetes oszlopnak?','2',['6','4','0']],['Melyik síkidom határolja a gúla oldallapjait?','háromszög',['kör','négyzet csak','ötszög']]);
+CIRC4.push(['Melyik tárgy kör alakú?','tányér',['tankönyv','ajtó','tégla']],['Melyik tárgy kör alakú?','biciklikerék',['ablaküveg','radír','vonalzó']],['Melyik tárgy kör alakú?','CD-lemez',['füzet','tábla','kocka']],['Mi a kör középpontja?','az a pont, amelytől a kör minden pontja egyforma messze van',['a kör egyik szélső pontja','a kör alatti pont','bármelyik pont']],['Mi a kör sugara?','a középpont és a kör egy pontja közötti távolság',['a kör kerülete','a kör átmérőjének kétszerese','a kör területe']],['Mi a kör átmérője?','a kör két pontját a középponton át összekötő szakasz',['a sugár fele','a kör széle','egy egyenes, ami nem érinti a kört']],['Hányszorosa az átmérő a sugárnak?','kétszerese',['fele','háromszorosa','ugyanannyi']],['A kör sugara 4 cm. Mekkora az átmérője?','8 cm',['2 cm','4 cm','16 cm']],['A kör átmérője 10 cm. Mekkora a sugara?','5 cm',['20 cm','10 cm','2 cm']],['A kör sugara 6 cm. Mekkora az átmérője?','12 cm',['3 cm','6 cm','18 cm']],['Mire állítjuk a körző hegyét?','a kör középpontjára',['a kör szélére','a vonalzóra','bárhová a lapon kívül']],['Mekkorára nyitjuk a körzőt?','a sugár hosszára',['az átmérő hosszára','tetszőlegesre','a kerület hosszára']],['Hány sugara van egy körnek?','végtelen sok',['egy','kettő','négy']],['Melyik nem kör alakú?','a sakktábla',['a pizza','az óralap','a pénzérme']]);
+
+/* 3. o. matek: mit mivel mérünk */
+MERT.push(['egy hajszál vastagsága','mm'],['egy radír hossza','cm'],['a folyosó hossza','m'],['egy szúnyog hossza','mm'],['a tenyerem szélessége','cm'],['a kerítés hossza','m'],['egy tankönyv vastagsága','mm'],['egy kifli hossza','cm'],['a kosárlabdapálya hossza','m'],['egy bicikli tömege','kg'],['egy szem szőlő tömege','g'],['egy zacskó cukorka tömege','dkg'],['egy kisgyerek tömege','kg'],['egy levél (papír) tömege','g'],['egy szelet sajt tömege','dkg'],['egy bögre kakaó','dl'],['a vödörnyi homokozóvíz','l'],['egy kiskanál szirup','ml'],['egy akvárium vize','l'],['egy pohár narancslé','dl'],['egy csepp víz','ml']);
+
+/* 4. o. matek: elforgatás az óralapon (bármelyik számról) */
+def('g_turn','Elforgatás',()=>{const s=rnd(1,12),t=pick([['negyed fordulat jobbra',3],['fél fordulat jobbra',6],['háromnegyed fordulat jobbra',9],['negyed fordulat balra',9],['fél fordulat balra',6],['háromnegyed fordulat balra',3],['egész fordulat',12]]);const e=((s+t[1]-1)%12)+1;const w=[3,6,9].map(d=>((e+d-1)%12)+1).filter(x=>x!==e);return{kind:'choice',q:`Az óra nagymutatója a ${s}-${{3:'asra',5:'ösre',6:'osra',8:'asra'}[s]||'esre'} mutat. Hová mutat ${t[0]} után?`,...choice([String(e),...shuffle(w).slice(0,2).map(String)]),ex:`Egy negyed fordulat 3 számnyi az óralapon (jobbra = az óramutató járásával egyezően). ${s}-ről ${t[0]} után: ${e}.`}});
+kb('m4_forgkb','Eltolás, elforgatás',[
+ ['Mi az eltolás?','az alakzat minden pontja ugyanannyit, ugyanabba az irányba mozdul',['az alakzat megfordul','az alakzat nagyobb lesz','az alakzat tükröződik']],
+ ['Változik-e az alakzat mérete eltoláskor?','nem',['igen, nagyobb lesz','igen, kisebb lesz','csak a színe']],
+ ['Változik-e az alakzat alakja elforgatáskor?','nem, csak a helyzete',['igen, torzul','igen, nagyobb lesz','igen, tükörkép lesz']],
+ ['Hány negyed fordulat egy egész fordulat?','4',['2','3','12']],
+ ['Hány negyed fordulat egy fél fordulat?','2',['1','3','4']],
+ ['Ha egy négyzetet negyed fordulattal elforgatunk a középpontja körül, mit látunk?','ugyanolyan négyzetet',['háromszöget','kört','téglalapot, ami nem négyzet']],
+ ['Melyik betű néz ki ugyanúgy fél fordulat után?','N',['F','L','P']],
+ ['Melyik szám néz ki ugyanúgy fél fordulat után?','8',['6','7','4']],
+ ['Mivé válik a 6-os számjegy fél fordulat után?','9-essé',['6-ossá','0-ssá','8-assá']],
+ ['Hány fokos szög a negyed fordulat?','derékszög',['tompaszög','hegyesszög','egyenesszög']],
+ ['Melyik irány a „jobbra forgatás”?','az óramutató járásával egyező',['az óramutatóval ellentétes','felfelé','lefelé']],
+ ['A négyzetrácson egy pontot 3-at jobbra, 2-t felfelé toltunk. Milyen mozgás ez?','eltolás',['elforgatás','tükrözés','nagyítás']],
+ ['A kerék forgása milyen mozgás?','forgás (elforgatás)',['eltolás','tükrözés','nagyítás']],
+ ['A liftben felfelé haladó doboz milyen mozgást végez?','eltolódik',['forog','tükröződik','zsugorodik']]
+]);
+TOP.m4forgat.E=['g_turn','m4_forgkb'];TOP.m4forgat.M=['g_turn','m4_forgkb'];TOP.m4forgat.H=['m4_forgkb','g_turn'];
+
+/* 2–4. o. magyar: j vagy ly */
+JLY.push(['sa_t','j','sajt'],['fe_sze','j','fejsze'],['ba_usz','j','bajusz'],['_ég','j','jég'],['_uh','j','juh'],['pa_ta','j','pajta'],['ma_om','j','majom'],['ba_nok','j','bajnok'],['ú_','j','új'],['tá_','j','táj'],['_átszik','j','játszik'],['muszá_','j','muszáj'],['ka_szi','j','kajszi'],
+ ['pá_a','ly','pálya'],['fo_osó','ly','folyosó'],['Mihá_','ly','Mihály'],['gereb_e','ly','gereblye'],['bog_a','ly','boglya'],['tége_','ly','tégely'],['fák_a','ly','fáklya'],['sirá_','ly','sirály'],['he_es','ly','helyes'],['fo_ik','ly','folyik'],['sú_','ly','súly'],['moso_','ly','mosoly'],['bo_','ly','boly']);
+/* 2. o. magyar: kiejtéstől eltérő írás */
+KIEJT.push(['tudja','tuggya'],['kertje','kertye'],['botja','bottya'],['hagyja','haggya'],['nadrágja','nadrággya'],['hallja','hajja'],['tetszik','teccik'],['barátság','baráccság'],['kétszer','kéccer'],['adjon','aggyon'],['anyja','annya'],['fonja','fonnya'],['tanítja','taníttya'],['szabadság','szabaccság'],['egészség','egésség']);
+/* 2. o. magyar: elválasztás */
+ELV.push('ba-rack','sze-mü-veg','ja-nu-ár','te-nyér','gyü-mölcs','pa-ra-di-csom','szap-pan','ten-ger','u-bor-ka','ka-rá-csony','kö-nyök','for-ró','kesz-tyű','cse-resz-nye','mo-zi','tor-ta','ma-da-rak','gye-rek','ze-ne','szom-bat','ver-seny','tán-col','ko-csi','va-cso-ra','fa-gyi','tész-ta','so-rom-pó');
+/* 3. o. magyar: egy vagy több */
+PLUR.push(['fa','fák',['faak','fak']],['kéz','kezek',['kézek','kézok']],['víz','vizek',['vízek','vízak']],['nyúl','nyulak',['nyúlak','nyúlok']],['egér','egerek',['egérek','egérok']],['tó','tavak',['tók','tóak']],['ajtó','ajtók',['ajtóak','ajtok']],['cica','cicák',['cicak','cicaok']],['labda','labdák',['labdak','labdaok']],['füzet','füzetek',['füzetok','füzetak']],['bokor','bokrok',['bokorok','bokorak']],['pohár','poharak',['pohárok','pohárak']],['levél','levelek',['levélek','levélok']],['gyerek','gyerekek',['gyerekok','gyerekak']],['dió','diók',['dióak','diok']]);
+def('ny_tobbes','Egy vagy több?',()=>{const p=pick(PLUR);if(Math.random()<.35){const sg=Math.random()<.5;return{kind:'choice',q:'Egyes vagy többes számban van?',big:sg?p[0]:p[1],f:1,opts:['egy (egyes szám)','több (többes szám)'],ans:sg?0:1,ex:sg?`${cap(p[0])}: egyes szám, egy darab.`:`${cap(p[1])}: többes szám, a jele a -k.`}}return{kind:'choice',q:'Hogy mondjuk, ha több van belőle?',big:p[0],...choice([p[1],...p[2]]),ex:`Egy ${p[0]} – sok <b>${p[1]}</b>. A többes szám jele a -k.`}});
+/* 3–4. o. magyar: fokozás */
+FOK.push(['lassú','lassabb','leglassabb'],['erős','erősebb','legerősebb'],['vidám','vidámabb','legvidámabb'],['kedves','kedvesebb','legkedvesebb'],['hideg','hidegebb','leghidegebb'],['nehéz','nehezebb','legnehezebb'],['rövid','rövidebb','legrövidebb'],['széles','szélesebb','legszélesebb'],['keskeny','keskenyebb','legkeskenyebb'],['finom','finomabb','legfinomabb'],['fényes','fényesebb','legfényesebb'],['mély','mélyebb','legmélyebb'],['fiatal','fiatalabb','legfiatalabb'],['alacsony','alacsonyabb','legalacsonyabb'],['ügyes','ügyesebb','legügyesebb']);
+/* 4. o. magyar: ki végzi a cselekvést */
+SZEM.push(['hintázik',['hintázom','hintázol','hintázik','hintázunk','hintáztok','hintáznak']],['ugrik',['ugrom','ugrasz','ugrik','ugrunk','ugrotok','ugranak']],['homokozik',['homokozom','homokozol','homokozik','homokozunk','homokoztok','homokoznak']],['számol',['számolok','számolsz','számol','számolunk','számoltok','számolnak']],['kér',['kérek','kérsz','kér','kérünk','kértek','kérnek']],['ül',['ülök','ülsz','ül','ülünk','ültök','ülnek']],['nevet',['nevetek','nevetsz','nevet','nevetünk','nevettek','nevetnek']],['táncol',['táncolok','táncolsz','táncol','táncolunk','táncoltok','táncolnak']],['fest',['festek','festesz','fest','festünk','festetek','festenek']],['mesél',['mesélek','mesélsz','mesél','mesélünk','meséltek','mesélnek']]);
+/* 3–4. o. magyar: toldalékos szavak */
+SUFX.push(['szék','-val, -vel','székkel',['székvel','székel']],['labda','-val, -vel','labdával',['labdaval','labdávval']],['busz','-val, -vel','busszal',['buszval','buszal']],['vonat','-val, -vel','vonattal',['vonatval','vonatal']],['kulcs','-val, -vel','kulccsal',['kulcsval','kulcssal']],['szoba','-ban, -ben','szobában',['szobaban','szobábben']],['tó','-ban, -ben','tóban',['tóben','tóbban']],['erdő','-ban, -ben','erdőben',['erdőban','erdöben']],['iskola','-ból, -ből','iskolából',['iskolaból','iskolábol']],['kút','-ból, -ből','kútból',['kútből','kúttból']],['fa','-t','fát',['fat','fátt']],['kenyér','-t','kenyeret',['kenyért','kenyérat']],['madár','-t','madarat',['madárt','madárat']],['ló','-t','lovat',['lót','lóat']],['ablak','-ról, -ről','ablakról',['ablakről','ablakkról']],['híd','-ról, -ről','hídról',['hídről','híddról']]);
+/* 1. o. olvasás: mondat és kép – minden alakzat minden színnel */
+MKEP.push(['kör','kék'],['kör','sárga'],['háromszög','sárga'],['háromszög','zöld'],['négyzet','piros'],['négyzet','zöld']);
+
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
+
+/* ---- 3. osztályos környezetismeret: okosító kártyák (saját összefoglalók) ---- */
+const addLearn=o=>Object.entries(o).forEach(([id,L])=>{if(TOP[id])TOP[id].learn=L});
+addLearn({
+k3targy:[
+ {ic:'👀',h:'Öt érzékszervünk van',t:'<ul><li><b>szem</b> – látás</li><li><b>fül</b> – hallás</li><li><b>orr</b> – szaglás</li><li><b>nyelv</b> – ízlelés</li><li><b>bőr</b> – tapintás (meleg, hideg, sima, érdes)</li></ul>'},
+ {ic:'🍋',h:'Az ízek',t:'A nyelvünkkel négy fő ízt érzünk: <b>édes</b> (méz), <b>sós</b> (perec), <b>savanyú</b> (citrom), <b>keserű</b> (grapefruit).'},
+ {ic:'🧲',h:'A tárgyak tulajdonságai',t:'Egy tárgy lehet <b>kemény</b> vagy <b>puha</b>, <b>sima</b> vagy <b>érdes</b>, <b>átlátszó</b> vagy átlátszatlan, <b>rugalmas</b> vagy <b>törékeny</b>. A mágnes a <b>vasat</b> vonzza.'},
+ {ic:'🛁',h:'Úszik vagy elmerül?',t:'A <b>fa</b>, a parafa és a műanyag kacsa <b>úszik</b>. A <b>vas</b> és a <b>kő</b> elmerül. A cukor <b>feloldódik</b> a vízben, a homok leülepszik.'}],
+k3mozg:[
+ {ic:'⚽',h:'Mitől mozog valami?',t:'A tárgyak maguktól nem indulnak el: <b>erő</b> kell hozzá. Meglökjük, húzzuk, a <b>szél</b> fújja vagy a <b>víz</b> sodorja.'},
+ {ic:'🎠',h:'Milyen pályán?',t:'<ul><li><b>egyenes</b>: a lejtőn guruló golyó</li><li><b>ív, ide-oda</b>: a hinta</li><li><b>körbe</b>: a körhinta</li></ul>'},
+ {ic:'🛷',h:'A súrlódás lassít',t:'A <b>súrlódás</b> fékezi a mozgást. Jégen kicsi, ezért jól csúszik a szánkó. Ezért szórunk homokot a jeges járdára: így nem csúszunk el.'},
+ {ic:'🍎',h:'Miért esik le?',t:'A feldobott labdát a <b>Föld vonzása</b> húzza vissza. Az ejtőernyőst a <b>levegő</b> lassítja.'}],
+k3eges:[
+ {ic:'🔥',h:'Az égés három feltétele',t:'<ul><li><b>éghető anyag</b> (fa, papír)</li><li><b>levegő</b></li><li><b>elég magas hőmérséklet</b></li></ul>Ha egy is hiányzik, a tűz kialszik.'},
+ {ic:'🕯️',h:'Hogyan alszik ki a tűz?',t:'Ha <b>letakarjuk</b> (elfogy a levegő), ha <b>lehűtjük</b> vízzel, vagy ha elfogy az éghető anyag. Az <b>elektromos tüzet tilos vízzel</b> oltani!'},
+ {ic:'📞',h:'Segélyhívó számok',t:'<ul><li><b>112</b> – általános segélyhívó</li><li><b>105</b> – tűzoltók</li><li><b>104</b> – mentők</li><li><b>107</b> – rendőrség</li></ul>Mondd el: <b>mi történt, hol vagy, ki vagy</b>.'},
+ {ic:'🚪',h:'Ha tüzet látsz',t:'Szólj egy felnőttnek, menj ki a szabadba. <b>Ne bújj el!</b> Füstben hajolj le, a padló közelében jobb a levegő. Gyufát csak felnőtt használhat.'}],
+k3viz:[
+ {ic:'🧊',h:'A víz három alakja',t:'<ul><li><b>jég</b> – szilárd</li><li><b>víz</b> – folyékony</li><li><b>pára, gőz</b> – légnemű</li></ul>'},
+ {ic:'🌡️',h:'Fontos hőmérsékletek',t:'A víz <b>0 °C-on fagy</b> meg, és <b>100 °C-on forr</b>.'},
+ {ic:'🔁',h:'A változások neve',t:'<ul><li>jég → víz: <b>olvadás</b></li><li>víz → jég: <b>fagyás</b></li><li>víz → pára: <b>párolgás</b> (forrás)</li><li>pára → vízcsepp: <b>lecsapódás</b></li></ul>'},
+ {ic:'🚰',h:'Vigyázz a vízre!',t:'A tiszta víz színtelen, szagtalan, íztelen. Fogmosás közben <b>zárd el a csapot</b>. A patak vizét ne idd meg: szennyezett lehet.'}],
+k3halm:[
+ {ic:'🪨',h:'Szilárd',t:'Megtartja az alakját: <b>kő, jég, fa, kréta, kenyér</b>.'},
+ {ic:'🥛',h:'Folyékony',t:'Folyik, és felveszi az edény alakját: <b>víz, tej, olaj, méz, tea</b>.'},
+ {ic:'🎈',h:'Légnemű',t:'Kitölti az egész teret, ahová kerül: <b>levegő, pára, vízgőz</b>, a lufiban lévő gáz.'}],
+k3korf:[
+ {ic:'☀️',h:'1. Párolgás',t:'A <b>Nap</b> melegíti a tengerek, tavak, folyók vizét. A víz <b>elpárolog</b>, és a pára felszáll.'},
+ {ic:'☁️',h:'2. Felhő',t:'Fent hideg van: a pára apró vízcseppekké sűrűsödik, így lesz belőle <b>felhő</b>.'},
+ {ic:'🌧️',h:'3. Csapadék',t:'A nagyra nőtt cseppek lehullanak: <b>eső, hó, jégeső</b>. Ezek együtt a <b>csapadék</b>. A harmat és a dér is lecsapódott pára.'},
+ {ic:'🌊',h:'4. Vissza a tengerbe',t:'Az eső egy része a talajba szivárog (forrásokat táplál), más része patakokba, folyókba, majd a tengerbe jut – és kezdődik elölről.'}],
+k3elol:[
+ {ic:'🌱',h:'Élő vagy élettelen?',t:'Az <b>élőlény</b> táplálkozik, lélegzik, növekszik, szaporodik, és egyszer elpusztul. A kő, a víz, az autó <b>élettelen</b>.'},
+ {ic:'💧',h:'Mire van szükségük?',t:'Minden élőlénynek kell <b>táplálék, víz és levegő</b>. A növénynek ezen felül <b>fény</b> is.'},
+ {ic:'🍄',h:'A gomba',t:'A gomba élőlény, de <b>nem növény és nem állat</b>: külön csoportot alkot.'}],
+k3noveny:[
+ {ic:'🌳',h:'A növény részei',t:'<ul><li><b>gyökér</b> – rögzít, vizet szív</li><li><b>szár</b> – szállítja a vizet (a fáé a törzs)</li><li><b>levél</b> – táplálékot készít a napfénnyel</li><li><b>virág</b> – belőle lesz a termés</li><li><b>termés</b> – benne a mag</li></ul>'},
+ {ic:'🌿',h:'Fás és lágy szárú',t:'<b>Fás szárú</b>: fák és cserjék (diófa, mogyoró). <b>Lágy szárú</b>: pitypang, búza, tulipán.'},
+ {ic:'🥕',h:'Mit eszünk belőlük?',t:'gyökér: <b>sárgarépa</b> · levél: <b>saláta</b> · termés: <b>paradicsom</b> · mag: <b>bab</b> · gumó: <b>burgonya</b>'},
+ {ic:'🐝',h:'Virágzás, termés',t:'A méhek <b>beporozzák</b> a virágokat. A pitypang magját a <b>szél</b> viszi messzire.'}],
+k3allat:[
+ {ic:'🦴',h:'Gerinces és gerinctelen',t:'A <b>gerinces</b> állatnak gerincoszlopa van (hal, béka, gyík, madár, emlős). <b>Gerinctelen</b>: csiga, giliszta, rovarok, pók.'},
+ {ic:'🪶',h:'Mi borítja a testüket?',t:'emlős: <b>szőr</b> · madár: <b>toll</b> · hal: <b>pikkely</b> · hüllő: <b>pikkelyes bőr</b> · kétéltű: <b>csupasz, nyálkás bőr</b>'},
+ {ic:'🦊',h:'Mit esznek?',t:'<b>Növényevő</b>: nyúl, őz. <b>Ragadozó</b>: róka, sas. <b>Mindenevő</b>: vaddisznó.'},
+ {ic:'❄️',h:'Hogyan telelnek?',t:'Van, aki <b>téli álmot</b> alszik (sün, medve), van, aki <b>elköltözik</b> (fecske, gólya), és van, aki itt marad (cinege, veréb).'}],
+k3emlmad:[
+ {ic:'🐄',h:'Emlősök',t:'Szőrös testűek, <b>tüdővel</b> lélegeznek, a kicsinyeik elevenen születnek, és <b>anyatejjel</b> táplálják őket. Emlős a denevér és a bálna is!'},
+ {ic:'🐦',h:'Madarak',t:'Tollas testűek, <b>csőrük</b> és <b>szárnyuk</b> van, tojást raknak, és kotlanak rajta. Csontjaik könnyűek. A strucc nem repül.'},
+ {ic:'🐣',h:'Kicsinyek nevei',t:'kutya – <b>kölyök</b> · ló – <b>csikó</b> · tehén – <b>borjú</b> · juh – <b>bárány</b> · sertés – <b>malac</b> · tyúk – <b>csibe</b>'}],
+k3hal:[
+ {ic:'🐟',h:'Halak',t:'Vízben élnek, <b>kopoltyúval</b> lélegeznek, testüket <b>pikkely</b> borítja, <b>uszonyokkal</b> úsznak. Petéjük az <b>ikra</b>.'},
+ {ic:'🐸',h:'Kétéltűek',t:'Vízben és szárazföldön is élnek. A béka petéiből <b>ebihal</b> kel ki, amely kopoltyúval lélegzik, aztán átalakul békává. Kétéltű a <b>gőte</b> is.'},
+ {ic:'🦎',h:'Hüllők',t:'Száraz, <b>pikkelyes bőrük</b> van, a szárazföldre <b>héjas tojást</b> raknak. Hüllő a gyík, a kígyó, a teknős. A <b>vipera</b> mérges: ne nyúlj hozzá!'}],
+k3rovar:[
+ {ic:'🐞',h:'A rovar teste',t:'Három része van: <b>fej, tor, potroh</b>. <b>6 lába</b> a toron van, a fején <b>csápok</b> és összetett szemek. A pók nem rovar: 8 lába van.'},
+ {ic:'🦋',h:'A lepke fejlődése',t:'<b>pete → hernyó → báb → lepke</b>'},
+ {ic:'🐝',h:'Hasznos rovarok',t:'A <b>méh</b> beporoz és mézet készít. A <b>katica</b> megeszi a levéltetveket. A hangyák bolyban élnek.'}],
+k3fold:[
+ {ic:'🌍',h:'A Föld forog',t:'A Föld <b>egy nap (24 óra)</b> alatt fordul meg a tengelye körül. Ahol a Nap felé fordul, ott <b>nappal</b> van, a másik oldalon <b>éjszaka</b>.'},
+ {ic:'☀️',h:'A Föld kering',t:'A Föld <b>egy év (365 nap)</b> alatt kerüli meg a Napot. Ettől váltakoznak az <b>évszakok</b>.'},
+ {ic:'🌙',h:'A Hold',t:'A Hold a Föld körül kering, kb. <b>egy hónap</b> alatt. Nem világít magától: a Nap fényét veri vissza.'},
+ {ic:'🌅',h:'A Nap járása',t:'A Nap <b>keleten</b> kel fel, <b>délben</b> jár a legmagasabban, és <b>nyugaton</b> nyugszik le.'}],
+k3ism:[
+ {ic:'🕐',h:'Napszakok',t:'<b>reggel → délelőtt → dél → délután → este → éjszaka</b>'},
+ {ic:'🍂',h:'Évszakok',t:'<b>tavasz → nyár → ősz → tél</b>. Télen rövidek a nappalok, nyáron hosszúak.'},
+ {ic:'📅',h:'A hét és az év',t:'Egy hét <b>7 nap</b>: hétfő, kedd, szerda, csütörtök, péntek, szombat, vasárnap. Egy év <b>12 hónap</b>, januártól decemberig.'}],
+k3eletsz:[
+ {ic:'👶',h:'Az ember életszakaszai',t:'<b>csecsemő → gyermek → serdülő → felnőtt → idős</b>. Te most gyermekkorban vagy.'},
+ {ic:'🌻',h:'A növény élete',t:'<b>mag → csíra → fiatal növény → virágzó növény → termés</b>. A csírázáshoz víz, levegő és meleg kell.'},
+ {ic:'🐸',h:'Az állatok fejlődése',t:'béka: <b>pete → ebihal → béka</b>. Lepke: <b>pete → hernyó → báb → lepke</b>. A madár tojásból kel ki, az emlős elevenen születik.'}],
+k3felsz:[
+ {ic:'⛰️',h:'Felszínformák',t:'<b>síkság</b> (lapos) → <b>domb</b> (közepes) → <b>hegy</b> (magas). A hegy részei: <b>csúcs, lejtő, láb</b>. Két hegy között <b>völgy</b> van.'},
+ {ic:'🏞️',h:'Folyóvizek',t:'A víz a <b>forrásnál</b> tör elő, aztán <b>ér → patak → folyó</b> lesz belőle. A folyó a <b>medrében</b> folyik, és a <b>torkolatnál</b> ömlik egy másik vízbe.'},
+ {ic:'🦆',h:'Állóvizek',t:'<b>tó</b> (Balaton), <b>mocsár</b>, láp. Ember készítette: <b>halastó, csatorna, víztározó</b>.'}],
+k3vilt:[
+ {ic:'🧭',h:'A négy fő világtáj',t:'<b>észak (É), dél (D), kelet (K), nyugat (Ny)</b>. Közöttük a mellékvilágtájak: északkelet, délkelet, délnyugat, északnyugat.'},
+ {ic:'🧲',h:'Az iránytű',t:'Az iránytű <b>mágneses tűje</b> mindig <b>északra</b> mutat. Tartsd vízszintesen, és várd meg, amíg megáll.'},
+ {ic:'🙋',h:'Ha északra nézel…',t:'…előtted <b>észak</b>, mögötted <b>dél</b>, jobbra <b>kelet</b>, balra <b>nyugat</b> van.'},
+ {ic:'🌄',h:'A Nap segít',t:'Reggel <b>keleten</b>, délben <b>délen</b>, este <b>nyugaton</b> jár a Nap.'}],
+k3alapr:[
+ {ic:'📐',h:'Mi az alaprajz?',t:'Egy helyiség vagy épület <b>felülről nézett</b>, <b>kicsinyített</b> rajza. Megmutatja, mi hol van.'},
+ {ic:'🪑',h:'Felülről nézve',t:'kerek asztal, labda → <b>kör</b> · ágy, tolltartó → <b>téglalap</b> · dobókocka → <b>négyzet</b>'},
+ {ic:'📏',h:'Kicsinyítés',t:'Az alaprajzon minden kisebb, de az <b>arányok</b> ugyanazok. Pl. 1 cm a rajzon = 1 m a valóságban. Pontos rajzhoz vonalzó kell.'}],
+k3terkep:[
+ {ic:'🗺️',h:'A térkép',t:'A térkép egy nagy terület <b>felülről nézett, kicsinyített</b> rajza. A jeleit a <b>jelmagyarázat</b> mutatja meg.'},
+ {ic:'🎨',h:'A színek',t:'<b>kék</b> – víz · <b>zöld</b> – síkság (Alföld) · <b>sárgás, világosbarna</b> – dombság · <b>barna</b> – hegység'},
+ {ic:'🧭',h:'Égtájak a térképen',t:'Fent <b>észak</b>, lent <b>dél</b>, jobbra <b>kelet</b>, balra <b>nyugat</b>.'},
+ {ic:'📍',h:'Jelek',t:'pont vagy kör – <b>település</b> · kék vonal – <b>folyó</b> · háromszög – <b>hegycsúcs</b> · piros vonal – <b>út</b>'}]
+});
 
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
@@ -1885,7 +2912,7 @@ function learn(i){
 function buildQueue(){
   const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
   const banks=all.filter(g=>G[g]&&G[g].bank),gens=all.filter(g=>!(G[g]&&G[g].bank));
-  banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=JSON.stringify(it);if(seen.has(key))return;seen.add(key);q.push({g,i})}));
+  banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=String(it[0])+"|"+String(it[1]);if(seen.has(key))return;seen.add(key);q.push({g,i})}));
   /* csak generátoros téma: 20 kérdés; témakörzáró: résztémánként 8, 30–40 kérdés */
   const subs=T.zaro&&T.ids?T.ids.filter(k=>TOP[k]&&[...TOP[k].E,...TOP[k].M,...TOP[k].H].some(g=>G[g]&&!G[g].bank)):[];
   const nGen=!gens.length?0:T.zaro?Math.max(30-q.length,Math.min(40,subs.length*8)):Math.max(20-q.length,banks.length?Math.min(10,gens.length*3):20);
