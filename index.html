@@ -107,6 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}.fb{animation:pop .35s}
 @media(prefers-reduced-motion:reduce){.fb{animation:none}}
+.lcard{text-align:center}.lic{font-size:64px;line-height:1;margin:6px 0 10px}.ltx{font-size:20px;line-height:1.55;text-align:left;margin:12px auto 18px;max-width:640px}.ltx b{color:var(--blue,#1f4fd6)}.ltx ul{padding-left:22px;margin:8px 0}.ltx li{margin:4px 0}.lcard .row{justify-content:center}a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <main id="app"><p>Betöltés…</p></main>
@@ -892,8 +893,10 @@ CURR[4].magyar=[['Mondat és szöveg',['n4szoveg','n4mf']],['A szavak',['n4szava
 
 
 /* ================= KÖRNYEZETISMERET 3–4. OSZTÁLY ================= */
-const bankG=bank=>{let deck=[];return()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));const b=bank[deck.pop()];if(b[1]===true||b[1]===false)return{kind:'choice',q:'Igaz vagy hamis?',big:b[0],f:1,opts:['Igaz','Hamis'],ans:b[1]?0:1,ex:`${b[1]?'Igaz':'Hamis'}. ${b[2]||''}`};return{kind:'choice',q:b[0],...choice([b[1],...b[2]]),ex:b[3]||`A helyes válasz: ${b[1]}.`}}};
-const sortG=(q,cats,items)=>{let deck=[];return()=>{if(!deck.length)deck=shuffle(items.map((_,i)=>i));const it=items[deck.pop()];return{kind:'choice',q,big:cap(it[0]),f:1,opts:cats,ans:cats.indexOf(it[1]),ex:`${cap(it[0])}: ${it[1]}.`}}};
+const bankQ=b=>{if(b[1]===true||b[1]===false)return{kind:'choice',q:'Igaz vagy hamis?',big:b[0],f:1,opts:['Igaz','Hamis'],ans:b[1]?0:1,ex:`${b[1]?'Igaz':'Hamis'}. ${b[2]||''}`};return{kind:'choice',q:b[0],...choice([b[1],...b[2]]),ex:b[3]||`A helyes válasz: ${b[1]}.`}};
+const bankG=bank=>{let deck=[];const f=()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));return bankQ(bank[deck.pop()])};f.bank=bank;f.at=i=>bankQ(bank[i]);return f};
+const sortQ=(q,cats,it)=>({kind:'choice',q,big:cap(it[0]),f:1,opts:cats,ans:cats.indexOf(it[1]),ex:`${cap(it[0])}: ${it[1]}.`});
+const sortG=(q,cats,items)=>{let deck=[];const f=()=>{if(!deck.length)deck=shuffle(items.map((_,i)=>i));return sortQ(q,cats,items[deck.pop()])};f.bank=items;f.at=i=>sortQ(q,cats,items[i]);return f};
 const KB={};const kb=(id,label,bank)=>{KB[id]=bank;def(id,label,bankG(bank))};
 /* ---- 3. osztály: élettelen környezet ---- */
 kb('k3_erz','Érzékszervek',[['Melyik érzékszervünkkel hallunk?','a fülünkkel',['a szemünkkel','az orrunkkal','a nyelvünkkel'],'A hallás érzékszerve a fül.'],['Melyik érzékszervünkkel érezzük az ízeket?','a nyelvünkkel',['a fülünkkel','a bőrünkkel','a szemünkkel'],'Az ízlelés érzékszerve a nyelv.'],['Melyik érzékszervünkkel szagolunk?','az orrunkkal',['a fülünkkel','a nyelvünkkel','a szemünkkel'],'A szaglás érzékszerve az orr.'],['Mivel érezzük, hogy valami meleg vagy hideg, sima vagy érdes?','a bőrünkkel',['a fülünkkel','az orrunkkal','a hajunkkal'],'A bőrünkkel tapintunk, érezzük a meleget és a hideget.'],['Melyik érzékszervünkkel látunk?','a szemünkkel',['a fülünkkel','a nyelvünkkel','a bőrünkkel'],'A látás érzékszerve a szem.'],['Melyik tárgy átlátszó?','az ablaküveg',['a deszka','a tégla','a kartonpapír'],'Az üvegen átlátunk.'],['Melyik tárgy rugalmas?','a gumilabda',['a kő','az üvegpohár','a ceruzahegy'],'A rugalmas tárgy összenyomás után visszanyeri alakját.'],['Melyik anyag vonzza a mágnest?','a vas',['a fa','a papír','a műanyag'],'A mágnes a vasat vonzza.']]);
@@ -1203,6 +1206,395 @@ kbPlus('k4_bal',[
  ['Hogyan közlekedj sötétben gyalog az úttest szélén?','fényvisszaverő mellényben',['sötét ruhában','hátat fordítva, zenét hallgatva','az út közepén']],
  ['A 112 csak tűz esetén hívható.',false,'A 112 általános segélyhívó.']]);
 
+/* ---- 4. osztályos környezetismeret: „Tanuld meg!” kártyák (saját összefoglalók az OH-KOR04TA témái szerint) ---- */
+const LEARN4={
+tajak:[
+ {ic:'🍇',h:'Dunántúli-dombvidék',t:'Hazánk <b>délnyugati</b> része, a Balatontól a Dráváig. Részei: <b>Mecsek</b>, Villányi-hegység, Zalai-, Somogyi-, Tolnai-, Baranyai-dombság. Csúcsa a <b>Zengő</b> (680 m) a Mecsekben. Legnagyobb városa <b>Pécs</b>.'},
+ {ic:'🌊',h:'Dunántúli-középhegység',t:'A Zalától a Visegrádi-hegységig húzódik. Részei: <b>Bakony, Vértes, Velencei-hegység, Gerecse, Pilis, Budai-hegység</b>. Csúcsa a <b>Pilis-tető</b> (756 m). Hozzá tartozik a <b>Balaton</b>, a Velencei-tó és a Hévízi-tó. Ez az egyetlen nagytáj, amely <b>teljesen hazánkban</b> van.'},
+ {ic:'🏔️',h:'Északi-középhegység',t:'Hazánk <b>legmagasabb és leghűvösebb</b> nagytája, a Kárpátok része. Részei: <b>Visegrádi-hegység, Börzsöny, Cserhát, Mátra, Bükk, Zempléni-hegység</b>. Itt van a <b>Kékes</b> (1014 m) a Mátrában. Legnagyobb városa <b>Miskolc</b>.'},
+ {ic:'🏰',h:'Nevezetességek',t:'<ul><li>Pécs – Zsolnay-kút; Abaligeti-cseppkőbarlang</li><li>Tihany, Hévízi-tó, Tapolcai-tavasbarlang, Esztergom bazilikája</li><li>Eger vára, Hollókő palóc falu, Lillafüred, Szalajka-völgy, Baradla-barlang, Tokaj</li></ul>'}],
+k4lakh:[
+ {ic:'🏠',h:'A lakcím',t:'A lakcímből tudjuk, hol lakik valaki: <b>irányítószám, település, utca, házszám</b> (lakásnál emelet és ajtó is). Az irányítószám <b>4 számjegyű</b>, ez segíti a postát.'},
+ {ic:'🗺️',h:'Hazánk helye',t:'Magyarország <b>Közép-Európában</b>, a <b>Kárpát-medencében</b> fekszik. A medencét a Kárpátok és az Alpok hegyei veszik körül. Tengerpartunk nincs.'},
+ {ic:'🤝',h:'Szomszédaink',t:'Hazánk <b>7 országgal</b> határos: <b>Ausztria, Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia</b>.'},
+ {ic:'🧩',h:'Vármegyék',t:'Magyarország <b>19 vármegyére</b> és a <b>fővárosra</b> (Budapest) tagolódik. Minden vármegyének van <b>székhelye</b>: ez a vármegye központi városa, ahol a hivatalok működnek.'},
+ {ic:'🌊',h:'Nagy vizeink',t:'Legnagyobb folyónk a <b>Duna</b>, a hazai szakasza alapján leghosszabb a <b>Tisza</b>. Közép-Európa legnagyobb tava a <b>Balaton</b>.'},
+ {ic:'🛡️',h:'Jelképek',t:'Minden településnek lehet <b>címere</b> és <b>zászlaja</b>. Ezek a település múltjára, jellegzetességeire utalnak.'}],
+k4telep:[
+ {ic:'🏡',h:'A tanya',t:'A <b>tanya</b> egy-egy magányos gazdaság a földek között, messze a falutól. Főleg az <b>Alföldön</b> jellemző. Itt állattartással és földműveléssel foglalkoznak.'},
+ {ic:'⛪',h:'A falu',t:'A <b>falu</b> kisebb település: kevés lakos, templom, iskola, bolt, posta. Az emberek sokszor a közeli városba járnak dolgozni.'},
+ {ic:'🏙️',h:'A város',t:'A <b>város</b>ban sok ember él. Van kórháza, sok iskolája, boltja, gyára, színháza. Közlekedése sűrű: busz, villamos, vonat.'},
+ {ic:'🏛️',h:'A főváros',t:'A <b>főváros</b> az ország legnagyobb városa és központja. Nálunk ez <b>Budapest</b>. Itt működik az Országgyűlés és a kormány.'},
+ {ic:'⚖️',h:'Előnyök, hátrányok',t:'<ul><li>Faluban: csend, tiszta levegő, közel a természet.</li><li>Városban: sok lehetőség (iskola, munka, kultúra), de zaj és forgalom.</li></ul>'}],
+k4bp:[
+ {ic:'🌉',h:'A Duna két partján',t:'Budapestet a <b>Duna</b> szeli ketté. A jobb parton dombos-hegyes <b>Buda</b>, a bal parton sík <b>Pest</b> fekszik.'},
+ {ic:'📜',h:'Egy város születése',t:'<b>1873-ban</b> egyesült <b>Buda, Pest és Óbuda</b>: így lett Budapest. Ma <b>23 kerülete</b> van.'},
+ {ic:'🔗',h:'A hidak városa',t:'Sok híd köti össze a két partot. A legrégebbi a <b>Lánchíd</b>, amely <b>1849-ben</b> készült el.'},
+ {ic:'🏰',h:'Nevezetességek',t:'<ul><li><b>Országház</b> (Parlament) – itt ülésezik az Országgyűlés</li><li><b>Budai Vár</b>, <b>Halászbástya</b>, Mátyás-templom</li><li><b>Hősök tere</b> – a honfoglaló vezérek szobrai</li><li><b>Margitsziget</b> – park a Duna közepén</li></ul>'},
+ {ic:'🚇',h:'Közlekedés',t:'Budapesten <b>metró</b>, villamos, busz, troli, HÉV és hajó is közlekedik. A <b>Budavári Sikló</b> a Clark Ádám térről visz fel a Várba.'},
+ {ic:'0️⃣',h:'A 0 kilométerkő',t:'A Clark Ádám téren áll a <b>0 kilométerkő</b>. Innen mérik a magyarországi főutak távolságát.'}],
+k4nagyt:[
+ {ic:'🧭',h:'Hat nagytáj',t:'Magyarországot <b>6 nagytájra</b> osztjuk: <b>Alföld, Kisalföld, Alpokalja, Dunántúli-dombvidék, Dunántúli-középhegység, Északi-középhegység</b>.'},
+ {ic:'⛰️',h:'Felszínformák',t:'<ul><li><b>síkság</b>: 200 m alatti, lapos vidék</li><li><b>dombság</b>: 200–500 m, lankás</li><li><b>hegység</b>: 500 m fölötti hegyek csoportja</li></ul>'},
+ {ic:'🗺️',h:'A térkép színei',t:'A domborzati térképen: <b>zöld</b> = síkság, <b>sárga/világosbarna</b> = dombság, <b>barna</b> = hegység, <b>kék</b> = víz. Fent mindig <b>észak</b> van.'},
+ {ic:'🏔️',h:'Csúcsok',t:'Legmagasabb pontunk a <b>Kékes</b> (1014 m) a <b>Mátrában</b>, az Északi-középhegységben. Az Alpokalja csúcsa az <b>Írott-kő</b> (882 m).'},
+ {ic:'📏',h:'Méretarány, légvonal',t:'A <b>méretarány</b> megmutatja, hányszorosára kicsinyítették a valóságot. A <b>légvonal</b> két pont közötti egyenes távolság – a valódi út ennél általában hosszabb.'},
+ {ic:'🥇',h:'A legek',t:'A legnagyobb nagytáj az <b>Alföld</b>, a legkisebb az <b>Alpokalja</b>. A Dunántúlt a Duna választja el az Alföldtől.'}],
+k4alfold:[
+ {ic:'🌾',h:'A legnagyobb síkság',t:'Az <b>Alföld</b> hazánk legnagyobb és legmelegebb nagytája. Felszíne <b>síkság</b>. A <b>Duna és a Tisza</b> három részre osztja: <b>Mezőföld, Duna–Tisza köze, Tiszántúl</b>.'},
+ {ic:'☀️',h:'Éghajlat',t:'Sok a napsütés, a nyár forró és száraz, kevés a csapadék. Előfordul az <b>aszály</b> és a forró levegőben a <b>délibáb</b>.'},
+ {ic:'🐂',h:'A Hortobágy',t:'A <b>Hortobágy</b> füves puszta a Tiszántúlon, nemzeti park. Itt élnek őshonos állataink: <b>szürke marha, racka juh</b>, és ősszel itt gyülekeznek a <b>darvak</b>.'},
+ {ic:'🌽',h:'Mezőgazdaság',t:'Termékeny földjein <b>búzát, kukoricát, napraforgót</b>, zöldséget és gyümölcsöt termesztenek. <b>Kalocsa és Szeged</b> a paprikájáról híres. Jellemzők a <b>tanyák</b>.'},
+ {ic:'💧',h:'Folyók, árvíz',t:'Folyói: <b>Tisza</b>, Körösök, Maros. Nagy tava a <b>Tisza-tó</b>. Tavasszal árvíz fenyeget: ellene <b>gátakat</b> építenek.'},
+ {ic:'🏙️',h:'Városai',t:'Nagy városai: <b>Debrecen, Szeged, Kecskemét, Nyíregyháza, Szolnok</b>.'}],
+k4kisalf:[
+ {ic:'📍',h:'Hol van?',t:'A <b>Kisalföld</b> hazánk <b>északnyugati</b> részén fekszik. Felszíne <b>sík</b>, talaja termékeny – a folyók hordalékából épült.'},
+ {ic:'🏝️',h:'A Szigetköz',t:'A <b>Szigetköz</b> az ország legnagyobb szigete, a Mosoni-Duna és az Öreg-Duna között. Ágai, holtágai, ártéri erdői sok állatnak adnak otthont.'},
+ {ic:'🌾',h:'A Fertő és a Hanság',t:'A <b>Fertő</b> nádas, sekély tó, nagyobb része Ausztriában van. A <b>Hanság</b> egykor mocsaras, lápos vidék volt. Mindkettőt a <b>Fertő–Hanság Nemzeti Park</b> védi.'},
+ {ic:'🏙️',h:'Győr',t:'<b>Győr</b> a Kisalföld legnagyobb városa, a „folyók városa”: itt találkozik a <b>Mosoni-Duna, a Rába és a Rábca</b>.'},
+ {ic:'🚜',h:'Munka',t:'Az emberek <b>mezőgazdasággal</b> (gabona, cukorrépa, zöldség) és <b>iparral</b> (pl. autógyártás) foglalkoznak.'}],
+k4alpok:[
+ {ic:'⛰️',h:'Az Alpok lábánál',t:'Az <b>Alpokalja</b> hazánk <b>nyugati</b> szélén, az Alpok nyúlványainál fekszik. Ez a <b>legkisebb</b> nagytájunk.'},
+ {ic:'🌧️',h:'Hűvös és csapadékos',t:'A nyugatról érkező nedves levegő miatt itt esik a <b>legtöbb csapadék</b>. Az időjárás hűvösebb, szelesebb, mint az ország többi részén.'},
+ {ic:'🌲',h:'Erdők',t:'A sok csapadék miatt <b>erdős</b> vidék: <b>bükkösök, fenyvesek</b>. Hegységei: <b>Soproni-hegység</b> és <b>Kőszegi-hegység</b>, csúcsa az <b>Írott-kő</b> (882 m).'},
+ {ic:'🏰',h:'Városai',t:'<ul><li><b>Sopron</b> – „a hűség városa”</li><li><b>Kőszeg</b> – Jurisics Miklós hősiesen védte a törökök ellen</li><li><b>Szombathely</b> – Vas vármegye székhelye</li></ul>'},
+ {ic:'🦌',h:'Őrség',t:'Közelében az <b>Őrségi Nemzeti Park</b>: erdők, rétek, patakok, régi szeres falvak.'}],
+erdo:[
+ {ic:'🌳',h:'Az erdő szintjei',t:'Az erdőnek szintjei vannak: <b>gyepszint</b> (fű, virág, gomba), <b>cserjeszint</b> (bokrok), <b>lombkoronaszint</b> (fák koronája). A talajban is sok élőlény él.'},
+ {ic:'🍂',h:'Erdei fák',t:'Lombhullató fák: <b>tölgy, bükk, gyertyán</b>. Örökzöld fenyők: <b>lucfenyő, erdeifenyő</b>. A fák oxigént termelnek, megkötik a port.'},
+ {ic:'🦊',h:'Erdei állatok',t:'Növényevők: <b>őz, szarvas, nyúl</b>. Ragadozók: <b>róka, vadmacska, bagoly</b>. Mindenevő: <b>vaddisznó</b>. Madarak: harkály, cinege, szajkó.'},
+ {ic:'🔗',h:'Táplálékláncok',t:'Példa: <b>makk → szajkó → héja</b>, <b>fű → nyúl → róka</b>. Az első mindig egy <b>növény</b>, aztán a növényevő, végül a ragadozó.'},
+ {ic:'🍄',h:'Gombák',t:'A gombák lebontják az elhalt leveleket. Vannak ehető és <b>mérges</b> gombák – <b>csak gombaszakértő</b> által ellenőrzött gombát szabad megenni!'},
+ {ic:'🧺',h:'Viselkedés az erdőben',t:'Ne zajongj, ne tördeld az ágakat, ne gyújts tüzet tiltott helyen, a szemetet vidd haza. Maradj a <b>jelzett turistautakon</b>.'}],
+k4mezo:[
+ {ic:'🌾',h:'Mező és rét',t:'A <b>mezőt</b> az ember műveli: gabonát, kukoricát termeszt rajta. A <b>rét</b> füves terület: legelő vagy <b>kaszáló</b>, ahol szénát gyűjtenek.'},
+ {ic:'🌼',h:'Növények',t:'Gabonák: <b>búza, rozs, árpa, zab</b>. Vadvirágok: <b>pipacs, búzavirág, margaréta, pitypang</b>. A nem kívánt növény a <b>gyom</b>.'},
+ {ic:'🐝',h:'Rovarok',t:'A <b>méhek</b> és lepkék <b>beporozzák</b> a virágokat – így lesz termés. A réten él a <b>sáska</b>, a szöcske, a katica.'},
+ {ic:'🐇',h:'Emlősök és madarak',t:'<b>Mezei nyúl, mezei pocok, ürge, vakond</b>, róka. Madarak: <b>mezei pacsirta, fácán, fürj</b>, vadászik az <b>egerészölyv</b>.'},
+ {ic:'🔗',h:'Táplálékláncok',t:'<b>fű → mezei nyúl → róka</b>; <b>gabonaszem → mezei pocok → egerészölyv</b>. A <b>vakond rovarevő</b>: gilisztát, lárvákat eszik.'}],
+k4viz:[
+ {ic:'🌿',h:'Vízparti növények',t:'A víz szélén <b>nád</b> és <b>gyékény</b> alkot nádast. Fák: <b>fűz, nyár, éger</b>. A vízen úszik a <b>tündérrózsa</b> és a békalencse.'},
+ {ic:'🐟',h:'Halak',t:'Ragadozó: <b>csuka, harcsa, süllő</b>. Békés halak: <b>ponty, keszeg</b>. A vízben lebegő apró élőlények a <b>plankton</b>.'},
+ {ic:'🐸',h:'Kétéltűek, rovarok',t:'A <b>béka</b> kétéltű: petéiből a vízben <b>ebihal</b> lesz. A <b>szitakötő</b> lárvája a vízben fejlődik.'},
+ {ic:'🦩',h:'Vízimadarak',t:'<b>Gázlómadarak</b> (hosszú lábúak): gólya, szürke gém, nagy kócsag. Úszók: <b>tőkés réce, bütykös hattyú</b> – úszóhártyás lábbal. Halra vadászik a <b>jégmadár</b>.'},
+ {ic:'🦦',h:'Emlősök',t:'A <b>vidra</b> és a <b>hód</b> kiváló úszó. A hód fát dönt és gátat épít.'},
+ {ic:'🔗',h:'Tápláléklánc',t:'<b>plankton → keszeg → csuka</b>; <b>vízinövény → szúnyoglárva → béka → gólya</b>.'}],
+k4kert:[
+ {ic:'🥕',h:'Zöldségek',t:'Amit eszünk belőlük: <b>gyökér</b> (sárgarépa, petrezselyem), <b>gumó</b> (burgonya), <b>hagyma</b>, <b>levél</b> (saláta, káposzta), <b>termés</b> (paprika, paradicsom, uborka), <b>mag</b> (borsó, bab).'},
+ {ic:'🍒',h:'Gyümölcsök',t:'<b>Almatermésűek</b>: alma, körte, birs. <b>Csonthéjasok</b>: cseresznye, meggy, szilva, barack. Bogyós: szőlő, ribizli, málna.'},
+ {ic:'🐞',h:'Segítők',t:'<b>Katicabogár</b> (levéltetvet eszik), <b>sün</b> (csigát, rovart eszik), <b>méh</b> (beporoz), cinege és más rovarevő madarak – nekik <b>odút</b> tehetünk ki.'},
+ {ic:'🐌',h:'Kártevők',t:'<b>Levéltetű, csiga, mezei pocok, cserebogár lárvája</b>, burgonyabogár. A kártevők a termést és a növényeket rongálják.'},
+ {ic:'♻️',h:'Kerti munka',t:'Tavasszal <b>vetés</b>, ültetés; nyáron öntözés, gyomlálás; ősszel <b>szüret</b>, betakarítás. A növényi hulladékból <b>komposzt</b> készül.'}],
+k4park:[
+ {ic:'🌳',h:'Mi a park?',t:'A <b>park</b> ember által kialakított és gondozott zöldterület. A <b>kertészek</b> gondozzák: ültetnek, nyírnak, locsolnak.'},
+ {ic:'🌬️',h:'Miért fontos?',t:'A park fái <b>oxigént</b> termelnek, megkötik a <b>port</b>, csökkentik a <b>zajt</b>, nyáron árnyékot adnak. Itt pihenünk, játszunk, sportolunk.'},
+ {ic:'🐿️',h:'Állatai',t:'Énekesmadarak (<b>feketerigó, cinege</b>), <b>harkály</b>, <b>mókus</b>, sün, sok rovar. Gyakori fa a <b>vadgesztenye</b>, a platán, a hárs.'},
+ {ic:'🚯',h:'Viselkedés',t:'Ne szemetelj, ne tépd a virágokat, ne törd az ágakat. A kutyát vidd <b>pórázon</b>, és szedd össze utána.'}],
+k4test:[
+ {ic:'🧍',h:'Testrészek',t:'Az emberi test fő részei: <b>fej, nyak, törzs, végtagok</b> (két kar, két láb).'},
+ {ic:'👀',h:'Öt érzékszerv',t:'<b>szem</b> – látás, <b>fül</b> – hallás, <b>orr</b> – szaglás, <b>nyelv</b> – ízlelés, <b>bőr</b> – tapintás. A legnagyobb érzékszervünk a <b>bőr</b>.'},
+ {ic:'👅',h:'Ízek és érzések',t:'A nyelv az <b>édes, sós, savanyú, keserű</b> ízeket érzi. A bőr a <b>meleget, hideget, fájdalmat, érintést</b>.'},
+ {ic:'⚖️',h:'Egyensúly',t:'A <b>belső fülben</b> van az egyensúlyérző szerv – ezért tudunk egy lábon állni, biciklizni.'},
+ {ic:'🛡️',h:'Védjük az érzékszerveket!',t:'Ne nézz a napba, jó fénynél olvass; kerüld a nagyon hangos zajt; ne dugj semmit a füledbe, orrodba.'}],
+k4mozg:[
+ {ic:'🦴',h:'A csontváz',t:'A <b>csontváz</b> tartja a testet és védi a belső szerveket. Főbb részei: <b>koponya, gerincoszlop, mellkas, végtagcsontok</b>. Kb. <b>200 csontunk</b> van.'},
+ {ic:'🧠',h:'Védelem',t:'A <b>koponya</b> az agyat, a <b>mellkas (bordák)</b> a szívet és a tüdőt védi. A <b>gerincoszlop</b> tartja egyenesen a törzset.'},
+ {ic:'🦵',h:'Ízületek',t:'A csontok <b>ízületekkel</b> kapcsolódnak: váll, könyök, csukló, csípő, térd, boka. Az ízületek teszik lehetővé a mozgást. Leghosszabb csontunk a <b>combcsont</b>.'},
+ {ic:'💪',h:'Izmok',t:'Az <b>izmok</b> mozgatják a csontokat: összehúzódnak (megrövidülnek), majd elernyednek.'},
+ {ic:'🏃',h:'Egészséges mozgás',t:'Ülj és állj <b>egyenes háttal</b>, sport előtt <b>melegíts be</b>, mozogj minden nap. Az egészséges étel és a mozgás erősíti a csontokat.'}],
+k4tapl:[
+ {ic:'🍎',h:'A táplálék útja',t:'<b>száj → nyelőcső → gyomor → vékonybél → vastagbél</b>. A tápanyagok a <b>vékonybélben</b> szívódnak fel a vérbe.'},
+ {ic:'🦷',h:'Fogaink',t:'<b>Metszőfogak</b> – harapás, <b>szemfogak</b> – tépés, <b>őrlőfogak</b> – őrlés. <b>20 tejfogunk</b> van, a felnőttnek <b>32</b> maradó foga. Moss fogat naponta kétszer!'},
+ {ic:'🥩',h:'Tápanyagok',t:'<b>Fehérje</b> (hús, tojás, tej, túró, bab) – építőanyag. <b>Szénhidrát</b> (kenyér, tészta, burgonya) – energia. <b>Zsír</b> – energia. <b>Vitamin</b> (zöldség, gyümölcs) – egészség.'},
+ {ic:'🍽️',h:'Egészséges étkezés',t:'Egyél <b>változatosan</b>, naponta <b>ötször</b> kisebb adagokat. Igyál sok <b>vizet</b>, kevés cukros üdítőt.'}],
+k4legz:[
+ {ic:'🌬️',h:'A levegő útja',t:'Belégzéskor: <b>orr → garat → gége → légcső → hörgők → tüdő</b>. Az orr <b>megszűri, felmelegíti</b> és párásítja a levegőt.'},
+ {ic:'🫁',h:'Gázcsere',t:'A tüdőben a vér felveszi az <b>oxigént</b>, és leadja a <b>szén-dioxidot</b>, amit kilélegzünk.'},
+ {ic:'💪',h:'Légzőizmok',t:'A be- és kilégzést a <b>rekeszizom</b> és a <b>bordaközi izmok</b> segítik. Futáskor gyorsabban lélegzünk.'},
+ {ic:'🚭',h:'Óvjuk a tüdőt!',t:'A <b>dohányfüst</b> és a por károsítja a tüdőt. Sétálj sokat erdőben, parkban, szellőztess!'}],
+k4ker:[
+ {ic:'❤️',h:'A szív',t:'A <b>szív</b> izom, akkora, mint az öklünk. Ütemesen <b>pumpálja a vért</b>. Nyugalomban egy felnőtt szíve kb. <b>70-et ver percenként</b>.'},
+ {ic:'🩸',h:'Az erek',t:'A <b>verőerek (artériák)</b> a szívtől viszik el a vért, a <b>gyűjtőerek (vénák)</b> visszaviszik a szívbe, a <b>hajszálerek</b> mindenhová eljutnak.'},
+ {ic:'🚚',h:'A vér feladata',t:'A vér <b>oxigént és tápanyagot</b> szállít a sejtekhez, és elviszi a salakanyagokat. A pulzust a <b>csuklón</b> és a <b>nyakon</b> érezzük.'},
+ {ic:'🫘',h:'Kiválasztás',t:'A két <b>vese</b> kiszűri a vérből a felesleges anyagokat: így lesz a <b>vizelet</b>, ami a <b>húgyhólyagban</b> gyűlik össze.'}],
+k4eg:[
+ {ic:'🤒',h:'Ha beteg vagy',t:'Tünetek: <b>láz</b>, fejfájás, köhögés, hányás, gyengeség. Ilyenkor <b>pihenj</b>, igyál sok folyadékot, és szólj a szüleidnek. Az <b>orvos</b> segít.'},
+ {ic:'🧼',h:'Megelőzés',t:'Moss <b>kezet</b> étkezés előtt és WC után. A <b>védőoltás</b> felkészíti a szervezetet a betegségek elleni védekezésre. Tüsszents zsebkendőbe vagy a könyöködbe.'},
+ {ic:'😴',h:'Egészséges életmód',t:'Mozgás, egészséges étel, elég alvás (<b>9–11 óra</b>), friss levegő, kevés képernyő.'},
+ {ic:'🤗',h:'Elfogadás',t:'Mindenki más: tiszteljük a tőlünk különböző embereket is. Fogyatékkal élő társunknak segítsünk türelemmel, ha kéri.'}],
+k4bal:[
+ {ic:'☎️',h:'Segélyhívó számok',t:'<b>112</b> – általános segélyhívó, <b>104</b> – mentők, <b>105</b> – tűzoltók, <b>107</b> – rendőrség. Mondd el: <b>mi történt, hol, hány sérült van</b>.'},
+ {ic:'🚸',h:'Az úton',t:'Csak a <b>zebrán</b> kelj át, zöld lámpánál, körülnézve. Sötétben viselj <b>fényvisszaverő</b> mellényt.'},
+ {ic:'🚲',h:'Biciklivel',t:'Kötelező: <b>két fék, csengő, első fehér és hátsó piros lámpa</b>, prizmák. Viselj <b>bukósisakot</b>!'},
+ {ic:'🏊',h:'Víz és jég',t:'Csak <b>kijelölt helyen</b>, felnőtt felügyeletével fürödj. A befagyott tóra ne menj, ha nem biztonságos.'},
+ {ic:'🔥',h:'Otthon',t:'Gyógyszert, vegyszert csak felnőtt adhat. Tűznél hagyd el az épületet, hívd a <b>105</b>-öt. Idegennel ne menj el!'}]};
+Object.entries(LEARN4).forEach(([id,L])=>{if(TOP[id])TOP[id].learn=L});
+
+/* ---- 4. osztályos környezetismeret: 2. bővítés (témánként ~30+ kérdés) ---- */
+kbPlus('k4_lakh',[
+ ['Mi a neve a Kárpát-medencét körülölelő hegyláncnak?','Kárpátok',['Alpok','Andok','Himalája']],
+ ['Melyik égtáj felé van Ausztria tőlünk?','nyugatra',['keletre','délre','északkeletre']],
+ ['Melyik égtáj felé van Románia tőlünk?','keletre',['nyugatra','északra','délnyugatra']],
+ ['Melyik égtáj felé van Szlovákia tőlünk?','északra',['délre','keletre','nyugatra']],
+ ['Melyik égtáj felé van Szerbia és Horvátország tőlünk?','délre',['északra','keletre','nyugatra']],
+ ['Mi a postai irányítószám feladata?','hogy a levél gyorsan a jó településre jusson',['hogy szebb legyen a boríték','hogy tudjuk, hány éves a címzett','hogy kifizessük a csomagot']],
+ ['Mit jelent a „vármegyeszékhely”?','a vármegye központi városa, itt vannak a hivatalok',['a vármegye legkisebb faluja','a vármegye legmagasabb hegye','egy múzeum neve']],
+ ['Melyik vármegye székhelye Debrecen?','Hajdú-Bihar',['Pest','Baranya','Vas']],
+ ['Melyik vármegye székhelye Pécs?','Baranya',['Somogy','Tolna','Zala']],
+ ['Melyik vármegye székhelye Miskolc?','Borsod-Abaúj-Zemplén',['Heves','Nógrád','Pest']],
+ ['Melyik vármegye székhelye Győr?','Győr-Moson-Sopron',['Vas','Komárom-Esztergom','Veszprém']],
+ ['Mit mutat meg egy település címere?','a település múltját, jellegzetességeit jelképekkel',['a település térképét','a lakosok számát','a polgármester fényképét']],
+ ['Mit nevezünk a lakóhelyem környékének?','a lakóhelyem körüli településeket, tájakat',['egy másik országot','a Holdat','csak a saját szobámat']],
+ ['Magyarország a Kárpát-medence közepén fekszik.',true],
+ ['Magyarországnak van tengerpartja.',false,'Hazánknak nincs tengerpartja.'],
+ ['Ukrajna hazánk szomszédja.',true]]);
+kbPlus('k4_bp',[
+ ['Melyik parton fekszik Buda?','a Duna jobb partján',['a Duna bal partján','a Tisza partján','a Balaton partján']],
+ ['Milyen a pesti oldal felszíne?','sík',['hegyes','sziklás','mocsaras']],
+ ['Mikor készült el a Lánchíd?','1849-ben',['1000-ben','1956-ban','2000-ben']],
+ ['Mit őriznek az Országházban?','a Szent Koronát',['az aradi vértanúk szobrát','a 0 kilométerkövet','a Lánchíd oroszlánjait']],
+ ['Melyik hegyen áll a Szabadság-szobor?','a Gellért-hegyen',['a Kékesen','a Pilisen','a Mecseken']],
+ ['Mi található a Városligetben a Vajdahunyad vára mellett?','tó, télen jégpálya',['tenger','vulkán','sivatag']],
+ ['Melyik budapesti fürdő épülete a Városligetben áll?','a Széchenyi fürdő',['a Hévízi-tó','a Balatonfüredi strand','a Tapolcai-tavasbarlang']],
+ ['Mi közlekedik a Budai-hegyekben, gyerekek működtetésével?','a Gyermekvasút',['a metró','a sikló','a HÉV']],
+ ['Mi köti össze Budapestet a környező városokkal a villamoshoz hasonló vonattal?','a HÉV',['a sikló','a libegő','a hajó']],
+ ['Melyik híd Budapest egyik legújabb, északi hídja?','a Megyeri híd',['a Lánchíd','a Margit híd','az Erzsébet híd']],
+ ['Hogyan juthatunk fel a János-hegyre kényelmesen?','libegővel',['metróval','hajóval','HÉV-vel']],
+ ['Milyen állatok szobrai őrzik a Lánchidat?','oroszlánok',['lovak','sasok','medvék']],
+ ['A Margitsziget a Duna közepén fekszik.',true],
+ ['Budapestnek 19 kerülete van.',false,'Budapestnek 23 kerülete van.'],
+ ['Buda dombos, hegyes; Pest sík.',true]]);
+def('k4_telep','Települések',sortG('Milyen település ez?',['tanya','falu','város','főváros'],[['néhány ház a földek között, messze a falutól','tanya'],['kis település templommal, iskolával, kevés lakossal','falu'],['sok lakos, sok bolt, iskola, kórház, gyárak','város'],['az ország legnagyobb városa, innen irányítják az országot','főváros'],['Budapest','főváros'],['Debrecen','város'],['Szeged','város'],['Pécs','város'],['egyetlen gazdasági udvar az Alföld közepén, állatokkal','tanya'],['néhány száz lakos, egy utca, kis bolt','falu'],['itt ülésezik az Országgyűlés','főváros'],['vármegyeszékhely, kórházzal és gimnáziummal','város'],['Győr','város'],['Hollókő, ahol a régi házakat megőrizték','falu'],['Miskolc','város'],['Eger','város'],['egy család lakóháza, ólak, kút, körülötte szántóföld','tanya'],['egy iskola, egy orvosi rendelő, mindenki ismer mindenkit','falu'],['villamos, troli, metró, egyetemek, minisztériumok','főváros'],['színház, uszoda, buszpályaudvar, több iskola','város']]));
+kbPlus('k4_nagyt',[
+ ['Melyik nagytáj fekszik hazánk északnyugati részén?','a Kisalföld',['az Alföld','az Északi-középhegység','a Dunántúli-dombvidék']],
+ ['Melyik nagytáj fekszik hazánk délnyugati részén?','a Dunántúli-dombvidék',['a Kisalföld','az Alföld','az Északi-középhegység']],
+ ['Melyik nagytáj fekszik hazánk északkeleti részén?','az Északi-középhegység',['az Alpokalja','a Kisalföld','a Dunántúli-dombvidék']],
+ ['Melyik nagytáj foglalja el az ország középső és keleti részét?','az Alföld',['az Alpokalja','a Kisalföld','a Dunántúli-középhegység']],
+ ['Melyik nagytájhoz tartozik a Balaton?','a Dunántúli-középhegységhez',['az Alföldhöz','a Kisalföldhöz','az Alpokaljához']],
+ ['Melyik nagytájhoz tartozik a Bükk?','az Északi-középhegységhez',['a Dunántúli-középhegységhez','az Alpokaljához','a Kisalföldhöz']],
+ ['Melyik nagytájhoz tartozik a Mátra?','az Északi-középhegységhez',['a Dunántúli-dombvidékhez','az Alföldhöz','a Kisalföldhöz']],
+ ['Mit jelöl a térképen a kék szín?','vizeket',['hegyeket','síkságot','városokat']],
+ ['Mi a jelmagyarázat?','a térkép jeleinek és színeinek magyarázata',['a térkép címe','a térkép hátoldala','a méretarány neve']],
+ ['Mi az égtájak sorrendje az óramutató járása szerint, északtól?','észak, kelet, dél, nyugat',['észak, nyugat, dél, kelet','kelet, észak, nyugat, dél','dél, kelet, észak, nyugat']],
+ ['Mi segít az égtájak meghatározásában?','az iránytű',['a hőmérő','a vonalzó','a mérleg']],
+ ['Melyik a második legmagasabb nagytájunk csúcsa a felsoroltak közül: Írott-kő (882 m) vagy Pilis-tető (756 m)?','az Írott-kő',['a Pilis-tető','egyforma magasak','egyik sem hegy']],
+ ['A domborzati térképen a sötétbarna a magas hegységeket jelöli.',true],
+ ['Az Alpokalja a legnagyobb nagytájunk.',false,'A legnagyobb az Alföld, a legkisebb az Alpokalja.'],
+ ['A légvonalbeli távolság mindig hosszabb a valódi útnál.',false,'A légvonal a legrövidebb, egyenes távolság.']]);
+kbPlus('k4_alfold',[
+ ['Melyik három részre osztja a Duna és a Tisza az Alföldet?','Mezőföld, Duna–Tisza köze, Tiszántúl',['Bakony, Vértes, Pilis','Mátra, Bükk, Börzsöny','Szigetköz, Hanság, Fertő']],
+ ['Mi az aszály?','hosszan tartó szárazság',['nagy árvíz','erős havazás','földrengés']],
+ ['Melyik madár gyülekezik ősszel ezrével a Hortobágyon?','a daru',['a pingvin','a papagáj','a struccmadár']],
+ ['Melyik nemzeti park van az Alföldön a Duna–Tisza közén?','a Kiskunsági Nemzeti Park',['az Őrségi Nemzeti Park','a Bükki Nemzeti Park','az Aggteleki Nemzeti Park']],
+ ['Melyik város Hajdú-Bihar vármegye székhelye és az Alföld egyik legnagyobb városa?','Debrecen',['Sopron','Pécs','Veszprém']],
+ ['Melyik város fekszik a Tisza és a Maros találkozásánál?','Szeged',['Győr','Eger','Kőszeg']],
+ ['Mi a pusztai gémeskút?','hosszú rúddal (gémmel) működő kút az Alföldön',['egy madár fészke','egy vízimalom','egy barlang']],
+ ['Mi a szikes talaj?','sós, kevésbé termékeny talaj',['nagyon termékeny fekete föld','sziklás hegyoldal','tengerpart homokja']],
+ ['Mit csinál a gát az árvíz idején?','visszatartja a kilépő vizet',['több vizet enged a falvakba','lecsapolja a tavat','öntözi a földeket']],
+ ['Melyik háziállat őshonos az Alföldön?','a magyar szürke marha',['a láma','a jak','a zebu']],
+ ['Mit termesztenek sokat Makó környékén?','hagymát',['banánt','kávét','teát']],
+ ['Mi borítja a puszták egy részét?','fű, legelő',['sűrű fenyőerdő','örök hó','sziklák']],
+ ['Mi a Tisza-tó?','mesterségesen duzzasztott tó a Tiszán',['tengeröböl','vulkáni kráter','barlangi tó']],
+ ['Az Alföldön sok a napsütéses óra.',true],
+ ['A Hortobágy hegyvidék.',false,'A Hortobágy füves puszta, síkság.'],
+ ['A tiszavirág csak nagyon rövid ideig él kifejlett rovarként.',true]]);
+kbPlus('k4_kisalf',[
+ ['Melyik folyó folyik a Kisalföld északi határán?','a Duna',['a Tisza','a Maros','a Körös']],
+ ['Melyik folyó folyik Győrön át a Mosoni-Dunába?','a Rába',['a Tisza','a Sajó','a Zagyva']],
+ ['Mi a Szigetköz különleges élővilágának otthona?','ártéri erdők, holtágak',['sivatag','örök hó','magas hegycsúcs']],
+ ['Melyik város van a Kisalföld nyugati szélén, a Fertő közelében?','Sopron',['Debrecen','Szolnok','Eger']],
+ ['Mi a holtág?','a folyó leválasztott, lassú vizű régi ága',['egy száraz patakmeder a hegyen','egy mesterséges csatorna','a folyó forrása']],
+ ['Melyik növény borítja a Fertő nagy részét?','nád',['tulipán','kaktusz','fenyő']],
+ ['Milyen gazdasági ág fontos Győrben?','az autó- és járműgyártás',['a bányászat','a tengeri halászat','a kávétermesztés']],
+ ['Mi a lápos, mocsaras terület haszna a természetnek?','sok madár és vízi élőlény otthona',['semmi haszna nincs','csak szúnyogok élnek ott','ott épülnek a városok']],
+ ['Melyik nagytáj szomszédja a Kisalföldnek nyugaton?','az Alpokalja',['az Alföld','az Északi-középhegység','a Dunántúli-dombvidék']],
+ ['Melyik nagytáj határolja délkeletről a Kisalföldet?','a Dunántúli-középhegység (Bakony)',['az Alföld','az Északi-középhegység','az Alpokalja']],
+ ['Mit termesztenek a Kisalföld termékeny talaján?','gabonát, cukorrépát, zöldséget',['banánt','rizst a tengerparton','gyapotot']],
+ ['A Szigetköz hazánk legnagyobb szigete.',true],
+ ['A Kisalföld magas hegység.',false,'A Kisalföld síkság.'],
+ ['A Fertő–Hanság Nemzeti Park a Kisalföldön van.',true]]);
+kbPlus('k4_alpok',[
+ ['Melyik két kis hegység tartozik az Alpokaljához?','a Soproni- és a Kőszegi-hegység',['a Mátra és a Bükk','a Bakony és a Vértes','a Mecsek és a Zselic']],
+ ['Mire emlékeztet Sopron „a hűség városa” neve?','a lakók 1921-ben Magyarország mellett döntöttek',['itt született Petőfi','itt van a legnagyobb tó','itt épült az első híd']],
+ ['Miről híres Kőszeg?','Jurisics Miklós hősies várvédelméről',['a paprikáról','a hortobágyi pusztáról','a tengerpartról']],
+ ['Melyik vármegyében van Sopron?','Győr-Moson-Sopron vármegyében',['Vas vármegyében','Zala vármegyében','Baranya vármegyében']],
+ ['Melyik vármegye székhelye Szombathely?','Vas',['Zala','Somogy','Pest']],
+ ['Milyen erdők jellemzők az Alpokalján?','bükkösök és fenyvesek',['pálmaligetek','trópusi esőerdő','sivatagi bozót']],
+ ['Mi az Őrség?','erdős, dombos tájegység szeres falvakkal, nemzeti park',['tengerpart','füves puszta','nagy sivatag']],
+ ['Milyen gyakori az eső az Alpokalján az ország többi részéhez képest?','itt esik a legtöbb',['itt esik a legkevesebb','soha nem esik','csak télen esik']],
+ ['Melyik szomszédos ország felé fekszik az Alpokalja?','Ausztria',['Románia','Ukrajna','Szerbia']],
+ ['Milyen a nyár az Alpokalján?','hűvösebb, csapadékosabb',['a legforróbb az országban','teljesen száraz','sivatagi']],
+ ['Az Alpokalja hazánk legkisebb nagytája.',true],
+ ['Az Írott-kő az Alföldön van.',false,'Az Írott-kő a Kőszegi-hegységben, az Alpokalján van.'],
+ ['Az Alpokalja az Alpok nyúlványainál fekszik.',true]]);
+kbPlus('k4_mezo',[
+ ['Mi a legelő?','füves terület, ahol állatok legelnek',['szántóföld','erdő','gyümölcsös']],
+ ['Mi a szántóföld?','felszántott terület, ahová vetnek',['legelő','tó','park']],
+ ['Melyik gabonából sütnek leggyakrabban kenyeret?','búzából',['kukoricából','zabból','napraforgóból']],
+ ['Melyik növény sárga virágú, olajat sajtolnak a magjából?','a napraforgó',['a búza','a pipacs','a lucerna']],
+ ['Melyik pillangós virágú takarmánynövény a mezőn?','a lucerna',['a pipacs','a napraforgó','a fenyő']],
+ ['Melyik rágcsáló áll fel két lábra a lyuka előtt figyelni, és védett?','az ürge',['a patkány','a mókus','a vakond']],
+ ['Melyik madár rejti fészkét a fűbe, és a hím díszes, hosszú farkú?','a fácán',['a gólya','a fecske','a varjú']],
+ ['Mi a beporzás?','a virágpor eljuttatása egyik virágról a másikra',['a fák kivágása','a föld felszántása','a széna levágása']],
+ ['Mit készítenek a méhek a virágok nektárjából?','mézet',['viaszgyertyát','tejet','lisztet']],
+ ['Mit gyűjtenek a kaszálón nyáron?','szénát',['gesztenyét','gombát','almát']],
+ ['Melyik állat ragadozó a mezőn?','a róka',['a mezei nyúl','az őz','a fácán']],
+ ['Melyik állat növényevő a mezőn?','a mezei nyúl',['a róka','az egerészölyv','a vakond']],
+ ['A pipacs piros vadvirág.',true],
+ ['A mezőn termesztett növényeket az ember gondozza.',true],
+ ['Az egerészölyv növényevő madár.',false,'Az egerészölyv ragadozó, egereket, pockokat fog.']]);
+kbPlus('k4_viz',[
+ ['Melyik fa nevét viselik a „szomorú” lehajló ágai miatt?','a szomorúfűz',['a tölgy','a fenyő','a bükk']],
+ ['Mi a békalencse?','apró, vízen úszó növény',['egy hal','egy béka','egy kagyló']],
+ ['Melyik nagy testű, hosszú bajuszú ragadozó hal él a folyóinkban?','a harcsa',['a ponty','a keszeg','a kárász']],
+ ['Melyik madarunk fehér tollú, hosszú nyakú, a vízen úszik?','a bütykös hattyú',['a holló','a fecske','a fácán']],
+ ['Melyik szürke tollú gázlómadár áll mozdulatlanul a sekély vízben halra várva?','a szürke gém',['a tőkés réce','a jégmadár','a veréb']],
+ ['Mivel lélegzik a hal?','kopoltyúval',['tüdővel','bőrrel','csőrrel']],
+ ['Hogyan fejlődik a béka?','pete → ebihal → béka',['tojás → fióka → béka','béka → ebihal → pete','hernyó → báb → béka']],
+ ['Melyik állat épít „hódvárat”?','a hód',['a vidra','a nutria','a kacsa']],
+ ['Mi a nádas haszna?','szűri a vizet és búvóhelyet ad az állatoknak',['beszennyezi a vizet','elűzi a madarakat','semmi']],
+ ['Melyik vízi rovar repül gyorsan, csillogó szárnyakkal a víz fölött?','a szitakötő',['a hangya','a katica','a cserebogár']],
+ ['Mit esznek a tőkés récék?','vízinövényeket, apró állatokat',['halat kizárólag','fakérget','gombát']],
+ ['Miért kell tisztán tartani a vizeket?','mert a szennyezés elpusztítja az élővilágot',['hogy kevesebb hal legyen','hogy több legyen a szemét','nem kell']],
+ ['A jégmadár halra vadászik.',true],
+ ['A béka hal.',false,'A béka kétéltű.'],
+ ['A gázlómadaraknak hosszú lábuk van.',true]]);
+kbPlus('k4_kert',[
+ ['Melyik zöldségnek a hagymáját esszük?','a vöröshagymának',['a paprikának','a salátának','a borsónak']],
+ ['Melyik zöldségnek a magját esszük?','a babnak',['a sárgarépának','a salátának','a burgonyának']],
+ ['Melyik bogyós gyümölcs?','a ribizli',['a szilva','a körte','a dió']],
+ ['Melyik héjas gyümölcs?','a dió',['a cseresznye','az alma','a szőlő']],
+ ['Melyik kártevő csíkos hátú bogár, a burgonya levelét rágja?','a burgonyabogár',['a katicabogár','a méh','a szitakötő']],
+ ['Melyik madár eszi a kártevő rovarokat a kertben?','a széncinege',['a házi tyúk','a struccmadár','a pingvin']],
+ ['Mi a palánta?','a fiatal, kiültetésre szánt növény',['a lehullott levél','a gyümölcs magja','a fa kérge']],
+ ['Mit jelent a gyomlálás?','a nem kívánt növények kihúzása',['a termés leszedése','a fák metszése','a föld locsolása']],
+ ['Miért metszik a gyümölcsfákat?','hogy jobban teremjenek, szép legyen a koronájuk',['hogy kiszáradjanak','hogy ne nőjenek','hogy kevesebb legyen a gyümölcs']],
+ ['Melyik évszakban vetik el a legtöbb zöldséget?','tavasszal',['ősszel','télen','nyár végén']],
+ ['Mit tehetünk a kertbe a hasznos madaraknak?','odút és etetőt',['csapdát','mérget','hálót a fára']],
+ ['Mire jó a komposzt?','tápanyaggal látja el a talajt',['elriasztja a méheket','kiszárítja a földet','megmérgezi a növényeket']],
+ ['A burgonya gumóját esszük.',true],
+ ['A sün kártevő a kertben.',false,'A sün hasznos: csigákat, rovarokat eszik.'],
+ ['A cseresznye csonthéjas gyümölcs.',true]]);
+kbPlus('k4_park',[
+ ['Melyik fa terméséből készítenek a gyerekek ősszel figurákat?','a vadgesztenyéből',['a pálmából','a banánból','a kaktuszból']],
+ ['Melyik fa virágából főznek teát, és gyakori a parkokban?','a hárs',['a fenyő','a tölgy','a nyír']],
+ ['Mi a pázsit?','gondozott, rendszeresen nyírt fű',['vadon nőtt erdő','szántóföld','mocsár']],
+ ['Ki nyírja a pázsitot és a sövényt?','a kertész',['a postás','a pék','az orvos']],
+ ['Miért ültetnek fákat az utak mellé és a parkokba?','tisztább levegő, árnyék, kevesebb zaj',['hogy több legyen a por','hogy melegebb legyen nyáron','hogy ne lássunk semmit']],
+ ['Melyik madár fekete tollú, sárga csőrű, szépen énekel a parkban?','a feketerigó',['a holló','a varjú','a gólya']],
+ ['Mit csinálnak a madarak etetőjénél télen?','magvakat esznek',['fészket raknak','fürdenek','telelnek alatta']],
+ ['Mi a teendő, ha a parkban sérült madarat találsz?','szólj egy felnőttnek, aki értesíti a szakembert',['vidd haza és zárd dobozba','dobáld meg','hagyd az úton']],
+ ['Mire valók a parkban a kijelölt kutyafuttatók?','hogy a kutyák szabadon mozoghassanak, a többi rész tiszta maradjon',['a gyerekek játszóterének','a madarak etetésének','a futóversenyeknek']],
+ ['Mire valók a parkban a szelektív hulladékgyűjtők?','a szemét szétválogatására',['a virágok ültetésére','a kutyák itatására','a madarak etetésére']],
+ ['Mit adnak a park fái nyáron?','árnyékot és hűvöset',['több port','hőséget','zajt']],
+ ['A mókus diót, makkot gyűjt télire.',true],
+ ['A park vadon, magától nőtt erdő.',false,'A parkot ember alakítja ki és gondozza.'],
+ ['A parkokban szabad tüzet rakni bárhol.',false]]);
+kbPlus('k4_test',[
+ ['Melyik része a szemnek a fekete kerek nyílás a közepén?','a pupilla',['a szivárványhártya','a szempilla','a szemhéj']],
+ ['Mi védi a szemet a portól?','a szempilla és a szemhéj',['a fülcimpa','a köröm','az orrlyuk']],
+ ['Melyik érzékszervünkkel érezzük a rózsa illatát?','az orrunkkal',['a fülünkkel','a szemünkkel','a nyelvünkkel']],
+ ['Melyik érzékszervünk érzi, hogy a tea forró?','a bőrünk (és a nyelvünk)',['a fülünk','a szemünk','a hajunk']],
+ ['Mivel hallunk?','a fülünkkel',['az orrunkkal','a szemünkkel','a bőrünkkel']],
+ ['Milyen ízű a citrom?','savanyú',['édes','sós','keserű']],
+ ['Milyen ízű a méz?','édes',['savanyú','keserű','sós']],
+ ['Milyen ízű a sóskifli teteje?','sós',['édes','savanyú','keserű']],
+ ['Hogyan olvasnak a vak emberek?','tapintással, Braille-írással',['szaglással','ízleléssel','hallással kizárólag']],
+ ['Mi segíti a rosszul látókat?','a szemüveg',['a fülhallgató','a sapka','a kesztyű']],
+ ['Mi a törzs része?','a mellkas és a has',['a kar','a fej','a láb']],
+ ['Mi a végtagok része?','kar, kéz, láb, lábfej',['fej és nyak','mellkas','has']],
+ ['A bőr érzékeli a fájdalmat.',true],
+ ['Az orrunkkal látunk.',false],
+ ['Minden embernek más az ujjlenyomata.',true]]);
+kbPlus('k4_mozg',[
+ ['Mi a koponya feladata?','védi az agyat',['segít a járásban','pumpálja a vért','emészt']],
+ ['Mi a bordák feladata?','védik a szívet és a tüdőt',['védik az agyat','mozgatják a lábat','emésztenek']],
+ ['Melyik ízület van a comb és a lábszár között?','a térdízület',['a könyökízület','a vállízület','a csuklóízület']],
+ ['Melyik ízület van a felkar és az alkar között?','a könyökízület',['a térdízület','a bokaízület','a csípőízület']],
+ ['Mi köti össze az izmokat a csontokkal?','az inak',['a hajszálak','a körmök','az erek']],
+ ['Melyik testrész csontjai a csigolyák?','a gerincoszlop',['a koponya','a kéz','a láb']],
+ ['Miért fontos a kalcium (tej, sajt, túró)?','erősíti a csontokat',['gyengíti a csontokat','elszínezi a hajat','semmit sem csinál']],
+ ['Mi történhet, ha nehéz táskát egy vállon hordunk sokáig?','elferdülhet a gerinc',['jobban látunk','gyorsabban futunk','erősebb lesz a fogunk']],
+ ['Mit tegyél, ha valaki eleste után nagyon fáj a keze, és nem tudja mozgatni?','szólj egy felnőttnek, orvoshoz kell menni',['húzd meg erősen','tornáztassa tovább','ne törődj vele']],
+ ['Mi lazul el, amikor kinyújtjuk a karunkat?','a hajlító izom',['a csont','az ízület eltűnik','a bőr']],
+ ['Melyik sport fejleszti az egész test izmait?','az úszás',['a tévénézés','a számítógépes játék','az alvás']],
+ ['Az izmok mozgatják a csontokat.',true],
+ ['A csontváz védi a belső szerveket.',true],
+ ['A gerincoszlop egyetlen csontból áll.',false,'A gerincoszlopot sok csigolya alkotja.']]);
+kbPlus('k4_tapl',[
+ ['Melyik szerv a táplálék útjának vége?','a vastagbél',['a száj','a gyomor','a nyelőcső']],
+ ['Mit csinálnak a fogak?','megrágják, felaprítják az ételt',['levegőt szűrnek','vért pumpálnak','hangot adnak csak']],
+ ['Mivel kezdődik a fogszuvasodás?','a cukor és a lepedék károsítja a fogat',['túl sok vízivással','sok almaevéssel','fogmosással']],
+ ['Hányszor menjünk fogorvoshoz ellenőrzésre?','évente legalább egyszer-kétszer',['soha','csak ha kiesik a fogunk','tízévente']],
+ ['Melyik étel ad sok energiát?','a teljes kiőrlésű kenyér',['a víz','a só','a jég']],
+ ['Melyik ital a legegészségesebb?','a víz',['a kóla','az energiaital','a cukros szörp']],
+ ['Mi a reggeli feladata?','energiát ad a nap kezdetéhez',['álmosít','nincs haszna','helyettesíti az alvást']],
+ ['Mit jelent az étkezési piramis alja?','amiből a legtöbbet ehetünk (gabona, zöldség, gyümölcs)',['amiből a legkevesebbet','csak az édességet','csak a húst']],
+ ['Mit tegyél étkezés előtt?','moss kezet',['fuss egy kört','aludj egyet','nézz tévét']],
+ ['Melyik zöldség ad sok C-vitamint?','a paprika',['a kenyér','a cukor','a vaj']],
+ ['Miért kell lassan, alaposan rágni?','könnyebb lesz az emésztés',['gyorsabban jóllakunk','nincs jelentősége','hogy hideg legyen az étel']],
+ ['A gyomor összekeveri a táplálékot.',true],
+ ['A cukorka egészséges reggeli.',false],
+ ['A tej és a túró fehérjében gazdag.',true]]);
+kbPlus('k4_legz',[
+ ['Hol jut a levegő a tüdőből a vérbe?','a léghólyagocskákban',['a gyomorban','a vesében','az izmokban']],
+ ['Mi a gége?','a légcső felső része, itt képződik a hang',['a gyomor része','egy csont','egy érzékszerv']],
+ ['Mi történik a tüdővel belégzéskor?','kitágul',['összeszűkül','eltűnik','megkeményedik']],
+ ['Miért jobb orron át lélegezni?','az orr megszűri és felmelegíti a levegőt',['mert gyorsabb','mert hangosabb','nincs különbség']],
+ ['Hány tüdőfelünk van?','kettő',['egy','három','négy']],
+ ['Mi szennyezi a levegőt?','a kipufogógáz és a gyárak füstje',['a fák','a virágok','az eső']],
+ ['Mit tehetünk a tiszta levegőért?','gyalogolunk, biciklizünk, fát ültetünk',['mindenhová autóval megyünk','szemetet égetünk','füstölünk']],
+ ['Mi okozhat köhögést?','megfázás, por, füst',['a tiszta víz','az alvás','a nevetés']],
+ ['Hol van a tüdő?','a mellkasban',['a hasban','a fejben','a lábban']],
+ ['Mi a teendő, ha valaki nehezen kap levegőt?','azonnal szólj egy felnőttnek, hívjátok a 112-t',['nevess','fuss el','adj neki enni']],
+ ['A rekeszizom segíti a légzést.',true],
+ ['A tüdőben oxigén jut a vérbe.',true],
+ ['A légcső a gyomorba vezet.',false,'A légcső a tüdőbe vezet, a nyelőcső a gyomorba.']]);
+kbPlus('k4_ker',[
+ ['Mi a pulzus?','a szív dobbanásainak száma percenként',['a testhőmérséklet','a magasságunk','a légzésünk hangja']],
+ ['Mi történik a pulzussal futás közben?','gyorsabb lesz',['lassabb lesz','megáll','nem változik']],
+ ['Milyen színű a vér?','piros',['kék','zöld','sárga']],
+ ['Mi az erek közül a legvékonyabb?','a hajszálér',['a verőér','a gyűjtőér','a gerinc']],
+ ['Mi zárja el a kis sebet vérzés után?','a vér megalvad, var képződik',['a csont','a köröm','az izom']],
+ ['Mit tegyél, ha vérzik a térded esés után?','mosd ki, és ragassz rá sebtapaszt, szólj egy felnőttnek',['kenj rá sarat','ne törődj vele','tépd le a vart']],
+ ['Mi a vese feladata?','kiszűri a vérből a felesleges anyagokat',['pumpálja a vért','levegőt szív','emészti az ételt']],
+ ['Miért fontos sok vizet inni?','segíti a vese munkáját és a test működését',['árt a vesének','fölösleges','csak nyáron kell']],
+ ['Hol van a szív?','a mellkasban, kissé bal oldalt',['a hasban jobb oldalt','a fejben','a lábban']],
+ ['Mitől lesz erősebb a szívünk?','a rendszeres mozgástól',['a sok üléstől','a sok sótól','a cukortól']],
+ ['A vér oxigént szállít.',true],
+ ['A vénák viszik a vért a szívtől a test felé.',false,'A verőerek (artériák) viszik el a szívtől; a vénák visszaviszik.'],
+ ['Embernek két veséje van.',true]]);
+kbPlus('k4_eg',[
+ ['Mi a fertőző betegség?','olyan betegség, amely emberről emberre terjed',['amit csak állatok kapnak meg','ami sosem terjed','a csonttörés']],
+ ['Melyik fertőző betegség?','az influenza',['a csonttörés','a horzsolás','a napszúrás']],
+ ['Hogyan előzhetjük meg a napszúrást?','sapkával, árnyékkal, sok folyadékkal',['déli tűző napon futással','folyadék nélkül','sapka nélkül']],
+ ['Mit használunk, ha leég a bőrünk?','hűtést, a felnőtt által adott krémet',['még több napozást','forró vizet','sót']],
+ ['Mit mér a lázmérő?','a testhőmérsékletet',['a magasságot','a súlyt','a pulzust']],
+ ['Mennyi az egészséges ember testhőmérséklete körülbelül?','36–37 °C',['20 °C','40 °C','10 °C']],
+ ['Kitől kaphatsz gyógyszert?','a szülődtől vagy az orvostól',['egy idegentől','egy osztálytárstól','bárkitől']],
+ ['Miért fontos a pihenés és az alvás?','a test és az agy ilyenkor töltődik fel',['nincs jelentősége','csak a felnőtteknek kell','elfáraszt']],
+ ['Mit tehetsz, ha szomorú vagy?','beszélj róla egy felnőttel vagy baráttal',['zárkózz el mindenkitől','soha ne szólj senkinek','ne egyél semmit']],
+ ['Mi a különbség a testi és a lelki egészség között?','a testi a test, a lelki az érzések és gondolatok jóléte',['nincs különbség','a lelki egészség csak felnőtteké','a testi egészség csak sportolóké']],
+ ['Hogyan terjed a nátha?','cseppfertőzéssel: köhögés, tüsszentés',['a napsütéssel','a vízivással','a fogmosással']],
+ ['A védőoltás segít megelőzni a betegséget.',true],
+ ['Betegen is iskolába kell menni, hogy ne maradj le.',false,'Betegen otthon pihenj, hogy meggyógyulj és ne fertőzz.'],
+ ['Az orvos megvizsgál és gyógymódot javasol.',true]]);
+kbPlus('k4_bal',[
+ ['Mit jelent a sárga lámpa a közlekedésben?','figyelj, hamarosan vált a jelzés',['indulj gyorsan','mindig szabad az út','állj meg örökre']],
+ ['Milyen ruhát viselj sötétben az úton?','világosat, fényvisszaverőt',['feketét','sötétkéket','barnát']],
+ ['Hol szabad kerékpározni?','a kerékpárúton vagy az úttest szélén, szabályosan',['a járda közepén gyorsan','az autópályán','a zebrán']],
+ ['Mire figyelj, mielőtt átmész a zebrán?','nézz balra, jobbra, majd újra balra',['csak előre','csak a telefonodra','sehova']],
+ ['Mit tegyél, ha valaki elesett és nem mozdul?','szólj egy felnőttnek és hívjátok a 112-t',['hagyd ott','húzd fel erősen','nevess']],
+ ['Hogyan kerüld el a mérgezést?','ne egyél ismeretlen bogyót, gombát, ne nyúlj vegyszerhez',['kóstolj meg mindent','igyál ismeretlen üvegből','szagolj meg minden vegyszert']],
+ ['Mit ne csinálj villámláskor a szabadban?','ne állj magányos fa alá',['menj be egy házba','guggolj le alacsonyan','kerüld a vizet']],
+ ['Miért veszélyes az elektromos konnektorral játszani?','áramütés érhet',['nem veszélyes','csak felnőttnek veszélyes','eltörhet a kezünk']],
+ ['Hol tartsuk a gyufát, öngyújtót?','gyerekek elől elzárva',['a játékok között','az ágyban','a táskában']],
+ ['Mit tegyél, ha az interneten idegen ír neked, hogy találkozzatok?','ne válaszolj, mutasd meg a szüleidnek',['menj el titokban','add meg a címed','küldj képet magadról']],
+ ['Ki segíthet, ha eltévedtél a városban?','rendőr, bolti eladó, egy anyuka gyerekkel',['senki','bárki, aki kocsiba hív','egy kóbor kutya']],
+ ['A 112 ingyenesen hívható.',true],
+ ['A buszon az ajtónál állva kell utazni, még menet közben is kapaszkodás nélkül.',false,'Kapaszkodj, és ne állj az ajtóhoz menet közben!'],
+ ['A zöld lámpánál is körül kell nézni.',true]]);
+
 
 /* ================= OLVASÁS 1–4. OSZTÁLY ================= */
 /* ---- 1. osztály: betűk ---- */
@@ -1442,8 +1834,9 @@ function topic(id){
   app.innerHTML=(w?crumbs([['Osztályok','start'],[`${w.g}. osztály`,`o${w.g}`],[SUBN[w.s],`o${w.g}-${w.s}`],[w.u]]):'')+`
   <section class="card"><h2 style="font-size:clamp(26px,5.5vw,38px)">${T.t}</h2>
   <div class="say" style="margin-top:14px">${pebble('kavics')}<div class="bubble">${T.say}${isVoice()?spk:''}</div></div>${T.body}</section>
+  ${T.learn||T.video?`<section class="card"><h3 style="font-size:24px">Okosodj!</h3><div class="row">${T.learn?`<button class="btn blue" data-act="learn">📖 Tanuld meg! (${T.learn.length} kártya)</button>`:''}${T.video?`<a class="btn" href="${T.video}" target="_blank" rel="noopener">▶ Nézd meg a videót</a>`:''}</div></section>`:''}
   <section class="card"><h3 style="font-size:24px">Mit csinálsz?</h3>
-  <p><b>Gyakorlás:</b> annyi feladat, amennyit szeretnél. Rögtön kiderül, jó-e a válasz. Ha valami nem megy, abból többet kap.</p>
+  <p><b>Gyakorlás:</b> sorra jönnek a kérdések. Ha valamit eltévesztesz, az később visszajön, amíg meg nem tanulod. A kör végén megtudod, mennyit tudtál elsőre.</p>
   <p><b>Dolgozat:</b> 10 feladat, könnyűtől a nehézig. Az eredményt csak a végén látod. Minden dolgozat más.</p>
   <div class="row"><button class="btn blue" data-act="prac">Gyakorlás</button><button class="btn" data-act="test">Dolgozat</button></div></section>`;
   window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),'Ha a válaszokra koppintasz, felolvasom őket.']);
@@ -1479,30 +1872,58 @@ const focusIn=()=>{const i=app.querySelector('.ans');if(i)i.focus({preventScroll
 const poolOf=l=>[null,TOP[CUR].E,TOP[CUR].M,TOP[CUR].H][l];
 const sig=q=>q.q+'|'+(q.big||'')+'|'+(q.html||'').length+'|'+(q.opts||[]).join();
 
-function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,last:''};nextPrac()}
+function learn(i){
+  const L=TOP[CUR].learn;S={v:'learn',i:Math.max(0,Math.min(i||0,L.length-1))};const c=L[S.i],last=S.i===L.length-1;
+  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
+  <section class="card lcard"><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
+  <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${last?'<button class="btn blue" data-act="prac">Gyakorolj!</button>':'<button class="btn blue" data-act="lnext">Következő ›</button>'}</div></section>`;
+  window.scrollTo(0,0);if(isVoice())say([spoken(c.h),spoken(c.t)]);
+}
+function buildQueue(){
+  const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
+  const banks=all.filter(g=>G[g]&&G[g].bank),gens=all.filter(g=>!(G[g]&&G[g].bank));
+  banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=JSON.stringify(it);if(seen.has(key))return;seen.add(key);q.push({g,i})}));
+  const nGen=gens.length?Math.max(15-q.length,banks.length?Math.min(10,gens.length*3):15):0;
+  for(let n=0;n<nGen;n++)q.push({g:null});
+  const r=shuffle(q);return T.zaro?r.slice(0,40):r;
+}
+function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set()};S.total=S.queue.length;nextPrac()}
+function genSlot(){const T=TOP[CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=poolOf(S.lvl).filter(g=>gens.includes(g));if(!pool.length)pool=gens;let t=S.miss.length&&Math.random()<.5?pick(S.miss):pick(pool);return t}
 function nextPrac(){
-  let q,i=0;do{let t;if(S.miss.length&&Math.random()<.5)t=pick(S.miss);else t=pick(poolOf(S.lvl));q=gen(t,S.lvl)}while(sig(q)===S.last&&++i<6);
+  if(!S.queue.length)return pracDone();
+  S.slot=S.queue.shift();let q,i=0;
+  if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl})}
+  else do{const t=S.slot.gg||genSlot();S.slot.gg=t;q=gen(t,S.lvl)}while(sig(q)===S.last&&++i<6);
   S.q=q;S.last=sig(q);S.done=false;drawPrac();
 }
 function drawPrac(){
-  const st='★'.repeat(S.lvl)+'☆'.repeat(3-S.lvl);
-  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Szint: ${st}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div>
+  const left=S.queue.length+1;
+  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
   <section class="card">${isVoice()?spk:''}${qHTML(S.q)}<p class="hint" id="hint"></p><div id="fb"></div><div class="row"><button class="btn" id="go" data-act="check">Ellenőrzés</button></div></section>`;
   focusIn();if(isVoice())say(qParts(S.q));
+}
+function pracDone(){
+  S.v='pdone';const again=S.total-S.first;
+  app.innerHTML=`<section class="card" style="text-align:center"><div class="say" style="justify-content:center">${pebble('kavics')}</div>
+  <h2 style="font-size:clamp(26px,5.5vw,38px)">Minden kérdést megválaszoltál! 🎉</h2>
+  <p style="font-size:20px">Elsőre <b>${S.first}</b> jó válasz volt a <b>${S.total}</b>-ból.${again>0?` A többi <b>${again}</b>-et gyakorlással tanultad meg – ügyes vagy!`:' Hibátlan kör!'}</p>
+  <div class="row" style="justify-content:center"><button class="btn blue" data-act="prac">Új kör</button><button class="btn" data-act="test">Dolgozat</button><button class="btn ghost" data-act="topic">Vissza a témához</button></div></section>`;
+  window.scrollTo(0,0);if(isVoice())say(['Minden kérdést megválaszoltál!']);
 }
 function checkPrac(){
   if(S.done){nextPrac();return}
   const q=S.q,a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
   const ok=isOk(q,a);S.done=true;S.n++;skill(q.t,ok);
-  if(ok){S.ok++;S.st++;S.wr=0;S.miss=S.miss.filter(x=>x!==q.t);if(S.st>=3&&S.lvl<3){S.lvl++;S.st=0}}
-  else{S.st=0;S.wr++;S.miss.push(q.t);if(S.wr>=2&&S.lvl>1){S.lvl--;S.wr=0}}
+  const key=S.slot.g?S.slot.g+':'+S.slot.i:'gen'+S.n;
+  if(ok){S.ok++;if(!S.slot.failed)S.first++;S.st++;S.wr=0;S.miss=S.miss.filter(x=>x!==q.t);if(S.st>=3&&S.lvl<3){S.lvl++;S.st=0}}
+  else{S.st=0;S.wr++;S.miss.push(q.t);if(S.wr>=2&&S.lvl>1){S.lvl--;S.wr=0}const back=Object.assign({},S.slot,{failed:true});if(!S.slot.g)back.gg=q.t;S.queue.splice(Math.min(S.queue.length,2+Math.floor(Math.random()*2)),0,back)}
   app.querySelectorAll('.ans,.opt').forEach(e=>e.disabled=true);
   app.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===q.ans)o.classList.add('good');else if(o.classList.contains('sel'))o.classList.add('badx')});
   document.getElementById('cnt').textContent=`Jó: ${S.ok} / ${S.n}`;
   document.getElementById('hint').textContent='';
-  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>${pick(OOPS)} A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p></div></div>`;
+  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>${pick(OOPS)} A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Ez a kérdés hamarosan visszajön.</p></div></div>`;
   if(isVoice()){const pr=document.querySelector('.fb h3').textContent;say(ok?[pr]:[spoken(pr.split(' A jó válasz:')[0]),'A jó válasz:',spoken(txt(q,q.ans))])}
-  const g=document.getElementById('go');g.textContent='Következő';g.focus();
+  const g=document.getElementById('go');g.textContent=S.queue.length?'Következő':'Kész';g.focus();
 }
 function test(){
   const T=TOP[CUR],qs=[],seen=new Set();
@@ -1560,7 +1981,7 @@ app.addEventListener('click',e=>{
   if(a==='opt'){if(b.disabled)return;app.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');if(isVoice()){const q=S.v==='prac'?S.q:S.qs&&S.qs[S.i];const pp=q&&optPart(q.opts[+b.dataset.i]);if(pp)say([pp])}return}
   if(a==='say'){if(S.v==='prac')say(qParts(S.q));else if(S.v==='test')say(qParts(S.qs[S.i]));else say([spoken(TOP[CUR].t),spoken(TOP[CUR].say)]);return}
   stopSay();
-  if(a==='topic')topic();else if(a==='prac')prac();else if(a==='test')test();
+  if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='test')test();
   else if(a==='check')checkPrac();else if(a==='tnext')tnext();else if(a==='naplo')go('naplo');
   else if(a==='pick'){DB.cur=b.dataset.n;save();setWho();route()}
   else if(a==='copy'){const t=document.getElementById('code');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Kimásolva ✓'},()=>{b.textContent='Jelöld ki és másold'})}catch(x){b.textContent='Jelöld ki és másold'}}
