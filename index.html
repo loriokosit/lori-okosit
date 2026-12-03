@@ -127,6 +127,48 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 @page{size:A4;margin:14mm 12mm 16mm;@bottom-right{content:counter(page) ". oldal / " counter(pages);font-size:10pt;color:#666}@bottom-left{content:"Lóri okosít · loriokosit.netlify.app";font-size:9pt;color:#888}}
 @media print{body{background:#fff!important}header,footer,.noprint,.here{display:none!important}main{padding:0!important;max-width:none!important}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
  body.pr-sheet .pkey{display:none!important}body.pr-key #psheet{display:none!important}body:not(.pr-key):not(.pr-sheet) .pkey{break-before:page}}
+.qsvg{display:block;width:100%;height:auto;margin:8px auto}
+/* ---- animációk ---- */
+.an *{transform-box:fill-box}
+.an .an-p{animation:anP 6s var(--d,0s) infinite both;transform-origin:center}
+@keyframes anP{0%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(1.18)}12%{transform:scale(1)}88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.6)}}
+.an .an-draw{stroke-dasharray:100;animation:anD 6s var(--d,0s) infinite both}
+@keyframes anD{0%{stroke-dashoffset:100}14%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.an .an-rot{transform-box:view-box;transform-origin:70px 70px;animation:anR 6s ease-in-out infinite}
+@keyframes anR{0%,18%{transform:rotate(var(--a1))}72%,100%{transform:rotate(var(--a2))}}
+.an .an-flip{transform-box:view-box;transform-origin:120px 65px;animation:anF 6s ease-in-out infinite}
+@keyframes anF{0%,15%{transform:scaleX(1)}55%,90%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+.an .an-turn{transform-box:view-box;transform-origin:110px 100px;animation:anT 6s ease-in-out infinite}
+@keyframes anT{0%,15%{transform:rotate(0)}55%,90%{transform:rotate(var(--deg))}100%{transform:rotate(0)}}
+.an .an-slide{animation:anS 6s ease-in-out infinite}
+@keyframes anS{0%,15%{transform:translate(0,0)}55%,90%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(0,0)}}
+.an .an-grow{transform-box:view-box;transform-origin:30px 150px;animation:anG 6s ease-in-out infinite}
+@keyframes anG{0%,15%{transform:scale(1)}55%,90%{transform:scale(var(--k))}100%{transform:scale(1)}}
+.an .an-merc{transform-origin:bottom;animation:anM 6s ease-in-out infinite}
+@keyframes anM{0%,15%{transform:scaleY(var(--s1))}60%,90%{transform:scaleY(var(--s2))}100%{transform:scaleY(var(--s1))}}
+.an .an-tilt{transform-box:view-box;transform-origin:120px 40px;animation:anTi 6s ease-in-out infinite}
+@keyframes anTi{0%,15%{transform:rotate(0)}50%,90%{transform:rotate(var(--t))}100%{transform:rotate(0)}}
+.an .an-fill{transform-origin:bottom;animation:anFi 6s ease-in-out infinite}
+@keyframes anFi{0%{transform:scaleY(0)}70%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.an .an-needle{transform-box:view-box;transform-origin:80px 80px;animation:anN 6s ease-in-out infinite}
+@keyframes anN{0%{transform:rotate(120deg)}25%{transform:rotate(-30deg)}40%{transform:rotate(15deg)}52%,100%{transform:rotate(0)}}
+.an .an-spin{transform-box:view-box;transform-origin:90px 90px;animation:anSp 6s linear infinite}
+@keyframes anSp{0%{transform:rotate(0)}60%,100%{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.an *{animation:none!important}}
+/* kártya-felbukkanás */
+.lcard{animation:cardIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardIn{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:none}}
+.tipcard{border:3px solid #f5c400;background:linear-gradient(180deg,#fffbe6,#fff 60%);animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tipIn{0%{opacity:0;transform:scale(.5) rotate(-6deg)}70%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+.tiphd{display:inline-block;background:#f5c400;color:#3d2e00;font-weight:900;border-radius:999px;padding:6px 16px;font-size:18px;letter-spacing:.3px;animation:tipGlow 1.6s ease-in-out infinite alternate}
+@keyframes tipGlow{0%{box-shadow:0 0 0 0 rgba(245,196,0,.0)}100%{box-shadow:0 0 0 10px rgba(245,196,0,.25)}}
+.tipsrc{display:block;color:#5b6475;font-size:14px;margin-top:4px}
+.pakli .lic{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ptag{display:inline-block;background:#eaf1ff;color:#1f4fd6;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-decoration:none}
+.pakcta{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:3px solid #f5c400;background:#fffbe6}.pakcta span{font-size:40px}.pakcta small{display:block;color:#5b6475}
+.napi{border:2px dashed #f5c400;background:#fffdf3;position:relative;overflow:hidden}.napi .nin{animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}.napi h3{margin:6px 0}.napi .ltx{font-size:18px;margin:6px 0 10px}
+.napi .nbar{position:absolute;left:0;bottom:0;height:4px;background:#f5c400;animation:nbar 14s linear infinite}@keyframes nbar{from{width:0}to{width:100%}}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <main id="app"><p>Betöltés…</p></main>
@@ -2725,6 +2767,214 @@ SUFX.push(['szék','-val, -vel','székkel',['székvel','székel']],['labda','-va
 /* 1. o. olvasás: mondat és kép – minden alakzat minden színnel */
 MKEP.push(['kör','kék'],['kör','sárga'],['háromszög','sárga'],['háromszög','zöld'],['négyzet','piros'],['négyzet','zöld']);
 
+/* ---- 4. osztályos matek: új feladattípusok a munkafüzetek mintájára (saját számokkal, saját szövegekkel) ---- */
+const ch=(c,ws)=>{c=String(c);const W=[];for(const w of ws){const s=String(w);if(s!==c&&!W.includes(s))W.push(s)}return choice([c,...W.slice(0,3)])};
+const near=(n,step=10)=>shuffle([n+step,n-step,n+2*step,n-2*step,n+step*3].filter(x=>x>=0));
+const VEL={2:'2-vel',3:'3-mal',4:'4-gyel',5:'5-tel',6:'6-tal',7:'7-tel',8:'8-cal',9:'9-cel',10:'10-zel'};
+const NG=x=>x<0?'−'+(-x):String(x);
+const KID=()=>pick(['Lili','Bence','Kövecske','Panni','Marci']);
+const add4=(t,ids,where='M')=>ids.forEach(id=>{if(TOP[id]&&!TOP[id][where].includes(t))TOP[id][where].push(t)});
+const addAll=(t,ids)=>{add4(t,ids,'E');add4(t,ids,'M');add4(t,ids,'H')};
+
+/* ---------- rajzok ---------- */
+const SV={
+ pie(n,k,col='#f5a524'){const R=56,c=62;let t='';for(let i=0;i<n;i++){const a1=i/n*2*Math.PI-Math.PI/2,a2=(i+1)/n*2*Math.PI-Math.PI/2,x1=c+R*Math.cos(a1),y1=c+R*Math.sin(a1),x2=c+R*Math.cos(a2),y2=c+R*Math.sin(a2);
+   t+=`<path d="M${c},${c} L${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 ${1/n>.5?1:0} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${i<k?col:'#fff'}" stroke="#334" stroke-width="2"/>`}
+   return `<svg viewBox="0 0 124 124" class="qsvg" style="max-width:150px">${n===1?`<circle cx="${c}" cy="${c}" r="${R}" fill="${k?col:'#fff'}" stroke="#334" stroke-width="2"/>`:t}</svg>`},
+ bar(n,k,col='#6cc070'){const w=Math.min(46,280/n);let t='';for(let i=0;i<n;i++)t+=`<rect x="${4+i*w}" y="6" width="${w}" height="40" fill="${i<k?col:'#fff'}" stroke="#334" stroke-width="2"/>`;return `<svg viewBox="0 0 ${n*w+8} 52" class="qsvg" style="max-width:${n*w+8}px">${t}</svg>`},
+ angle(deg){const c=[20,90],L=90,a=deg*Math.PI/180,x=c[0]+L*Math.cos(-a),y=c[1]+L*Math.sin(-a);
+   return `<svg viewBox="0 0 130 100" class="qsvg" style="max-width:170px"><line x1="${c[0]}" y1="${c[1]}" x2="${c[0]+L}" y2="${c[1]}" stroke="#1f4fd6" stroke-width="4" stroke-linecap="round"/><line x1="${c[0]}" y1="${c[1]}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1f4fd6" stroke-width="4" stroke-linecap="round"/>${deg===90?`<path d="M${c[0]+16},${c[1]} L${c[0]+16},${c[1]-16} L${c[0]},${c[1]-16}" fill="none" stroke="#e8590c" stroke-width="2"/>`:`<path d="M${c[0]+20},${c[1]} A20,20 0 0 0 ${(c[0]+20*Math.cos(-a)).toFixed(1)},${(c[1]+20*Math.sin(-a)).toFixed(1)}" fill="none" stroke="#e8590c" stroke-width="2"/>`}</svg>`},
+ circ(r,show){const R=r*6+20;return `<svg viewBox="0 0 ${2*R+20} ${2*R+20}" class="qsvg" style="max-width:200px"><circle cx="${R+10}" cy="${R+10}" r="${R}" fill="#eaf4ff" stroke="#1f4fd6" stroke-width="3"/><circle cx="${R+10}" cy="${R+10}" r="3" fill="#334"/><text x="${R+14}" y="${R+4}" font-size="12">O</text>${show==='r'?`<line x1="${R+10}" y1="${R+10}" x2="${2*R+10}" y2="${R+10}" stroke="#e8590c" stroke-width="3"/><text x="${R+10+R/2}" y="${R+28}" font-size="14" text-anchor="middle" font-weight="700">${r} cm</text>`:`<line x1="10" y1="${R+10}" x2="${2*R+10}" y2="${R+10}" stroke="#e8590c" stroke-width="3"/><text x="${R+10}" y="${R+28}" font-size="14" text-anchor="middle" font-weight="700">${2*r} cm</text>`}</svg>`},
+ grid(cells,mark){/* cells: [[x,y],...] 0..7 rács, mark: ponthely */let t='';for(let i=0;i<=8;i++)t+=`<line x1="${10+i*24}" y1="10" x2="${10+i*24}" y2="202" stroke="#d5deef"/><line x1="10" y1="${10+i*24}" x2="202" y2="${10+i*24}" stroke="#d5deef"/>`;
+   return `<svg viewBox="0 0 212 212" class="qsvg" style="max-width:220px">${t}${cells||''}</svg>`},
+ thermoN(v){const y=v2=>110-(v2+20)*2.2;return `<svg viewBox="0 0 90 130" class="qsvg" style="max-width:110px"><rect x="30" y="10" width="16" height="104" rx="8" fill="#fff" stroke="#334" stroke-width="2"/><circle cx="38" cy="116" r="11" fill="#e8590c" stroke="#334" stroke-width="2"/><rect x="34" y="${y(v)}" width="8" height="${116-y(v)}" fill="#e8590c"/>${[-20,-10,0,10,20].map(k=>`<line x1="46" y1="${y(k)}" x2="54" y2="${y(k)}" stroke="#334"/><text x="57" y="${y(k)+4}" font-size="10">${k}</text>`).join('')}</svg>`}
+};
+
+/* ============ SZÁMOK 1000-IG, MŰVELETEK ============ */
+def('m4_sor','Folytasd a sorozatot',l=>{const st=pick(l<2?[10,20,50,100]:[25,15,30,45,99,101]),dir=Math.random()<.6?1:-1,a=dir>0?rnd(1,30)*10+rnd(0,9):rnd(60,95)*10+rnd(0,9);const s=[0,1,2,3].map(i=>a+dir*i*st);if(s.some(x=>x<0||x>1000))return G.m4_sor(l);
+  return{kind:'num',q:'Folytasd a sorozatot! Mi a következő szám?',big:s.join(', ')+', …',ans:a+dir*4*st,ex:`A szabály: mindig ${dir>0?'+':'−'}${st}. ${s[3]} ${dir>0?'+':'−'} ${st} = ${a+dir*4*st}.`}});
+def('m4_gondolt','Melyik számra gondoltam?',l=>{const x=rnd(l<2?50:120,l<2?400:700),t=pick(['add','sub','dbl','half']);
+  if(t==='add'){const k=rnd(1,30)*10;return{kind:'num',q:`Gondoltam egy számra. Ha hozzáadok ${k}-${k%100===0?'at':'et'}, ${x+k} lesz. Melyik számra gondoltam?`,ans:x,ex:`Visszafelé számolunk: ${x+k} − ${k} = ${x}.`}}
+  if(t==='sub'){const k=rnd(1,x/10)*10;return{kind:'num',q:`Gondoltam egy számra. Ha elveszek belőle ${k}-${k%100===0?'at':'et'}, ${x-k} marad. Melyik számra gondoltam?`,ans:x,ex:`Visszafelé: ${x-k} + ${k} = ${x}.`}}
+  if(t==='dbl'){const y=rnd(30,480);return{kind:'num',q:`Gondoltam egy számra. A kétszerese ${2*y}. Melyik számra gondoltam?`,ans:y,ex:`A kétszeres fele az eredeti szám: ${2*y} : 2 = ${y}.`}}
+  const y=rnd(20,250)*2;return{kind:'num',q:`Gondoltam egy számra. A fele ${y/2}. Melyik számra gondoltam?`,ans:y,ex:`Ha a fele ${y/2}, akkor az egész ennek a kétszerese: ${y/2} · 2 = ${y}.`}});
+def('m4_kartya','Számkártyák',l=>{let d;do{d=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,l<3?3:4)}while(false);const k=d.length,desc=[...d].sort((a,b)=>b-a),asc=[...d].sort((a,b)=>a-b);if(asc[0]===0){const j=asc.findIndex(x=>x>0);asc.splice(0,0,asc.splice(j,1)[0])}
+  const big=Math.random()<.5,ans=+(big?desc:asc).join('');return{kind:'num',q:`Melyik a ${big?'legnagyobb':'legkisebb'} ${k===3?'háromjegyű':'négyjegyű'} szám, amelyet ezekből a kártyákból kirakhatsz? Minden kártyát egyszer használj!`,big:d.map(x=>`[${x}]`).join(' '),ans,ex:big?'A legnagyobb számjegy kerüljön a legnagyobb helyi értékre, és így tovább csökkenő sorrendben.':'A legkisebb számjegy kerül előre, de 0-val nem kezdődhet szám! Ezért a legkisebb nem nulla jegy áll elöl, utána jön a 0.'}});
+def('m4_hiany1000','Hiányzó szám',l=>{const a=rnd(1,60)*10+(l>1?rnd(0,9):0),b=rnd(1,30)*10+(l>2?rnd(0,9):0),s=a+b;if(s>1000)return G.m4_hiany1000(l);const t=rnd(0,2);
+  if(t===0)return{kind:'num',q:'Melyik szám hiányzik?',big:`□ + ${b} = ${s}`,ans:a,ex:`Pótlással: ${b}-hoz mennyi kell, hogy ${s} legyen? ${s} − ${b} = ${a}.`};
+  if(t===1)return{kind:'num',q:'Melyik szám hiányzik?',big:`${s} − □ = ${a}`,ans:b,ex:`${s} − ${a} = ${b}. Ellenőrzés: ${s} − ${b} = ${a}.`};
+  return{kind:'num',q:'Melyik szám hiányzik?',big:`□ − ${b} = ${a}`,ans:s,ex:`Visszafelé: ${a} + ${b} = ${s}.`}});
+def('m4_becsl','Becslés kerekítéssel',l=>{const op=Math.random()<.5?'+':'−',a=op==='+'?rnd(110,690):rnd(420,890),b=rnd(110,290),r=x=>Math.round(x/100)*100;const est=op==='+'?r(a)+r(b):r(a)-r(b);
+  return{kind:'choice',q:'Becsüld meg százasra kerekített számokkal! Körülbelül mennyi?',big:`${a} ${op} ${b}`,...ch(est,[est+100,est-100,est+200]),ex:`${a} ≈ ${r(a)}, ${b} ≈ ${r(b)}. ${r(a)} ${op} ${r(b)} = ${est}. (A pontos eredmény: ${op==='+'?a+b:a-b}.)`}});
+def('m4_bont_szor','Szorzás bontással',l=>{const a=rnd(12,l<2?29:49),b=rnd(3,l<3?6:9);return{kind:'num',q:'Számold ki fejben, bontással!',big:`${a} · ${b}`,ans:a*b,ex:`${a} · ${b} = ${Math.floor(a/10)*10} · ${b} + ${a%10} · ${b} = ${Math.floor(a/10)*10*b} + ${a%10*b} = ${a*b}.`}});
+def('m4_bont_oszt','Osztás bontással',l=>{const b=rnd(2,l<2?5:8),q=rnd(11,l<3?25:45),a=b*q;const t1=Math.floor(q/10)*10*b;return{kind:'num',q:'Számold ki fejben, bontással!',big:`${a} : ${b}`,ans:q,ex:`${a} = ${t1} + ${a-t1}. ${t1} : ${b} = ${t1/b}, ${a-t1} : ${b} = ${(a-t1)/b}. Összesen ${q}. Ellenőrzés: ${q} · ${b} = ${a}.`}});
+def('m4_kerekszor','Kerek számok szorzása, osztása',l=>{const a=rnd(2,9),b=rnd(2,9),t=rnd(0,1);if(t===0)return{kind:'num',q:'Számold ki!',big:`${a*10} · ${b}`,ans:a*b*10,ex:`${a} · ${b} = ${a*b}, és mivel 10-szer nagyobbat szoroztunk, az eredmény is 10-szer nagyobb: ${a*b*10}.`};
+  return{kind:'num',q:'Számold ki!',big:`${a*b*10} : ${b}`,ans:a*10,ex:`${a*b} : ${b} = ${a}, ezért ${a*b*10} : ${b} = ${a*10}.`}});
+def('m4_muvjel','Melyik műveleti jel kell?',l=>{const a=rnd(2,9),b=rnd(2,9);const ops=[['+',a+b],['−',a-b],['·',a*b]];if(a%b===0)ops.push([':',a/b]);const [op,v]=pick(ops.filter(o=>o[1]>=0));
+  const same=ops.filter(o=>o[1]===v);if(same.length>1)return G.m4_muvjel(l);return{kind:'choice',q:'Melyik műveleti jel kerül a □ helyére, hogy igaz legyen?',big:`${a} □ ${b} = ${v}`,...ch(op,['+','−','·',':']),ex:`${a} ${op} ${b} = ${v}.`}});
+def('m4_zarojel','Zárójel',l=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,6);const v1=(a+b)*c,v2=a+b*c;const want=Math.random()<.5?v1:v2;
+  return{kind:'choice',q:`Melyik műveletsor eredménye ${want}?`,...choice([want===v1?`(${a} + ${b}) · ${c}`:`${a} + ${b} · ${c}`,want===v1?`${a} + ${b} · ${c}`:`(${a} + ${b}) · ${c}`]),ex:`(${a} + ${b}) · ${c} = ${a+b} · ${c} = ${v1}, de ${a} + ${b} · ${c} = ${a} + ${b*c} = ${v2}, mert a szorzást előbb végezzük el.`}});
+def('m4_nyit_egyenl','Nyitott mondat egyenlőtlenséggel',l=>{const b=rnd(3,9),lim=b*rnd(4,9)+rnd(1,b-1);const mx=Math.floor((lim-1)/b);
+  return{kind:'num',q:`Melyik a legnagyobb szám, amely igazzá teszi a nyitott mondatot?`,big:`□ · ${b} &lt; ${lim}`,ans:mx,ex:`${mx} · ${b} = ${mx*b}, ez kisebb, mint ${lim}. De ${mx+1} · ${b} = ${(mx+1)*b} már nem kisebb. Így a legnagyobb: ${mx}.`}});
+def('m4_ketlep','Kétlépéses gondolt szám',l=>{const x=rnd(5,60),m=rnd(2,4),k=rnd(1,9)*5;return{kind:'num',q:`Gondoltam egy számra. ${m===2?'Megkétszereztem':m===3?'Megháromszoroztam':'Megnégyszereztem'}, aztán hozzáadtam ${k}-${[5,15,25,35,45].includes(k)?'öt':k%10===0&&[20,30].includes(k)?'at':'et'}. Így ${x*m+k} lett. Melyik számra gondoltam?`,ans:x,ex:`Visszafelé: ${x*m+k} − ${k} = ${x*m}, majd ${x*m} : ${m} = ${x}.`}});
+def('m4_szov_mix','Szöveges feladatok (vegyes)',l=>{const t=rnd(0,7),k=KID();
+  if(t===0){const a=rnd(30,60)*10,b=rnd(10,25)*10;return{kind:'num',q:`Egy ${a+b+rnd(1,9)*10} literes hordóban ${a} liter víz van. Beleöntünk még ${b} litert. Hány liter víz lesz a hordóban?`,ans:a+b,ex:`${a} + ${b} = ${a+b} liter.`}}
+  if(t===1){const h=rnd(60,95)*10,m=rnd(20,h/10-10)*10;return{kind:'num',q:`A túrázók egy ${h} m hosszú úton haladnak. Már ${m} métert megtettek. Hány méter van még hátra?`,ans:h-m,ex:`${h} − ${m} = ${h-m} m.`}}
+  if(t===2){const a=rnd(15,45)*10,d=rnd(5,20)*10;return{kind:'num',q:`Az egyik halastóba ${a} ivadékot telepítettek, a másikba ${d}-${d%100===0?'zal':'cel'} kevesebbet. Hány ivadékot telepítettek a két tóba összesen?`,ans:a+a-d,ex:`A második tóba: ${a} − ${d} = ${a-d}. Összesen: ${a} + ${a-d} = ${2*a-d}.`}}
+  if(t===3){const p=rnd(12,40)*10,n=rnd(2,5);return{kind:'num',q:`${k} ${n} egyforma füzetet vett, összesen ${p*n} forintért. Mennyibe került egy füzet?`,ans:p,ex:`${p*n} : ${n} = ${p} Ft.`}}
+  if(t===4){const a=rnd(25,90),m=rnd(2,4);return{kind:'num',q:`${k} ${a} kavicsot gyűjtött a parton, Bence ${m===2?'kétszer':m===3?'háromszor':'négyszer'} annyit. Hány kavicsot gyűjtött Bence?`,ans:a*m,ex:`${a} · ${m} = ${a*m}.`}}
+  if(t===5){const n=rnd(2,4),p=rnd(2,Math.floor(1000/n/50))*50,f=1000;return{kind:'num',q:`Kavics papa ${n} jegyet vett a cirkuszba, darabja ${p} Ft. 1000 forinttal fizetett. Mennyi pénzt kapott vissza?`,ans:f-p*n,ex:`${n} · ${p} = ${p*n} Ft. 1000 − ${p*n} = ${1000-p*n} Ft.`}}
+  if(t===6){const c=rnd(3,6),pp=rnd(4,9),bx=c*pp*rnd(2,4);return{kind:'num',q:`A kirándulásra ${bx} szendvicset készítettek. Minden gyerek ${c} szendvicset kap. Hány gyereknek jut?`,ans:bx/c,ex:`${bx} : ${c} = ${bx/c}.`}}
+  const a=rnd(120,380),b=rnd(30,90);return{kind:'num',q:`A moziban ${a+b+rnd(20,80)} ülőhely van. Délután ${a} jegyet adtak el, este ${b}-${[1,5].includes(b%10)?'gyel':'vel'} kevesebbet. Hány jegyet adtak el a két előadásra összesen?`,ans:a+a-b,ex:`Este: ${a} − ${b} = ${a-b}. Összesen: ${a} + ${a-b} = ${2*a-b}.`}});
+
+/* ============ RÓMAI SZÁMOK ============ */
+const ROM=n=>{const v=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const[a,r]of v)while(n>=a){s+=r;n-=a}return s};
+def('m4_rom_nagy','Római számok 1000-ig',l=>{const n=l<2?rnd(40,200):rnd(200,1000);return{kind:'choice',q:'Melyik szám ez?',big:ROM(n),...ch(n,[n+10,n-10,n+40,n-40,n+90].filter(x=>x>0)),ex:`Bontsd részekre balról: ${ROM(n).match(/CM|CD|C+|D|XC|XL|X+|L|IX|IV|I+|V|M+/g).join(' + ')} = ${n}.`}});
+def('m4_rom_ir','Írd római számmal!',l=>{const n=l<2?rnd(11,89):rnd(90,999);const r=ROM(n);const w=[ROM(n+1),ROM(n+10),r.replace('IV','IIII').replace('IX','VIIII').replace('XL','XXXX').replace('XC','LXXXX'),ROM(Math.max(1,n-9))];return{kind:'choice',q:'Melyik a szám római alakja?',big:fmt(n),...ch(r,w),ex:`${n} = ${r}. Ne feledd: egyforma jelből legfeljebb 3 állhat egymás mellett.`}});
+def('m4_rom_ev','Évszám római számmal',l=>{const y=rnd(1990,2035);return{kind:'num',q:'Melyik évet írták fel római számmal?',big:ROM(y),ans:y,ex:`Bontsd részekre balról: M = 1000, CM = 900, XC = 90, L = 50, X = 10, V = 5, I = 1. ${ROM(y)} = ${y}.`}});
+def('m4_rom_muv','Számolás római számokkal',l=>{const a=rnd(5,40),b=rnd(2,20),p=Math.random()<.5;return{kind:'num',q:'Számold ki, és arab számmal írd le!',big:`${ROM(a)} ${p?'+':'−'} ${ROM(Math.min(b,p?b:a-1))}`,ans:p?a+b:a-Math.min(b,a-1),ex:`${ROM(a)} = ${a}, ${ROM(Math.min(b,p?b:a-1))} = ${Math.min(b,p?b:a-1)}. ${p?`${a} + ${b} = ${a+b}`:`${a} − ${Math.min(b,a-1)} = ${a-Math.min(b,a-1)}`}.`}});
+
+/* ============ MÉRÉSEK ============ */
+def('m4_kmora','Kilométeróra',l=>{const a=rnd(1000,8000),d=rnd(20,600);return{kind:'num',q:`Indulásnál a kilométeróra ${fmt(a)} km-t mutatott, érkezéskor ${fmt(a+d)} km-t. Hány kilométert tettünk meg?`,ans:d,ex:`${a+d} − ${a} = ${d} km.`}});
+def('m4_terkep','Kicsinyített térkép',l=>{const k=pick([2,5,10]),mm=rnd(5,40);return{kind:'num',q:`A térképen 1 mm a valóságban ${k} km. Két város között a térképen ${mm} mm a távolság. Hány km a valóságban?`,ans:mm*k,ex:`${mm} · ${k} = ${mm*k} km.`}});
+def('m4_hossz_rend','Melyik a leghosszabb?',l=>{const base=rnd(2,9);const cands=shuffle([[`${base} m`,base*100],[`${base*10+rnd(1,9)} dm`,0],[`${base*100-rnd(5,50)} cm`,0],[`${base*1000+rnd(10,200)} mm`,0]]).map(c=>{const s=c[0],[v,u]=s.split(' ');return[s,u==='m'?+v*1000:u==='dm'?+v*100:u==='cm'?+v*10:+v]});
+  const mx=cands.reduce((a,b)=>b[1]>a[1]?b:a);return{kind:'choice',q:'Melyik a leghosszabb?',...choice([mx[0],...cands.filter(c=>c!==mx).map(c=>c[0])]),ex:`Váltsd át mindet milliméterre: ${cands.map(c=>`${c[0]} = ${c[1]} mm`).join(', ')}. A legnagyobb: ${mx[0]}.`}});
+def('m4_tom_kozott','Melyik két egész kg közé esik?',l=>{const d=rnd(105,995);if(d%100===0)return G.m4_tom_kozott(l);const a=Math.floor(d/100);return{kind:'choice',q:`Melyik két egész kilogramm közé esik ${d} dkg?`,...ch(`${a} kg és ${a+1} kg`,[`${a+1} kg és ${a+2} kg`,`${a-1<0?a+2:a-1} kg és ${a-1<0?a+3:a} kg`,`${d%100} kg és ${d%100+1} kg`]),ex:`1 kg = 100 dkg, ezért ${d} dkg = ${a} kg ${d%100} dkg. Ez több, mint ${a} kg, de kevesebb, mint ${a+1} kg.`}});
+def('m4_tom_merleg','Egyensúlyban a mérleg',l=>{const s=pick([[20,'dkg','alma'],[25,'dkg','körte'],[50,'g','tojás'],[10,'dkg','mandarin']]),n=rnd(2,8),tot=s[0]*n;return{kind:'num',q:`Egy ${s[2]} ${s[0]} ${s[1]}. Hány darab kell, hogy a mérleg másik oldalán lévő ${tot} ${s[1]}-os súllyal egyensúlyban legyen?`,ans:n,ex:`${tot} : ${s[0]} = ${n} darab.`}});
+def('m4_ur_merit','Hányszor kell meríteni?',l=>{const c=pick([[2,'dl','pohárral'],[5,'dl','bögrével'],[1,'l','kancsóval'],[10,'l','vödörrel']]);const tot=c[1]==='dl'?pick([1,2,3]):pick([20,30,50,100]);const tdl=c[1]==='dl'?tot*10:tot;const n=tdl/c[0];
+  return{kind:'num',q:`Hányszor kell a ${c[0]} ${c[1]}-es ${c[2]} meríteni, hogy megteljen egy ${tot} literes ${c[1]==='dl'?'kancsó':'kád'}?`,ans:n,ex:c[1]==='dl'?`${tot} l = ${tdl} dl. ${tdl} : ${c[0]} = ${n}.`:`${tot} : ${c[0]} = ${n}.`}});
+def('m4_ur_tartaly','Mennyi fér még bele?',l=>{const cap=pick([2000,3000,4000,5000]),in_=rnd(5,cap/100-5)*100;return{kind:'num',q:`A tűzoltóautó tartályába ${fmt(cap)} liter víz fér. Most ${fmt(in_)} liter van benne. Hány liter fér még bele?`,ans:cap-in_,ex:`${cap} − ${in_} = ${cap-in_} liter.`}});
+def('m4_ker_oldal','Kerületből az oldal',l=>{const a=rnd(3,30),sq=Math.random()<.6;if(sq)return{kind:'num',q:`Egy négyzet kerülete ${4*a} cm. Milyen hosszú egy oldala?`,ans:a,ex:`A négyzet 4 oldala egyforma: ${4*a} : 4 = ${a} cm.`};
+  const b=rnd(2,a);return{kind:'num',q:`Egy téglalap kerülete ${2*(a+b)} cm, az egyik oldala ${a} cm. Milyen hosszú a másik oldala?`,ans:b,ex:`Két szomszédos oldal együtt a kerület fele: ${2*(a+b)} : 2 = ${a+b}. ${a+b} − ${a} = ${b} cm.`}});
+def('m4_ter_tegl','Téglalap területe',l=>{const a=rnd(2,l<2?9:15),b=rnd(2,9),u=pick(['cm','m']);return{kind:'num',q:`Mekkora a ${a} ${u} és ${b} ${u} oldalú téglalap területe? (${u}²)`,html:LK.rect(a,b,u),ans:a*b,ex:`T = ${a} · ${b} = ${a*b} ${u}².`}});
+def('m4_ter_oldal','Területből az oldal',l=>{const a=rnd(2,9),b=rnd(2,12);return{kind:'num',q:`Egy téglalap területe ${a*b} cm², az egyik oldala ${a} cm. Hány cm a másik oldala?`,ans:b,ex:`${a} · □ = ${a*b} → □ = ${a*b} : ${a} = ${b} cm.`}});
+def('m4_kervster','Kerület vagy terület?',l=>{const it=pick([['Kerítést építenek a kert köré.','kerület'],['Füvet vetnek az egész kertbe.','terület'],['Szegélyt ragasztanak a kép köré.','kerület'],['Szőnyeget vesznek, ami beborítja a szoba padlóját.','terület'],['Lefestik a fal teljes felületét.','terület'],['Csipkét varrnak a terítő szélére.','kerület'],['Csempét raknak az egész fürdőszobafalra.','terület'],['Futnak egy kört a pálya szélén.','kerület']]);
+  return{kind:'choice',q:'Mit kell kiszámolni: kerületet vagy területet?',big:it[0],...choice([it[1],it[1]==='kerület'?'terület':'kerület']),ex:it[1]==='kerület'?'A széle körben számít: ez a kerület.':'A teljes belső felület számít: ez a terület.'}});
+
+/* ============ ÍRÁSBELI MŰVELETEK ============ */
+def('m4_hianyjegy','Hiányzó számjegy',l=>{let a,b;do{a=rnd(1000,6000);b=rnd(1000,9999-a)}while(a+b>9999);const s=a+b,ss=String(s),i=rnd(0,ss.length-1),d=+ss[i];const big=String(a).padStart(4)+' + '+String(b)+' = '+ss.slice(0,i)+'□'+ss.slice(i+1);
+  return{kind:'num',q:'Melyik számjegy került a □ helyére? Számold ki írásban!',big,ans:d,ex:`${a} + ${b} = ${s}, tehát a hiányzó jegy: ${d}.`}});
+def('m4_szorzo','Keresd a szorzót!',l=>{const a=rnd(102,999),b=rnd(2,9);return{kind:'num',q:'Melyik szám kerül a □ helyére?',big:`${a} · □ = ${fmt(a*b)}`,ans:b,ex:`${a*b} : ${a} = ${b}. Ellenőrzés: ${a} · ${b} = ${a*b}.`}});
+def('m4_szorzando','Keresd a szorzandót!',l=>{const a=rnd(102,999),b=rnd(2,9);return{kind:'num',q:'Melyik szám kerül a □ helyére?',big:`□ · ${b} = ${fmt(a*b)}`,ans:a,ex:`${a*b} : ${b} = ${a}. Ellenőrzés: ${a} · ${b} = ${a*b}.`}});
+def('m4_hanyjegy','Hány jegyű lesz a hányados?',l=>{const b=rnd(2,9),q=rnd(l<2?12:100,l<2?99:999),a=b*q+rnd(0,b-1);if(a>9999)return G.m4_hanyjegy(l);const n=String(Math.floor(a/b)).length;
+  return{kind:'choice',q:'Becsüld meg: hány jegyű lesz a hányados?',big:`${a} : ${b}`,...ch(`${n} jegyű`,['1 jegyű','2 jegyű','3 jegyű','4 jegyű']),ex:`Nézd az osztandó elejét! ${String(a)[0]<b?`Az első jegyben (${String(a)[0]}) nincs meg a ${b}, ezért az első két jeggyel kezdünk.`:`Az első jegyben (${String(a)[0]}) megvan a ${b}.`} A hányados ${Math.floor(a/b)}, ${n} jegyű.`}});
+def('m4_osztell','Az osztás ellenőrzése',l=>{const b=rnd(2,9),q=rnd(20,400),r=rnd(0,b-1),a=b*q+r;return{kind:'num',q:`Az osztás eredménye: hányados ${q}, maradék ${r}, az osztó ${b}. Mennyi volt az osztandó?`,ans:a,ex:`hányados · osztó + maradék = osztandó: ${q} · ${b} + ${r} = ${a}.`}});
+def('m4_iroszt_szov','Szöveges feladat osztással',l=>{const t=rnd(0,2);
+  if(t===0){const b=rnd(3,8),q=rnd(40,250),r=rnd(1,b-1),a=b*q+r;return{kind:'fields',q:`${a} szem cukorkát ${b} egyforma zacskóba töltenek. Hány szem jut egy zacskóba, és hány marad ki?`,fields:['egy zacskóba','marad'],ans:[q,r],ex:`${a} : ${b} = ${q}, maradék ${r}.`}}
+  if(t===1){const b=rnd(2,6),q=rnd(150,900);return{kind:'num',q:`${b} egyforma pulóver ${fmt(b*q*10)} Ft-ba került. Mennyibe került egy?`,ans:q*10,ex:`${b*q*10} : ${b} = ${q*10} Ft.`}}
+  const b=pick([4,5,6,8]),q=rnd(60,300);return{kind:'num',q:`Egy ${fmt(b*q)} méteres utat ${b} egyenlő szakaszra osztanak. Milyen hosszú egy szakasz?`,ans:q,ex:`${b*q} : ${b} = ${q} m.`}});
+def('m4_wmul2_becs','Kétjegyű szorzó: becslés',l=>{const a=rnd(21,89),b=rnd(21,89),r=x=>Math.round(x/10)*10;return{kind:'choice',q:'Becsüld meg tízesre kerekített számokkal! Körülbelül mennyi?',big:`${a} · ${b}`,...ch(r(a)*r(b),[r(a)*r(b)+100,r(a)*r(b)-100,r(a)*r(b)*10,r(a)+r(b)]),ex:`${a} ≈ ${r(a)}, ${b} ≈ ${r(b)}. ${r(a)} · ${r(b)} = ${r(a)*r(b)}. (Pontosan: ${a*b}.)`}});
+def('m4_wmul2_szov','Szöveges feladat kétjegyű szorzóval',l=>{const t=rnd(0,2);
+  if(t===0){const r=rnd(12,40),c=rnd(15,45);return{kind:'num',q:`A gyümölcsösben ${r} sorban, soronként ${c} almafa van. Hány almafa van összesen?`,ans:r*c,ex:`${r} · ${c} = ${r*c}.`}}
+  if(t===1){const d=rnd(12,25),k=rnd(11,30);return{kind:'num',q:`Bence minden nap ${d} percet biciklizik. Hány percet biciklizik ${k} nap alatt?`,ans:d*k,ex:`${d} · ${k} = ${d*k} perc.`}}
+  const p=rnd(12,48)*10,n=rnd(11,30);return{kind:'num',q:`Egy belépőjegy ${p} Ft. Az osztály ${n} tanulója megy múzeumba. Mennyit fizetnek összesen?`,ans:p*n,ex:`${p} · ${n} = ${p*n} Ft.`}});
+
+/* ============ NEGATÍV SZÁMOK ============ */
+def('m4_homvalt','Hőmérséklet-változás',l=>{const a=rnd(-8,6),d=rnd(2,9),up=Math.random()<.5,b=up?a+d:a-d;return{kind:'choice',q:`Reggel ${NG(a)} °C volt. Délre ${d} fokkal ${up?'melegebb':'hidegebb'} lett. Hány fok volt délben?`,html:SV.thermoN(a),...ch(`${NG(b)} °C`,[`${NG(up?a-d:a+d)} °C`,`${NG(-b||1)} °C`,`${NG(b+1)} °C`]),ex:`${NG(a)} ${up?'+':'−'} ${d} = ${NG(b)}. A hőmérőn ${d} beosztást ${up?'felfelé':'lefelé'} léptünk.`}});
+def('m4_homkul','Mennyivel lett hidegebb?',l=>{const a=rnd(1,8),b=-rnd(1,8);return{kind:'num',q:`Napközben ${a} °C, éjjel ${NG(b)} °C volt. Hány fokkal volt hidegebb éjjel?`,ans:a-b,ex:`${a}-tól 0-ig ${a} fok, 0-tól ${NG(b)}-ig még ${-b} fok: összesen ${a-b} fok.`}});
+def('m4_negrend','Negatív számok sorrendje',l=>{const s=shuffle([-9,-7,-5,-4,-2,-1,0,1,3,6,8]).slice(0,4);const mn=Math.min(...s),mx=Math.max(...s),w=Math.random()<.5,t=w?mn:mx;
+  return{kind:'choice',q:`Melyik a ${w?'legkisebb':'legnagyobb'} szám?`,big:s.map(NG).join(';  '),...choice([NG(t),...s.filter(x=>x!==t).map(NG)]),ex:`A számegyenesen ${w?'a legbaloldalibb':'a legjobboldalibb'} a ${w?'legkisebb':'legnagyobb'}: ${NG(t)}.`}});
+def('m4_negvonal','Negatív szám a számegyenesen',l=>{const v=rnd(-5,5)*2||-4;return{kind:'choice',q:'Melyik számot jelöli a narancssárga pont?',html:LK.line(-10,10,2,[[v,'#e8590c']]),...ch(NG(v),[NG(-v),NG(v+2),NG(v-2),NG(v+4)]),ex:`A beosztások 2-esével mennek. A pont a ${NG(v)} helyén áll.`}});
+def('m4_vagyon','Pénz és adósság',l=>{const d=rnd(1,6)*100,g=rnd(2,9)*100;return{kind:'choice',q:`${pick(['Lili','Bence','Panni','Marci'])} ${d} Ft-tal tartozik a testvérének (vagyona: −${d} Ft). Kap ${g} Ft zsebpénzt, és rögtön megadja a tartozást. Mennyi pénze marad?`,...ch(`${NG(g-d)} Ft`,[`${g+d} Ft`,`${NG(d-g)} Ft`,`${g} Ft`]),ex:`−${d} + ${g} = ${NG(g-d)}. ${g-d<0?'Még mindig tartozik.':'Ennyi pénze marad.'}`}});
+
+/* ============ SZÁMOK TULAJDONSÁGAI ============ */
+def('m4_tobbsz','Többszörösök',l=>{const k=pick([2,3,4,5,6,9,10]);const good=k*rnd(3,25);let bad=[];while(bad.length<3){const x=rnd(10,240);if(x%k&&!bad.includes(x))bad.push(x)}return{kind:'choice',q:`Melyik szám a ${k} többszöröse?`,...choice([String(good),...bad.map(String)]),ex:`${good} = ${k} · ${good/k}, tehát maradék nélkül osztható ${VEL[k]}.`}});
+def('m4_osztok','Osztók',l=>{const n=pick([12,18,20,24,30,36,16,28]);const ds=[];for(let i=1;i<=n;i++)if(n%i===0)ds.push(i);const non=[5,7,8,9,10,11,14,15].filter(x=>n%x);
+  return{kind:'choice',q:`Melyik szám NEM osztója a ${n}-${[20,30].includes(n)?'nak':'nek'}?`,...choice([String(pick(non)),...shuffle(ds.filter(x=>x>1&&x<n)).slice(0,3).map(String)]),ex:`A ${n} osztói: ${ds.join(', ')}.`}});
+def('m4_parkepez','Páros, páratlan szám alkotása',l=>{const d=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);const ev=d.filter(x=>x%2===0);const want=ev.length&&Math.random()<.5?'páros':'páratlan';const ends=d.filter(x=>want==='páros'?x%2===0:x%2===1);if(!ends.length)return G.m4_parkepez(l);
+  const last=Math.min(...ends);const rest=d.filter(x=>x!==last).sort((a,b)=>b-a);const ans=+[...rest,last].join('');return{kind:'num',q:`Melyik a legnagyobb ${want} négyjegyű szám, amelyet ezekből a számjegyekből alkothatsz? Mindegyiket egyszer használd!`,big:d.join(', '),ans,ex:`A ${want} szám utolsó jegye ${want==='páros'?'páros':'páratlan'}. A legkisebb ilyen jegyet (${last}) tesszük a végére, a többit csökkenő sorrendben elé: ${ans}.`}});
+
+/* ============ GEOMETRIA ============ */
+def('m4_szog','Szögek',l=>{const t=pick([[90,'derékszög'],[pick([30,45,60]),'hegyesszög'],[pick([120,135,150]),'tompaszög']]);return{kind:'choice',q:'Milyen szöget látsz?',html:SV.angle(t[0]),...choice([t[1],...['derékszög','hegyesszög','tompaszög'].filter(x=>x!==t[1])]),ex:t[1]==='derékszög'?'Pont akkora, mint a füzetlap sarka: derékszög.':t[1]==='hegyesszög'?'Kisebb a derékszögnél: hegyesszög.':'Nagyobb a derékszögnél: tompaszög.'}});
+kb('m4_sikkb','Síkidomok, sokszögek',[
+ ['Hány átlója van egy négyszögnek?','2',['1','4','0'],'Az átló két nem szomszédos csúcsot köt össze. A négyszögben 2 ilyen van.'],
+ ['Hány átlója van egy háromszögnek?','0',['1','3','2'],'A háromszög minden csúcsa szomszédos a másik kettővel, ezért nincs átlója.'],
+ ['Mi az átló?','két nem szomszédos csúcsot összekötő szakasz',['a sokszög egyik oldala','a sokszög kerülete','a sokszög közepe']],
+ ['Melyik sokszög minden szöge derékszög, és minden oldala egyenlő?','négyzet',['téglalap','háromszög','ötszög']],
+ ['Melyik állítás igaz minden téglalapra?','minden szöge derékszög',['minden oldala egyenlő','3 csúcsa van','nincs átlója']],
+ ['Mit jelent, hogy két egyenes párhuzamos?','bármeddig hosszabbítjuk, sosem metszik egymást',['derékszögben metszik egymást','egyforma hosszúak','ugyanott kezdődnek']],
+ ['Hány pár párhuzamos oldala van a téglalapnak?','2',['1','4','0']],
+ ['Hány szöge van egy ötszögnek?','5',['4','6','10']],
+ ['Hány oldala van a hatszögnek?','6',['5','8','4']],
+ ['Melyik nem sokszög?','kör',['háromszög','négyzet','hatszög'],'A kört görbe vonal határolja, nem egyenes szakaszok.'],
+ ['A négyzet téglalap is?',true,'A négyzet olyan téglalap, amelynek minden oldala egyenlő.'],
+ ['Minden téglalap négyzet.',false,'Csak az a téglalap négyzet, amelynek minden oldala egyenlő.'],
+ ['A háromszögnek lehet derékszöge.',true,'Ez a derékszögű háromszög.'],
+ ['Hány derékszöge lehet legfeljebb egy háromszögnek?','1',['2','3','0']],
+ ['Mi a merőleges?','derékszögben metszi a másikat',['sosem metszi a másikat','egyforma hosszú','ferde']],
+ ['Melyik betűn látsz derékszöget?','L',['O','V','S']]
+]);
+kb('m4_testkb','Testek',[
+ ['Hány lapja van a kockának?','6',['4','8','12']],
+ ['Hány éle van a téglatestnek?','12',['6','8','10']],
+ ['Hány csúcsa van a téglatestnek?','8',['6','12','4']],
+ ['Milyen alakú a kocka minden lapja?','négyzet',['téglalap','kör','háromszög']],
+ ['Melyik test hálója áll 6 négyzetből?','kocka',['téglatest','henger','gúla']],
+ ['A kocka hálóján a szemben lévő lapok…','soha nem érnek össze',['mindig szomszédosak','egyformán színesek kötelezően','háromszögek']],
+ ['Melyik testnek nincs éle és csúcsa?','gömb',['kocka','gúla','téglatest']],
+ ['Milyen testre hasonlít a dob?','henger',['gömb','kocka','gúla']],
+ ['Milyen testre hasonlít a fagyitölcsér?','kúp',['henger','gömb','téglatest']],
+ ['Milyen testre hasonlít az egyiptomi piramis?','gúla',['kúp','kocka','henger']],
+ ['Milyen testre hasonlít a Rubik-kocka?','kocka',['téglatest','gömb','gúla']],
+ ['Mit látunk, ha felülről nézünk egy hengert?','kört',['négyzetet','háromszöget','téglalapot']],
+ ['Mit látunk, ha felülről nézünk egy gúlát (négyzet alapú)?','négyzetet, benne az élekkel egy pontba futva',['kört','háromszöget','semmit']],
+ ['Hány teniszlabda fér egy 3 labda magas tárolóba, ha egy labda átmérője 6 cm? Milyen magas a doboz legalább?','18 cm',['6 cm','12 cm','9 cm'],'3 · 6 cm = 18 cm.'],
+ ['A téglatest szemközti lapjai egyformák.',true],
+ ['A kockának 8 lapja van.',false,'6 lapja, 12 éle és 8 csúcsa van.']
+]);
+def('m4_test_szam','Lapok, élek, csúcsok',l=>{const b=pick([['kocka',6,12,8,'kockának'],['téglatest',6,12,8,'téglatestnek'],['négyzet alapú gúla',5,8,5,'négyzet alapú gúlának'],['háromszög alapú gúla',4,6,4,'háromszög alapú gúlának']]),w=pick([['lapja',1],['éle',2],['csúcsa',3]]);return{kind:'num',q:`Hány ${w[0]} van a ${b[4]}?`,ans:b[w[1]],ex:`A ${b[0]}: ${b[1]} lap, ${b[2]} él, ${b[3]} csúcs.`}});
+def('m4_kor_r','Sugár és átmérő',l=>{const r=rnd(2,12),s=Math.random()<.5;return s?{kind:'num',q:'Mekkora a kör átmérője (cm)?',html:SV.circ(r,'r'),ans:2*r,ex:`Az átmérő a sugár kétszerese: 2 · ${r} = ${2*r} cm.`}:{kind:'num',q:'Mekkora a kör sugara (cm)?',html:SV.circ(r,'d'),ans:r,ex:`A sugár az átmérő fele: ${2*r} : 2 = ${r} cm.`}});
+def('m4_tengely','Szimmetriatengelyek',l=>{const s=pick([['négyzet',4],['téglalap (nem négyzet)',2],['szabályos háromszög',3],['kör','végtelen sok'],['szabályos hatszög',6],['szív alakzat',1]]);return{kind:'choice',q:`Hány szimmetriatengelye van ennek: ${s[0]}?`,...ch(String(s[1]),['1','2','3','4','6','végtelen sok']),ex:`A ${s[0]} szimmetriatengelyeinek száma: ${s[1]}.`}});
+def('m4_nagyit2','Nagyítás, kicsinyítés',l=>{const a=rnd(2,12),k=pick([2,3,4,5]),up=Math.random()<.6;return up?{kind:'num',q:`Egy ${a} cm-es szakaszt ${k}-szeresére nagyítunk. Milyen hosszú lesz?`,ans:a*k,ex:`${a} · ${k} = ${a*k} cm.`}:{kind:'num',q:`Egy ${a*k} cm-es szakaszt ${k}-ad részére kicsinyítünk. Milyen hosszú lesz?`,ans:a,ex:`${a*k} : ${k} = ${a} cm.`}});
+def('m4_egtaj','Lépkedés égtájak szerint',l=>{const x0=rnd(2,5),y0=rnd(2,5);const moves=[];let x=x0,y=y0;for(let i=0;i<(l<2?2:3);i++){const d=pick([['É',0,-1],['D',0,1],['K',1,0],['Ny',-1,0]]),n=rnd(1,3);const nx=x+d[1]*n,ny=y+d[2]*n;if(nx<0||ny<0||nx>7||ny>7){i--;continue}moves.push(`${n} ${d[0]}`);x=nx;y=ny}
+  const cols='ABCDEFGH';const at=(a,b)=>`${cols[a]}${8-b}`;const w=[at(Math.min(7,x+1),y),at(x,Math.max(0,y-1)),at(Math.max(0,x-1),Math.min(7,y+1)),at(x0,y0)];
+  return{kind:'choice',q:`Indulj a ${at(x0,y0)} mezőről! Lépj: ${moves.join(', ')} (É = észak/fel, D = dél/le, K = kelet/jobbra, Ny = nyugat/balra). Hová érkezel?`,...ch(at(x,y),w),ex:`Lépésenként követve a ${at(x,y)} mezőre érkezel. (A betű az oszlop, a szám a sor.)`}});
+
+/* ============ TÖRTEK ============ */
+def('m4_tort_kep','Hányad része színes?',l=>{const n=pick([2,3,4,5,6,8,10]),k=rnd(1,n-1),bar=Math.random()<.5;return{kind:'choice',q:'Az egésznek hányad része színes?',html:bar?SV.bar(n,k):SV.pie(n,k),...ch(`${k}/${n}`,[`${n-k}/${n}`,`${k}/${n+1}`,`${n}/${k}`,`1/${n}`]),ex:`Az egészet ${n} egyenlő részre osztottuk (nevező: ${n}), ebből ${k} színes (számláló: ${k}): ${k}/${n}.`}});
+def('m4_tort_resz','Egy szám törtrésze',l=>{const n=pick([2,3,4,5,6,10]),k=rnd(1,n-1),a=n*rnd(2,l<2?10:30);return{kind:'num',q:`Mennyi ${art(+String(a)[0])} ${a} ${['','','két','három','négy','öt','hat','hét','nyolc','kilenc'][k]}${({2:'fele',3:'harmada',4:'negyede',5:'ötöde',6:'hatoda',10:'tizede'})[n]} (${k}/${n} része)?`,ans:a/n*k,ex:`${k>1?'Előbb a':'A'} ${({2:'fele',3:'harmada',4:'negyede',5:'ötöde',6:'hatoda',10:'tizede'})[n]}: ${a} : ${n} = ${a/n}.`+(k>1?` Aztán ${k}-szer annyi: ${a/n} · ${k} = ${a/n*k}.`:'')}});
+def('m4_tort_egesz','Részből az egész',l=>{const n=pick([2,3,4,5]),k=rnd(1,n-1),e=n*rnd(3,15);return{kind:'num',q:`A kerékpártúra ${k}/${n} részét már megtettük, ez ${e/n*k} km. Hány km hosszú a teljes túra?`,ans:e,ex:`${k} rész = ${e/n*k} km, ezért 1 rész = ${e/n*k} : ${k} = ${e/n} km. Az egész ${n} rész: ${e/n} · ${n} = ${e} km.`}});
+def('m4_tort_hasonl','Melyik a nagyobb tört?',l=>{const sameD=Math.random()<.5;if(sameD){const n=rnd(4,10),a=rnd(1,n-1);let b;do{b=rnd(1,n-1)}while(b===a);const mx=Math.max(a,b);return{kind:'choice',q:'Melyik a nagyobb?',...choice([`${mx}/${n}`,`${Math.min(a,b)}/${n}`]),ex:`Azonos a nevező (${n}), ezért az a nagyobb, amelyikből több részt veszünk: ${mx}/${n}.`}}
+  const k=rnd(1,3),a=rnd(k+1,7);let b;do{b=rnd(k+1,9)}while(b===a);const mn=Math.min(a,b);return{kind:'choice',q:'Melyik a nagyobb?',...choice([`${k}/${mn}`,`${k}/${Math.max(a,b)}`]),ex:`Azonos a számláló. Minél kevesebb részre osztjuk az egészet, annál nagyobb egy rész: ${k}/${mn} a nagyobb.`}});
+def('m4_tort_ar','Törtrész pénzzel',l=>{const p=pick([200,400,600,800,1000,1200]),n=pick([2,4]);return{kind:'num',q:`Egy ${p} forintos könyv ára ${n===2?'a felére':'a negyedére'} csökkent. Mennyibe kerül most?`,ans:p/n,ex:`${p} : ${n} = ${p/n} Ft.`}});
+
+/* ============ IDŐ ============ */
+def('m4_ido_valt2','Időegységek átváltása',l=>{const t=pick([['év','hónap',12],['nap','óra',24],['óra','perc',60],['hét','nap',7],['perc','másodperc',60]]),n=rnd(2,t[2]===60?5:9);return{kind:'num',q:`Hány ${t[1]} ${n} ${t[0]}?`,ans:n*t[2],ex:`1 ${t[0]} = ${t[2]} ${t[1]}, ezért ${n} · ${t[2]} = ${n*t[2]} ${t[1]}.`}});
+def('m4_ido_kezd','Mikor ér véget?',l=>{const h=rnd(7,17),m=pick([0,10,15,20,30,40,45]),d=pick([25,35,45,50,75,90,105]);const e=h*60+m+d;const f=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+  return{kind:'choice',q:`A program ${f(h*60+m)}-kor kezdődik, és ${d} percig tart. Mikor ér véget?`,...ch(f(e),[f(e+15),f(e-10),f(h*60+m+d%60),f(e+60)]),ex:`${d>=60?`${d} perc = 1 óra ${d-60} perc. `:''}${f(h*60+m)} + ${d} perc = ${f(e)}.`}});
+def('m4_szazad','Melyik században?',l=>{const y=pick([1000+rnd(0,999),1848,1956,1514,1456,1222,1990,2026,1301,1703]);const c=Math.floor((y-1)/100)+1;return{kind:'choice',q:`Melyik században volt ${y}?`,...ch(`${c}. század`,[`${c-1}. század`,`${c+1}. század`,`${c+2}. század`]),ex:`A ${c}. század ${(c-1)*100+1}-től ${c*100}-ig tart, ebbe esik ${y}.`}});
+def('m4_naptar','Naptár',l=>{const t=rnd(0,2);if(t===0){const mo=pick([['április',30],['június',30],['szeptember',30],['november',30],['január',31],['március',31],['július',31],['augusztus',31],['október',31],['december',31]]);return{kind:'num',q:`Hány napos ${mo[0]}?`,ans:mo[1],ex:`${cap(mo[0])} ${mo[1]} napos. (Ökölszabály: a bütykök a 31 napos hónapok.)`}}
+  if(t===1){const w=rnd(2,9);return{kind:'num',q:`Hány nap ${w} hét?`,ans:w*7,ex:`${w} · 7 = ${w*7} nap.`}}
+  const d=rnd(1,20),k=rnd(3,9);return{kind:'num',q:`Ma a hónap ${d}. napja van. Hányadika lesz ${k} nap múlva?`,ans:d+k,ex:`${d} + ${k} = ${d+k}.`}});
+
+/* ---------- beosztás a témákba ---------- */
+addAll('m4_sor',['m4szam1000']);addAll('m4_gondolt',['m4szam1000']);add4('m4_kartya',['m4szam1000'],'M');add4('m4_kartya',['m4szam1000'],'H');
+addAll('m4_hiany1000',['m4as1000']);add4('m4_becsl',['m4as1000'],'M');add4('m4_becsl',['m4as1000'],'H');add4('m4_szov_mix',['m4as1000'],'H');
+addAll('m4_bont_szor',['m4szd1000']);addAll('m4_bont_oszt',['m4szd1000']);add4('m4_kerekszor',['m4szd1000'],'E');add4('m4_kerekszor',['m4szd1000'],'M');
+add4('m4_muvjel',['m4sorrend'],'E');add4('m4_muvjel',['m4sorrend'],'M');add4('m4_zarojel',['m4sorrend'],'M');add4('m4_zarojel',['m4sorrend'],'H');
+add4('m4_nyit_egyenl',['m4nyitott'],'M');add4('m4_nyit_egyenl',['m4nyitott'],'H');addAll('m4_ketlep',['m4nyitott']);add4('m4_gondolt',['m4nyitott'],'E');
+addAll('m4_szov_mix',['m4szov1000']);
+add4('m4_rom_ir',['m4romai'],'E');add4('m4_rom_ir',['m4romai'],'M');add4('m4_rom_nagy',['m4romai'],'M');add4('m4_rom_nagy',['m4romai'],'H');add4('m4_rom_ev',['m4romai'],'H');add4('m4_rom_muv',['m4romai'],'M');add4('m4_rom_muv',['m4romai'],'H');
+add4('m4_kmora',['hossz'],'M');add4('m4_terkep',['hossz'],'H');add4('m4_hossz_rend',['hossz'],'H');add4('m4_hossz_rend',['hossz'],'M');
+add4('m4_tom_kozott',['tomeg'],'M');add4('m4_tom_merleg',['tomeg'],'E');add4('m4_tom_merleg',['tomeg'],'M');
+add4('m4_ur_merit',['urtartalom'],'M');add4('m4_ur_tartaly',['urtartalom'],'E');add4('m4_ur_tartaly',['urtartalom'],'H');
+add4('m4_ker_oldal',['kerulet'],'H');add4('m4_ker_oldal',['kerulet'],'M');
+add4('m4_ter_tegl',['terulet'],'E');add4('m4_ter_tegl',['terulet'],'M');add4('m4_ter_oldal',['terulet'],'H');addAll('m4_kervster',['terulet','kerulet']);
+add4('m4_hianyjegy',['m4irossz'],'H');add4('m4_becsl',['m4irossz'],'E');add4('m4_szov_mix',['m4irossz'],'M');
+add4('m4_szorzo',['m4irszor1'],'H');add4('m4_szorzando',['m4irszor1'],'H');add4('m4_szorzando',['m4irszor1'],'M');add4('m4_bont_szor',['m4irszor1'],'E');
+addAll('m4_homvalt',['m4neg']);add4('m4_homkul',['m4neg'],'M');add4('m4_homkul',['m4neg'],'H');addAll('m4_negrend',['m4neg']);add4('m4_negvonal',['m4neg'],'E');add4('m4_negvonal',['m4neg'],'M');add4('m4_vagyon',['m4neg'],'H');
+add4('m4_hanyjegy',['m4iroszt'],'E');add4('m4_hanyjegy',['m4iroszt'],'M');add4('m4_osztell',['m4iroszt'],'M');add4('m4_osztell',['m4iroszt'],'H');add4('m4_iroszt_szov',['m4iroszt'],'H');
+addAll('m4_tobbsz',['m4tulajd']);add4('m4_osztok',['m4tulajd'],'M');add4('m4_osztok',['m4tulajd'],'H');add4('m4_parkepez',['m4tulajd'],'H');
+addAll('m4_szog',['m4sokszog']);addAll('m4_sikkb',['m4sokszog']);
+addAll('m4_kor_r',['m4kor']);
+addAll('m4_testkb',['m4testek']);addAll('m4_test_szam',['m4testek']);
+addAll('m4_tengely',['m4tukor']);
+addAll('m4_nagyit2',['m4nagyit']);add4('m4_terkep',['m4nagyit'],'H');
+addAll('m4_egtaj',['m4tajek']);
+add4('m4_wmul2_becs',['m4irszor2'],'E');add4('m4_wmul2_becs',['m4irszor2'],'M');addAll('m4_wmul2_szov',['m4irszor2']);
+addAll('m4_tort_kep',['m4tort']);addAll('m4_tort_resz',['m4tort']);add4('m4_tort_egesz',['m4tort'],'H');add4('m4_tort_hasonl',['m4tort'],'M');add4('m4_tort_ar',['m4tort'],'E');
+addAll('m4_ido_valt2',['m4ido']);add4('m4_ido_kezd',['m4ido'],'M');add4('m4_ido_kezd',['m4ido'],'H');add4('m4_szazad',['m4ido'],'H');add4('m4_naptar',['m4ido'],'E');add4('m4_naptar',['m4ido'],'M');
+
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
 
@@ -3711,6 +3961,306 @@ addCards('n4hang',[{ic:'⏱️',h:'Időtartam',t:'A magánhangzók és a mással
  const fix=t=>{if(/tényező · tényező|hányados · osztó/.test(t))return t;const parts=t.split(' · ');if(parts.length<2)return t;let o=parts[0];for(let i=1;i<parts.length;i++){const L=o.replace(/<[^>]*>$/,''),R=parts[i];o+=(isMul(L,R)?' · ':'<br>')+R}return o};
  for(const g in CURR)(CURR[g].matek||[]).forEach(u=>u[1].forEach(id=>{const T=TOP[id];if(T&&T.learn)T.learn.forEach(c=>{if(c.t)c.t=fix(c.t)})}))})();
 
+/* ---- Animált rajzok az okosító kártyákhoz (saját SVG + CSS animáció, 6 mp-es körökben ismétlődik) ---- */
+const AN={
+ _svg(w,h,body,mw){return `<svg viewBox="0 0 ${w} ${h}" class="lsvg an" style="max-width:${mw||w}px" role="img">${body}</svg>`},
+ _d:i=>`style="--d:${(i*.55).toFixed(2)}s"`,
+ /* ugrálás a számegyenesen: start, lépés, ugrások száma, beosztás */
+ hops(start,step,n,tick,lo,hi,lab){const W=340,x0=18,x1=W-14,sc=x=>x0+(x-lo)/(hi-lo)*(x1-x0);let t=`<line x1="${x0-8}" y1="70" x2="${x1+8}" y2="70" stroke="#334" stroke-width="2"/>`;
+  for(let v=lo;v<=hi;v+=tick)t+=`<line x1="${sc(v)}" y1="64" x2="${sc(v)}" y2="76" stroke="#334"/><text x="${sc(v)}" y="92" font-size="12" text-anchor="middle" fill="#334">${v<0?'−'+(-v):v}</text>`;
+  for(let i=0;i<n;i++){const a=sc(start+i*step),b=sc(start+(i+1)*step),m=(a+b)/2,h=Math.min(46,Math.abs(b-a)*.7+14);
+   t+=`<path d="M${a},66 Q${m},${66-h} ${b},66" fill="none" stroke="#e8590c" stroke-width="3" pathLength="100" class="an-draw" ${AN._d(i)}/>`;
+   t+=`<text x="${m}" y="${60-h/2}" font-size="13" font-weight="800" text-anchor="middle" fill="#e8590c" class="an-p" ${AN._d(i+.4)}>${lab||((step>0?'+':'−')+Math.abs(step))}</text>`}
+  t+=`<circle cx="${sc(start)}" cy="70" r="6" fill="#1f4fd6"/><circle cx="${sc(start+n*step)}" cy="70" r="7" fill="#e8590c" class="an-p" ${AN._d(n)}/>`;
+  return AN._svg(W,100,t)},
+ /* törtkör: n részből k színeződik be egymás után */
+ pie(n,k,col='#f5a524'){const R=56,c=64;let t=`<circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#334" stroke-width="2"/>`;
+  for(let i=0;i<n;i++){const a1=i/n*2*Math.PI-Math.PI/2,a2=(i+1)/n*2*Math.PI-Math.PI/2,p=`M${c},${c} L${(c+R*Math.cos(a1)).toFixed(1)},${(c+R*Math.sin(a1)).toFixed(1)} A${R},${R} 0 0 1 ${(c+R*Math.cos(a2)).toFixed(1)},${(c+R*Math.sin(a2)).toFixed(1)} Z`;
+   t+=i<k?`<path d="${p}" fill="${col}" class="an-p" ${AN._d(i)}/>`:'';t+=`<path d="${p}" fill="none" stroke="#334" stroke-width="2"/>`}
+  return AN._svg(128,128,t,150)},
+ /* óra: a mutatók az első időpontból a másodikba fordulnak */
+ clock(h1,m1,h2,m2){const c=70;let t=`<circle cx="${c}" cy="${c}" r="62" fill="#fff" stroke="#1f4fd6" stroke-width="4"/>`;
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${c+Math.sin(a)*48}" y="${c-Math.cos(a)*48+5}" text-anchor="middle" font-size="14" font-weight="700">${i}</text>`}
+  const tot1=h1*60+m1,tot2=h2*60+m2+(h2*60+m2<tot1?720:0);
+  t+=`<line x1="${c}" y1="${c}" x2="${c}" y2="${c-30}" stroke="#334" stroke-width="6" stroke-linecap="round" class="an-rot" style="--a1:${tot1/2}deg;--a2:${tot2/2}deg"/>`;
+  t+=`<line x1="${c}" y1="${c}" x2="${c}" y2="${c-48}" stroke="#e8590c" stroke-width="4" stroke-linecap="round" class="an-rot" style="--a1:${tot1*6}deg;--a2:${tot2*6}deg"/><circle cx="${c}" cy="${c}" r="5" fill="#334"/>`;
+  return AN._svg(140,140,t,160)},
+ /* négyzetrács: a kis négyzetek egyenként megjelennek (terület) */
+ squares(w,h,cell=26){let t='',i=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){t+=`<rect x="${10+x*cell}" y="${10+y*cell}" width="${cell}" height="${cell}" fill="#9fd0ff" class="an-p" style="--d:${(i*.12).toFixed(2)}s"/>`;i++}
+  for(let x=0;x<=w;x++)t+=`<line x1="${10+x*cell}" y1="10" x2="${10+x*cell}" y2="${10+h*cell}" stroke="#3b82f6"/>`;for(let y=0;y<=h;y++)t+=`<line x1="10" y1="${10+y*cell}" x2="${10+w*cell}" y2="${10+y*cell}" stroke="#3b82f6"/>`;
+  return AN._svg(w*cell+20,h*cell+20,t,w*cell+20)},
+ /* körbejárás: a téglalap kerülete oldalanként rajzolódik */
+ trace(a,b,un='cm',sq){const W=a*28,H=b*28,x=40,y=26;const s=[[x,y,x+W,y,a,x+W/2,y-8],[x+W,y,x+W,y+H,b,x+W+8,y+H/2+5],[x+W,y+H,x,y+H,a,x+W/2,y+H+20],[x,y+H,x,y,b,x-8,y+H/2+5]];
+  let t=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#eef6ff"/>`;s.forEach((p,i)=>{t+=`<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="#e8590c" stroke-width="5" stroke-linecap="round" pathLength="100" class="an-draw" ${AN._d(i)}/><text x="${p[5]}" y="${p[6]}" font-size="14" font-weight="800" text-anchor="${i===1?'start':i===3?'end':'middle'}" class="an-p" ${AN._d(i+.5)}>${p[4]} ${un}</text>`});
+  return AN._svg(W+90,H+56,t,W+90)},
+ /* tükrözés: az alakzat átfordul a tengelyen */
+ mirror(){const sh='M60,30 L100,30 L100,50 L80,50 L80,100 L60,100 Z';
+  return AN._svg(240,130,`<line x1="120" y1="8" x2="120" y2="122" stroke="#e8590c" stroke-width="3" stroke-dasharray="6 4"/><path d="${sh}" fill="#9fd0ff" stroke="#1f4fd6" stroke-width="2"/><path d="${sh}" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" class="an-flip"/><text x="120" y="128" font-size="11" text-anchor="middle" fill="#e8590c">tükörtengely</text>`,260)},
+ /* elforgatás egy pont körül */
+ turn(deg=90){return AN._svg(220,180,`<circle cx="110" cy="100" r="5" fill="#334"/><path d="M110,100 L170,100 L170,80 L130,80 L130,60 L110,60 Z" fill="#9fd0ff" stroke="#1f4fd6" stroke-width="2" opacity=".55"/><path d="M110,100 L170,100 L170,80 L130,80 L130,60 L110,60 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" class="an-turn" style="--deg:${-deg}deg"/><path d="M180,95 A70,70 0 0 0 115,32" fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="4 4"/>`,240)},
+ /* eltolás nyíl mentén */
+ slide(){return AN._svg(300,130,`<defs><marker id="anarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e8590c"/></marker></defs><polygon points="30,100 70,100 50,60" fill="#9fd0ff" stroke="#1f4fd6" stroke-width="2" opacity=".55"/><polygon points="30,100 70,100 50,60" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" class="an-slide" style="--dx:180px;--dy:-30px"/><line x1="50" y1="112" x2="226" y2="84" stroke="#e8590c" stroke-width="2.5" marker-end="url(#anarr)"/>`,300)},
+ /* nagyítás: a kis alakzat kétszeresére nő */
+ grow(k=2){const g=[];for(let i=0;i<=10;i++)g.push(`<line x1="${10+i*20}" y1="10" x2="${10+i*20}" y2="170" stroke="#e3e9f5"/>`);for(let i=0;i<=8;i++)g.push(`<line x1="10" y1="${10+i*20}" x2="210" y2="${10+i*20}" stroke="#e3e9f5"/>`);
+  return AN._svg(220,180,g.join('')+`<path d="M30,150 L70,150 L70,110 L50,90 L30,110 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" class="an-grow" style="--k:${k}"/>`,240)},
+ /* írásbeli művelet: a végeredmény jegyei jobbról balra jelennek meg */
+ col(rows,res,carry){const w=Math.max(...rows.map(r=>r.length),res.length);const fs=26,cw=18,x0=20;let t='',y=30;
+  if(carry){t+=carry.split('').map((c,i)=>c.trim()?`<text x="${x0+(w-carry.length+i)*cw+cw*.75}" y="${y-8}" font-size="13" fill="#e8590c" font-weight="800" class="an-p" style="--d:${((carry.length-1-i)*.9+.4).toFixed(2)}s">${c}</text>`:'').join('');y+=4}
+  rows.forEach(r=>{t+=`<text x="${x0+(w-r.length)*cw}" y="${y+fs-6}" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" fill="#223">${r.replace(/ /g,' ')}</text>`;y+=fs+2});
+  t+=`<line x1="${x0-4}" y1="${y+2}" x2="${x0+w*cw+6}" y2="${y+2}" stroke="#223" stroke-width="2"/>`;y+=4;
+  res.split('').forEach((c,i)=>{t+=`<text x="${x0+(w-res.length+i)*cw}" y="${y+fs-4}" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" font-weight="800" fill="#1f4fd6" class="an-p" style="--d:${((res.length-1-i)*.9).toFixed(2)}s">${c}</text>`});
+  return AN._svg(x0+w*cw+30,y+fs+6,t,x0+w*cw+60)},
+ /* hőmérő: a higanyszál az egyik értékről a másikra mozog */
+ thermo(a,b){const y=v=>118-(v+10)*3.5,sf=v=>((130-y(v))/117).toFixed(3);let t=`<rect x="44" y="8" width="18" height="118" rx="9" fill="#fff" stroke="#334" stroke-width="2"/><circle cx="53" cy="132" r="13" fill="#e03131"/>`;
+  for(let v=-10;v<=20;v+=5)t+=`<line x1="64" y1="${y(v)}" x2="74" y2="${y(v)}" stroke="#334"/><text x="78" y="${y(v)+4}" font-size="11" fill="${v<0?'#1f4fd6':v>0?'#c92a2a':'#334'}" font-weight="700">${v<0?'−'+(-v):v}</text>`;
+  t+=`<line x1="40" y1="${y(0)}" x2="66" y2="${y(0)}" stroke="#334" stroke-width="2"/>`;
+  t+=`<rect x="49" y="${y(20)}" width="8" height="${y(-10)-y(20)+12}" fill="#e03131" class="an-merc" style="--s1:${sf(a)};--s2:${sf(b)}"/>`;
+  return AN._svg(120,150,t,130)},
+ /* mérleg: a nehezebb oldal lebillen */
+ scale(L,R,side=0){const tilt=side*8;return AN._svg(240,140,`<polygon points="120,40 106,128 134,128" fill="#c9a227"/><rect x="80" y="126" width="80" height="8" rx="3" fill="#8d6e1a"/>
+  <g class="an-tilt" style="--t:${tilt}deg"><line x1="30" y1="40" x2="210" y2="40" stroke="#5c4a12" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="40" x2="30" y2="80" stroke="#5c4a12"/><line x1="40" y1="40" x2="60" y2="80" stroke="#5c4a12"/><line x1="200" y1="40" x2="180" y2="80" stroke="#5c4a12"/><line x1="200" y1="40" x2="220" y2="80" stroke="#5c4a12"/>
+  <path d="M24,80 L66,80 Q45,96 24,80" fill="#ffd8a8" stroke="#5c4a12"/><path d="M174,80 L226,80 Q200,96 174,80" fill="#ffd8a8" stroke="#5c4a12"/><text x="45" y="74" text-anchor="middle" font-size="13" font-weight="800">${L}</text><text x="200" y="74" text-anchor="middle" font-size="13" font-weight="800">${R}</text></g><circle cx="120" cy="40" r="5" fill="#5c4a12"/>`,250)},
+ /* kancsó: a folyadék szintje emelkedik, beosztással */
+ jug(parts=4,lab='1 l'){let t=`<path d="M40,20 L110,20 L106,140 L44,140 Z" fill="#fff" stroke="#334" stroke-width="3"/><path d="M110,40 Q138,50 108,92" fill="none" stroke="#334" stroke-width="5"/>
+  <clipPath id="anjug"><path d="M40,20 L110,20 L106,140 L44,140 Z"/></clipPath><rect x="38" y="20" width="76" height="120" fill="#74c0fc" clip-path="url(#anjug)" class="an-fill"/>`;
+  for(let i=1;i<parts;i++){const yy=140-120*i/parts;t+=`<line x1="44" y1="${yy}" x2="62" y2="${yy}" stroke="#1f4fd6" stroke-width="2"/>`}
+  t+=`<text x="75" y="14" text-anchor="middle" font-size="13" font-weight="800">${lab}</text>`;return AN._svg(150,150,t,150)},
+ /* sorban felbukkanó dobozok (pl. helyiérték, lépések) */
+ boxes(items,cols){const n=items.length,c=cols||n,bw=Math.min(78,320/c-8),rows=Math.ceil(n/c);let t='';
+  items.forEach((it,i)=>{const x=6+(i%c)*(bw+8),y=8+Math.floor(i/c)*62;const [top,big,col]=Array.isArray(it)?it:['',it,'#1f4fd6'];
+   t+=`<g class="an-p" ${AN._d(i)}><rect x="${x}" y="${y}" width="${bw}" height="54" rx="10" fill="${col||'#1f4fd6'}"/><text x="${x+bw/2}" y="${y+17}" font-size="11" text-anchor="middle" fill="#fff">${top}</text><text x="${x+bw/2}" y="${y+43}" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">${big}</text></g>`});
+  return AN._svg(c*(bw+8)+4,rows*62+8,t)},
+ /* iránytű: a tű megkeresi az északot */
+ compass(){let t=`<circle cx="80" cy="80" r="66" fill="#fff" stroke="#334" stroke-width="3"/>`;[['É',80,28],['K',138,85],['D',80,144],['NY',22,85]].forEach((d,i)=>t+=`<text x="${d[1]}" y="${d[2]}" text-anchor="middle" font-size="16" font-weight="800" fill="${i?'#334':'#c92a2a'}">${d[0]}</text>`);
+  t+=`<g class="an-needle"><polygon points="80,30 88,80 72,80" fill="#c92a2a"/><polygon points="80,130 88,80 72,80" fill="#adb5bd"/></g><circle cx="80" cy="80" r="5" fill="#334"/>`;return AN._svg(160,160,t,170)},
+ /* kocka: élek egymás után rajzolódnak, csúcsok felvillannak */
+ cube(){const P={a:[40,120],b:[120,120],c:[120,40],d:[40,40],e:[80,96],f:[160,96],g:[160,16],h:[80,16]};const E=[['a','b'],['b','c'],['c','d'],['d','a'],['h','g'],['g','f'],['b','f'],['c','g'],['d','h'],['a','e'],['e','f'],['e','h']];
+  let t='';E.forEach((e,i)=>{const p=P[e[0]],q=P[e[1]],hid=e.includes('e');t+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${hid?'#adb5bd':'#1f4fd6'}" stroke-width="3" ${hid?'stroke-dasharray="5 4"':''} pathLength="100" class="an-draw" style="--d:${(i*.3).toFixed(2)}s"/>`});
+  Object.values(P).forEach((p,i)=>t+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#e8590c" class="an-p" style="--d:${(3.8+i*.1).toFixed(2)}s"/>`);return AN._svg(180,135,t,200)},
+ /* kör: a sugár körbefordul, az átmérő felvillan */
+ circle(){return AN._svg(180,180,`<circle cx="90" cy="90" r="70" fill="#eef6ff" stroke="#1f4fd6" stroke-width="3"/><line x1="90" y1="90" x2="160" y2="90" stroke="#e8590c" stroke-width="4" stroke-linecap="round" class="an-spin"/><line x1="20" y1="90" x2="160" y2="90" stroke="#2f9e44" stroke-width="3" stroke-dasharray="6 4" class="an-p" style="--d:1.6s"/><circle cx="90" cy="90" r="5" fill="#334"/><text x="90" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#334">O</text>`,190)},
+};
+
+/* ---- 4. osztály, matek: bővített okosító kártyák (animált rajzokkal) ---- */
+const AC=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+
+/* ===== Számok 1000-ig ===== */
+AC('m4szam1000',[
+ {ic:'🧱',h:'Bontsd fel!',t:'Minden háromjegyű szám százasokból, tízesekből és egyesekből áll.'+AN.boxes([['százas','4','#1f4fd6'],['tízes','7','#2f9e44'],['egyes','5','#e8590c']])+'<div class="ex"><b>475</b> = 400 + 70 + 5 = 4 százas, 7 tízes, 5 egyes.</div>'},
+ {ic:'🦘',h:'Lépegetés a számegyenesen',t:'A számegyenesen jobbra haladva nőnek a számok. Itt <b>100-asával</b> ugrálunk 200-tól:'+AN.hops(200,100,4,100,0,800)+'200 → 300 → 400 → 500 → <b>600</b>'},
+ {ic:'🃏',h:'Számkártyákból számot',t:'Ha a <b>legnagyobb</b> számot keresed, a legnagyobb jegy kerüljön előre. Ha a <b>legkisebbet</b>, a legkisebb – de a <b>0 nem állhat elöl</b>!<div class="ex">Kártyák: 3, 0, 8<br>legnagyobb: <b>830</b><br>legkisebb: <b>308</b> (nem 038!)</div>'},
+ {ic:'🔢',h:'Páros vagy páratlan?',t:'Csak az <b>utolsó jegyet</b> kell megnézned!<br>0, 2, 4, 6, 8 a vége → <b>páros</b><br>1, 3, 5, 7, 9 a vége → <b>páratlan</b><div class="ex">58<b>6</b> páros, 31<b>7</b> páratlan</div>'},
+ {ic:'🧩',h:'Folytasd a sorozatot!',t:'Nézd meg, mennyivel változik a szám lépésről lépésre – ez a <b>szabály</b>.'+AN.boxes(['125','150','175','200','?'])+'A szabály: <b>+25</b>, tehát a következő szám <b>225</b>.'+LK.try('900, 850, 800, 750, … Mi jön?','A szabály −50, tehát <b>700</b>.')},
+]);
+AC('m4as1000',[
+ {ic:'🦘',h:'Ugrálj kerek számig!',t:'Okos trükk: először ugorj a következő kerek számig, aztán tovább.'+AN.hops(370,30,1,100,300,600,'+30')+'<div class="ex">370 + 58 = 370 + <b>30</b> + 28 = 400 + 28 = <b>428</b></div>'},
+ {ic:'🔁',h:'Felcserélhetőség',t:'Összeadásnál a tagok sorrendje <b>felcserélhető</b> – az összeg nem változik. Kezdd a könnyebbel!<div class="ex">8 + 476 = 476 + 8 = <b>484</b></div>Kivonásnál ezt <b>nem</b> szabad: 9 − 4 nem ugyanaz, mint 4 − 9!'},
+ {ic:'🧲',h:'Tagok csoportosítása',t:'Ha több számot adsz össze, keresd azokat, amelyek <b>kerek számot</b> adnak!<div class="ex">37 + 125 + 63 = (37 + 63) + 125 = 100 + 125 = <b>225</b></div>'},
+ {ic:'🧮',h:'Pótlás',t:'Ha azt kérdezik, mennyi hiányzik, <b>pótolj</b>: lépj fel a következő kerek számig, onnan a célig.'+AN.hops(560,40,1,100,500,700,'+40')+'<div class="ex">560-ból 1000 lesz: 560 + <b>40</b> = 600, 600 + <b>400</b> = 1000 → összesen <b>440</b></div>'},
+ {ic:'🧠',h:'Összeg és különbség változása',t:'Ha az egyik tag <b>10-zel nő</b>, az összeg is <b>10-zel nő</b>.<br>Ha a kisebbítendő nő 10-zel, a különbség is <b>nő</b> 10-zel.<br>Ha a kivonandó nő 10-zel, a különbség <b>csökken</b> 10-zel.'+LK.try('348 + 200 = 548. Mennyi 348 + 210?','A tag 10-zel nőtt, az összeg is: <b>558</b>.')},
+]);
+AC('m4szd1000',[
+ {ic:'🍪',h:'Szorzás = ismételt összeadás',t:'A szorzás ugyanannak a számnak többszöri összeadása.'+AN.boxes(['40','40','40','= 120'])+'<div class="ex">40 + 40 + 40 = 3 · 40 = <b>120</b></div>'},
+ {ic:'🔁',h:'Tényezők cseréje',t:'Szorzásnál a <b>tényezők felcserélhetők</b>. Válaszd a könnyebb utat!<div class="ex">5 · 68 = 68 · 5 = 340</div>Osztásnál ez <b>nem</b> megy.'},
+ {ic:'✌️',h:'Kétszerezés, felezés',t:'Ha az egyik tényezőt <b>kétszerezed</b>, a másikat <b>felezed</b>, a szorzat ugyanaz marad.<div class="ex">5 · 48 = 10 · 24 = <b>240</b></div>'},
+ {ic:'🍬',h:'Bennfoglalás vagy részekre osztás?',t:'<b>Részekre osztás:</b> 120 cukrot 4 gyerek kap egyformán. Egy gyerek: 120 : 4 = <b>30</b>.<br><b>Bennfoglalás:</b> 120 cukrot 4-esével csomagolunk. Hány csomag? 120 : 4 = <b>30 csomag</b>.<br>A számolás ugyanaz, csak a kérdés más!'},
+ {ic:'0️⃣',h:'A 0 és az 1 a szorzásban',t:'Bármely szám <b>· 1</b> = önmaga: 345 · 1 = 345<br>Bármely szám <b>· 0</b> = 0: 345 · 0 = 0<br>0 : 7 = 0, de <b>0-val osztani nem lehet!</b>'+LK.try('Mennyi 0 · 999?','<b>0</b>')},
+]);
+AC('m4sorrend',[
+ {ic:'🚦',h:'A szabály egy képen',t:'Mindig ebben a sorrendben haladj:'+AN.boxes([['1.','( )','#e8590c'],['2.','· :','#1f4fd6'],['3.','+ −','#2f9e44']])+'Egyforma szinten <b>balról jobbra</b> számolj.'},
+ {ic:'🧪',h:'Lépésről lépésre',t:'<div class="ex">40 + 6 · (12 − 7)<br>= 40 + 6 · <b>5</b> (zárójel)<br>= 40 + <b>30</b> (szorzás)<br>= <b>70</b> (összeadás)</div>Minden lépésben csak <b>egy</b> műveletet végezz el, és írd le!'},
+ {ic:'⚠️',h:'Gyakori hiba',t:'<div class="ex">Rossz: 20 − 5 + 3 = 20 − 8 = 12 ✗<br>Jó: 20 − 5 + 3 = 15 + 3 = <b>18</b> ✓</div>Az összeadás és a kivonás egyforma erős: <b>balról jobbra</b>!'},
+ {ic:'🧱',h:'Ahol nem kell zárójel',t:'Ha a szorzás előbb jön, a zárójel <b>elhagyható</b>: 5 + (3 · 4) = 5 + 3 · 4 = 17.<br>De a (5 + 3) · 4 = <b>32</b> – itt a zárójel megváltoztatja az eredményt!'+LK.try('Mennyi (10 − 4) · 3 és 10 − 4 · 2?','(10 − 4) · 3 = 6 · 3 = <b>18</b><br>10 − 4 · 2 = 10 − 8 = <b>2</b>')},
+ {ic:'📝',h:'Szöveges feladat egy műveletsorral',t:'„Panni 3 csomag matricát vett, mindegyikben 12 darab volt. Kapott még 5-öt.”<div class="ex">3 · 12 + 5 = 36 + 5 = <b>41 matrica</b></div>Itt nem kell zárójel, mert a szorzás úgyis előbb jön.'},
+]);
+AC('m4nyitott',[
+ {ic:'⚖️',h:'Mint egy mérleg',t:'Az egyenlőség olyan, mint a mérleg: a két oldalnak egyformának kell lennie.'+AN.scale('□ + 35','80')+'Melyik szám kell a □ helyére, hogy egyensúly legyen? <b>45</b>, mert 45 + 35 = 80.'},
+ {ic:'🔄',h:'Visszafelé gondolkodás',t:'<div class="ex">□ · 6 = 48 → 48 : 6 = <b>8</b><br>□ : 4 = 25 → 25 · 4 = <b>100</b><br>□ − 30 = 70 → 70 + 30 = <b>100</b></div>Mindig a <b>fordított művelettel</b> számolj!'},
+ {ic:'📋',h:'Táblázattal',t:'Ha a □ helyére többféle szám is jöhet (például □ &lt; 5), írd össze <b>táblázatba</b>, és mindet próbáld ki!<div class="ex">□ + 3 &lt; 8 → □ lehet: 0, 1, 2, 3, 4</div>'},
+ {ic:'🙅',h:'Ha nincs megoldás',t:'Van olyan nyitott mondat, amelyik soha nem igaz. Például: □ + 5 = 3 – a természetes számok között nincs ilyen szám, hiszen ha 5-öt hozzáadunk valamihez, legalább 5 lesz.'+LK.try('Melyik szám igaz erre: □ · 0 = 7?','<b>Nincs ilyen szám</b>, mert bármit szorzunk 0-val, 0 lesz.')},
+ {ic:'🔤',h:'Betű a □ helyett',t:'Felsőben a □ helyett gyakran <b>betűt</b> írnak: x + 20 = 50. Ugyanúgy oldod meg: x = 50 − 20 = <b>30</b>.'},
+]);
+AC('m4szov1000',[
+ {ic:'🖼️',h:'Rajzolj hozzá!',t:'Egy egyszerű rajz (szakasz, karika, téglalap) sokat segít. Például: „Bence 120 Ft-ot kapott, Lili kétszer annyit.”'+AN.boxes([['Bence','120','#1f4fd6'],['Lili','120','#e8590c'],['Lili','120','#e8590c']],3)+'Lili: 2 · 120 = <b>240 Ft</b>.'},
+ {ic:'🔁',h:'Ugyanannyi, több, kevesebb',t:'„<b>…-val több</b>” → összeadás<br>„<b>…-val kevesebb</b>” → kivonás<br>„<b>…-szor annyi</b>” → szorzás<br>„<b>…-ad része</b>” → osztás'},
+ {ic:'🪜',h:'Kétlépéses feladat',t:'„Egy dobozban 24 kréta van. Vettünk 5 dobozt, és már 30 krétát elhasználtunk. Mennyi maradt?”<div class="ex">1. lépés: 5 · 24 = 120 kréta<br>2. lépés: 120 − 30 = <b>90 kréta</b></div>'},
+ {ic:'🔍',h:'Ellenőrizd a szöveggel!',t:'A végén olvasd vissza a szöveget a te számoddal. <b>Lehetséges-e?</b> Ha egy gyereknek 3000 kg-os táskája jön ki, valahol hiba van! 😄'},
+]);
+AC('m4romai',[
+ {ic:'🏛️',h:'Hol látsz római számot?',t:'Órákon, könyvekben a fejezetek előtt, épületeken az évszámban, a kerületek nevében (Budapest <b>XII.</b> kerület), uralkodók nevében (<b>IV.</b> Béla).'},
+ {ic:'🧱',h:'Építsük fel!',t:''+AN.boxes([['','M','#7048e8'],['','CD','#1f4fd6'],['','XC','#2f9e44'],['','IX','#e8590c']])+'<div class="ex">1499 = 1000 + 400 + 90 + 9 = <b>MCDXCIX</b></div>Helyiértékenként haladj: ezresek, százasok, tízesek, egyesek!'},
+ {ic:'🚫',h:'Nincs nulla!',t:'A rómaiaknak nem volt jelük a <b>nullára</b>. Ezért a 105 = <b>CV</b>: a tízeseknél egyszerűen nem írunk semmit.'},
+ {ic:'↔️',h:'Melyik jelek állhatnak balra?',t:'Kivonásra csak ezek a párok jók:<br><b>IV, IX</b> (4, 9)<br><b>XL, XC</b> (40, 90)<br><b>CD, CM</b> (400, 900)<br>Az <b>IC</b> (99) <b>hibás</b>! A 99 helyesen: <b>XCIX</b>.'},
+]);
+AC('tizezer',[
+ {ic:'📦',h:'Tízszer több',t:'10 egyes = 1 tízes, 10 tízes = 1 százas, 10 százas = 1 ezres, <b>10 ezres = 1 tízezres</b>.'+AN.boxes(['1','10','100','1000','10 000'])},
+ {ic:'🦘',h:'Ezresével a 10 000-ig',t:''+AN.hops(6000,1000,4,2000,0,10000,'+1000')+'6000 → 7000 → 8000 → 9000 → <b>10 000</b>'},
+ {ic:'✍️',h:'Hogyan írjuk le?',t:'A 4 jegynél hosszabb számokat hátulról hármasával tagoljuk, egy kis <b>szóközzel</b>: 10 000. A négyjegyűeknél ez nem kötelező: 4500 vagy 4 500.<br>Betűvel: <b>tízezer</b>.'},
+ {ic:'🌍',h:'Mekkora a 10 000 a valóságban?',t:'Kb. <b>10 000 lépés</b> egy hosszú séta egy nap alatt.<br>Egy nagy stadionban <b>több tízezer</b> néző fér el.<br>10 000 Ft = 10 darab 1000 forintos.'},
+]);
+AC('helyiertek',[
+ {ic:'🏠',h:'Valódi érték',t:'Ugyanaz a számjegy más helyen <b>mást ér</b>!'+AN.boxes([['ezres','3000','#7048e8'],['százas','300','#1f4fd6'],['tízes','30','#2f9e44'],['egyes','3','#e8590c']])+'A 3333-ban mind a négy 3-as mást ér.'},
+ {ic:'🧱',h:'Bontás összegre',t:'<div class="ex">7 08 5 → <b>7085</b> = 7000 + 80 + 5</div>A százasok helyén 0 áll, ezért ott nincs mit hozzáadni.'},
+ {ic:'🔀',h:'Felcserélt sorrend',t:'„2 egyes, 5 ezres, 8 tízes” – vigyázz, nem ebben a sorrendben kell leírni! Rakd sorba a helyiértékeket:<div class="ex">5 ezres, 0 százas, 8 tízes, 2 egyes = <b>5082</b></div>'},
+ {ic:'🔢',h:'Hány tízes van benne?',t:'„Hány tízes van a 4560-ban?” – ez mást jelent, mint „mi áll a tízesek helyén”!<div class="ex">Tízesek helyén: <b>6</b><br>Összesen tízes: 4560 : 10 = <b>456</b></div>'},
+]);
+AC('sorrend',[
+ {ic:'🐊',h:'Kisebb, nagyobb jel',t:'A jel nyitott „szája” mindig a <b>nagyobb</b> szám felé néz!<div class="ex">4500 <b>&lt;</b> 5400 &nbsp;&nbsp; 8020 <b>&gt;</b> 8002</div>'},
+ {ic:'🔎',h:'Összehasonlítás lépésről lépésre',t:'1. Melyik a <b>hosszabb</b> szám? Az a nagyobb.<br>2. Ha egyforma hosszúak: hasonlítsd az <b>első</b> jegyeket.<br>3. Ha egyformák, lépj a következőre.<div class="ex">7385 és 7358: 7=7, 3=3, <b>8 &gt; 5</b> → 7385 a nagyobb</div>'},
+ {ic:'📏',h:'Hol van a számegyenesen?',t:''+LK.line(4000,5000,100,[[4300,'#e8590c'],[4700,'#1f4fd6']])+'A narancs pont <b>4300</b>, a kék <b>4700</b>. Számold a kis lépéseket a legközelebbi ismert számtól!'},
+ {ic:'🗣️',h:'Betűvel írás szabálya',t:'2000-ig egybeírjuk: <b>ezerkilencszázhetvenöt</b>.<br>2000 fölött az ezres után kötőjel: <b>háromezer-négyszázhúsz</b>.'+LK.try('Írd betűvel: 6018','<b>hatezer-tizennyolc</b>')},
+]);
+AC('kerekites',[
+ {ic:'⛰️',h:'Mint egy domb',t:'Képzeld el, hogy a szám egy dombon áll. Ha még nem érte el a tetejét (5-öt), visszagurul <b>lefelé</b>; ha elérte vagy túl van rajta, átgurul <b>felfelé</b>.'+LK.line(40,50,1,[[47,'#e8590c'],[50,'#2f9e44']])+'A 47 közelebb van az 50-hez: 47 → <b>50</b>, mert 7 ≥ 5.'},
+ {ic:'🎯',h:'Mire kerekítünk?',t:'<b>Tízesre</b>: az egyeseket nézd. 3462 ≈ 3460<br><b>Százasra</b>: a tízeseket nézd. 3462 ≈ 3500<br><b>Ezresre</b>: a százasokat nézd. 3462 ≈ 3000'},
+ {ic:'🔺',h:'Átbillenés',t:'Néha több jegy is változik!<div class="ex">2996 tízesre: a 6 miatt felfelé → <b>3000</b><br>9960 százasra: a 6 miatt felfelé → <b>10 000</b></div>'},
+ {ic:'🛒',h:'Mire jó a kerekítés?',t:'Gyors <b>becslésre</b>! A boltban 389 Ft + 412 Ft ≈ 400 + 400 = 800 Ft. Így tudod, nagyjából mennyi pénz kell.'+LK.try('Kerekítsd százasra: 7451','A tízesek helyén 5 áll → felfelé: <b>7500</b>')},
+]);
+AC('fejszam',[
+ {ic:'🦘',h:'Ugrás ezresekkel',t:''+AN.hops(3000,2000,2,1000,0,8000,'+2000')+'3000 + 2000 + 2000 = <b>7000</b>. Olyan, mintha 3 + 2 + 2-t számolnál, csak „ezer”-rel.'},
+ {ic:'🧱',h:'Bontsd fel a másodikat!',t:'<div class="ex">4600 + 2700<br>= 4600 + 2000 + 700<br>= 6600 + 700 = <b>7300</b></div>'},
+ {ic:'↩️',h:'Kivonás ezres átlépéssel',t:'<div class="ex">5200 − 800<br>= 5200 − 200 − 600<br>= 5000 − 600 = <b>4400</b></div>Először lépj le a kerek ezresig, aztán tovább!'},
+ {ic:'🤝',h:'Kiegészítés 10 000-re',t:'Keresd a „barát” párokat! Ami a százasoknál kell: 3 + 7 = 10.<div class="ex">6300 + <b>3700</b> = 10 000</div>'+LK.try('Mennyi kell a 4800-hoz, hogy 10 000 legyen?','<b>5200</b>')},
+]);
+AC('szorzas',[
+ {ic:'➡️',h:'Nullák vándorlása',t:'Szorzáskor a számjegyek egy helyiértékkel <b>balra</b> lépnek, a végére 0 kerül.'+AN.boxes([['','37','#1f4fd6'],['·10','370','#2f9e44'],['·100','3700','#e8590c']])},
+ {ic:'⬅️',h:'Osztás: nullák el',t:'10-zel osztáskor egy 0-t, 100-zal kettőt, 1000-rel hármat <b>elhagyunk</b> a végéről.<div class="ex">8400 : 10 = 840<br>8400 : 100 = 84</div>Csak akkor megy maradék nélkül, ha a végén ott vannak a nullák!'},
+ {ic:'🧮',h:'Kerek tízes szorzása',t:'<div class="ex">40 · 30<br>= 4 · 3 · 10 · 10<br>= 12 · 100 = <b>1200</b></div>Szorozd össze a számjegyeket, aztán írd mögé az <b>összes</b> nullát!'},
+ {ic:'📏',h:'Mértékegységeknél is',t:'Ugyanez a trükk segít az átváltásnál: 45 m = 45 · 100 = <b>4500 cm</b>; 6000 g = 6000 : 1000 = <b>6 kg</b>.'+LK.try('Mennyi 300 · 20?','3 · 2 = 6, mögé 3 nulla: <b>6000</b>')},
+]);
+
+/* ===== Mérések ===== */
+AC('hossz',[
+ {ic:'🗺️',h:'Hosszú utak: km',t:'Két város távolságát <b>km</b>-ben adjuk meg. 1 km = 1000 m.<div class="ex">Budapest – Debrecen ≈ 230 km (autóval kb. 2,5 óra)</div>'},
+ {ic:'📐',h:'Mivel mérjünk?',t:'Füzetlap → <b>vonalzó</b> (cm, mm)<br>Szoba → <b>mérőszalag</b>, colstok (m, cm)<br>Út → <b>kilométeróra</b> (km)'},
+]);
+AC('kerulet',[
+ {ic:'🐜',h:'Körbesétál a hangya',t:'A kerület az az út, amit egy hangya megtesz, ha egyszer <b>körbejárja</b> az alakzatot.'+AN.trace(5,3)+'5 + 3 + 5 + 3 = <b>16 cm</b>'},
+ {ic:'⚡',h:'Rövidebben',t:'Téglalapnál két-két oldal egyforma:<div class="ex">K = 2 · (a + b) = 2 · (5 + 3) = 2 · 8 = <b>16 cm</b></div>'},
+ {ic:'🔁',h:'Visszafelé: hiányzó oldal',t:'Egy téglalap kerülete 20 cm, egyik oldala 6 cm. Mekkora a másik?<div class="ex">Fél kerület: 20 : 2 = 10 cm<br>10 − 6 = <b>4 cm</b></div>'},
+ {ic:'🏡',h:'Hol kell a kerület?',t:'<b>Kerítés</b> a kert körül, <b>szegély</b> a terítőn, <b>léc</b> a kép körül, futókör a pálya körül – mind kerület!'+LK.try('Egy négyzet kerülete 36 m. Mekkora az oldala?','36 : 4 = <b>9 m</b>')},
+]);
+AC('terulet',[
+ {ic:'🟦',h:'Számoljunk négyzeteket!',t:''+AN.squares(5,3)+'5 oszlop, 3 sor: 3 · 5 = <b>15 négyzetcentiméter</b> (15 cm²)'},
+ {ic:'📏',h:'A területegységek',t:'<b>1 cm²</b>: 1 cm oldalú kis négyzet – kb. a körmöd<br><b>1 dm²</b>: 1 dm oldalú négyzet – kb. egy tenyér<br><b>1 m²</b>: 1 m oldalú négyzet – erre kb. 6–8 gyerek fér rá állva'},
+ {ic:'🧩',h:'Összetett alakzat',t:'Bontsd téglalapokra, számold ki külön, aztán add össze!<div class="ex">Egy L alakú szoba: 4 m · 3 m + 2 m · 2 m = 12 + 4 = <b>16 m²</b></div>'},
+ {ic:'🧱',h:'Hol kell a terület?',t:'Mennyi <b>csempe</b> kell a fürdőbe? Mennyi <b>fű</b> magot vegyünk a kertbe? Mekkora <b>szőnyeg</b> kell? – Ezekhez terület kell!'+LK.try('Hány 1 m²-es szőnyegdarab kell egy 4 m · 5 m-es szobába?','4 · 5 = <b>20 darab</b>')},
+]);
+AC('tomeg',[
+ {ic:'⚖️',h:'Melyik a nehezebb?',t:'A kétkarú mérlegen a nehezebb oldal <b>lebillen</b>.'+AN.scale('1 kg','80 dkg',-1)+'1 kg = 100 dkg, ez több, mint 80 dkg.'},
+ {ic:'🚚',h:'Nagyon nehéz: tonna',t:'Nagy tömegekhez használjuk a <b>tonnát</b> (t). <b>1 t = 1000 kg</b>.<div class="ex">Egy személyautó kb. 1 t, egy elefánt kb. 5 t.</div>'},
+]);
+AC('urtartalom',[
+ {ic:'🫗',h:'Töltsük meg!',t:'Az 1 literes kancsóba 4 pohár fér, ha mindegyikben negyed liter van.'+AN.jug(4,'1 l')+'4 · <b>negyed liter</b> = 1 liter, vagyis 25 cl = <b>2 dl 5 cl</b>'},
+ {ic:'🛁',h:'Nagy edények: hl',t:'Kádhoz, hordóhoz a <b>hektolitert</b> (hl) használjuk. <b>1 hl = 100 l</b>.<div class="ex">Egy fürdőkádba kb. 1,5 hl = 150 l víz fér.</div>'},
+ {ic:'🥛',h:'A boltban',t:'Tej: <b>1 l</b> vagy fél liter<br>Joghurt: <b>1,5 dl</b> – 2 dl<br>Üdítő: <b>3,3 dl</b> (dobozos), 1,5 l (palack)<br>Gyógyszer: <b>ml</b>'+LK.try('Hány 5 dl-es palack telik meg 3 literből?','3 l = 30 dl, 30 : 5 = <b>6 palack</b>')},
+]);
+
+/* ===== Írásbeli műveletek ===== */
+AC('m4irossz',[
+ {ic:'🎬',h:'Nézd, hogyan születik!',t:'Mindig az <b>egyesekkel</b> kezdünk, jobbról balra. A kis szám fent a <b>maradék</b> (átvitel).'+AN.col(['  476','+ 358'],'  834',' 11 ')+'6+8=14, leírom a 4-et, marad 1. 1+7+5=13, leírom a 3-at, marad 1. 1+4+3=<b>8</b>.'},
+ {ic:'🔢',h:'Egymás alá pontosan!',t:'Az egyesek az egyesek alá, a tízesek a tízesek alá kerüljenek! Ha a számok különböző hosszúak, <b>jobbra igazítsd</b> őket.<div class="ex"><pre class="lcol">  2508\n+  347</pre></div>'},
+ {ic:'➖',h:'Kivonás pótlással',t:'Magyarul pótlással vonunk ki: „4-hez mennyi kell, hogy 12 legyen? 8, maradt 1.”'+AN.col(['  532','− 174'],'  358',' 11 ')+'A maradékot a kivonandó következő jegyéhez adjuk.'},
+ {ic:'0️⃣',h:'Ha nulla van benne',t:'<div class="ex">  6004 − 2378: a nullák helyén is pótolunk!<br>8-hoz 14 → 6, marad 1. 1+7=8, 8-hoz 10 → 2, marad 1. 1+3=4, 4-hez 10 → 6, marad 1. 1+2=3, 3-hoz 6 → 3.<br>Eredmény: <b>3626</b></div>'},
+ {ic:'✅',h:'Ellenőrzés',t:'Kivonás után add össze a <b>különbséget</b> és a <b>kivonandót</b> – a kisebbítendőt kell kapnod.<div class="ex">358 + 174 = 532 ✓</div>'},
+]);
+AC('m4irszor1',[
+ {ic:'🎬',h:'Nézd végig!',t:''+AN.col(['  247','·   3'],'  741',' 12 ')+'3·7=21, leírom az 1-et, marad 2. 3·4=12, +2=14, leírom a 4-et, marad 1. 3·2=6, +1=<b>7</b>.'},
+ {ic:'⚠️',h:'Előbb szorozz, aztán adj hozzá!',t:'A maradékot mindig a <b>szorzás után</b> adod hozzá, nem előtte!<div class="ex">Rossz: (4 + 2) · 3 ✗<br>Jó: 4 · 3 + 2 ✓</div>'},
+ {ic:'0️⃣',h:'Nulla a szorzandóban',t:'<div class="ex">608 · 4: 4·8=32, leírom 2, marad 3. 4·0=0, +3=3. 4·6=24.<br>Eredmény: <b>2432</b></div>A 0-nál is hozzá kell adni a maradékot!'},
+ {ic:'🛒',h:'Szöveges példa',t:'„Egy mozijegy 1450 Ft. Mennyi 4 jegy?”<div class="ex">Becslés: 1500 · 4 = 6000<br>Pontosan: 1450 · 4 = <b>5800 Ft</b></div>'},
+]);
+AC('m4iroszt',[
+ {ic:'🍕',h:'Osztás egy képen',t:'Az osztást a <b>legnagyobb helyiértéken</b> kezdjük, balról jobbra.'+AN.boxes([['1.','84 : 4','#1f4fd6'],['2.','8:4 = 2','#2f9e44'],['3.','4:4 = 1','#e8590c'],['','= 21','#7048e8']])},
+ {ic:'🔁',h:'A négy lépés',t:'Minden jegynél ugyanazt csináljuk:<br>1. <b>Osztok</b> (megvan benne…)<br>2. <b>Szorzok</b><br>3. <b>Kivonok</b> (pótlással)<br>4. <b>Leírom a következő jegyet</b>'},
+ {ic:'🔍',h:'Ha az első jegy kicsi',t:'Ha az első jegyben nincs meg az osztó, vedd az első <b>két</b> jegyet!<div class="ex">256 : 4 → a 2-ben nincs meg a 4, ezért 25-tel kezdünk: 25:4 = 6, marad 1; 16:4 = 4 → <b>64</b></div>'},
+ {ic:'0️⃣',h:'Nulla a hányadosban',t:'<div class="ex">624 : 3 → 6:3 = 2; 2:3 = <b>0</b>, marad 2; 24:3 = 8 → <b>208</b></div>Ha egy jegyben nincs meg, akkor a hányadosba <b>0</b>-t írunk – nem szabad kihagyni!'},
+ {ic:'🧮',h:'Szöveges példa maradékkal',t:'„130 tojást 6-os dobozokba rakunk. Hány doboz telik meg?”<div class="ex">130 : 6 = 21, maradék 4<br><b>21 doboz</b> telik meg, és 4 tojás kimarad.</div>'},
+]);
+AC('m4irszor2',[
+ {ic:'🎬',h:'Két sor, aztán összeadás',t:''+AN.col(['   34','·  26','  680','+ 204'],'  884')+'34 · 20 = 680, 34 · 6 = 204, összeadva: <b>884</b>'},
+ {ic:'🗂️',h:'Az iskolai írásmód',t:'Az iskolában először a <b>tízesekkel</b> szorzunk: a sort a tízesek alá kezdjük írni, eggyel balra tolva. Aztán jön az egyes, végül összeadjuk a két sort.'},
+ {ic:'🎯',h:'Becsülj előtte!',t:'<div class="ex">48 · 23 ≈ 50 · 20 = 1000<br>Pontosan: <b>1104</b> – ez közel van a becsléshez ✓</div>Ha a becslés nagyon messze van, keresd a hibát!'},
+ {ic:'🧺',h:'Szöveges példa',t:'„Egy osztályba 24 gyerek jár. 12 osztálynyi gyerek megy kirándulni. Hány gyerek ez?”<div class="ex">24 · 12 = <b>288 gyerek</b></div>'},
+]);
+
+/* ===== Negatív számok, tulajdonságok ===== */
+AC('m4neg',[
+ {ic:'🌡️',h:'Lehűl a levegő',t:'A hőmérő higanyszála lefelé megy, ahogy hűl a levegő.'+AN.thermo(4,-6)+'4 °C-ról 10 fokot hűlt: <b>−6 °C</b> lett.'},
+ {ic:'🦘',h:'Ugrás a nullán át',t:''+AN.hops(3,-2,4,1,-6,4)+'3-ból négyszer 2-t lépünk balra: 3 → 1 → −1 → −3 → <b>−5</b>'},
+ {ic:'💰',h:'Vagyon és adósság',t:'Ha 300 Ft-tal tartozol, a vagyonod <b>−300 Ft</b>. Ha kapsz 500 Ft-ot és megadod az adósságot, marad <b>200 Ft</b>.'},
+ {ic:'🏢',h:'A lift',t:'A földszint a <b>0</b>. A pince −1, a mélygarázs −2. Ha a −2-ről felmész a 3. emeletre, <b>5</b> szintet utazol.'+LK.try('Melyik nagyobb: −8 vagy −3?','<b>−3</b>, mert a számegyenesen jobbra van.')},
+]);
+AC('m4tulajd',[
+ {ic:'2️⃣',h:'Oszthatóság 2-vel',t:'Egy szám akkor osztható 2-vel, ha <b>páros</b>: az utolsó jegye 0, 2, 4, 6 vagy 8.'},
+ {ic:'🖐️',h:'Oszthatóság 5-tel',t:'Ha a szám <b>0-ra vagy 5-re</b> végződik, osztható 5-tel.'+AN.boxes(['35 ✓','70 ✓','52 ✗','105 ✓'])},
+ {ic:'🔟',h:'Oszthatóság 10-zel, 100-zal',t:'10-zel osztható, ha <b>0-ra</b> végződik.<br>100-zal osztható, ha <b>00-ra</b> végződik.<div class="ex">3400 osztható 100-zal, 3450 nem.</div>'},
+ {ic:'🧺',h:'Többszörösök sorban',t:'A 6 többszörösei: a 6-os szorzótábla és tovább.'+AN.hops(0,6,5,6,0,30,'+6')+'0, 6, 12, 18, 24, 30, …'},
+ {ic:'🤝',h:'Osztópárok',t:'Az osztók <b>párban</b> jönnek: 12 = 1 · 12 = 2 · 6 = 3 · 4.<br>Tehát a 12 osztói: <b>1, 2, 3, 4, 6, 12</b>.'+LK.try('Melyek a 18 osztói?','1, 2, 3, 6, 9, 18')},
+]);
+
+/* ===== Geometria ===== */
+AC('m4sokszog',[
+ {ic:'✏️',h:'Csúcs, oldal, szög',t:'A sokszögnek annyi <b>csúcsa</b>, ahány <b>oldala</b>, és ahány <b>szöge</b> van. A háromszögnek 3, a négyszögnek 4, az ötszögnek 5.'},
+ {ic:'📐',h:'Derékszög keresése',t:'Hajtogass egy papírt kétszer: a sarka pontosan <b>derékszög</b>. Ezzel ellenőrizheted a füzetben a szögeket.'+SV.angle(90)},
+ {ic:'🔷',h:'Négyzet és téglalap',t:'<b>Téglalap:</b> 4 derékszög, a szemközti oldalak egyformák.<br><b>Négyzet:</b> 4 derékszög és <b>mind a 4</b> oldal egyforma.<br>Minden négyzet téglalap is, de nem minden téglalap négyzet!'},
+ {ic:'🧭',h:'Párhuzamos és merőleges',t:'<b>Párhuzamos</b>: soha nem találkoznak (mint a vasúti sín).<br><b>Merőleges</b>: derékszögben metszik egymást (mint a + jel szárai).'},
+ {ic:'🔺',h:'Domború vagy homorú?',t:'A <b>domború</b> sokszögnek minden szöge „kifelé” áll. A <b>homorú</b> sokszögnek van egy „befelé” nyomott csúcsa – mint egy nyílhegy vagy egy csillag.'},
+]);
+AC('m4kor',[
+ {ic:'⭕',h:'Körbe fordul a sugár',t:''+AN.circle()+'A narancs vonal a <b>sugár</b> (r): a középponttól (O) a körvonalig ér. A zöld szaggatott az <b>átmérő</b> (d): kétszer olyan hosszú, mint a sugár.'},
+ {ic:'🧮',h:'Sugár ↔ átmérő',t:'<div class="ex">d = 2 · r &nbsp;&nbsp; r = d : 2<br>Ha r = 4 cm, akkor d = <b>8 cm</b>.<br>Ha d = 10 cm, akkor r = <b>5 cm</b>.</div>'},
+ {ic:'🎯',h:'Kör és körlap',t:'A <b>kör</b> csak a vonal (mint egy karika). A <b>körlap</b> a vonal és a belseje (mint egy palacsinta).'},
+ {ic:'🌍',h:'Körök körülöttünk',t:'Kerék, óralap, tányér, pizza, érme, gyűrű – mind kör alakú. A kerék azért kerek, mert a tengelye <b>mindig ugyanolyan messze</b> van a talajtól, így simán gurul.'},
+]);
+AC('m4testek',[
+ {ic:'🧊',h:'Rajzoljunk kockát!',t:''+AN.cube()+'A kockának <b>12 éle</b> és <b>8 csúcsa</b> van. A szaggatott élek hátul vannak, ezeket nem látjuk.'},
+ {ic:'🔢',h:'Hány lap, él, csúcs?',t:'<b>Kocka:</b> 6 lap, 12 él, 8 csúcs – minden lapja négyzet.<br><b>Téglatest:</b> 6 lap, 12 él, 8 csúcs – a lapjai téglalapok.<br><b>Gúla</b> (négyzet alapú): 5 lap, 8 él, 5 csúcs.'},
+ {ic:'⚽',h:'Gömb, henger, kúp',t:'<b>Gömb:</b> labda – nincs éle, csúcsa.<br><b>Henger:</b> konzervdoboz – 2 kör alakú lap.<br><b>Kúp:</b> fagylalttölcsér – 1 kör alakú lap és 1 csúcs.<br>Ezek <b>gurulnak</b>, a kocka nem.'},
+ {ic:'🧱',h:'Építsünk kockákból!',t:'Egy 2 · 2 · 2-es nagy kockához <b>8</b> kis kocka kell: alul 4, felül 4.<br>Egy 3 · 3 · 3-ashoz már <b>27</b>!'},
+]);
+AC('m4tukor',[
+ {ic:'🪞',h:'Átfordul a tengelyen',t:''+AN.mirror()+'A tükörkép ugyanolyan messze van a tengelytől, csak a <b>másik oldalon</b>, és „megfordul”.'},
+ {ic:'🔤',h:'Szimmetrikus betűk',t:'Ezeknek van függőleges tükörtengelye: <b>A, H, M, O, T, U, V, W, X, Y</b>.<br>Ezeknek vízszintes: <b>B, C, D, E, K</b>.<br>Az <b>F, G, J, L</b> egyiknek sincs.'},
+ {ic:'🦋',h:'Szimmetria a természetben',t:'A pillangó, a falevél, az emberi arc nagyjából <b>szimmetrikus</b>. A hópehelynek több tükörtengelye is van!'},
+ {ic:'📏',h:'Négyzetrácson lépésről lépésre',t:'Minden csúcsnál számold meg, hány négyzetnyire van a tengelytől, és a másik oldalon ugyanennyit lépj. Aztán kösd össze a pontokat!'},
+]);
+AC('m4nagyit',[
+ {ic:'🔍',h:'Nő a ház',t:''+AN.grow(2)+'Kétszeres nagyításnál minden oldal <b>kétszer olyan hosszú</b> lesz – de az alak ugyanaz marad.'},
+ {ic:'🗺️',h:'A térkép kicsinyítés',t:'A térkép a valóság kicsinyített képe. Az <b>arányszám</b> megmutatja, mennyivel kicsinyítettek.<div class="ex">1 cm a térképen = 1 km a valóságban</div>'},
+ {ic:'📏',h:'Hogyan számolj?',t:'<div class="ex">Nagyításnál: hossz · arány → 3 cm · 4 = <b>12 cm</b><br>Kicsinyítésnél: hossz : arány → 12 cm : 4 = <b>3 cm</b></div>'},
+ {ic:'🚗',h:'Makett és modell',t:'A játékautó a valódi autó kicsinyítése. Ha 1:20 arányú, akkor a valódi autó <b>20-szor</b> hosszabb. 20 cm-es modell → 400 cm = <b>4 m</b> a valóságban.'},
+]);
+AC('m4forgat',[
+ {ic:'➡️',h:'Eltolás a nyíl mentén',t:''+AN.slide()+'Eltoláskor minden pont <b>ugyanannyit és ugyanarra</b> mozdul. Az alakzat nem fordul el!'},
+ {ic:'🔄',h:'Elforgatás egy pont körül',t:''+AN.turn(90)+'Itt az alakzatot a fekete pont körül <b>negyed fordulattal</b> (90°) forgatjuk el, az óramutatóval ellentétesen.'},
+ {ic:'🕐',h:'Negyed, fél, egész fordulat',t:'<b>Negyed fordulat</b> = 90°, mint a 12-ről a 3-ra<br><b>Fél fordulat</b> = 180°, mint a 12-ről a 6-ra<br><b>Egész fordulat</b> = 360°, visszaér'},
+ {ic:'🎡',h:'Hol látsz ilyet?',t:'Eltolás: <b>fiók</b> kihúzása, lift, mozgólépcső.<br>Elforgatás: <b>óramutató</b>, kormány, óriáskerék, kulcs a zárban.'},
+]);
+AC('m4tajek',[
+ {ic:'🧭',h:'Az iránytű',t:''+AN.compass()+'A tű piros vége mindig <b>észak</b> felé mutat. Ha arra fordulsz: előtted É, mögötted D, jobbra K, balra NY.'},
+ {ic:'🌞',h:'A Nap járása',t:'A Nap <b>keleten</b> kel, délben <b>délen</b> jár, <b>nyugaton</b> nyugszik. Ha délben háttal állsz a Napnak, észak felé nézel.'},
+ {ic:'📍',h:'Koordináták a rácson',t:'Először <b>vízszintesen</b> lépj (oszlop), aztán <b>függőlegesen</b> (sor). Mint a torpedó játékban: <b>C4</b> = C oszlop, 4. sor.'},
+ {ic:'🗺️',h:'A térkép jelei',t:'A térkép tetején van <b>észak</b>. Kék = víz, zöld = alföld, barna = hegyek. A <b>jelmagyarázat</b> mondja meg, mit jelentenek a jelek.'},
+]);
+
+/* ===== Törtek, idő ===== */
+AC('m4tort',[
+ {ic:'🍕',h:'Szeleteljük a pizzát!',t:''+AN.pie(4,3)+'A pizzát <b>4 egyenlő</b> részre vágtuk, ebből <b>3</b> részt színeztünk: ez <b>3/4</b> (háromnegyed).'},
+ {ic:'🔢',h:'Számláló és nevező',t:'<div class="ex">3 ← <b>számláló</b>: hány részt veszünk<br>— ← törtvonal<br>4 ← <b>nevező</b>: hány egyenlő részre osztjuk</div>'},
+ {ic:'⚠️',h:'Csak egyenlő részek!',t:'Csak akkor beszélhetünk negyedről, ha a 4 rész <b>pontosan egyforma</b>. Egy nagy és három kicsi szelet nem negyed!'},
+ {ic:'🍫',h:'Minél több részre vágod…',t:'…annál <b>kisebb</b> lesz egy darab!'+AN.pie(2,1,'#74c0fc')+AN.pie(8,1,'#74c0fc')+'1/2 &gt; 1/8, pedig a 8 nagyobb szám, mint a 2.'},
+ {ic:'🧮',h:'Törtrész kiszámolása',t:'<div class="ex">A 24 háromnegyede:<br>1. negyede: 24 : 4 = 6<br>2. háromnegyede: 6 · 3 = <b>18</b></div>'+LK.try('Mennyi a 30 kétharmada?','30 : 3 = 10, 10 · 2 = <b>20</b>')},
+ {ic:'🎂',h:'Egész is lehet törttel',t:'Ha a számláló és a nevező egyforma, az <b>egy egész</b>: 4/4 = 1, 8/8 = 1.<br>Ha a számláló nagyobb, több mint egy egész: 5/4 = 1 egész és 1/4.'},
+]);
+AC('m4ido',[
+ {ic:'⏰',h:'Forog a mutató',t:''+AN.clock(8,15,8,45)+'8:15-től 8:45-ig a nagymutató fél kört tett meg: <b>30 perc</b> telt el.'},
+ {ic:'🕰️',h:'24 órás időpont',t:'Délután az órákhoz 12-t adunk: 3 óra délután = <b>15:00</b>, 7 óra este = <b>19:00</b>.<br>Éjfél = 0:00 vagy 24:00.'},
+ {ic:'📅',h:'A hónapok napjai',t:'Ököl-trükk: számold a hónapokat a bütykeiden! A <b>bütyök</b> 31 napos, a <b>gödör</b> 30 (a február 28 vagy 29).<br>31 nap: jan, márc, máj, júl, aug, okt, dec.'},
+ {ic:'⌛',h:'Mennyi ideig tart?',t:'Ugrálj kerek időpontig!<div class="ex">9:40 → 11:15<br>9:40 → 10:00 = 20 perc<br>10:00 → 11:00 = 1 óra<br>11:00 → 11:15 = 15 perc<br>Összesen: <b>1 óra 35 perc</b></div>'},
+ {ic:'🏛️',h:'Évszázadok',t:'Egy <b>évszázad</b> 100 év. 1901–2000 a 20. század, 2001–2100 a <b>21. század</b> – most ebben élünk.'+LK.try('Hányadik században volt 1848?','A 19. században (1801–1900).')},
+]);
+
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.profiles)DB=o}}catch(e){}
@@ -3771,9 +4321,9 @@ function grade(g){
 }
 function subject(g,s){
   S={v:'subject'};
-  app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s]]])+`<h2 class="ph s-${s}">${SUBN[s]}</h2><a class="btn ghost lapbtn" href="#lap-${g}-${s}">🖨️ Feladatlap ebből a tantárgyból</a>`+CURR[g][s].map(u=>{const ready=u[1].filter(x=>TOP[x]).length;
+  app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s]]])+`<h2 class="ph s-${s}">${SUBN[s]}</h2><a class="btn ghost lapbtn" href="#lap-${g}-${s}">🖨️ Feladatlap ebből a tantárgyból</a>`+(deckOf(g,s).length?`<a class="card pakcta" href="#pakli-${g}-${s}"><span>🎴</span><div><b>Okosító pakli</b><small>${deckOf(g,s).length} kártya a tantárgy összes témájából, véletlen sorrendben</small></div></a><section class="card napi" id="napi"></section>`:'')+CURR[g][s].map(u=>{const ready=u[1].filter(x=>TOP[x]).length;
     return `<details class="unit"${ready?' open':''}><summary><span>${u[0]}</span><em>${ready?`${ready} téma`:'hamarosan'}</em></summary>${u[1].map(x=>TOP[x]?`<a class="topic${TOP[x].zaro?' zaro':''}" href="#t-${x}"><span>${TOP[x].t}</span><em>${starsOf(bestOf(x))||'kezdés'} ›</em></a>`:`<div class="topic off"><span>${x}</span><em>hamarosan</em></div>`).join('')}</details>`}).join('');
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);napiStart(g,s);
 }
 function topic(id){
   if(id)CUR=id;const T=TOP[CUR],w=where(CUR);S={v:'topic'};
@@ -3786,7 +4336,7 @@ function topic(id){
   window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),'Ha a válaszokra koppintasz, felolvasom őket.']);
 }
 function route(){
-  const h=location.hash.slice(1);let m;
+  const h=location.hash.slice(1);let m;clearInterval(NAPI);
   if((m=h.match(/^t-([a-z0-9]+)$/))&&TOP[m[1]])return topic(m[1]);
   if((m=h.match(/^o(\d)-([a-z]+)$/))&&CURR[m[1]]&&CURR[m[1]][m[2]])return subject(m[1],m[2]);
   if((m=h.match(/^o(\d)$/))&&CURR[m[1]])return grade(m[1]);
@@ -3806,6 +4356,7 @@ function route(){
       else if(t.dataset.hn&&bad[t.dataset.hn]){bad[t.dataset.hn].c=t.value;sum()}};
     return}
   else{app.onclick=null;app.onchange=null;app.oninput=null}
+  if((m=h.match(/^pakli-(\d)-([a-z]+)$/))&&CURR[m[1]]&&CURR[m[1]][m[2]])return pakli(m[1],m[2]);
   if(h==='lap')return lapSel();
   if((m=h.match(/^lap-(\d)-([a-z]+)(?:-([a-z0-9]+))?$/))&&CURR[m[1]])return lapSel(m[1],m[2],m[3]);
   if(h==='lap-nez'){if(LAP&&LAP.sheet&&LAP.sel.size)return lapDraw();return lapSel()}
@@ -3868,7 +4419,36 @@ function buildQueue(){
   for(let n=0;n<Math.min(nGen,room);n++)q.push(subs.length?{g:null,sub:subs[n%subs.length]}:{g:null});
   const r=shuffle(q);return T.zaro?r.slice(0,40):r;
 }
-function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set()};S.total=S.queue.length;nextPrac()}
+function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set(),tipAt:rnd(4,5),tips:new Set()};S.total=S.queue.length;nextPrac()}
+/* ---- 💡 Tudtad? – gyakorlás közben felbukkanó okosító kártya ---- */
+const cardPool=id=>{const T=TOP[id];if(!T)return[];const ids=T.zaro&&T.ids?T.ids:[id],out=[];ids.forEach(k=>{const X=TOP[k];if(X&&X.learn)X.learn.forEach((c,i)=>{if(!c.try)out.push({c,id:k,i})})});return out};
+function showTip(){
+  S.tipAt=S.n+rnd(4,6);const P=cardPool(CUR).filter(x=>!S.tips.has(x.id+':'+x.i));if(!P.length)return false;
+  const x=pick(P);S.tips.add(x.id+':'+x.i);const left=S.queue.length;
+  app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
+  <section class="card lcard tipcard" style="text-align:center"><span class="tiphd">💡 Tudtad?</span>${x.id!==CUR?`<span class="tipsrc">${TOP[x.id].t}</span>`:''}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
+  <div class="row" style="justify-content:center"><button class="btn blue" id="go" data-act="tipgo">Értem, jöhet a következő! ›</button></div></section>`;
+  window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),spoken(x.c.t)]);return true}
+
+/* ---- 🎴 Okosító pakli: egy tantárgy összes kártyája, véletlen sorrendben ---- */
+const deckOf=(g,s)=>{const seen=new Set(),all=[];CURR[g][s].flatMap(u=>u[1]).filter(x=>TOP[x]&&!TOP[x].zaro).forEach(id=>(TOP[id].learn||[]).forEach(c=>{if(c.try)return;const k=c.h+'|'+c.t;if(seen.has(k))return;seen.add(k);all.push({c,id})}));return all};
+function pakli(g,s){S={v:'pakli',g,s,deck:shuffle(deckOf(g,s)),i:0};drawPakli()}
+function drawPakli(){
+  const {g,s,deck}=S;if(!deck.length){app.innerHTML='<section class="card">Ehhez a tantárgyhoz még nincsenek kártyák.</section>';return}
+  S.i=(S.i+deck.length)%deck.length;const x=deck[S.i],c=x.c,w=where(x.id);
+  app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s],`o${g}-${s}`],['Okosító pakli']])+`<div class="top"><span>🎴 Okosító pakli</span><span>${S.i+1} / ${deck.length}</span><button class="link" data-act="pmix">🔀 Keverés</button></div>
+  <section class="card lcard pakli" style="text-align:center"><a class="ptag" href="#t-${x.id}">${TOP[x.id].t} ›</a><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pprev">‹ Előző</button><button class="btn blue" data-act="pnext">Következő kártya ›</button></div></section>
+  <p class="pinfo" style="text-align:center">Tipp: a kártyát el is húzhatod oldalra az ujjaddal.</p>`;
+  window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),spoken(c.t)]);
+}
+/* ---- a tantárgy oldalán folyamatosan cserélődő okosság ---- */
+let NAPI=null;
+function napiStart(g,s){clearInterval(NAPI);const deck=shuffle(deckOf(g,s));let i=0;if(!deck.length)return;
+  const show=()=>{const el=document.getElementById('napi');if(!el){clearInterval(NAPI);return}const x=deck[i++%deck.length];
+    el.innerHTML=`<div class="nin"><span class="tiphd">💡 Tudtad?</span><h3>${x.c.ic||'💡'} ${x.c.h}</h3><div class="ltx">${x.c.t}</div><div class="row"><a class="ptag" href="#t-${x.id}">${TOP[x.id].t} ›</a><button class="link" data-act="napi">Másikat kérek ↻</button></div></div><i class="nbar"></i>`};
+  show();NAPI=setInterval(show,14000);S.napi=show}
+
 function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=[null,T.E,T.M,T.H][S.lvl].filter(g=>gens.includes(g));if(!pool.length)pool=gens;const m=S.miss.filter(g=>gens.includes(g));return m.length&&Math.random()<.5?pick(m):pick(pool)}
 function nextPrac(){
   if(!S.queue.length)return pracDone();
@@ -3893,7 +4473,7 @@ function pracDone(){
   window.scrollTo(0,0);if(isVoice())say(['Minden kérdést megválaszoltál!']);
 }
 function checkPrac(){
-  if(S.done){nextPrac();return}
+  if(S.done){if(S.queue.length&&S.n>=S.tipAt&&showTip())return;nextPrac();return}
   const q=S.q,a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
   const ok=isOk(q,a);S.done=true;S.n++;skill(q.t,ok);
   const key=S.slot.g?S.slot.g+':'+S.slot.i:'gen'+S.n;
@@ -3964,12 +4544,14 @@ app.addEventListener('click',e=>{
   if(a==='say'){if(S.v==='prac')say(qParts(S.q));else if(S.v==='test')say(qParts(S.qs[S.i]));else say([spoken(TOP[CUR].t),spoken(TOP[CUR].say)]);return}
   stopSay();
   if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='lchk')learnCheck();else if(a==='test')test();
+  else if(a==='tipgo')nextPrac();else if(a==='pnext'){S.i++;drawPakli()}else if(a==='pprev'){S.i--;drawPakli()}else if(a==='pmix'){S.deck=shuffle(S.deck);S.i=0;drawPakli()}else if(a==='napi'){if(S.napi){clearInterval(NAPI);S.napi();NAPI=setInterval(S.napi,14000)}}
   else if(a==='check')checkPrac();else if(a==='tnext')tnext();else if(a==='naplo')go('naplo');
   else if(a==='pick'){DB.cur=b.dataset.n;save();setWho();route()}
   else if(a==='copy'){const t=document.getElementById('code');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Kimásolva ✓'},()=>{b.textContent='Jelöld ki és másold'})}catch(x){b.textContent='Jelöld ki és másold'}}
   else if(a==='imp'){const h=document.getElementById('ih');try{const v=document.getElementById('imp').value.trim();if(!v.startsWith('LO1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||!o.profiles)throw 0;Object.assign(DB.profiles,o.profiles);save();naplo()}catch(x){h.textContent='Ez a kód nem jó. Másold be újra az egészet!'}}
   else if(a==='del'){if(b.dataset.sure){delete DB.profiles[DB.cur||'Vendég'];DB.cur=Object.keys(DB.profiles)[0]||'';save();setWho();naplo()}else{b.dataset.sure=1;b.textContent='Biztosan törlöd? Koppints még egyszer!'}}
 });
+let TX=null;app.addEventListener('touchstart',e=>{TX=S.v==='pakli'?e.touches[0].clientX:null},{passive:true});app.addEventListener('touchend',e=>{if(TX===null||S.v!=='pakli')return;const dx=e.changedTouches[0].clientX-TX;TX=null;if(Math.abs(dx)>60){S.i+=dx<0?1:-1;drawPakli()}},{passive:true});
 whoBtn.addEventListener('click',()=>go('naplo'));
 document.getElementById('hlogo').addEventListener('click',()=>go('start'));
 app.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT'||!e.target.classList.contains('ans'))return;e.preventDefault();S.v==='prac'?checkPrac():S.v==='test'?tnext():0});
