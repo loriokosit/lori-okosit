@@ -73,7 +73,7 @@ table.ex{border-collapse:collapse;margin:10px 0;width:100%;font-size:16px}table.
 .big u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}.rb{font-weight:800;color:var(--blue)}
 .subj.s-n h3{color:#c4661a}.subj.s-k h3{color:light-dark(#1f7a43,#6fd39a)}
 .hlogo{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;flex:1}.hlogo:focus-visible{outline:3px solid var(--sun)}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-weight:800;font-size:15px;margin:2px 0 10px;color:var(--mut)}.crumbs a{color:var(--blue);text-decoration:none;padding:8px 0;min-height:40px;display:inline-flex;align-items:center}.crumbs i{font-style:normal;opacity:.6}
+.here{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:14px;font-weight:700;color:var(--mut);margin:0 0 4px;line-height:1.35}.here b{color:var(--ink,#1b2434)}.here i{font-style:normal;opacity:.5}.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-weight:800;font-size:15px;margin:2px 0 10px;color:var(--mut)}.crumbs a{color:var(--blue);text-decoration:none;padding:8px 0;min-height:40px;display:inline-flex;align-items:center}.crumbs i{font-style:normal;opacity:.6}
 .ph{font-size:clamp(30px,6vw,42px);margin:6px 0 14px}.ph.s-matek{color:var(--blue)}.ph.s-magyar{color:#d9731f}.ph.s-kornyezet{color:light-dark(#1f7a43,#6fd39a)}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
 .grade{display:grid;place-items:center;gap:0;padding:18px 8px;border-radius:22px;background:linear-gradient(150deg,#1c3d96,#2a63d4);color:#fff;text-decoration:none;box-shadow:0 5px 0 #13306f;min-height:130px}
@@ -3728,6 +3728,10 @@ const spk=`<button class="spk" data-act="say" aria-label="Kavics felolvassa"><sv
 let S={},CUR='helyiertek';
 const PRAISE=['Szuper!','Ez az!','Pontosan!','Telitalálat!','Hű, de ügyes vagy!','Kőkemény tudás!'];
 const OOPS=['Majdnem!','Semmi baj, nézzük meg!','Hoppá!'];
+/* hol tartunk: kis, nem kattintható sor a feladatképernyők tetején */
+const SUBS={matek:'Matek',magyar:'Magyar',olvasas:'Olvasás',kornyezet:'Környezet'};
+const here=(link)=>{const w=where(CUR),T=TOP[CUR];if(!w||!T)return'';const parts=[`${w.g}. o.`,SUBS[w.s]||SUBN[w.s],w.u,T.t].filter((x,i,a)=>x&&a.indexOf(x)===i);
+  return `<nav class="here">${parts.map((x,i)=>i===parts.length-1?`<b>${x}</b>`:x).join('<i>›</i>')}</nav>`};
 const crumbs=parts=>`<nav class="crumbs">${parts.map((p,i)=>i<parts.length-1?`<a href="#${p[1]}">${p[0]}</a>`:`<span>${p[0]}</span>`).join('<i>›</i>')}</nav>`;
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 
@@ -3801,7 +3805,7 @@ function learn(i){
   if(c.try){if(!S.tq){let q=null;for(let k=0;k<12&&!q;k++){try{q=gen(pick(T.E),1)}catch(e){}}S.tq=q}
     if(S.tq){body=`<p class="ltry">Nézzük, megy-e már! Ez nem számít bele az eredményedbe.</p>${qHTML(S.tq)}<p class="hint" id="hint"></p><div id="fb"></div>`;btn='<button class="btn blue" id="lgo" data-act="lchk">Ellenőrzöm</button>'}
     else body='<div class="ltx">Most jöhet a gyakorlás!</div>'}
-  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
+  app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
   <section class="card lcard${c.try?' ltrycard':''}"><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2>${body}
   <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${btn}</div></section>`;
   window.scrollTo(0,0);if(isVoice())say(c.try&&S.tq?qParts(S.tq):[spoken(c.h),spoken(c.t)]);
@@ -3838,13 +3842,13 @@ function nextPrac(){
 }
 function drawPrac(){
   const left=S.queue.length+1;
-  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
+  app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
   <section class="card">${isVoice()?spk:''}${qHTML(S.q)}<p class="hint" id="hint"></p><div id="fb"></div><div class="row"><button class="btn" id="go" data-act="check">Ellenőrzés</button></div></section>`;
   focusIn();if(isVoice())say(qParts(S.q));
 }
 function pracDone(){
   S.v='pdone';const again=S.total-S.first;
-  app.innerHTML=`<section class="card" style="text-align:center"><div class="say" style="justify-content:center">${pebble('kavics')}</div>
+  app.innerHTML=here()+`<section class="card" style="text-align:center"><div class="say" style="justify-content:center">${pebble('kavics')}</div>
   <h2 style="font-size:clamp(26px,5.5vw,38px)">Minden kérdést megválaszoltál! 🎉</h2>
   <p style="font-size:20px">Elsőre <b>${S.first}</b> jó válasz volt a <b>${S.total}</b>-ból.${again>0?` A többi <b>${again}</b>-et gyakorlással tanultad meg – ügyes vagy!`:' Hibátlan kör!'}</p>
   <div class="row" style="justify-content:center"><button class="btn blue" data-act="prac">Új kör</button><button class="btn" data-act="test">Dolgozat</button><button class="btn ghost" data-act="topic">Vissza a témához</button></div></section>`;
@@ -3873,7 +3877,7 @@ function test(){
 }
 function drawTest(){
   const n=S.qs.length,i=S.i;
-  app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Kilépek</button><span>Dolgozat: ${i+1} / ${n}</span></div><div class="bar"><i style="width:${i/n*100}%"></i></div>
+  app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Kilépek</button><span>Dolgozat: ${i+1} / ${n}</span></div><div class="bar"><i style="width:${i/n*100}%"></i></div>
   <section class="card">${isVoice()?spk:''}${qHTML(S.qs[i])}<p class="hint" id="hint"></p><div class="row"><button class="btn" data-act="tnext">${i===n-1?'Beadom':'Tovább'}</button></div></section>`;
   focusIn();if(isVoice())say(qParts(S.qs[i]));
 }
@@ -3887,7 +3891,7 @@ function result(){
   const errs={};S.qs.forEach((q,i)=>{skill(q.t,res[i]);if(!res[i])errs[q.t]=(errs[q.t]||0)+1});
   prof().tests.push({d:Date.now(),topic:CUR,sc,n,errs});save();
   const msg=stars===3?'Kiváló munka! Ezt a témát tudod.':stars===2?'Szép munka! Még egy kis gyakorlás, és tökéletes lesz.':stars===1?'Jó úton jársz! Gyakorolj még egy kicsit, aztán próbáld újra.':'Ez most nehéz volt. Nézd meg a megoldásokat, gyakorolj, és próbáld újra!';
-  app.innerHTML=`<section class="card" style="text-align:center"><div class="fam" style="justify-content:center">${pebble('papa')}${pebble('kavics')}</div>
+  app.innerHTML=here()+`<section class="card" style="text-align:center"><div class="fam" style="justify-content:center">${pebble('papa')}${pebble('kavics')}</div>
   <div class="stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div><div class="score">${sc} / ${n}</div><p class="bubble" style="display:inline-block">Kavics papa szerint: ${msg}</p>
   <div class="row"><button class="btn" data-act="test">Új dolgozat</button><button class="btn blue" data-act="prac">Gyakorlás</button><button class="btn ghost" data-act="topic">Vissza a témához</button></div></section>
   <section class="card"><h3 style="font-size:24px">Megoldások</h3><ol class="rev">${S.qs.map((q,i)=>`<li><b class="${res[i]?'ok':'no'}">${res[i]?'✓ Jó':'✗ Nem jó'}</b> · ${q.q}${q.big!==undefined?` <span class="rb">${typeof q.big==='number'?fmt(q.big):q.big}</span>`:''}<small>Te: ${txt(q,S.a[i])}${res[i]?'':` · Jó válasz: ${txt(q,q.ans)}`}</small><small>${q.ex}</small></li>`).join('')}</ol></section>`;
