@@ -3791,7 +3791,7 @@ function route(){
   if((m=h.match(/^o(\d)-([a-z]+)$/))&&CURR[m[1]]&&CURR[m[1]][m[2]])return subject(m[1],m[2]);
   if((m=h.match(/^o(\d)$/))&&CURR[m[1]])return grade(m[1]);
   if(h==='naplo')return naplo();
-  if(h==='hangok'){S={v:'hangok'};app.innerHTML=crumbs([['Osztályok','start'],['Hangellenőrzés']])+`<h2 class="ph">🔊 Hangellenőrzés</h2><p class="pinfo">Koppints egy sorra: Lóri felolvassa. Ha nem azt mondja, ami oda van írva, jelezd a sorszámot.</p><section class="card">${Object.entries(AUD).sort((x,y)=>x[1]<y[1]?-1:1).map(([t,f])=>`<button class="hrow" data-hang="${f}"><b>${f.replace(/\D/g,'').replace(/^0+/,'')}</b><span>${t}</span><i>▶</i></button>`).join('')}</section>`;app.onclick=e=>{const b=e.target.closest('[data-hang]');if(b){try{new Audio(b.dataset.hang).play()}catch(x){}}};return}
+  if(h==='hangok'){if(!Object.keys(AUD).length){setTimeout(route,0);return}S={v:'hangok'};app.innerHTML=crumbs([['Osztályok','start'],['Hangellenőrzés']])+`<h2 class="ph">🔊 Hangellenőrzés</h2><p class="pinfo">Koppints egy sorra: Lóri felolvassa. Ha nem azt mondja, ami oda van írva, jelezd a sorszámot.</p><section class="card">${Object.entries(AUD).sort((x,y)=>x[1]<y[1]?-1:1).map(([t,f])=>`<button class="hrow" data-hang="${f}"><b>${f.replace(/\D/g,'').replace(/^0+/,'')}</b><span>${t}</span><i>▶</i></button>`).join('')}</section>`;app.onclick=e=>{const b=e.target.closest('[data-hang]');if(b){try{new Audio(b.dataset.hang).play()}catch(x){}}};return}
   else app.onclick=null;
   if(h==='lap')return lapSel();
   if((m=h.match(/^lap-(\d)-([a-z]+)(?:-([a-z0-9]+))?$/))&&CURR[m[1]])return lapSel(m[1],m[2],m[3]);
