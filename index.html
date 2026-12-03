@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}.fb{animation:pop .35s}
 @media(prefers-reduced-motion:reduce){.fb{animation:none}}
-.step h3{font-size:24px;display:flex;align-items:center;gap:10px}.stn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue,#1f4fd6);color:#fff;font-size:20px;flex:none}.lcard{text-align:center}.lic{font-size:64px;line-height:1;margin:6px 0 10px}.ltx{font-size:20px;line-height:1.55;text-align:left;margin:12px auto 18px;max-width:640px}.ltx b{color:var(--blue,#1f4fd6)}.ltx ul{padding-left:22px;margin:8px 0}.ltx li{margin:4px 0}.lcard .row{justify-content:center}a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.step h3{font-size:24px;display:flex;align-items:center;gap:10px}.stn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue,#1f4fd6);color:#fff;font-size:20px;flex:none}.lsvg{width:100%;max-width:340px;display:block;margin:10px auto}.lstair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:10px 0}.lst{background:#1f4fd6;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700}.lar{font-size:13px;color:#e8590c;font-weight:800}.lhely{border-collapse:collapse;margin:10px auto;font-size:15px}.lhely th{background:#eaf1ff;padding:4px 6px;border:1px solid #c9d6f2;font-size:12px}.lhely td{border:1px solid #c9d6f2;padding:6px;font-size:24px;font-weight:800;text-align:center;color:#1f4fd6}.lcol{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;line-height:1.25;text-align:right;display:inline-block;background:#f6f8fc;border-radius:10px;padding:8px 16px;margin:8px auto}.lpr{background:#fff7e6;border:1px solid #f5d48a;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:left}.lpr summary{cursor:pointer;color:#1f4fd6;font-weight:800;margin-top:6px}.ltx .ex{background:#eef7ee;border-radius:10px;padding:8px 10px;margin-top:8px;text-align:left}.lcard{text-align:center}.ltrycard{text-align:left}.ltrycard .lic,.ltrycard>h2{text-align:center}.ltry{color:#5b6475;font-size:16px;text-align:center}.lic{font-size:64px;line-height:1;margin:6px 0 10px}.ltx{font-size:20px;line-height:1.55;text-align:left;margin:12px auto 18px;max-width:640px}.ltx b{color:var(--blue,#1f4fd6)}.ltx ul{padding-left:22px;margin:8px 0}.ltx li{margin:4px 0}.lcard .row{justify-content:center}a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <main id="app"><p>Betöltés…</p></main>
@@ -2665,7 +2665,7 @@ BODY4.push(['Melyik test ilyen alakú: egy tégla?','téglatest',['gömb','kocka
 CIRC4.push(['Melyik tárgy kör alakú?','tányér',['tankönyv','ajtó','tégla']],['Melyik tárgy kör alakú?','biciklikerék',['ablaküveg','radír','vonalzó']],['Melyik tárgy kör alakú?','CD-lemez',['füzet','tábla','kocka']],['Mi a kör középpontja?','az a pont, amelytől a kör minden pontja egyforma messze van',['a kör egyik szélső pontja','a kör alatti pont','bármelyik pont']],['Mi a kör sugara?','a középpont és a kör egy pontja közötti távolság',['a kör kerülete','a kör átmérőjének kétszerese','a kör területe']],['Mi a kör átmérője?','a kör két pontját a középponton át összekötő szakasz',['a sugár fele','a kör széle','egy egyenes, ami nem érinti a kört']],['Hányszorosa az átmérő a sugárnak?','kétszerese',['fele','háromszorosa','ugyanannyi']],['A kör sugara 4 cm. Mekkora az átmérője?','8 cm',['2 cm','4 cm','16 cm']],['A kör átmérője 10 cm. Mekkora a sugara?','5 cm',['20 cm','10 cm','2 cm']],['A kör sugara 6 cm. Mekkora az átmérője?','12 cm',['3 cm','6 cm','18 cm']],['Mire állítjuk a körző hegyét?','a kör középpontjára',['a kör szélére','a vonalzóra','bárhová a lapon kívül']],['Mekkorára nyitjuk a körzőt?','a sugár hosszára',['az átmérő hosszára','tetszőlegesre','a kerület hosszára']],['Hány sugara van egy körnek?','végtelen sok',['egy','kettő','négy']],['Melyik nem kör alakú?','a sakktábla',['a pizza','az óralap','a pénzérme']]);
 
 /* 3. o. matek: mit mivel mérünk */
-MERT.push(['egy hajszál vastagsága','mm'],['egy radír hossza','cm'],['a folyosó hossza','m'],['egy szúnyog hossza','mm'],['a tenyerem szélessége','cm'],['a kerítés hossza','m'],['egy tankönyv vastagsága','mm'],['egy kifli hossza','cm'],['a kosárlabdapálya hossza','m'],['egy bicikli tömege','kg'],['egy szem szőlő tömege','g'],['egy zacskó cukorka tömege','dkg'],['egy kisgyerek tömege','kg'],['egy levél (papír) tömege','g'],['egy szelet sajt tömege','dkg'],['egy bögre kakaó','dl'],['a vödörnyi homokozóvíz','l'],['egy kiskanál szirup','ml'],['egy akvárium vize','l'],['egy pohár narancslé','dl'],['egy csepp víz','ml']);
+MERT.push(['egy hajszál vastagsága','mm'],['egy radír hossza','cm'],['a folyosó hossza','m'],['egy szúnyog hossza','mm'],['a tenyerem szélessége','cm'],['a kerítés hossza','m'],['egy pénzérme vastagsága','mm'],['egy kifli hossza','cm'],['a kosárlabdapálya hossza','m'],['egy bicikli tömege','kg'],['egy szem szőlő tömege','g'],['egy zacskó cukorka tömege','dkg'],['egy kisgyerek tömege','kg'],['egy levél (papír) tömege','g'],['egy szelet sajt tömege','dkg'],['egy bögre kakaó','dl'],['a vödörnyi homokozóvíz','l'],['egy kiskanál szirup','ml'],['egy akvárium vize','l'],['egy pohár narancslé','dl'],['egy csepp víz','ml']);
 
 /* 4. o. matek: elforgatás az óralapon (bármelyik számról) */
 def('g_turn','Elforgatás',()=>{const s=rnd(1,12),t=pick([['negyed fordulat jobbra',3],['fél fordulat jobbra',6],['háromnegyed fordulat jobbra',9],['negyed fordulat balra',9],['fél fordulat balra',6],['háromnegyed fordulat balra',3],['egész fordulat',12]]);const e=((s+t[1]-1)%12)+1;const w=[3,6,9].map(d=>((e+d-1)%12)+1).filter(x=>x!==e);return{kind:'choice',q:`Az óra nagymutatója a ${s}-${{3:'asra',5:'ösre',6:'osra',8:'asra'}[s]||'esre'} mutat. Hová mutat ${t[0]} után?`,...choice([String(e),...shuffle(w).slice(0,2).map(String)]),ex:`Egy negyed fordulat 3 számnyi az óralapon (jobbra = az óramutató járásával egyezően). ${s}-ről ${t[0]} után: ${e}.`}});
@@ -3006,6 +3006,246 @@ m4tort:[{ic:'🍕',h:'A tört',t:'<b>3/4</b>: a <b>nevező</b> (4) mutatja, hán
 m4ido:[{ic:'⏱️',h:'Időegységek',t:'1 perc = 60 mp · 1 óra = 60 perc · 1 nap = 24 óra · 1 hét = 7 nap · 1 év = 12 hónap = 365 (szökőévben 366) nap'},{ic:'🕰️',h:'Évszázad',t:'1 évtized = 10 év · 1 évszázad = 100 év. A 2026-os év a <b>21. század</b>ban van.'}]
 });
 
+/* ---- Rajzok az okosító kártyákhoz (saját SVG-k) ---- */
+const LK={
+ /* vonalzó: tárgy a `from` cm-től `len` cm hosszan */
+ ruler(from,len,col='#f5a524',name='ceruza'){const W=340,x0=14,u=26,n=12;let t='';
+  for(let i=0;i<=n*10;i++){const x=x0+i*u/10,h=i%10===0?18:i%5===0?12:7;t+=`<line x1="${x}" y1="62" x2="${x}" y2="${62+h}" stroke="#334" stroke-width="${i%10?0.8:1.4}"/>`;if(i%10===0)t+=`<text x="${x}" y="96" font-size="12" text-anchor="middle" fill="#334">${i/10}</text>`}
+  const a=x0+from*u,b=x0+(from+len)*u;
+  return `<svg viewBox="0 0 ${W} 108" class="lsvg" role="img" aria-label="vonalzó"><rect x="4" y="60" width="${W-8}" height="42" rx="5" fill="#fff7d6" stroke="#c9a227"/>${t}
+  ${name==='ceruza'?`<rect x="${a}" y="30" width="${b-a-12}" height="18" fill="${col}" rx="3"/><polygon points="${b-12},30 ${b},39 ${b-12},48" fill="#e9c58f"/><circle cx="${b}" cy="39" r="2" fill="#334"/>`:`<rect x="${a}" y="28" width="${b-a}" height="22" fill="${col}" rx="5"/>`}
+  <line x1="${a}" y1="24" x2="${a}" y2="60" stroke="#e8590c" stroke-dasharray="3 2"/><line x1="${b}" y1="24" x2="${b}" y2="60" stroke="#e8590c" stroke-dasharray="3 2"/>
+  <text x="${(a+b)/2}" y="18" font-size="13" text-anchor="middle" fill="#e8590c" font-weight="700">${name}</text></svg>`},
+ /* mértékegység-lépcső */
+ stairs(units,steps){let h='<div class="lstair">';units.forEach((u,i)=>{h+=`<span class="lst">${u}</span>`;if(i<steps.length)h+=`<span class="lar">${steps[i]}</span>`});return h+'</div>'},
+ /* négyzetrács-téglalap a területhez */
+ grid(w,h,cell=26){let t='';for(let i=0;i<w;i++)for(let j=0;j<h;j++)t+=`<rect x="${10+i*cell}" y="${10+j*cell}" width="${cell}" height="${cell}" fill="#cfe8ff" stroke="#3b82f6"/>`;
+  return `<svg viewBox="0 0 ${w*cell+20} ${h*cell+20}" class="lsvg" style="max-width:${w*cell+20}px">${t}<rect x="10" y="10" width="${w*cell}" height="${h*cell}" fill="none" stroke="#e8590c" stroke-width="3"/></svg>`},
+ /* téglalap méretekkel (kerülethez) */
+ rect(a,b,un='cm'){const W=Math.min(260,a*30),H=Math.min(130,b*30);return `<svg viewBox="0 0 ${W+70} ${H+50}" class="lsvg" style="max-width:${W+70}px"><rect x="35" y="15" width="${W}" height="${H}" fill="#eaf4ff" stroke="#e8590c" stroke-width="4"/>
+  <text x="${35+W/2}" y="11" text-anchor="middle" font-size="14" font-weight="700">${a} ${un}</text><text x="${35+W/2}" y="${H+36}" text-anchor="middle" font-size="14" font-weight="700">${a} ${un}</text>
+  <text x="30" y="${15+H/2+5}" text-anchor="end" font-size="14" font-weight="700">${b} ${un}</text><text x="${W+40}" y="${15+H/2+5}" font-size="14" font-weight="700">${b} ${un}</text></svg>`},
+ /* óralap */
+ clock(hh,mm){const R=60,c=70;let t='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${c+Math.sin(a)*48}" y="${c-Math.cos(a)*48+5}" text-anchor="middle" font-size="14" font-weight="700">${i}</text>`}
+  const am=mm*Math.PI/30,ah=((hh%12)+mm/60)*Math.PI/6;return `<svg viewBox="0 0 140 140" class="lsvg" style="max-width:150px"><circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#334" stroke-width="3"/>${t}
+  <line x1="${c}" y1="${c}" x2="${c+Math.sin(ah)*30}" y2="${c-Math.cos(ah)*30}" stroke="#1f4fd6" stroke-width="6" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+Math.sin(am)*44}" y2="${c-Math.cos(am)*44}" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="4" fill="#334"/></svg>`},
+ /* helyiérték-táblázat */
+ hely(n,cols=['tízezres','ezres','százas','tízes','egyes']){const d=String(n).padStart(cols.length,' ').split('');return `<table class="lhely"><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr><tr>${d.map(x=>`<td>${x.trim()}</td>`).join('')}</tr></table>`},
+ /* számegyenes */
+ line(a,b,step,marks=[]){const n=(b-a)/step,W=320,u=(W-30)/n;let t=`<line x1="12" y1="30" x2="${W-6}" y2="30" stroke="#334" stroke-width="2"/><polygon points="${W-6},25 ${W+2},30 ${W-6},35" fill="#334"/>`;
+  for(let i=0;i<=n;i++){const x=15+i*u,v=a+i*step;t+=`<line x1="${x}" y1="22" x2="${x}" y2="38" stroke="#334"/><text x="${x}" y="56" font-size="11" text-anchor="middle">${v}</text>`}
+  marks.forEach(([v,col])=>{const x=15+(v-a)/step*u;t+=`<circle cx="${x}" cy="30" r="7" fill="${col}"/>`});
+  return `<svg viewBox="0 0 ${W+8} 64" class="lsvg">${t}</svg>`},
+ /* írásbeli művelet (egymás alá írva) */
+ col(rows,line=1,res=''){return `<pre class="lcol">${rows.join('\n')}${line?'\n'+'─'.repeat(Math.max(...rows.map(r=>r.length))):''}${res?'\n'+res:''}</pre>`},
+ /* próba: rejtett megoldás */
+ try(q,a){return `<div class="lpr"><b>Próbáld ki:</b> ${q}<details><summary>Megoldás</summary>${a}</details></div>`}
+};
+
+/* ---- 4. osztály: részletes okosító kártyák (lépésenként, példákkal, rajzokkal) ---- */
+addLearn({
+/* ================= MÉRÉSEK ================= */
+hossz:[
+ {ic:'📏',h:'Mit mér a hosszúság?',t:'Azt, hogy valami milyen <b>hosszú</b>, <b>magas</b>, <b>széles</b> vagy milyen <b>messze</b> van. A hosszúság mértékegységei: <b>mm, cm, dm, m, km</b>.'},
+ {ic:'🐜',h:'Mekkora egy-egy egység?',t:'<b>1 mm</b> – egy hangya feje, egy hajszál vastagsága<br><b>1 cm</b> – a kisujjad körmének szélessége<br><b>1 dm</b> – kb. egy felnőtt tenyér szélessége<br><b>1 m</b> – egy nagy felnőtt lépés<br><b>1 km</b> – kb. 15 perc gyaloglás'},
+ {ic:'✏️',h:'Így mérj vonalzóval!',t:'A tárgy egyik végét a vonalzó <b>0-s vonalához</b> igazítsd – <b>nem</b> a vonalzó széléhez, mert az előtt van egy kis üres rész! Ahol a tárgy véget ér, azt a számot olvasd le.'+LK.ruler(0,7)+'Ez a ceruza <b>7 cm</b> hosszú.'},
+ {ic:'🤔',h:'Ha nem a 0-nál kezdődik',t:'Ha a tárgy nem a 0-nál kezdődik, vond ki a kezdő számot a végső számból!'+LK.ruler(2,5,'#6cc070','radír')+'A radír a 2-től a 7-ig tart: <b>7 − 2 = 5 cm</b>.'},
+ {ic:'🪜',h:'A mértékegység-lépcső',t:'A szomszédos egységek között többnyire <b>10</b> a váltószám, csak a km és a m között <b>1000</b>.'+LK.stairs(['km','m','dm','cm','mm'],['·1000','·10','·10','·10'])+'Lefelé lépve (nagyobb → kisebb egység) <b>szorzunk</b>, felfelé lépve <b>osztunk</b>.<br>1 m = 10 dm = 100 cm = 1000 mm'},
+ {ic:'⬇️',h:'Nagyobb egységből kisebbe',t:'A kisebb egységből <b>több kell</b> ugyanahhoz a hosszhoz, ezért a szám <b>nagyobb</b> lesz: <b>szorzunk</b>.<div class="ex">3 m = ? cm<br>1 m = 100 cm, ezért 3 m = 3 · 100 = <b>300 cm</b></div>'},
+ {ic:'⬆️',h:'Kisebb egységből nagyobba',t:'A nagyobb egységből <b>kevesebb kell</b>, ezért a szám <b>kisebb</b> lesz: <b>osztunk</b>.<div class="ex">60 mm = ? cm<br>10 mm = 1 cm, ezért 60 mm = 60 : 10 = <b>6 cm</b></div>'},
+ {ic:'🧩',h:'Vegyes mértékegységek',t:'Ha két egység van egyszerre, váltsd át a nagyobbat, aztán add össze:<div class="ex">2 m 35 cm = 200 cm + 35 cm = <b>235 cm</b><br>4 km 50 m = 4000 m + 50 m = <b>4050 m</b></div>'+LK.try('5 dm = ? cm','5 · 10 = <b>50 cm</b>')}],
+tomeg:[
+ {ic:'⚖️',h:'Mit mér a tömeg?',t:'Azt, hogy valami <b>milyen nehéz</b>. Mérleggel mérjük. Mértékegységei: <b>g, dkg, kg, t</b>.'},
+ {ic:'🍬',h:'Mekkora egy-egy egység?',t:'<b>1 g</b> – egy szem bab, egy gemkapocs<br><b>1 dkg</b> = 10 g – kb. két kocka csoki<br><b>1 kg</b> – egy zacskó liszt vagy cukor<br><b>1 t (tonna)</b> – egy kisautó'},
+ {ic:'🪜',h:'A tömeg lépcsője',t:LK.stairs(['t','kg','dkg','g'],['·1000','·100','·10'])+'<b>1 kg = 100 dkg = 1000 g</b><br><b>1 dkg = 10 g</b><br><b>1 t = 1000 kg</b>'},
+ {ic:'⬇️',h:'Átváltás kisebb egységre',t:'Nagyobb → kisebb egység: <b>szorzunk</b>.<div class="ex">3 kg = ? dkg → 3 · 100 = <b>300 dkg</b><br>4 dkg = ? g → 4 · 10 = <b>40 g</b></div>'},
+ {ic:'⬆️',h:'Átváltás nagyobb egységre',t:'Kisebb → nagyobb egység: <b>osztunk</b>.<div class="ex">500 dkg = ? kg → 500 : 100 = <b>5 kg</b><br>2000 g = ? kg → 2000 : 1000 = <b>2 kg</b></div>'},
+ {ic:'🛒',h:'A boltban gyakran hallod',t:'<b>fél kiló</b> = 50 dkg = 500 g<br><b>negyed kiló</b> = 25 dkg = 250 g<br><b>10 deka</b> felvágott = 10 dkg = 100 g'+LK.try('2 kg 30 dkg = ? dkg','200 dkg + 30 dkg = <b>230 dkg</b>')}],
+urtartalom:[
+ {ic:'🥛',h:'Mit mér az űrtartalom?',t:'Azt, hogy <b>mennyi folyadék fér</b> egy edénybe. Mértékegységei: <b>ml, cl, dl, l, hl</b>.'},
+ {ic:'🧴',h:'Mekkora egy-egy egység?',t:'<b>1 ml</b> – néhány csepp, egy kis kanál orvosság 5 ml<br><b>1 cl</b> = 10 ml – kb. két kiskanálnyi<br><b>1 dl</b> – fél pohárnyi (egy pohár kb. 2 dl)<br><b>1 l</b> – egy nagy üveg víz<br><b>1 hl</b> – 100 liter, egy nagy hordó'},
+ {ic:'🪜',h:'Az űrtartalom lépcsője',t:LK.stairs(['hl','l','dl','cl','ml'],['·100','·10','·10','·10'])+'<b>1 l = 10 dl = 100 cl = 1000 ml</b><br><b>1 hl = 100 l</b>'},
+ {ic:'🔄',h:'Átváltás',t:'Nagyobb → kisebb: <b>szorzunk</b>. Kisebb → nagyobb: <b>osztunk</b>.<div class="ex">3 l = ? dl → 3 · 10 = <b>30 dl</b><br>400 cl = ? l → 400 : 100 = <b>4 l</b><br>2 dl = ? ml → 2 · 100 = <b>200 ml</b></div>'},
+ {ic:'🍶',h:'Fél és negyed liter',t:'<b>fél liter</b> = 5 dl = 50 cl = 500 ml<br><b>negyed liter</b> = 25 cl = 250 ml'+LK.try('Hány 2 dl-es pohár telik meg 1 liter kakaóból?','1 l = 10 dl, és 10 : 2 = <b>5 pohár</b>')}],
+kerulet:[
+ {ic:'🚶',h:'Mi a kerület?',t:'Képzeld el, hogy egy kis hangya <b>körbesétál</b> a síkidom szélén. Amennyit gyalogol, az a <b>kerület</b>. Vagyis: az <b>oldalak hosszának összege</b>.'},
+ {ic:'🟧',h:'A téglalap kerülete',t:LK.rect(6,3)+'Add össze mind a négy oldalt:<div class="ex">6 + 3 + 6 + 3 = <b>18 cm</b><br>Rövidebben: 2 · (6 + 3) = 2 · 9 = 18 cm</div>'},
+ {ic:'🟦',h:'A négyzet kerülete',t:'A négyzet négy oldala <b>egyforma</b>, ezért elég egy oldalt megszorozni 4-gyel.'+LK.rect(4,4)+'<div class="ex">4 · 4 = <b>16 cm</b></div>'},
+ {ic:'🔺',h:'Más sokszögek',t:'Bármilyen sokszögnél ugyanaz a szabály: <b>összeadjuk az összes oldalt</b>.<div class="ex">Háromszög: 5 cm + 4 cm + 3 cm = <b>12 cm</b></div>'},
+ {ic:'⚠️',h:'Figyelj a mértékegységre!',t:'Csak <b>ugyanolyan mértékegységű</b> számokat adhatsz össze! Ha az egyik oldal 1 m, a másik 40 cm, előbb válts: 1 m = 100 cm.<div class="ex">100 + 40 + 100 + 40 = <b>280 cm</b></div>'+LK.try('Egy négyzet alakú homokozó oldala 3 m. Mekkora a kerülete?','4 · 3 = <b>12 m</b>')}],
+terulet:[
+ {ic:'🟩',h:'Mi a terület?',t:'A terület azt mutatja meg, <b>mekkora a síkidom belseje</b> – mennyi helyet foglal el a papíron vagy a földön. Úgy mérjük, hogy megszámoljuk, hány <b>kis egységnégyzet</b> fér rá.'},
+ {ic:'🔢',h:'Számoljuk meg!',t:LK.grid(5,3)+'Egy sorban <b>5</b> négyzet van, és <b>3</b> sor van.<div class="ex">3 · 5 = <b>15 egységnégyzet</b></div>'},
+ {ic:'📐',h:'A téglalap területe',t:'Nem kell egyesével számolni: <b>a két oldal hosszát összeszorozzuk</b>.<div class="ex">6 cm és 4 cm oldalú téglalap:<br>6 · 4 = <b>24 cm²</b> (négyzetcentiméter)</div>'},
+ {ic:'🟦',h:'A négyzet területe',t:'A négyzetnél az oldalt <b>önmagával</b> szorozzuk.<div class="ex">5 cm oldalú négyzet: 5 · 5 = <b>25 cm²</b></div>'},
+ {ic:'⚖️',h:'Kerület vagy terület?',t:'<b>Kerület</b>: a széle körben – mint a kerítés a kert körül (cm, m).<br><b>Terület</b>: a belseje – mint a fű a kertben (cm², m²).'+LK.try('Mekkora egy 7 m hosszú, 3 m széles szoba területe?','7 · 3 = <b>21 m²</b>')}],
+m4ido:[
+ {ic:'⏱️',h:'Az idő egységei',t:'<b>1 perc = 60 másodperc</b><br><b>1 óra = 60 perc</b><br><b>1 nap = 24 óra</b><br><b>1 hét = 7 nap</b><br><b>1 év = 12 hónap = 365 nap</b> (szökőévben 366)'},
+ {ic:'🕒',h:'Az óra leolvasása',t:LK.clock(3,15)+'A <b>kék kismutató</b> az órát, a <b>narancs nagymutató</b> a percet mutatja. Itt: <b>3 óra 15 perc</b> = negyed 4.'},
+ {ic:'🕞',h:'Negyed, fél, háromnegyed',t:'<b>negyed 4</b> = 3 óra 15 perc<br><b>fél 4</b> = 3 óra 30 perc<br><b>háromnegyed 4</b> = 3 óra 45 perc<br>Délután: 15 óra 30 perc = 15:30.'},
+ {ic:'⌛',h:'Mennyi ideig tart?',t:'Számolj lépésenként egész óráig, aztán tovább!<div class="ex">8:40-től 10:15-ig:<br>8:40 → 9:00 = 20 perc<br>9:00 → 10:00 = 1 óra<br>10:00 → 10:15 = 15 perc<br>Összesen: <b>1 óra 35 perc</b></div>'},
+ {ic:'🏛️',h:'Hosszabb idők',t:'<b>1 évtized</b> = 10 év · <b>1 évszázad</b> = 100 év · <b>1 évezred</b> = 1000 év. A 2026-os év a <b>21. századba</b> tartozik.'+LK.try('Hány perc 2 óra?','2 · 60 = <b>120 perc</b>')}],
+
+/* ================= SZÁMOK 10 000-IG ================= */
+tizezer:[
+ {ic:'🔟',h:'Mekkora a tízezer?',t:'<b>10 000</b> = tíz darab ezres. Ha 1000 Ft-os bankjegyekből tízet egymásra teszel, az pont 10 000 Ft.'},
+ {ic:'🧱',h:'Hogyan épül fel?',t:'<b>10 egyes</b> = 1 tízes<br><b>10 tízes</b> = 1 százas<br><b>10 százas</b> = 1 ezres<br><b>10 ezres</b> = 1 tízezres'},
+ {ic:'📦',h:'Csoportosítás',t:'Ha valamit tízesével csomagolunk, megtudjuk, hány teli tízes lesz:<div class="ex">347 szem bab = <b>34 teli tízes</b> és még <b>7</b> szem<br>347 = 3 százas + 4 tízes + 7 egyes</div>'},
+ {ic:'📏',h:'Számegyenesen',t:LK.line(0,10000,2000,[[6000,'#e8590c']])+'A narancs pont a <b>6000</b>-nél áll. Itt egy beosztás 2000-et ér.'+LK.try('Hány ezres van a 10 000-ben?','<b>10</b>')}],
+helyiertek:[
+ {ic:'🏠',h:'Minden számjegynek lakcíme van',t:'Ugyanaz a számjegy mást ér attól függően, <b>hol áll</b>. Ezt hívjuk <b>helyi értéknek</b>.'},
+ {ic:'📋',h:'A helyiérték-táblázat',t:LK.hely(4732,['ezres','százas','tízes','egyes'])+'4 ezres + 7 százas + 3 tízes + 2 egyes'},
+ {ic:'🔢',h:'Mennyit ér?',t:'A <b>4732</b>-ben:<br>a <b>4</b> → 4000 (alaki érték 4, valódi érték 4000)<br>a <b>7</b> → 700<br>a <b>3</b> → 30<br>a <b>2</b> → 2'},
+ {ic:'0️⃣',h:'A nulla is fontos!',t:'A nulla „üres helyet” jelöl: <b>4032</b>-ben nincs egyetlen százas sem. Ha kihagynánk, 432 lenne – egészen más szám!'+LK.try('Mennyit ér a 6 a 3605-ben?','<b>600</b>-at (6 százas)')}],
+kerekites:[
+ {ic:'🏠',h:'Számszomszédok',t:'A <b>4736</b> szomszédai:<br>egyes: <b>4735 és 4737</b><br>tízes: <b>4730 és 4740</b><br>százas: <b>4700 és 4800</b><br>ezres: <b>4000 és 5000</b>'},
+ {ic:'🎯',h:'Mi a kerekítés?',t:'Kerekítéskor a számot a <b>hozzá közelebbi</b> kerek szomszédjára cseréljük. Ilyet mondunk: „körülbelül 4700 ember volt ott”.'},
+ {ic:'👀',h:'A szabály',t:'Nézd meg a kerekítendő hely <b>utáni</b> számjegyet!<br><b>0, 1, 2, 3, 4</b> → lefelé kerekítünk<br><b>5, 6, 7, 8, 9</b> → felfelé kerekítünk'},
+ {ic:'🔢',h:'Példák',t:'<div class="ex">4736 tízesre: a 6-ot nézzük → <b>4740</b><br>4736 százasra: a 3-at nézzük → <b>4700</b><br>4736 ezresre: a 7-et nézzük → <b>5000</b></div>'+LK.try('Kerekítsd tízesre: 2385','az 5 miatt felfelé: <b>2390</b>')}],
+fejszam:[
+ {ic:'🧠',h:'Kerek számok – könnyű!',t:'Kerek ezresekkel úgy számolunk, mint az egyesekkel, csak odaírjuk az ezret:<div class="ex">3 + 4 = 7, ezért <b>3000 + 4000 = 7000</b><br>9 − 5 = 4, ezért <b>9000 − 5000 = 4000</b></div>'},
+ {ic:'💯',h:'Kerek százasokkal',t:'<div class="ex">5 + 8 = 13, ezért <b>500 + 800 = 1300</b><br>14 − 6 = 8, ezért <b>1400 − 600 = 800</b></div>'},
+ {ic:'🔀',h:'Ezres átlépés bontással',t:'Előbb pótold a következő kerek ezresig, aztán add hozzá a maradékot:<div class="ex">4600 + 800<br>= 4600 + <b>400</b> + 400<br>= 5000 + 400 = <b>5400</b></div>'},
+ {ic:'↩️',h:'Kivonásnál is',t:'<div class="ex">6200 − 500<br>= 6200 − <b>200</b> − 300<br>= 6000 − 300 = <b>5700</b></div>'+LK.try('3700 + 600 = ?','3700 + 300 + 300 = <b>4300</b>')}],
+szorzas:[
+ {ic:'✖️',h:'Szorzás 10-zel',t:'A szám végére <b>egy nulla</b> kerül: 37 · 10 = <b>370</b>. Minden számjegy egy hellyel balra lép.'},
+ {ic:'✖️',h:'Szorzás 100-zal, 1000-rel',t:'Ahány nulla van a szorzóban, annyi kerül a szám végére:<div class="ex">37 · 100 = <b>3700</b><br>8 · 1000 = <b>8000</b></div>'},
+ {ic:'➗',h:'Osztás 10-zel, 100-zal',t:'A kerek szám végéről <b>elhagyunk</b> ennyi nullát:<div class="ex">4500 : 10 = <b>450</b><br>4500 : 100 = <b>45</b><br>7000 : 1000 = <b>7</b></div>'},
+ {ic:'🔢',h:'Kerek számok szorzása',t:'Szorozd össze a nullák nélküli részt, aztán írd mögé az összes nullát:<div class="ex">30 · 40 → 3 · 4 = 12, mögé 2 nulla → <b>1200</b></div>'+LK.try('600 : 10 = ?','<b>60</b>')}],
+m4szam1000:[
+ {ic:'💯',h:'A háromjegyű számok',t:LK.hely(506,['százas','tízes','egyes'])+'<b>506</b> = 5 százas, 0 tízes, 6 egyes = 500 + 6'},
+ {ic:'⚖️',h:'Összehasonlítás',t:'Először a <b>százasokat</b> nézd. Ha egyformák, a <b>tízeseket</b>, aztán az <b>egyeseket</b>.<div class="ex">538 &lt; 583, mert a tízesek közül a 3 kisebb, mint a 8.</div>'},
+ {ic:'🏠',h:'Szomszédok',t:'Az <b>506</b> szomszédai: 505 és 507 · tízes szomszédai: 500 és 510 · százas szomszédai: 500 és 600.'},
+ {ic:'✍️',h:'Betűvel',t:'Kétezerig egybeírjuk: <b>ötszázhat</b>, <b>kilencszáztizenkettő</b>.'+LK.try('Melyik nagyobb: 709 vagy 790?','<b>790</b>, mert több tízese van')}],
+m4as1000:[
+ {ic:'➕',h:'Összeadás bontással',t:'Add hozzá külön a százasokat, a tízeseket, aztán az egyeseket:<div class="ex">456 + 237<br>= 456 + 200 → 656<br>656 + 30 → 686<br>686 + 7 → <b>693</b></div>'},
+ {ic:'➖',h:'Kivonás bontással',t:'<div class="ex">723 − 248<br>723 − 200 → 523<br>523 − 40 → 483<br>483 − 8 → <b>475</b></div>'},
+ {ic:'🎯',h:'Becsüld meg előre!',t:'Kerekítsd százasra, és nézd meg, nagyjából mennyi lesz: 723 − 248 ≈ 700 − 200 = 500. A 475 közel van hozzá, tehát valószínűleg jó.'},
+ {ic:'✔️',h:'Ellenőrzés',t:'A kivonást összeadással ellenőrizzük: 475 + 248 = 723 ✓'+LK.try('360 + 270 = ?','360 + 200 + 70 = <b>630</b>')}],
+m4szd1000:[
+ {ic:'✖️',h:'Szorzás bontással',t:'Bontsd a számot tízesekre és egyesekre, szorozd mindkettőt, aztán add össze:<div class="ex">23 · 4<br>= 20 · 4 + 3 · 4<br>= 80 + 12 = <b>92</b></div>'},
+ {ic:'➗',h:'Osztás bontással',t:'Úgy bontsd, hogy mindkét rész osztható legyen:<div class="ex">96 : 4<br>= 80 : 4 + 16 : 4<br>= 20 + 4 = <b>24</b></div>'},
+ {ic:'✔️',h:'Ellenőrzés',t:'Az osztást szorzással ellenőrzöd: 24 · 4 = 96 ✓<br>A szorzást osztással: 92 : 4 = 23 ✓'},
+ {ic:'🔁',h:'Maradékos osztás',t:'<div class="ex">50 : 7 = 7, maradék 1<br>mert 7 · 7 = 49, és 49 + 1 = 50</div>A maradék mindig <b>kisebb az osztónál</b>.'+LK.try('15 · 6 = ?','10 · 6 + 5 · 6 = 60 + 30 = <b>90</b>')}],
+m4sorrend:[
+ {ic:'1️⃣',h:'Mit számolunk előbb?',t:'Ha egy feladatban többféle művelet van, ilyen sorrendben számolunk:<br><b>1.</b> zárójel<br><b>2.</b> szorzás és osztás<br><b>3.</b> összeadás és kivonás'},
+ {ic:'✖️',h:'Szorzás előbb!',t:'<div class="ex">4 + 3 · 5<br>= 4 + <b>15</b><br>= <b>19</b></div>Nem 35! A szorzással kezdünk.'},
+ {ic:'( )',h:'A zárójel mindent megelőz',t:'<div class="ex">(4 + 3) · 5<br>= <b>7</b> · 5<br>= <b>35</b></div>'},
+ {ic:'➡️',h:'Azonos szinten balról jobbra',t:'Ha csak összeadás-kivonás van, balról jobbra haladunk:<div class="ex">20 − 5 + 3 = 15 + 3 = <b>18</b></div>'+LK.try('20 − 3 · (2 + 4) = ?','zárójel: 6 → szorzás: 18 → 20 − 18 = <b>2</b>')}],
+m4nyitott:[
+ {ic:'❓',h:'Mi a nyitott mondat?',t:'Olyan mondat, amelyben van egy <b>ismeretlen</b> (□ vagy betű). Csak akkor lesz igaz, ha a jó számot írjuk a helyére.<div class="ex">□ + 7 = 15</div>'},
+ {ic:'🔄',h:'A fordított művelet',t:'Az összeadás „fordítottja” a kivonás, a szorzásé az osztás:<div class="ex">□ + 7 = 15 → □ = 15 − 7 = <b>8</b><br>□ · 6 = 42 → □ = 42 : 6 = <b>7</b></div>'},
+ {ic:'⚖️',h:'Egyenlőtlenség',t:'Ha &lt; vagy &gt; jel van, <b>több</b> megoldás is lehet:<div class="ex">□ + 3 &lt; 7<br>□ lehet: 0, 1, 2, 3</div>'},
+ {ic:'✔️',h:'Mindig ellenőrizz!',t:'Írd vissza a számot a □ helyére, és nézd meg, igaz-e: 8 + 7 = 15 ✓'+LK.try('□ − 25 = 40','□ = 40 + 25 = <b>65</b>')}],
+m4szov1000:[
+ {ic:'📖',h:'1. Olvasd el kétszer!',t:'Először csak értsd meg a történetet. Másodszor keresd meg a <b>számokat</b> és a <b>kérdést</b>.'},
+ {ic:'📝',h:'2. Írd ki az adatokat!',t:'<div class="ex">Kövecske 125 kavicsot gyűjtött, Bence 38-cal többet.<br>Kövecske: 125<br>Bence: 125 + 38<br>Kérdés: Mennyit gyűjtöttek együtt?</div>'},
+ {ic:'🧮',h:'3. Terv és számolás',t:'<div class="ex">Bence: 125 + 38 = 163<br>Együtt: 125 + 163 = 288</div>'},
+ {ic:'💬',h:'4. Válasz mondattal',t:'<div class="ex">Együtt <b>288</b> kavicsot gyűjtöttek.</div>Ellenőrizd: lehet-e ennyi? Igen, ez reális.'},
+ {ic:'🔑',h:'Kulcsszavak',t:'„<b>-val/-vel több</b>” → összeadás · „<b>-val/-vel kevesebb</b>” → kivonás<br>„<b>-szor annyi</b>” → szorzás · „<b>-ad része</b>”, „elosztják” → osztás'}],
+m4romai:[
+ {ic:'🏛️',h:'A római számjelek',t:'<b>I</b> = 1 · <b>V</b> = 5 · <b>X</b> = 10 · <b>L</b> = 50 · <b>C</b> = 100 · <b>D</b> = 500 · <b>M</b> = 1000'},
+ {ic:'➕',h:'Ha a kisebb jel jobbra áll',t:'Összeadjuk: <b>VI</b> = 5 + 1 = 6 · <b>XV</b> = 10 + 5 = 15 · <b>CL</b> = 150'},
+ {ic:'➖',h:'Ha a kisebb jel balra áll',t:'Kivonjuk: <b>IV</b> = 5 − 1 = 4 · <b>IX</b> = 9 · <b>XL</b> = 40 · <b>XC</b> = 90 · <b>CD</b> = 400 · <b>CM</b> = 900'},
+ {ic:'3️⃣',h:'Legfeljebb három',t:'Egyforma jelből legfeljebb <b>3</b> állhat egymás mellett: III = 3, de 4 = IV (nem IIII).'},
+ {ic:'🔢',h:'Hosszabb szám',t:'Bontsd részekre balról: <b>MMXXVI</b> = MM + XX + VI = 2000 + 20 + 6 = <b>2026</b>'+LK.try('Mennyi: XLVII?','XL + VII = 40 + 7 = <b>47</b>')}],
+m4irszor1:[
+ {ic:'📝',h:'Hogyan írjuk le?',t:'A szorzandó mellé írjuk a szorzót, alá húzunk egy vonalat. Az <b>egyesektől</b> kezdünk, jobbról balra haladunk.'+LK.col(['  243 · 4'],1,'  972')},
+ {ic:'1️⃣',h:'1. lépés: egyesek',t:'4 · 3 = <b>12</b> → leírjuk a <b>2</b>-t, az <b>1</b>-et „fejben tartjuk”.'},
+ {ic:'2️⃣',h:'2. lépés: tízesek',t:'4 · 4 = 16, meg a fejben tartott 1 = <b>17</b> → leírjuk a <b>7</b>-et, marad 1.'},
+ {ic:'3️⃣',h:'3. lépés: százasok',t:'4 · 2 = 8, meg 1 = <b>9</b> → leírjuk. Eredmény: <b>972</b>'},
+ {ic:'🎯',h:'Becsülj előbb!',t:'243 · 4 ≈ 250 · 4 = 1000. A 972 közel van hozzá ✓'+LK.try('132 · 3 = ?','<b>396</b>')}],
+m4irszor2:[
+ {ic:'📝',h:'Két részben szorzunk',t:'Kétjegyű szorzónál először a <b>tízesével</b>, aztán az <b>egyesével</b> szorzunk, végül összeadjuk a két részt.'},
+ {ic:'🧮',h:'Példa: 34 · 26',t:LK.col(['  34 · 26','  680','+ 204'],1,'  884')+'34 · 20 = 680 · 34 · 6 = 204 · 680 + 204 = <b>884</b>'},
+ {ic:'↘️',h:'Hova írjuk?',t:'A tízessel szorzás eredményét <b>egy hellyel balra</b> kezdjük írni (vagy egy 0-t írunk a végére), mert tízesekről van szó.'},
+ {ic:'🎯',h:'Becslés',t:'34 · 26 ≈ 30 · 30 = 900. A 884 közel van ✓'+LK.try('12 · 11 = ?','120 + 12 = <b>132</b>')}],
+m4neg:[
+ {ic:'🌡️',h:'Hol találkozol vele?',t:'A hőmérőn: <b>−5 °C</b> = 5 fokkal hidegebb, mint a fagypont. A liftben: <b>−1</b> = a pince. A boltban: tartozás.'},
+ {ic:'➡️',h:'A számegyenesen',t:LK.line(-5,5,1,[[-3,'#1f4fd6'],[2,'#e8590c']])+'A 0-tól <b>balra</b> vannak a negatív számok. A kék pont a <b>−3</b>, a narancs a <b>2</b>.'},
+ {ic:'⚖️',h:'Melyik a nagyobb?',t:'A számegyenesen ami <b>jobbrább</b> van, az a nagyobb.<div class="ex">−2 &gt; −7 (a −2 közelebb van a 0-hoz)<br>Minden negatív szám kisebb a 0-nál.</div>'},
+ {ic:'🌡️',h:'Hőmérséklet változása',t:'<div class="ex">Reggel −4 °C volt, délre 6 fokkal melegebb lett.<br>−4-től 6 lépést jobbra: <b>2 °C</b></div>'+LK.try('Melyik a hidegebb: −8 °C vagy −3 °C?','<b>−8 °C</b>')}],
+m4tulajd:[
+ {ic:'2️⃣',h:'Páros és páratlan',t:'<b>Páros</b> szám: 0, 2, 4, 6, 8 a vége – osztható 2-vel.<br><b>Páratlan</b>: 1, 3, 5, 7, 9 a vége.'},
+ {ic:'5️⃣',h:'Oszthatóság 5-tel, 10-zel',t:'<b>5-tel</b> osztható, ha a vége 0 vagy 5 (35, 120).<br><b>10-zel</b> osztható, ha a vége 0 (70, 500).<br><b>100-zal</b> osztható, ha a vége 00 (300, 4500).'},
+ {ic:'🔁',h:'Többszörös',t:'A 4 többszörösei: 4, 8, 12, 16, 20… (a 4-es szorzótábla). A <b>12</b> a 4 többszöröse, mert 4 · 3 = 12.'},
+ {ic:'🧩',h:'Osztó',t:'A 12 osztói: <b>1, 2, 3, 4, 6, 12</b> – ezek maradék nélkül megvannak a 12-ben.'+LK.try('Osztható-e 5-tel a 235?','Igen, mert <b>5-re végződik</b>')}],
+m4tukor:[
+ {ic:'🪞',h:'Mi a tükrözés?',t:'Mintha a tükörtengely egy tükör lenne: az alakzat képe a <b>túloldalra</b> kerül, <b>ugyanolyan messze</b> a tengelytől.'},
+ {ic:'✂️',h:'Hajtogatással',t:'Hajtsd félbe a papírt a tengely mentén! Ha a két fél pontosan fedi egymást, a kép jó.'},
+ {ic:'🔲',h:'Négyzetrácson',t:'Számold meg, hány kockára van egy pont a tengelytől, és a túloldalon <b>ugyanannyira</b> rajzold.'},
+ {ic:'🦋',h:'Szimmetrikus alakzatok',t:'Szimmetriatengelyek száma: <b>négyzet 4</b> · <b>téglalap 2</b> · <b>szabályos háromszög 3</b> · <b>kör végtelen sok</b>.'+LK.try('Hány szimmetriatengelye van a téglalapnak?','<b>2</b>')}],
+m4nagyit:[
+ {ic:'🔍',h:'Nagyítás',t:'Nagyításkor az alakzat minden oldala <b>ugyanannyiszorosára</b> nő. Kétszeres nagyításnál a 3 cm-ből 6 cm lesz.'},
+ {ic:'🔎',h:'Kicsinyítés',t:'Kicsinyítéskor minden oldal <b>ugyanannyiad részére</b> csökken. Felére kicsinyítve a 8 cm-ből 4 cm lesz.'},
+ {ic:'🧩',h:'Az alak nem változik',t:'A nagyított vagy kicsinyített kép <b>ugyanolyan alakú</b>: a négyzetből négyzet, a háromszögből hasonló háromszög lesz.'},
+ {ic:'🗺️',h:'Hol találkozol vele?',t:'A <b>térkép</b> kicsinyített rajz, a <b>nagyító</b> nagyít. A makett is kicsinyítés.'+LK.try('Egy 5 cm-es oldal háromszoros nagyítás után?','5 · 3 = <b>15 cm</b>')}],
+m4forgat:[
+ {ic:'➡️',h:'Eltolás',t:'Az alakzat minden pontja <b>ugyanannyit</b> és <b>ugyanabba az irányba</b> mozdul. Mintha a radírt elcsúsztatnád az asztalon, de nem fordítanád el.'},
+ {ic:'🔄',h:'Elforgatás',t:'Egy pont körül forgatjuk, mint az óra mutatóját. Lehet <b>negyed, fél, háromnegyed</b> vagy <b>egész</b> fordulat.'},
+ {ic:'🕒',h:'Az óralapon',t:LK.clock(12,15)+'Egy <b>negyed fordulat</b> = 3 számnyi. A 12-ről negyed fordulattal jobbra a <b>3</b>-ra jutsz.'},
+ {ic:'🧩',h:'Mi nem változik?',t:'Eltolásnál és elforgatásnál az alakzat <b>mérete és alakja</b> ugyanaz marad – csak a helyzete változik.'+LK.try('A 3-asról fél fordulattal jobbra hová jutsz?','3 + 6 = <b>9</b>')}],
+m4tajek:[
+ {ic:'🗺️',h:'Helymegadás rácson',t:'A helyet <b>oszlop + sor</b> párral adjuk meg, mint a csatahajó játékban: <b>B3</b> = B oszlop, 3. sor.'},
+ {ic:'🧭',h:'Irányok',t:'fel – le – jobbra – balra. Vagy égtájakkal: <b>észak</b> (fel), <b>dél</b> (le), <b>kelet</b> (jobbra), <b>nyugat</b> (balra).'},
+ {ic:'🚶',h:'Útvonal leírása',t:'<div class="ex">Indulj a C2-ből, lépj 2-t jobbra és 1-et fel.<br>C → D → <b>E</b>, 2 → <b>3</b>: megérkeztél az <b>E3</b>-ba.</div>'+LK.try('Az A1-ből 3-at jobbra lépsz. Hová érsz?','<b>D1</b>')}],
+
+/* ================= MAGYAR 4. ================= */
+n4mf:[
+ {ic:'💬',h:'Kijelentő mondat',t:'Közöl, elmond valamit. A végén <b>pont</b> áll.<div class="ex">Kövecske a homokozóban játszik.</div>'},
+ {ic:'❓',h:'Kérdő mondat',t:'Kérdez valamit. A végén <b>kérdőjel</b> áll. Gyakran kérdőszóval kezdődik (ki, mi, hol, mikor, miért), vagy a hangsúly jelzi.<div class="ex">Hol van a labdám?<br>Jössz hintázni?</div>'},
+ {ic:'❗',h:'Felkiáltó mondat',t:'Erős <b>érzelmet</b> fejez ki: örömöt, csodálkozást, ijedtséget. Végén <b>felkiáltójel</b>.<div class="ex">Jaj, de szép a szivárvány!</div>'},
+ {ic:'🌠',h:'Óhajtó mondat',t:'<b>Vágyat, kívánságot</b> fejez ki. Gyakran a <b>bárcsak</b>, <b>de jó lenne</b> szavakkal kezdődik. Végén felkiáltójel.<div class="ex">Bárcsak holnap is esne a hó!</div>'},
+ {ic:'👉',h:'Felszólító mondat',t:'<b>Kér, utasít, parancsol, tilt</b>. Végén felkiáltójel (vagy pont, ha udvariasan kérünk).<div class="ex">Gyere ide!<br>Kérlek, add ide a ceruzát.</div>'+LK.try('Milyen mondat: „Bárcsak itt lenne nagymama!”','<b>óhajtó</b>')}],
+n4szavak:[
+ {ic:'🏷️',h:'Főnév',t:'Élőlények, tárgyak, helyek <b>neve</b>. Kérdése: <b>ki? mi?</b><div class="ex">Lili, kutya, asztal, Budapest, öröm</div>'},
+ {ic:'🏃',h:'Ige',t:'<b>Cselekvést, történést, létezést</b> fejez ki. Kérdése: <b>mit csinál? mi történik vele?</b><div class="ex">fut, olvas, hintázik, esik, van</div>'},
+ {ic:'🎨',h:'Melléknév',t:'<b>Tulajdonságot</b> fejez ki. Kérdése: <b>milyen? melyik?</b><div class="ex">piros, kedves, gyors, magas, okos</div>'},
+ {ic:'🔢',h:'Számnév',t:'<b>Számot, mennyiséget</b> fejez ki. Kérdése: <b>hány? hányadik? mennyi?</b><div class="ex">öt, harmadik, sok, néhány</div>'},
+ {ic:'🔍',h:'Hogyan döntsd el?',t:'Tegyél fel kérdést a szóra a mondatban! <div class="ex">A <b>gyors</b> nyúl elfutott. – Milyen nyúl? → gyors: <b>melléknév</b></div>'+LK.try('Milyen szó: „ugrál”?','<b>ige</b> (mit csinál?)')}],
+n4ido:[
+ {ic:'🟢',h:'Jelen idő',t:'Most, éppen történik.<div class="ex">Kövecske <b>hintázik</b>. Lili <b>olvas</b>.</div>'},
+ {ic:'🔙',h:'Múlt idő',t:'Már megtörtént. Jele: <b>-t</b> vagy <b>-tt</b>.<div class="ex">Kövecske <b>hintázott</b>. Lili <b>olvasott</b>.</div>'},
+ {ic:'🔜',h:'Jövő idő',t:'Ezután fog megtörténni. A <b>fog</b> szóval fejezzük ki.<div class="ex">Kövecske <b>hintázni fog</b>. Lili <b>olvasni fog</b>.</div>'},
+ {ic:'🧭',h:'Időhatározók segítenek',t:'<b>tegnap, régen</b> → múlt · <b>most, éppen</b> → jelen · <b>holnap, majd</b> → jövő'+LK.try('Milyen időben van: „labdázott”?','<b>múlt</b> idő (-tt jel)')}],
+n4szem:[
+ {ic:'👤',h:'Egyes szám',t:'<b>én</b> olvas<b>ok</b><br><b>te</b> olvas<b>ol</b><br><b>ő</b> olvas'},
+ {ic:'👥',h:'Többes szám',t:'<b>mi</b> olvas<b>unk</b><br><b>ti</b> olvas<b>tok</b><br><b>ők</b> olvas<b>nak</b>'},
+ {ic:'🔑',h:'A személyrag',t:'Az ige végén lévő <b>személyrag</b> elárulja, ki végzi a cselekvést – akkor is, ha a mondatban nincs ott, hogy „én” vagy „mi”.<div class="ex">Holnap kirándul<b>unk</b>. → mi</div>'},
+ {ic:'🎵',h:'Magas hangú igék',t:'<b>én</b> kérek · <b>te</b> kérsz · <b>ő</b> kér · <b>mi</b> kérünk · <b>ti</b> kértek · <b>ők</b> kérnek'+LK.try('Ki végzi: „rajzoltok”?','<b>ti</b> (többes szám 2. személy)')}],
+maskepp:[
+ {ic:'🔊',h:'Amit hallunk, nem mindig az, amit írunk',t:'A felszólító módú igéknél a <b>j</b> sokszor összeolvad az előtte álló hanggal. Ezért kiejtve másképp hangzik.'},
+ {ic:'🌱',h:'A szabály',t:'<b>szótő + j</b> – mindig így írjuk!<div class="ex">marad + j = <b>maradj</b> („maraggy”)<br>ül + j = <b>ülj</b> („üjj”)<br>fon + j = <b>fonj</b> („fonny”)</div>'},
+ {ic:'🔁',h:'Ha s, sz, z a vége',t:'A j <b>hasonul</b>, és a mássalhangzó megkettőződik:<div class="ex">olvas + j = <b>olvass</b><br>hoz + j = <b>hozz</b><br>mász + j = <b>mássz</b></div>'},
+ {ic:'⚠️',h:'Ha t a vége',t:'Figyelj, mert itt kétféle lehet!<div class="ex">lát + j = <b>láss</b><br>tanít + j = <b>taníts</b><br>fut + j = <b>fuss</b></div>'+LK.try('Hogyan írjuk: „taníccs”?','<b>taníts</b>')}],
+n4told:[
+ {ic:'🧩',h:'Szótő + toldalék',t:'A toldalék a szótő <b>végére</b> kerül, és megváltoztatja a jelentést.<div class="ex">ház → ház<b>ban</b> (hol?) · ház<b>ból</b> (honnan?) · ház<b>ak</b> (több)</div>'},
+ {ic:'🎵',h:'Mély vagy magas?',t:'Mély hangú szóhoz <b>mély</b> toldalék: ház<b>ban</b>, autó<b>ból</b>. Magas hangúhoz <b>magas</b>: kert<b>ben</b>, erdő<b>ből</b>.'},
+ {ic:'🔁',h:'A -val, -vel hasonul',t:'Ha a szó mássalhangzóra végződik, a <b>v</b> átalakul az utolsó mássalhangzóvá:<div class="ex">kés + vel = <b>késsel</b><br>toll + val = <b>tollal</b><br>kulcs + val = <b>kulccsal</b></div>'},
+ {ic:'🅰️',h:'Magánhangzós végnél',t:'Ha a szó <b>magánhangzóra</b> végződik, a v megmarad:<div class="ex">autó + val = <b>autóval</b><br>labda + val = <b>labdával</b> (az a-ból á lesz!)</div>'+LK.try('busz + val = ?','<b>busszal</b>')}],
+n4tul:[
+ {ic:'👤',h:'Személynév',t:'Vezetéknév + keresztnév, mindkettő nagybetűs: <b>Kiss Bence</b>, <b>Petőfi Sándor</b>.'},
+ {ic:'🐶',h:'Állatnév',t:'A háziállat neve tulajdonnév: <b>Bodri, Cirmos, Csillag</b> (ló).'},
+ {ic:'🗺️',h:'Földrajzi név',t:'Település, folyó, tó, hegy, ország: <b>Pécs, Duna, Balaton, Kékes, Ausztria</b>. Ha több tagú: <b>Velencei-tó</b> (csak az első nagy).'},
+ {ic:'🏫',h:'Intézménynév',t:'Minden tagját nagybetűvel írjuk (kivéve: a, az, és): <b>Petőfi Sándor Általános Iskola</b>, <b>Magyar Nemzeti Múzeum</b>.'},
+ {ic:'📕',h:'Cím',t:'Csak az <b>első szót</b> (és a benne lévő tulajdonnevet) írjuk naggyal: <b>A kis gömböc</b>, <b>Lúdas Matyi</b>.'+LK.try('Hogyan írjuk helyesen: „magyar nemzeti múzeum”?','<b>Magyar Nemzeti Múzeum</b>')}],
+n4tulaj:[
+ {ic:'🎨',h:'A melléknév',t:'Élőlény, tárgy <b>tulajdonságát</b> fejezi ki. Kérdése: <b>milyen?</b><div class="ex">a <b>piros</b> labda · a <b>vidám</b> kutya</div>'},
+ {ic:'📊',h:'A fokozás',t:'<b>alapfok</b>: magas<br><b>középfok</b>: magas<b>abb</b> (jele: -bb)<br><b>felsőfok</b>: <b>leg</b>magas<b>abb</b>'},
+ {ic:'⚖️',h:'Mikor melyiket?',t:'<b>Középfok</b>: két dolgot hasonlítunk össze. <b>Felsőfok</b>: sok közül a legkiemelkedőbb.<div class="ex">Bence magasabb, mint Lili.<br>Az osztályban Bence a legmagasabb.</div>'},
+ {ic:'🌟',h:'Rendhagyók',t:'<b>jó – jobb – legjobb</b><br><b>sok – több – legtöbb</b><br><b>szép – szebb – legszebb</b>'+LK.try('Mi a „kicsi” középfoka?','<b>kisebb</b>')}],
+n4szam:[
+ {ic:'🔢',h:'Tőszámnév',t:'<b>Hány?</b> – egy, kettő, tizenöt, száz.'},
+ {ic:'🥇',h:'Sorszámnév',t:'<b>Hányadik?</b> – első, második, tizedik. Számmal írva pont jár utána: <b>3.</b> = harmadik.'},
+ {ic:'🫙',h:'Határozatlan számnév',t:'Nem pontos mennyiség: <b>sok, kevés, néhány, minden, több</b>.'},
+ {ic:'✍️',h:'Helyesírás',t:'<b>Kétezerig egybeírjuk</b>: ezerkilencszáznyolcvanhét.<br><b>Kétezer fölött</b> hármas csoportokban, kötőjellel: <b>kétezer-huszonhat</b>, háromezer-négyszáz.'+LK.try('Hogyan írjuk betűvel: 2026?','<b>kétezer-huszonhat</b>')}],
+n4kelt:[
+ {ic:'📅',h:'Mi a keltezés?',t:'Levél, meghívó, napló elején vagy végén jelzi, <b>hol</b> és <b>mikor</b> írtuk.<div class="ex">Budapest, 2026. december 3.</div>'},
+ {ic:'1️⃣',h:'A helység',t:'Nagybetűvel kezdjük, utána <b>vessző</b> áll: <b>Szeged,</b>'},
+ {ic:'2️⃣',h:'Az év',t:'Az évszám után <b>pont</b>: <b>2026.</b>'},
+ {ic:'3️⃣',h:'A hónap és a nap',t:'A hónapot <b>kisbetűvel</b> írjuk, a nap után <b>pont</b>: <b>december 3.</b> Röviden is írhatod: 2026. 12. 03. vagy 2026. dec. 3.'+LK.try('Hol a hiba: „Pécs 2026. Március 15.”?','vessző kell a Pécs után, és a március kisbetűs: <b>Pécs, 2026. március 15.</b>')}]
+});
+
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.profiles)DB=o}}catch(e){}
@@ -3109,11 +3349,25 @@ const sig=q=>(q.q||'')+'|'+(q.big||'')+'|'+(q.html||'')+'|'+[...(q.opts||[])].so
 const capOf=gs=>{const u=new Set();gs.forEach(g=>{for(const l of [1,2,3])for(let k=0;k<25;k++){try{u.add(sig(gen(g,l)))}catch(e){}}});return u.size};
 
 function learn(i){
-  const L=TOP[CUR].learn;S={v:'learn',i:Math.max(0,Math.min(i||0,L.length-1))};const c=L[S.i],last=S.i===L.length-1;
+  const T=TOP[CUR],L=[...T.learn,{ic:'🎯',h:'Próbáld ki!',try:1}];
+  const keepQ=S.v==='learn'&&S.tq;S={v:'learn',i:Math.max(0,Math.min(i||0,L.length-1)),tq:keepQ||null};const c=L[S.i],last=S.i===L.length-1;
+  let body=`<div class="ltx">${c.t||''}</div>`,btn=last?'<button class="btn blue" data-act="prac">Gyakorolj!</button>':'<button class="btn blue" data-act="lnext">Következő ›</button>';
+  if(c.try){if(!S.tq){let q=null;for(let k=0;k<12&&!q;k++){try{q=gen(pick(T.E),1)}catch(e){}}S.tq=q}
+    if(S.tq){body=`<p class="ltry">Nézzük, megy-e már! Ez nem számít bele az eredményedbe.</p>${qHTML(S.tq)}<p class="hint" id="hint"></p><div id="fb"></div>`;btn='<button class="btn blue" id="lgo" data-act="lchk">Ellenőrzöm</button>'}
+    else body='<div class="ltx">Most jöhet a gyakorlás!</div>'}
   app.innerHTML=`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
-  <section class="card lcard"><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
-  <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${last?'<button class="btn blue" data-act="prac">Gyakorolj!</button>':'<button class="btn blue" data-act="lnext">Következő ›</button>'}</div></section>`;
-  window.scrollTo(0,0);if(isVoice())say([spoken(c.h),spoken(c.t)]);
+  <section class="card lcard${c.try?' ltrycard':''}"><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2>${body}
+  <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${btn}</div></section>`;
+  window.scrollTo(0,0);if(isVoice())say(c.try&&S.tq?qParts(S.tq):[spoken(c.h),spoken(c.t)]);
+}
+function learnCheck(){
+  const q=S.tq,a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
+  const ok=isOk(q,a);app.querySelectorAll('.ans,.opt').forEach(e=>e.disabled=true);
+  app.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===q.ans)o.classList.add('good');else if(o.classList.contains('sel'))o.classList.add('badx')});
+  document.getElementById('hint').textContent='';
+  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>Majdnem! A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!</p></div></div>`;
+  if(isVoice()){const pr=document.querySelector('.fb h3').textContent;say([spoken(pr)])}
+  const g=document.getElementById('lgo');g.textContent='Gyakorolj!';g.dataset.act='prac';
 }
 function buildQueue(){
   const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
@@ -3218,10 +3472,10 @@ function naplo(){
 }
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='opt'){if(b.disabled)return;app.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');if(isVoice()){const q=S.v==='prac'?S.q:S.qs&&S.qs[S.i];const pp=q&&optPart(q.opts[+b.dataset.i]);if(pp)say([pp])}return}
+  if(a==='opt'){if(b.disabled)return;app.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');if(isVoice()){const q=S.v==='prac'?S.q:S.v==='learn'?S.tq:S.qs&&S.qs[S.i];const pp=q&&optPart(q.opts[+b.dataset.i]);if(pp)say([pp])}return}
   if(a==='say'){if(S.v==='prac')say(qParts(S.q));else if(S.v==='test')say(qParts(S.qs[S.i]));else say([spoken(TOP[CUR].t),spoken(TOP[CUR].say)]);return}
   stopSay();
-  if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='test')test();
+  if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='lchk')learnCheck();else if(a==='test')test();
   else if(a==='check')checkPrac();else if(a==='tnext')tnext();else if(a==='naplo')go('naplo');
   else if(a==='pick'){DB.cur=b.dataset.n;save();setWho();route()}
   else if(a==='copy'){const t=document.getElementById('code');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Kimásolva ✓'},()=>{b.textContent='Jelöld ki és másold'})}catch(x){b.textContent='Jelöld ki és másold'}}
