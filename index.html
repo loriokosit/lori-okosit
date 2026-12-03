@@ -167,7 +167,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 .tipsrc{display:block;color:#5b6475;font-size:14px;margin-top:4px}
 .pakli .lic{animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-.ttopic{display:flex;flex-direction:column;align-items:flex-start;position:relative;text-align:left;text-decoration:none;background:#eaf1ff;border-left:7px solid #1f4fd6;border-radius:14px;padding:9px 40px 10px 14px;margin:12px 0 10px}.ttopic small{font-size:13px;font-weight:700;color:#5b6475;letter-spacing:.2px}.ttopic b{font-size:20px;line-height:1.25;color:#173a9e}.ttopic i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;color:#1f4fd6}
+.ttopic{display:inline-block;text-align:left;text-decoration:none;background:#eaf1ff;border-left:4px solid #1f4fd6;border-radius:10px;padding:5px 12px;margin:10px 0 6px;font-size:16px;line-height:1.35;color:#1f4fd6}.ttopic small{font-size:14px;font-weight:600;color:#5b6475}.ttopic b{font-weight:800;color:#173a9e}
 .ptag{display:inline-block;background:#eaf1ff;color:#1f4fd6;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-decoration:none}
 .pakcta{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:3px solid #f5c400;background:#fffbe6}.pakcta span{font-size:40px}.pakcta small{display:block;color:#5b6475}
 .napi{border:2px dashed #f5c400;background:#fffdf3;position:relative;overflow:hidden}.napi .nin{animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}.napi h3{margin:6px 0}.napi .ltx{font-size:18px;margin:6px 0 10px}
@@ -5792,7 +5792,7 @@ function buildQueue(){
 }
 function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set(),tipAt:rnd(4,5),tips:new Set()};S.total=S.queue.length;nextPrac()}
 /* ---- 💡 Tudtad? – gyakorlás közben felbukkanó okosító kártya ---- */
-const tTopic=id=>{const w=where(id);return `<a class="ttopic" href="#t-${id}"><small>📚 ${w?esc(w.u):'Téma'}</small><b>${TOP[id].t}</b><i>›</i></a>`};
+const tTopic=id=>`<a class="ttopic" href="#t-${id}"><small>Téma:</small> <b>${TOP[id].t}</b> ›</a>`;
 const cardPool=id=>{const T=TOP[id];if(!T)return[];const ids=T.zaro&&T.ids?T.ids:[id],out=[];ids.forEach(k=>{const X=TOP[k];if(X&&X.learn)X.learn.forEach((c,i)=>{if(!c.try)out.push({c,id:k,i})})});return out};
 function showTip(){
   S.tipAt=S.n+rnd(4,6);const P=cardPool(CUR).filter(x=>!S.tips.has(x.id+':'+x.i));if(!P.length)return false;
