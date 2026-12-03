@@ -4981,19 +4981,39 @@ const AN={
  circle(){return AN._svg(180,180,`<circle cx="90" cy="90" r="70" fill="#eef6ff" stroke="#1f4fd6" stroke-width="3"/><line x1="90" y1="90" x2="160" y2="90" stroke="#e8590c" stroke-width="4" stroke-linecap="round" class="an-spin"/><line x1="20" y1="90" x2="160" y2="90" stroke="#2f9e44" stroke-width="3" stroke-dasharray="6 4" class="an-p" style="--d:1.6s"/><circle cx="90" cy="90" r="5" fill="#334"/><text x="90" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#334">O</text>`,190)},
 };
 /* ---- Magyarország vázlatos térképe: nagytájak, folyók, városok ---- */
-AN.HUB=[[16.11,46.86],[16.35,47.0],[16.45,47.42],[16.65,47.6],[16.42,47.70],[17.05,48.0],[17.25,48.02],[17.7,47.76],[18.2,47.76],[18.65,47.8],[18.85,47.84],[18.9,48.05],[19.5,48.22],[19.9,48.15],[20.3,48.27],[20.6,48.55],[21.0,48.52],[21.6,48.5],[22.1,48.4],[22.9,48.05],[22.3,47.75],[21.9,47.35],[21.6,46.95],[21.3,46.62],[20.75,46.15],[20.26,46.1],[19.6,46.17],[18.9,45.92],[18.8,45.8],[18.5,45.76],[17.9,45.8],[17.4,46.0],[16.9,46.35],[16.6,46.47],[16.3,46.62]];
-AN.TAJ={alfold:['Alföld',20.2,46.95,1.55,.7,0,'#f2c94c'],kisalf:['Kisalföld',17.45,47.68,.55,.2,-8,'#a8d672'],alpok:['Alpokalja',16.6,47.3,.22,.3,0,'#6fbf73'],dombv:['Dunántúli-dombvidék',17.85,46.3,.75,.32,-10,'#c9a66b'],dkh:['Dunántúli-középhegység',18.15,47.25,1.05,.17,-28,'#a0785a'],ekh:['Északi-középhegység',20.2,48.05,1.35,.18,-12,'#8d5a3b']};
+AN.HUB=[[16.11,46.86],[16.27,46.96],[16.45,47.15],[16.47,47.4],[16.62,47.55],[16.42,47.66],[16.65,47.75],[16.9,47.68],[17.07,47.92],[17.25,48.02],[17.7,47.76],[18.2,47.76],[18.65,47.8],[18.85,47.83],[18.95,48.05],[19.5,48.18],[19.9,48.15],[20.3,48.27],[20.55,48.52],[20.85,48.58],[21.2,48.52],[21.45,48.57],[21.7,48.4],[22.1,48.4],[22.6,48.15],[22.9,47.95],[22.45,47.78],[22.2,47.6],[21.9,47.38],[21.65,47.0],[21.4,46.75],[21.2,46.4],[20.75,46.18],[20.26,46.11],[19.95,46.17],[19.55,46.17],[19.3,46.02],[18.9,45.93],[18.8,45.84],[18.45,45.75],[17.9,45.8],[17.45,45.96],[17.2,46.15],[16.85,46.38],[16.6,46.47],[16.3,46.62]];
+AN.TAJ={alfold:['Alföld',20.25,46.95,'#f2c94c'],kisalf:['Kisalföld',17.6,47.45,'#a8d672'],alpok:['Alpokalja',16.5,47.15,'#5fb36a'],dombv:['Dunántúli-dombvidék',17.6,46.25,'#d2a86e'],dkh:['Dunántúli-középhegység',18.0,47.2,'#a0785a'],ekh:['Északi-középhegység',20.3,48.12,'#8d5a3b']};
+/* nagytájak határvonalai (hosszúság, szélesség) – a folyók és az országhatár mentén */
+{const H=AN.HUB,sg=(a,b)=>a<=b?H.slice(a,b+1):H.slice(b,a+1).reverse(),P1=H[7],P2=[18.35,47.77],J=[18.68,45.81],NE=H[22];
+ const ALP_E=[[16.75,47.55],[16.68,47.35],[16.72,47.2],[16.6,46.98],[16.45,46.75]];
+ const KIS_S=[[16.72,47.2],[16.9,47.12],[17.2,47.18],[17.5,47.32],[17.85,47.45],[18.3,47.62]];
+ const BAL_N=[[17.15,46.82],[17.25,46.76],[17.45,46.8],[17.75,46.9],[18.05,46.99]];
+ const BAL_S=[[18.1,46.92],[17.75,46.78],[17.45,46.71],[17.25,46.7],[17.15,46.82]];
+ const DKH_SE=[[18.05,46.99],[18.4,47.18],[18.75,47.35],[19.04,47.5]];
+ const DUNA_N=[H[12],H[13],[18.97,47.77],[19.07,47.67],[19.04,47.5]];
+ const DOMB_E=[J,[18.65,46.0],[18.7,46.35],[18.45,46.6],[18.1,46.92]];
+ const EKH_S=[[19.13,47.78],[19.37,47.64],[19.93,47.75],[20.38,47.85],[20.78,48.03],[21.15,48.05],[21.45,48.12],[21.62,48.28],NE];
+ const R=a=>a.slice().reverse();
+ AN.TAJP={
+  alpok:[H[45],...sg(0,7),...ALP_E],
+  kisalf:[...sg(7,11),P2,...R(KIS_S),...R(ALP_E).slice(3)],
+  dkh:[...KIS_S.slice(2),P2,...DUNA_N,...R(DKH_SE).slice(1),...R(BAL_N).slice(1),[17.1,47.0]],
+  dombv:[...BAL_S,[17.1,47.0],[17.2,47.18],[16.9,47.12],[16.72,47.2],[16.6,46.98],[16.45,46.75],...sg(45,39),...DOMB_E],
+  alfold:[[19.04,47.5],[19.13,47.78],...EKH_S.slice(1),...sg(23,38),...DOMB_E,...DKH_SE.slice(1)],
+  ekh:[[19.13,47.78],[19.07,47.67],[18.97,47.77],...sg(13,22),...R(EKH_S).slice(1)]
+ };}
 AN.hu=function(hl,pts){const K=64,X=l=>((l-16)*.68*K+10).toFixed(1),Y=b=>((48.7-b)*K+8).toFixed(1);
   let t=`<path d="M${AN.HUB.map(p=>X(p[0])+','+Y(p[1])).join(' L')} Z" fill="#f4f9ef" stroke="#2b3a55" stroke-width="2"/>`;
-  Object.entries(AN.TAJ).forEach(([k,v])=>{const on=hl==='all'||hl===k||(Array.isArray(hl)&&hl.includes(k));t+=`<ellipse cx="${X(v[1])}" cy="${Y(v[2])}" rx="${(v[3]*.68*K).toFixed(1)}" ry="${(v[4]*K).toFixed(1)}" transform="rotate(${v[5]} ${X(v[1])} ${Y(v[2])})" style="transform-box:view-box;transform-origin:0 0" fill="${v[6]}" opacity="${on?.95:.28}" ${on&&hl!=='all'?'class="an-pulse"':''}/>`});
+  Object.entries(AN.TAJ).forEach(([k,v])=>{const on=hl==='all'||hl===k||(Array.isArray(hl)&&hl.includes(k));t+=`<path d="M${AN.TAJP[k].map(p=>X(p[0])+','+Y(p[1])).join(' L')} Z" fill="${v[3]}" stroke="#fff" stroke-width="1" stroke-linejoin="round" opacity="${on?.95:.3}" ${on&&hl!=='all'?'class="an-pulse"':''}/>`});
   const riv=(ps,w)=>`<polyline points="${ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#3b82f6" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  t+=riv([[17.1,48.0],[17.7,47.76],[18.2,47.76],[18.75,47.8],[18.97,47.75],[19.06,47.6],[19.05,47.45],[18.95,47.05],[18.92,46.6],[18.88,46.1],[18.85,45.85]],3);
+  t+=riv([[17.25,48.02],[17.7,47.76],[18.2,47.76],[18.75,47.8],[18.97,47.75],[19.06,47.6],[19.05,47.45],[18.95,47.05],[18.92,46.6],[18.88,46.1],[18.85,45.85]],3);
   t+=riv([[22.85,48.05],[22.2,48.15],[21.4,48.12],[21.0,47.85],[20.75,47.6],[20.4,47.4],[20.2,47.18],[20.15,46.7],[20.15,46.25],[20.1,46.12]],2.5);
-  t+=riv([[16.95,46.33],[17.4,46.05],[17.9,45.82],[18.5,45.77],[18.85,45.82]],2);
+  t+=riv([[16.85,46.38],[17.2,46.15],[17.45,45.96],[17.9,45.8],[18.45,45.75],[18.8,45.84]],2);
   t+=`<ellipse cx="${X(17.75)}" cy="${Y(46.83)}" rx="34" ry="6" transform="rotate(-27 ${X(17.75)} ${Y(46.83)})" style="transform-box:view-box;transform-origin:0 0" fill="#3b82f6"/>`;
-  [['Budapest',19.04,47.5]].concat(pts||[]).forEach(c=>t+=`<circle cx="${X(c[1])}" cy="${Y(c[2])}" r="4.5" fill="#c92a2a" stroke="#fff" stroke-width="1.5"/><text x="${+X(c[1])+6}" y="${+Y(c[2])-5}" font-size="11" font-weight="800" fill="#2b3a55" stroke="#fff" stroke-width="2.5" paint-order="stroke">${c[0]}</text>`);
+  [['Budapest',19.04,47.5]].concat(pts||[]).forEach(c=>t+=`<circle cx="${X(c[1])}" cy="${Y(c[2])}" r="4.5" fill="#c92a2a" stroke="#fff" stroke-width="1.5"/><text x="${+X(c[1])+(c[3]?-6:6)}" y="${+Y(c[2])-5}" text-anchor="${c[3]?'end':'start'}" font-size="11" font-weight="800" fill="#2b3a55" stroke="#fff" stroke-width="2.5" paint-order="stroke">${c[0]}</text>`);
   if(hl&&hl!=='all'&&AN.TAJ[hl]){const v=AN.TAJ[hl];t+=`<text x="${X(v[1])}" y="${+Y(v[2])+4}" font-size="12" font-weight="900" text-anchor="middle" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke" class="an-p">${v[0]}</text>`}
-  return AN._svg(340,215,t,360)};
+  let H=215;if(hl==='all'){Object.entries(AN.TAJ).forEach(([k,v],i)=>{const x=14+(i%2)*165,y=222+Math.floor(i/2)*20;t+=`<rect x="${x}" y="${y-10}" width="14" height="12" rx="3" fill="${v[3]}"/><text x="${x+19}" y="${y}" font-size="11.5" font-weight="700" fill="#2b3a55">${v[0]}</text>`});H=282}
+  return AN._svg(340,H,t,360)};
 
 /* ---- 4. osztály, matek: bővített okosító kártyák (animált rajzokkal) ---- */
 const AC=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
@@ -5398,7 +5418,7 @@ NL('n4hang',[
 
 /* ---- 4. osztály, környezetismeret: bővített okosító kártyák (térképpel, animációkkal) ---- */
 const KL=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
-const CITY={Pécs:['Pécs',18.23,46.07],Szeged:['Szeged',20.15,46.25],Debrecen:['Debrecen',21.63,47.53],Győr:['Győr',17.63,47.68],Miskolc:['Miskolc',20.78,48.1],Sopron:['Sopron',16.59,47.68],Eger:['Eger',20.38,47.9],Kecskemét:['Kecskemét',19.69,46.9],Veszprém:['Veszprém',17.91,47.09],Szombathely:['Szombathely',16.62,47.23],Kaposvár:['Kaposvár',17.8,46.36],Kőszeg:['Kőszeg',16.54,47.39]};
+const CITY={Pécs:['Pécs',18.23,46.07],Szeged:['Szeged',20.15,46.25],Debrecen:['Debrecen',21.63,47.53],Győr:['Győr',17.63,47.68],Miskolc:['Miskolc',20.78,48.1],Sopron:['Sopron',16.59,47.68],Eger:['Eger',20.38,47.9,1],Kecskemét:['Kecskemét',19.69,46.9],Veszprém:['Veszprém',17.91,47.09],Szombathely:['Szombathely',16.62,47.23],Kaposvár:['Kaposvár',17.8,46.36],Kőszeg:['Kőszeg',16.54,47.39]};
 const HU=(hl,cs)=>AN.hu(hl,(cs||[]).map(c=>CITY[c]));
 /* térképes kártyák előre kerülnek, hogy rögtön lássa */
 const KLF=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.unshift(...arr)}};
