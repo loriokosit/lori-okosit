@@ -2975,6 +2975,525 @@ add4('m4_wmul2_becs',['m4irszor2'],'E');add4('m4_wmul2_becs',['m4irszor2'],'M');
 addAll('m4_tort_kep',['m4tort']);addAll('m4_tort_resz',['m4tort']);add4('m4_tort_egesz',['m4tort'],'H');add4('m4_tort_hasonl',['m4tort'],'M');add4('m4_tort_ar',['m4tort'],'E');
 addAll('m4_ido_valt2',['m4ido']);add4('m4_ido_kezd',['m4ido'],'M');add4('m4_ido_kezd',['m4ido'],'H');add4('m4_szazad',['m4ido'],'H');add4('m4_naptar',['m4ido'],'E');add4('m4_naptar',['m4ido'],'M');
 
+/* ---- 4. osztály, magyar nyelv: új feladatbankok a munkafüzetek feladattípusai alapján (saját mondatokkal) ---- */
+/* kb2: [kérdés, kiemelt szöveg, jó válasz, [rossz válaszok], magyarázat] */
+const bankQ2=b=>({kind:'choice',q:b[0],big:b[1]||undefined,f:b[1]?1:undefined,...choice([b[2],...b[3]]),ex:b[4]||`Helyesen: <b>${b[2]}</b>.`});
+const kb2=(id,label,bank)=>{let deck=[];const f=()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));return bankQ2(bank[deck.pop()])};f.bank=bank.map(b=>[b[0]+' '+b[1],b[2]]);f.at=i=>bankQ2(bank[i]);def(id,label,f)};
+/* srt: osztályozás – "elem@kategóriaindex; …" */
+const srt=(id,label,q,cats,list,exf)=>{const items=list.split(';').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf('@');return[s.slice(0,i).trim(),cats[+s.slice(i+1)]]});
+  let deck=[];const mk=it=>({kind:'choice',q,big:it[0],f:1,opts:cats,ans:cats.indexOf(it[1]),ex:exf?exf(it):`${it[0]} → <b>${it[1]}</b>.`});
+  const f=()=>{if(!deck.length)deck=shuffle(items.map((_,i)=>i));return mk(items[deck.pop()])};f.bank=items;f.at=i=>mk(items[i]);def(id,label,f)};
+/* egyszerű lista-bank: "kérdés kiemelés|jó|rossz1/rossz2|magyarázat" soronként */
+const lst=(id,label,q,txt)=>kb2(id,label,txt.trim().split('\n').map(l=>{const p=l.split('|').map(x=>x.trim());return[q,p[0],p[1],p[2].split('/').map(x=>x.trim()),p[3]||'']}));
+
+/* ===== MONDAT ÉS SZÖVEG ===== */
+srt('n4_mfkb','Melyik mondatfajta?','Milyen fajta ez a mondat?',['kijelentő','kérdő','felkiáltó','felszólító','óhajtó'],`
+Olvastam egy izgalmas könyvet.@0;A könyvtár délután négyig van nyitva.@0;Kövecske ma homokvárat épített.@0;Holnap kirándulni megyünk a Mátrába.@0;A cica a kályha mellett szundikál.@0;Tegnap esett az első hó.@0;Nagymama almás pitét sütött.@0;
+Hol találom a könyvtárat?@1;Te is jössz az edzésre?@1;Mikor kezdődik az előadás?@1;Megtanultad-e a verset?@1;Ki hozta ezt a szép virágot?@1;Hány óra van most?@1;Elkísérsz a boltba?@1;
+Átszaladt az úton egy mókus!@2;Jaj, de fáj a térdem!@2;Milyen gyönyörű a naplemente!@2;Hű, de nagy ez a hal!@2;Ez fantasztikus!@2;Fel tudok mászni a kötélre!@2;
+Kanyarodj jobbra!@3;Légy szíves, add ide az ollót!@3;Hallgasd a csendet!@3;Csukd be az ajtót!@3;Ne szaladj a lépcsőn!@3;Moss kezet ebéd előtt!@3;Gyere, menjünk együtt!@3;
+Bárcsak esne a hó!@4;Bár megbarátkozna velem!@4;Bárcsak holnap lenne a születésnapom!@4;Bár én is elmehetnék veletek!@4;Jó lenne egy kutyus!@4;Bárcsak nyár lenne már!@4`,it=>`„${it[0]}” – ez <b>${it[1]}</b> mondat.`);
+srt('n4_mfmit','Mit fejez ki a mondat?','Mit fejez ki ez a mondat?',['közlés','kérdezés','érzelem','kérés, parancs','kívánság'],`
+Holnap lesz a születésnapod.@0;Ma matekdolgozatot írunk.@0;Egy kalandregényt szeretnék kölcsönözni.@0;Kosárlabdaedzésem lesz.@0;
+Holnap lesz a születésnapod?@1;Utána mit fogsz csinálni?@1;Te is a könyvtárba indultál?@1;Melyik busz megy a strandra?@1;
+Csodás, holnap lesz a születésnapod!@2;Remek ízlésed van!@2;Jaj, elszakadt a sárkányom zsinórja!@2;Juhú, megnyertük a meccset!@2;
+Ünnepeljük meg holnap a születésnapodat!@3;Próbáld ki velünk a kosarazást!@3;Kérlek, segíts nekem!@3;Tedd el a játékaidat!@3;
+Bárcsak holnap lenne a születésnapod!@4;Bárcsak megengedné az edződ!@4;Bár itt lenne a nagypapa!@4;Bárcsak sütne a nap!@4`);
+lst('n4_mfat','Alakítsd át!','Melyik a helyes átalakítás?',`
+Zenét hallgatsz. → felszólító|Hallgass zenét!|Zenét hallgatsz?/Bárcsak zenét hallgatnál!|A felszólító mondat felkiáltójellel végződik, és utasít.
+Bezárod az ablakot. → felszólító|Zárd be az ablakot!|Bezárod az ablakot?/Bár bezárnád az ablakot!|Felszólítás: Zárd be!
+Elolvasod a mesét. → kérdő|Elolvasod a mesét?|Olvasd el a mesét!/Bárcsak elolvasnád a mesét!|A kérdő mondat végén kérdőjel áll.
+Esik az eső. → óhajtó|Bárcsak esne az eső!|Esik az eső?/Essen az eső!|Az óhajtó mondatban gyakori a „bárcsak”, „bár” szó.
+Megjön a barátom. → óhajtó|Bárcsak megjönne a barátom!|Megjön a barátom?/Gyere meg, barátom!|Óhaj: bárcsak…!
+Nyitva van a bolt. → kérdő|Nyitva van a bolt?|Nyisd ki a boltot!/Bárcsak nyitva lenne a bolt!|Kérdés: kérdőjel a végén.
+Leülsz a padra. → felszólító|Ülj le a padra!|Leülsz a padra?/Bár leülnél a padra!|Felszólítás: Ülj le!
+Nagyon finom a leves. → felkiáltó|De finom a leves!|Finom a leves?/Bárcsak finom lenne a leves!|A felkiáltó mondat erős érzelmet fejez ki.
+Itt a nyári szünet. → felkiáltó|Hurrá, itt a nyári szünet!|Itt a nyári szünet?/Bárcsak itt lenne a nyári szünet!|Felkiáltás: örömöt fejez ki.
+Megírod a leckét. → felszólító|Írd meg a leckét!|Megírod a leckét?/Bárcsak megírnád a leckét!|Felszólítás: Írd meg!`);
+kb2('n4_mfjel','Melyik írásjel?',[
+ ['Melyik írásjel kell a mondat végére?','Ki hagyta nyitva a kaput_','?',['.','!'],'Kérdés, ezért kérdőjel.'],
+ ['Melyik írásjel kell a mondat végére?','Jaj, de megijedtem_','!',['?','.'],'Érzelmet fejez ki: felkiáltójel.'],
+ ['Melyik írásjel kell a mondat végére?','A Duna a Fekete-tengerbe ömlik_','.',['?','!'],'Közlés: pont.'],
+ ['Melyik írásjel kell a mondat végére?','Bárcsak velünk tartanál_','!',['.','?'],'Óhajtó mondat: felkiáltójel.'],
+ ['Melyik írásjel kell a mondat végére?','Kérlek, ülj le_','!',['?','.'],'Felszólító mondat: felkiáltójel.'],
+ ['Melyik írásjel kell a mondat végére?','Melyik a kedvenc állatod_','?',['.','!'],'Kérdés: kérdőjel.'],
+ ['Melyik írásjel kell a mondat végére?','Lili tegnap elvesztette a kesztyűjét_','.',['!','?'],'Közlés: pont.'],
+ ['Melyik írásjel kell a mondat végére?','Vigyázz, jön az autó_','!',['.','?'],'Figyelmeztetés: felkiáltójel.'],
+ ['Melyik írásjel kell a mondat végére?','Megetetted már a halakat_','?',['.','!'],'Kérdés: kérdőjel.'],
+ ['Melyik írásjel kell a mondat végére?','A fecskék ősszel délre repülnek_','.',['?','!'],'Közlés: pont.'],
+]);
+kb2('n4_szovfaj','Szövegfajták',[
+ ['Milyen szövegfajta ez?','Kedves Bence! Szeretettel meghívlak a születésnapomra szombaton 3 órára, hozzánk. Panni','meghívó',['hír','hirdetés','tudósítás'],'A meghívóban benne van az alkalom, az időpont, a helyszín és a meghívó neve.'],
+ ['Milyen szövegfajta ez?','Eladó egy alig használt piros kerékpár. Érdeklődni: 06 30 123 4567','hirdetés',['meghívó','levél','elbeszélés'],'A hirdetés röviden közöl valamit, amit eladnak, keresnek vagy felajánlanak, és megadja az elérhetőséget.'],
+ ['Milyen szövegfajta ez?','Tegnap délután új zsiráfkölyök született az állatkertben. Az egészséges kicsi már az első órában lábra állt.','hír',['meghívó','hirdetés','levél'],'A hír röviden, tárgyilagosan közöl egy friss eseményt: mi, hol, mikor történt.'],
+ ['Milyen szövegfajta ez?','Kedves Mama! Itt a táborban nagyon jól érzem magam. Tegnap túráztunk… Puszil: Kövecske','levél',['hír','hirdetés','felhívás'],'A levélnek van megszólítása, szövege és elköszönése, aláírása.'],
+ ['Milyen szövegfajta ez?','Gyűjtsünk együtt papírt! Hozzátok be a régi újságokat pénteken 8 órára az iskola udvarára!','felhívás',['hír','meghívó','elbeszélés'],'A felhívás cselekvésre buzdít: kér, hogy tegyünk meg valamit.'],
+ ['Milyen szövegfajta ez?','A szombati focimeccsen az 1. félidő végén még 0:0 volt az állás. A második félidőben Marci két gólt lőtt…','tudósítás',['meghívó','hirdetés','levél'],'A tudósítás egy eseményről számol be, időrendben, részletesen.'],
+ ['Milyen szövegfajta ez?','Egyszer, nyári szünetben, a nagymamámnál nyaraltam. Egyik reggel furcsa zajra ébredtem…','elbeszélés',['hír','hirdetés','felhívás'],'Az elbeszélés egy történetet mesél el, bevezetéssel, tárgyalással és befejezéssel.'],
+ ['Mi NEM kell egy meghívóba?','','a meghívott kedvenc étele',['az időpont','a helyszín','az alkalom'],'A meghívóban az alkalom, az időpont, a helyszín és a meghívó neve szerepel.'],
+ ['Mi kerül a levél elejére?','','megszólítás',['elköszönés','aláírás','utóirat'],'A levél a megszólítással kezdődik, például: Kedves Nagyi!'],
+ ['Mi kerül a levél végére?','','elköszönés és aláírás',['megszólítás','cím','bevezetés'],'A végén elköszönünk és aláírjuk: Szeretettel ölel: Lili'],
+ ['Mire kell a hirdetésben feltétlenül figyelni?','','legyen benne az elérhetőség',['legyen nagyon hosszú','legyen versben','ne legyen benne ár'],'A hirdetésből derüljön ki, kit és hogyan lehet elérni.'],
+ ['Melyik kérdésre NEM felel a hír?','','Mit gondol a kedvenc állatom?',['Mi történt?','Hol történt?','Mikor történt?'],'A hír a tényekről szól: mi, hol, mikor, ki, hogyan.'],
+ ['Melyik az elbeszélés három része?','','bevezetés, tárgyalás, befejezés',['megszólítás, szöveg, aláírás','cím, ár, telefonszám','kérdés, válasz, kérdés'],'Az elbeszélés: bevezetés – tárgyalás – befejezés.'],
+ ['Hogyan kezdjük udvariasan a levelet a tanító néninek?','','Kedves Anna néni!',['Szia, Anna!','Hé, tanító néni!','Anna néni.'],'A megszólítást vessző vagy felkiáltójel követi; felnőttnek udvariasan írunk.'],
+ ['Hová írjuk a levélen a keltezést?','','a levél végére vagy elejére, a hellyel és a dátummal',['a borítékra, a bélyeg alá','a megszólítás közepére','sehova, nem kell'],'Például: Szeged, 2026. május 12.'],
+]);
+kb2('n4_szovsor','A szöveg sorrendje',[
+ ['Melyik mondat illik a szöveg ELEJÉRE?','A) Végül fáradtan, de boldogan értünk haza. B) Reggel korán indultunk a kirándulásra. C) Délben a tisztáson ebédeltünk.','B',['A','C'],'A történet eleje: Reggel korán indultunk…'],
+ ['Melyik mondat illik a szöveg VÉGÉRE?','A) Kövecske a homokozóba szaladt. B) Lapáttal és vödörrel várat épített. C) Este elégedetten mutatta meg a várat Kavicsnak.','C',['A','B'],'A befejezés lezárja a történetet: este megmutatta.'],
+ ['Melyik a jó sorrend?','1) Megsütöttük a palacsintát. 2) Kikevertük a tésztát. 3) Megettük lekvárral.','2, 1, 3',['1, 2, 3','3, 2, 1'],'Előbb kikeverjük, aztán megsütjük, végül megesszük.'],
+ ['Melyik a jó sorrend?','1) Elültettük a magot. 2) Kibújt a kis növény. 3) Rendszeresen locsoltuk.','1, 3, 2',['2, 1, 3','3, 1, 2'],'Ültetés → locsolás → kibújik a növény.'],
+ ['Melyik mondat NEM illik a szövegbe?','A sün éjjel indul vadászni. Bogarakat, csigákat keres. A villamos a hídon halad át. Hajnalra visszatér a rejtekébe.','A villamos a hídon halad át.',['Bogarakat, csigákat keres.','Hajnalra visszatér a rejtekébe.'],'A szöveg a sünről szól, a villamos nem illik bele.'],
+ ['Melyik mondat NEM illik a szövegbe?','A mókus ősszel makkot gyűjt. Elrejti a fa odvába. Télen ebből eszik. A tengerben sok a só.','A tengerben sok a só.',['Elrejti a fa odvába.','Télen ebből eszik.'],'A szöveg a mókusról szól.'],
+ ['Melyik a legjobb cím?','Panni kiscicát talált a kapu előtt. Hazavitte, tejet adott neki. A cica azóta is náluk lakik.','Panni új barátja',['A kapu','Tej a hűtőben'],'A jó cím elárulja a szöveg lényegét.'],
+ ['Melyik a legjobb cím?','A gólyák tavasszal érkeznek Afrikából. Fészket raknak, fiókákat nevelnek. Augusztus végén útra kelnek.','A gólyák éve',['Afrika','A fészek színe'],'A cím a szöveg egészét foglalja össze.'],
+]);
+
+/* ===== A SZAVAK ===== */
+lst('n4_rokon','Rokon értelmű szavak','Melyik szó rokon értelmű vele?',`
+bátor|merész|félénk/gyáva
+szép|csinos|csúnya/rút
+gyors|sebes|lassú/lomha
+fut|szalad|áll/ül
+beszél|mond|hallgat/alszik
+kicsi|apró|nagy/óriási
+okos|értelmes|buta/fáradt
+mérges|dühös|vidám/nyugodt
+fél|retteg|nevet/örül
+eszik|táplálkozik|iszik/alszik
+ház|épület|kert/út
+út|ösvény|fal/tető
+barát|pajtás|ellenség/tanító
+nevet|kacag|sír/hallgat
+öreg|idős|fiatal/új
+néz|figyel|hall/szagol
+kiabál|ordít|suttog/hallgat
+fáradt|kimerült|friss/éber
+ragyog|csillog|elsötétül/hervad
+lakik|él valahol|költözik/utazik
+erdő|liget|mező/folyó
+sétál|andalog|rohan/ugrik
+boldog|vidám|szomorú/beteg
+hideg|fagyos|forró/langyos`);
+lst('n4_ellent','Ellentétes jelentésű szavak','Melyik az ellentéte?',`
+hangos|halk|erős/nagy
+nappal|éjjel|reggel/délben
+nyitva|zárva|tárva/nyitott
+gazdag|szegény|bőkezű/fukar
+felfelé|lefelé|előre/oldalra
+kezdet|vég|közép/eleje
+sima|érdes|fényes/puha
+nehéz|könnyű|súlyos/tömör
+édes|keserű|finom/cukros
+tiszta|piszkos|fényes/fehér
+igaz|hamis|valódi/pontos
+kemény|puha|szilárd/erős
+nyer|veszít|játszik/győz
+kölcsönad|kölcsönkér|ajándékoz/odaad
+belép|kilép|bemegy/beszalad
+korán|későn|hamar/időben
+jókedvű|rosszkedvű|vidám/derűs
+bátor|gyáva|merész/hős
+erős|gyenge|izmos/nagy
+mély|sekély|hosszú/széles
+szorgalmas|lusta|ügyes/gyors
+barátság|ellenségeskedés|szeretet/pajtás
+sűrű|ritka|vastag/tömött
+dicsér|szid|tanít/megköszön`);
+lst('n4_kakukk','Melyik nem illik a sorba?','Melyik szó nem illik a többi közé?',`
+alma, körte, szilva, répa|répa|alma/körte|A répa zöldség, a többi gyümölcs.
+fut, szalad, rohan, alszik|alszik|fut/rohan|Az alszik nem gyors mozgás.
+piros, zöld, kék, kerek|kerek|piros/kék|A kerek nem szín.
+kutya, macska, ló, fecske|fecske|kutya/ló|A fecske madár, a többi emlős.
+asztal, szék, szekrény, autó|autó|asztal/szék|Az autó nem bútor.
+Duna, Tisza, Dráva, Balaton|Balaton|Duna/Tisza|A Balaton tó, a többi folyó.
+hétfő, kedd, május, péntek|május|hétfő/kedd|A május hónap, a többi a hét napja.
+öt, hét, sok, kilenc|sok|öt/hét|A sok határozatlan mennyiség.
+okos, szép, kedves, olvas|olvas|okos/kedves|Az olvas cselekvést jelent, a többi tulajdonságot.
+hegedű, zongora, dob, ecset|ecset|hegedű/dob|Az ecset nem hangszer.
+nyár, ősz, tél, reggel|reggel|nyár/tél|A reggel napszak, a többi évszak.
+Budapest, Szeged, Pécs, Mátra|Mátra|Szeged/Pécs|A Mátra hegység, a többi város.`);
+lst('n4_tobbjel','Többjelentésű szavak','Melyik mondatban jelent mást a szó?',`
+levél|A postás levelet hozott.|Lehullott a falevél./Ősszel sárga a levél a fán.|A levél lehet a fa része és a postán küldött írás is.
+toll|A madár elhullatta a tollát.|Tollal írom a leckét./Elfogyott a tollamból a tinta.|A toll lehet íróeszköz és a madár tolla is.
+körte|Kiégett a körte a lámpában.|Leszedtük a körtét a fáról./Édes ez a körte.|A körte gyümölcs, de a villanykörte is.
+egér|Az egérrel kattintok a gépen.|A macska egeret fogott./Az egér a lyukba szaladt.|Az egér állat, és a számítógép eszköze is.
+nyelv|Angol nyelvet tanulok.|Kinyújtotta a nyelvét./Megégette a nyelvét a forró teával.|A nyelv testrész, és a beszéd nyelve is.
+fog|Holnap esni fog az eső.|Kiesett a tejfogam./Mosd meg a fogadat!|A fog lehet testrész, és a jövő idő segédszava is.
+ég|Kék az ég.|Ég a tűz a kandallóban./Ég a gyertya az asztalon.|Az ég lehet az égbolt, és jelentheti az égést is.
+vár|A király a várban lakott.|Várok a buszra./Anya vár minket otthon.|A vár épület, a vár cselekvés is.`);
+
+/* ===== ÖSSZETETT SZAVAK ===== */
+lst('n4_osszkep','Összetett szó alkotása','Melyik összetett szó lesz belőle?',`
+hó + ember|hóember|hóemberek/hó ember|Két szóból egy új szó lett: egybeírjuk.
+nap + szemüveg|napszemüveg|nap szemüveg/napszemüvegek
+alma + fa|almafa|alma fa/almáfa
+iskola + táska|iskolatáska|iskola táska/iskolatáskák
+tűz + oltó|tűzoltó|tüzoltó/tűz oltó
+kert + kapu|kertkapu|kert kapu/kertekapu
+vas + út|vasút|vas út/vasutt
+labda + rúgás|labdarúgás|labda rúgás/labdarugás
+fa + ház|faház|fa ház/fáház
+sün + disznó|sündisznó|sün disznó/sündisznók
+virág + bolt|virágbolt|virág bolt/virágosbolt
+hűtő + szekrény|hűtőszekrény|hűtő szekrény/hütőszekrény`);
+lst('n4_osszbont2','Előtag és utótag','Mi az összetett szó ELŐTAGJA?',`
+asztalterítő|asztal|terítő/asztalt|Az előtag az első rész: asztal + terítő.
+fogkefe|fog|kefe/fogk
+konyhaablak|konyha|ablak/konyh
+madárfészek|madár|fészek/madárf
+kerékpár|kerék|pár/kerékp
+hóvirág|hó|virág/hóv
+tengerpart|tenger|part/tengerp
+napszemüveg|nap|szemüveg/napsz`);
+srt('n4_osszvagy','Egyszerű vagy összetett?','Egyszerű vagy összetett szó?',['egyszerű szó','összetett szó'],`
+asztal@0;katica@0;ablak@0;kalap@0;tulipán@0;pillangó@0;csiga@0;cseresznye@0;televízió@0;
+ablakkeret@1;homokvár@1;hóember@1;tornacipő@1;gyümölcsfa@1;esernyő@1;hajókürt@1;kenyérmorzsa@1;csillagászat@0;labdarúgó@1;földgömb@1;zsebkendő@1`,it=>it[1]==='összetett szó'?`${it[0]}: két (vagy több) önálló szó összetétele.`:`${it[0]}: nem bontható két önálló szóra.`);
+
+/* ===== CSELEKVÉST JELENTŐ SZAVAK ===== */
+srt('n4_idokb','Milyen időben?','Mikor történik? Milyen időben van a cselekvés?',['jelen idő','múlt idő','jövő idő'],`
+Kövecske a homokozóban játszik.@0;Most olvasom a mesét.@0;A madarak csiripelnek.@0;Esik a hó.@0;Kavics papa újságot olvas.@0;Fáj a fogam.@0;Lili rajzol.@0;
+Tegnap moziban voltunk.@1;A kutya elszaladt.@1;Megettem a levest.@1;Nyáron a Balatonon nyaraltunk.@1;Kövecske hintázott.@1;Megírtuk a dolgozatot.@1;Leesett a hó.@1;
+Holnap kirándulni fogunk.@2;Jövőre negyedikes leszek.@2;Este mesét fogok olvasni.@2;Szombaton úszni megyünk.@2;Holnap meglátogatom a nagymamát.@2;Nyáron táborozni fogunk.@2;A jövő héten indul a verseny.@2`,it=>`„${it[0]}” → <b>${it[1]}</b>.`+(it[1]==='múlt idő'?' A múlt idő jele: -t, -tt.':it[1]==='jövő idő'?' Jövő időt a „fog” szóval vagy időhatározóval (holnap, jövőre) fejezünk ki.':''));
+srt('n4_szemkb','Ki végzi?','Ki végzi a cselekvést?',['én','te','ő','mi','ti','ők'],`
+olvasok@0;futok@0;rajzolok@0;eszem@0;írok@0;
+olvasol@1;futsz@1;játszol@1;eszel@1;írsz@1;
+olvas@2;fut@2;énekel@2;rajzol@2;ír@2;
+olvasunk@3;futunk@3;játszunk@3;eszünk@3;írunk@3;
+olvastok@4;futtok@4;rajzoltok@4;esztek@4;írtok@4;
+olvasnak@5;futnak@5;játszanak@5;esznek@5;írnak@5`,it=>`„${it[0]}” – ezt <b>${it[1]}</b> végzi.`);
+lst('n4_igealak','Melyik alak illik?','Melyik szó illik a mondatba?',`
+Tegnap mi is ___ a múzeumban.|voltunk|leszünk/vagyunk|A „tegnap” múlt időt kér.
+Holnap ___ a nagymamához.|megyünk|mentünk/voltunk|A „holnap” jövőre utal: jelen idejű alakkal is kifejezhetjük.
+Ti mikor ___ haza a táborból?|értek|érnek/érünk|Ti → -tek/-tok/-tök végződés.
+Kövecske tegnap egész nap ___.|hintázott|hintázik/hintázni fog|Tegnap → múlt idő.
+Én minden reggel ___ tejet.|iszom|iszik/isztok|Én → -m vagy -k végű alak.
+A gyerekek az udvaron ___.|fociznak|focizik/focizol|Ők, többen → -nak/-nek.
+Te melyik könyvet ___?|olvasod|olvassa/olvassuk|Te → -od, -ed, -öd.
+Jövő nyáron mi is Görögországba ___ utazni.|fogunk|fogtunk/fogtok|Jövő idő: fog + főnévi igenév.
+Lili és Panni együtt ___ a dalt.|énekelték|énekelte/énekeltem|Ők többen: -ték.
+Ma reggel ___ a buszt, ezért elkéstem.|lekéstem|lekésem/le fogom késni|Múlt idő: -tem.`);
+lst('n4_igekoto','Igekötők','Melyik igekötő illik a mondatba?',`
+A labda ___gurult az ágy alá.|be|fel/ki|Az ágy alá be- gurul.
+Kövecske ___mászott a csúszda tetejére.|fel|le/be|A tetejére fel- mászunk.
+A cica ___ugrott a kerítésről.|le|fel/be|A kerítésről le- ugrik.
+Lili ___nyitotta az ablakot.|ki|be/le|Az ablakot kinyitjuk.
+Bence ___sétált a hídon a túlsó partra.|át|be/fel|A túlsó partra átsétálunk.
+A gyerekek ___gyűltek az udvaron.|össze|ki/el|Egy helyre összegyűlnek.
+A madár ___repült messzire.|el|be/le|Messzire elrepül.
+Panni ___adta a kölcsönkért ceruzát.|vissza|össze/fel|A kölcsönkapottat visszaadjuk.
+Anya ___főzte az ebédet.|meg|fel/át|Kész lett: megfőzte.
+A vonat ___ért a pályaudvarra.|be|fel/ki|A pályaudvarra beér a vonat.`);
+lst('n4_igekirasm','Egybe vagy külön?','Melyik a helyes írásmód?',`
+Kövecske gyorsan ___ a fára.|felmászott|fel mászott/fel-mászott|Ha az igekötő az ige előtt áll, egybeírjuk.
+Ne ___ a fára!|mássz fel|felmássz/mászfel|Ha az igekötő az ige után áll, külön írjuk.
+Bence ___ a vizsgán.|átment|át ment/át-ment|Igekötő elöl: egybe.
+Ki ___ a szobába?|jött be|bejött-e/jöttbe|Kérdésben az igekötő hátra kerülhet: külön írjuk.
+Anya ___ a kalácsot.|megsütötte|meg sütötte/megsüttötte|Igekötő elöl: egybe.
+Nem ___ a lámpát.|kapcsolta le|lekapcsolta nem/kapcsoltale|Tagadásnál az igekötő hátra kerül: külön.
+Lili ___ fog menni a postára.|el|elfog/el-fog|„el fog menni” – az igekötő és a „fog” külön.
+A kutya ___ a házba.|beszaladt|be szaladt/be-szaladt|Igekötő elöl: egybe.`);
+lst('n4_jlyige','j vagy ly a cselekvést jelentő szavakban','Melyik a helyes írásmód?',`
+A patak csendesen fo_ik.|folyik|fojik/follyik|A folyik szót ly-nal írjuk.
+A gyerekek mosol_ognak.|mosolyognak|mosojognak/mosolygnak|mosolyog: ly
+A füst gomol_og.|gomolyog|gomojog/gomollyog|gomolyog: ly
+A Duna höm_pö_ög.|hömpölyög|hömpöjög/hömpöllyög|hömpölyög: ly
+Ál_ meg a zebránál!|Állj|Álly/Ál|áll + j = állj
+Szál_ be a buszba!|Szállj|Szálly/Száj|száll + j = szállj
+Tanul_ szorgalmasan!|Tanulj|Tanully/Tanuj|tanul + j = tanulj
+Vár_ egy kicsit!|Várj|Várly/Vájr|vár + j = várj
+Fú_ a szél.|fúj|fúly/fújj|fúj: j
+Ki_ukasztotta a jegyet a kalauz.|kilyukasztotta|kijukasztotta/kilukasztotta|lyuk → lyukaszt
+Hova menjünk? Mel_ik úton?|Melyik|Mejik/Mellik|melyik: ly
+Bátyám pál_ázik egy versenyre.|pályázik|pájázik/pálljázik|pálya → pályázik
+Kövecske ügyesen go_óz.|golyózik|gojózik/gollyózik|golyó → golyózik`);
+
+/* ===== MÁSSALHANGZÓK EGYMÁSRA HATÁSA ===== */
+lst('n4_mkhat','Ejtés és írás','Hogyan írjuk helyesen?',`
+ejtve: [láttya]|látja|láttya/láthja|A szóelemző írásmód: lát + ja = látja.
+ejtve: [aggyon]|adjon|aggyon/adgyon|ad + jon = adjon
+ejtve: [egésség]|egészség|egésség/egézség|egész + ség = egészség
+ejtve: [hallyuk]|halljuk|hallyuk/haljuk|hall + juk = halljuk
+ejtve: [vazsgolyó]|vasgolyó|vazsgolyó/vasgojó|vas + golyó = vasgolyó
+ejtve: [tanícson]|tanítson|tanícson/tanitson|tanít + son = tanítson
+ejtve: [nébdal]|népdal|nébdal/népdall|nép + dal = népdal: a p a d előtt b-nek hangzik, de p-vel írjuk.
+ejtve: [kúdban]|kútban|kúdban/kúttban|kút + ban = kútban
+ejtve: [hadd]|hadd|had/hagy|Hadd menjek! – ezt meg kell jegyezni.
+ejtve: [teccik]|tetszik|teccik/tecik|tet + szik: tetszik
+ejtve: [annya]|anyja|annya/anyjá|any + ja = anyja (anya + ja)
+ejtve: [szíj]|szíj|szíly/szijj|szíj: j
+ejtve: [haggya]|hagyja|haggya/hagya|hagy + ja = hagyja
+ejtve: [mésztől]|méztől|mésztől/méztöl|méz + től: a z a t előtt sz-nek hangzik, de z-vel írjuk.`);
+
+/* ===== TOLDALÉKOK ===== */
+lst('n4_valvel','-val, -vel hasonulás','Hogyan írjuk a -val, -vel toldalékkal?',`
+kés + vel|késsel|késvel/késel|Mássalhangzóra végződő szónál a v hasonul: a szó utolsó betűje megkettőződik.
+pad + val|paddal|padval/padal
+toll + val|tollal|tollval/tolllal|ll + l: csak kettőt írunk (tollal).
+kalap + val|kalappal|kalapval/kalapal
+tükör + vel|tükörrel|tükörvel/tükörel
+labda + val|labdával|labdaval/labdávall|Magánhangzóra végződő szónál -val, -vel marad; az a → á.
+mese + vel|mesével|meseval/mesevel|e → é
+autó + val|autóval|autóvval/autóal
+cipő + vel|cipővel|cipőval/cipőwel
+gyűrű + vel|gyűrűvel|gyűrűval/gyűrűwel
+kosár + val|kosárral|kosárval/kosáral
+ecset + vel|ecsettel|ecsetvel/ecsetel
+ház + val|házzal|házval/házal
+kulcs + val|kulccsal|kulcsval/kulcssal|cs + v → ccs: kulccsal.
+rajz + val|rajzzal|rajzval/rajzal
+mogyoró + val|mogyoróval|mogyorról/mogyorózal
+Kovács + val|Kováccsal|Kovácsval/Kovács-val|Családnév + val: Kováccsal.
+Kiss + vel|Kiss-sel|Kisssel/Kissel|Hármas betűt nem írunk: kötőjellel tagoljuk: Kiss-sel.
+Pál + val|Pállal|Pálval/Pálal
+Zsófi + val|Zsófival|Zsófiwal/Zsófivval`);
+lst('n4_hova','Hová? Hol? Honnan?','Melyik toldalék kell?',`
+Bemegyünk az iskolá___.|-ba|-ban/-ból|Hová? → -ba, -be.
+Az osztályterem___ vagyunk.|-ben|-be/-ből|Hol? → -ban, -ben.
+Kijöttünk a ház___.|-ból|-ba/-ban|Honnan? → -ból, -ből.
+Feltettem a könyvet a polc___.|-ra|-n/-ról|Hová? → -ra, -re.
+A könyv a polc___ van.|-on|-ra/-ról|Hol? → -n, -on, -en, -ön.
+Levettem a bögrét az asztal___.|-ról|-ra/-on|Honnan? → -ról, -ről.
+Elmentem a fogorvos___.|-hoz|-nál/-tól|Kihez? Hová? → -hoz, -hez, -höz.
+A fogorvos___ ültem a váróban.|-nál|-hoz/-tól|Kinél? Hol? → -nál, -nél.
+Hazajöttem a fogorvos___.|-tól|-hoz/-nál|Kitől? Honnan? → -tól, -től.
+A kerítés___ futottunk.|-ig|-ba/-ról|Meddig? → -ig.
+Kenyér___ vettem a boltban.|-et|-ből/-hez|Mit? → -t, -et, -at, -ot, -öt.
+A kert___ sok virág nyílik.|-ben|-be/-ből|Hol? → -ban, -ben.
+Kövecske a homokozó___ szaladt.|-ba|-ban/-ról|Hová? → -ba, -be.
+A tó___ vadkacsák úsznak.|-n|-ra/-ról|Hol? → -n, -on, -en, -ön.
+Panni levelet írt a nagymamá___.|-nak|-nál/-tól|Kinek? → -nak, -nek.`);
+srt('n4_kerdes','Melyik kérdésre felel?','Melyik kérdésre felel a toldalékos szó?',['Hová?','Hol?','Honnan?'],`
+iskolába@0;a padra@0;a kertbe@0;a tetőre@0;a boltba@0;a fogorvoshoz@0;
+iskolában@1;a padon@1;a kertben@1;a tetőn@1;a boltban@1;a fogorvosnál@1;
+iskolából@2;a padról@2;a kertből@2;a tetőről@2;a boltból@2;a fogorvostól@2`,it=>`„${it[0]}” → <b>${it[1]}</b>`);
+lst('n4_tobbes2','Többes szám','Mi a többes száma?',`
+ló|lovak|lók/lóak|A szó töve megváltozik: ló → lovak.
+madár|madarak|madárak/madárok
+kő|kövek|kők/kőek
+tó|tavak|tók/tóak
+fű|füvek|fűk/füek
+kéz|kezek|kézek/kézk
+út|utak|útak/útok
+nyár|nyarak|nyárak/nyárok
+víz|vizek|vízek/vízk
+kenyér|kenyerek|kenyérek/kenyérk
+levél|levelek|levélek/levélk
+tükör|tükrök|tükörök/tükörek
+bokor|bokrok|bokorok/bokork
+sátor|sátrak|sátorok/sátork
+álom|álmok|álomok/álomk
+kerék|kerekek|kerékek/kerékk
+egér|egerek|egérek/egérk
+fazék|fazekak|fazékok/fazékek
+szekér|szekerek|szekérek/szekérk
+majom|majmok|majomok/majomk`);
+
+/* ===== TULAJDONNEVEK ===== */
+lst('n4_tulhely','Tulajdonnevek helyesírása','Melyik a helyes írásmód?',`
+személynév|Kovács Bence|kovács Bence/Kovács bence|A vezetéknevet és az utónevet is nagy kezdőbetűvel írjuk.
+állatnév|Bodri|bodri/BODRI|Az állatnév is tulajdonnév: nagy kezdőbetű.
+település|Kiskunfélegyháza|Kiskun Félegyháza/kiskunfélegyháza|A településnevet egybeírjuk, nagy kezdőbetűvel.
+település|Mátraszentimre|Mátra Szentimre/Mátra-szentimre|Településnév: egybe.
+hegység|Mátra|mátra/Mátra hegység|Az egyelemű földrajzi név nagy kezdőbetűs.
+tó|Balaton|balaton/Balaton tó|Balaton: nagy kezdőbetű.
+földrajzi név|Fekete-tenger|Fekete tenger/fekete-tenger|Ha a földrajzi névben köznév is van, kötőjellel kapcsoljuk: Fekete-tenger.
+földrajzi név|Balaton-felvidék|Balaton Felvidék/balaton-felvidék|A második tag kisbetűs: Balaton-felvidék.
+vármegye|Pest vármegye|Pest Vármegye/pest vármegye|A vármegye szót kisbetűvel írjuk.
+intézmény|Nemzeti Színház|nemzeti színház/Nemzeti színház|Az intézménynév minden tagja nagy kezdőbetűs.
+intézmény|Petőfi Sándor Általános Iskola|Petőfi Sándor általános iskola/petőfi Sándor Általános Iskola|Intézménynév: minden tag nagybetűs.
+könyvcím|A Pál utcai fiúk|A Pál Utcai Fiúk/a Pál utcai fiúk|A cím első szava nagybetűs, a többi csak akkor, ha tulajdonnév.
+könyvcím|Egy ropi naplója|Egy Ropi Naplója/egy ropi naplója|Címben csak az első szó nagy kezdőbetűs.
+újság|Nemzeti Sport|Nemzeti sport/nemzeti Sport|Az újság neve: minden tag nagy kezdőbetűs.
+utca|Andrássy út|Andrássy Út/andrássy út|Az út, utca, tér szót kisbetűvel írjuk.
+tér|Kossuth tér|Kossuth Tér/kossuth tér|tér: kisbetű.`);
+lst('n4_tuli','-i képzős tulajdonnevek','Hogyan írjuk az -i toldalékkal?',`
+Budapest + i|budapesti|Budapesti/budapestii|Az -i képzős alak kisbetűs: budapesti.
+Debrecen + i|debreceni|Debreceni/debrecenni
+Pécs + i|pécsi|Pécsi/pécsii
+Balaton + i|balatoni|Balatoni/balatonni
+Duna + i|dunai|Dunai/dunaii
+Kiskunfélegyháza + i|kiskunfélegyházi|Kiskunfélegyházi/kiskunfélegyházai
+Szentendre + i|szentendrei|Szentendrei/szentendréi
+Mátra + i|mátrai|Mátrai/mátrái
+Szeged + i|szegedi|Szegedi/szeged-i
+Tisza + i|tiszai|Tiszai/tiszaii
+Fekete-tenger + i|fekete-tengeri|Fekete-tengeri/feketetengeri|A kötőjel megmarad, minden kisbetű.
+Pest vármegye + i|Pest vármegyei|pest vármegyei/Pest Vármegyei|A tulajdonnév része nagy marad: Pest vármegyei.`);
+srt('n4_tulfaj2','Milyen tulajdonnév?','Milyen fajta tulajdonnév?',['személynév','állatnév','földrajzi név','intézménynév','cím'],`
+Nagy Panni@0;Kavics papa@0;Mátyás király@0;Petőfi Sándor@0;Kodály Zoltán@0;
+Bodri@1;Cirmi@1;Kincsem@1;Riska@1;Frakk@1;
+Hortobágy@2;Kékes@2;Duna@2;Kisalföld@2;Ausztria@2;Etele tér@2;
+Magyar Nemzeti Múzeum@3;Országos Széchényi Könyvtár@3;Nemzeti Színház@3;Radnóti Miklós Gimnázium@3;Fővárosi Állat- és Növénykert@3;
+A két Lotti@4;Csodák palotája@4;Nemzeti Sport@4;Téli berek@4;A kis herceg@4`);
+
+/* ===== NÉVELŐ, NÉVUTÓ ===== */
+lst('n4_nevelo','Névelő','Melyik névelő illik elé?',`
+___ alma|az|a/egyik|Magánhangzóval kezdődő szó előtt: az.
+___ körte|a|az/egyik|Mássalhangzóval kezdődő szó előtt: a.
+___ óra|az|a/egyik|Magánhangzó elöl: az óra.
+___ iskola|az|a/egyik|az iskola
+___ kutya|a|az/egyik|a kutya
+___ udvar|az|a/egyik|az udvar
+___ hétfő|a|az/egyik|a hétfő
+___ ünnep|az|a/egyik|az ünnep
+___ 5. osztály|az|a/egyik|Az „ötödik” magánhangzóval kezdődik: az 5. osztály.
+___ 2. emelet|a|az/egyik|A „második” mássalhangzóval kezdődik: a 2. emelet.`);
+srt('n4_nevfajta','Határozott vagy határozatlan?','Milyen névelő van a szó előtt?',['határozott névelő','határozatlan névelő'],`
+a kutya@0;az ablak@0;a padláson@0;az erdőben@0;a király@0;az óra@0;
+egy kutya@1;egy ablak@1;egy padláson@1;egy erdőben@1;egy király@1;egy óra@1`,it=>it[1]==='határozott névelő'?`„${it[0]}” – az a, az határozott névelő: ismert dologra mutat.`:`„${it[0]}” – az egy határozatlan névelő: valamelyik, nem ismert dologra mutat.`);
+lst('n4_nevuto','Névutó','Melyik szó a NÉVUTÓ?',`
+a ház mögött|mögött|ház/a|A névutó a főnév után áll, és helyet, időt fejez ki.
+az asztal alatt|alatt|asztal/az
+a fa felé|felé|fa/a
+az ebéd után|után|ebéd/az
+a tó mellett|mellett|tó/a
+a híd fölött|fölött|híd/a
+a kapu előtt|előtt|kapu/a
+a doboz helyett|helyett|doboz/a`);
+lst('n4_nevutoill','Melyik névutó illik?','Melyik névutó illik a mondatba?',`
+A cica az ágy ___ bújt, nem látjuk.|alá|fölé/mellé|Ha nem látjuk, alá bújt.
+A lámpa az asztal ___ lóg.|fölött|alatt/mögött|A lámpa felül van: fölött.
+Ebéd ___ kezet mosunk.|előtt|után/alatt|Kezet evés előtt mosunk.
+A busz a ház ___ áll meg, a bejárattal szemben.|előtt|mögött/alatt|A bejárattal szemben: előtt.
+A kerítés ___ titokban virágok nyílnak, onnan nem látszanak.|mögött|előtt/fölött|Ami nem látszik, mögötte van.
+Lili a barátnője ___ ült a padban.|mellett|alatt/fölött|Egymás mellett ülnek.`);
+
+/* ===== TULAJDONSÁGOT JELENTŐ SZAVAK ===== */
+lst('n4_melkep','Tulajdonságot jelentő szó képzése','Milyen? – Melyik szó lesz belőle?',`
+só|sós|sóos/sói|só + s = sós
+hó|havas|hós/hóas|hó → havas (a tő megváltozik)
+virág|virágos|virágs/virágas|virág + os
+eső|esős|esőos/esői|eső + s
+kő|köves|kős/kőes|kő → köves
+nap|napos|napas/naps|nap + os
+szél|szeles|szélos/széles|szél → szeles (a széles mást jelent!)
+víz|vizes|vízes/vizas|víz → vizes
+iskola|iskolai|iskolaai/iskolay|iskola + i = iskolai (pl. iskolai ünnepség)
+tavasz|tavaszi|tavaszos/tavasz-i|tavasz + i
+erdő|erdei|erdői/erdőei|erdő → erdei
+falu|falusi|falui/faluyi|falu → falusi
+kék szem|kék szemű|kékszemű/kék szemú|-ú, -ű képző: kék szemű (külön írjuk)
+hosszú láb|hosszú lábú|hosszúlábú/hosszú lábű|lábú: a mély hangrendű szó -ú-t kap
+nagy fül|nagy fülű|nagyfülű/nagy fülú|fül: magas hangrendű → -ű`);
+srt('n4_szofaj','Melyik szófajhoz tartozik?','Mit jelent a szó?',['valakit, valamit megnevez','tulajdonságot jelent','cselekvést, történést jelent','számot, mennyiséget jelent'],`
+asztal@0;barátság@0;Lili@0;folyó@0;öröm@0;kenyér@0;
+okos@1;piros@1;magas@1;szorgalmas@1;fényes@1;budapesti@1;
+olvas@2;szalad@2;esik@2;hintázik@2;nevet@2;elalszik@2;
+négy@3;sok@3;harmadik@3;néhány@3;fél@3;tizenkét@3`,it=>`„${it[0]}” → ${it[1]}.`);
+lst('n4_melhely','Tulajdonságot jelentő szavak helyesírása','Melyik a helyes írásmód?',`
+egy ___ dal|szomorú|szomorű/szomoru|-ú végű: szomorú.
+egy ___ kabát|hosszú|hosszu/hoszú|hosszú: ssz és ú
+egy ___ alma|savanyú|savanyu/savanyű|savanyú
+egy ___ ló|szürke|szűrke/szürkke|szürke
+egy ___ autó|gyors|gyorss/gyórs|gyors
+egy ___ néni|kedves|kedvess/kédves|kedves
+a ___ hold|fényes|fényess/fenyes|fényes
+egy ___ szilva|érett|érrett/érett-t|érett
+egy ___ pohár|üres|üress/űres|üres
+egy ___ úr|nagyszerű|nagyszerü/nagy szerű|nagyszerű: egybe, hosszú ű`);
+lst('n4_mfok2','Fokozás','Melyik a helyes alak?',`
+jó → középfok|jobb|jóbb/jobbabb|Rendhagyó: jó – jobb – legjobb.
+szép → felsőfok|legszebb|legszébb/legszépebb|szép – szebb – legszebb
+sok → középfok|több|sokabb/sokkabb|Rendhagyó: sok – több – legtöbb.
+kicsi → középfok|kisebb|kicsibb/kicsebb|kicsi – kisebb – legkisebb
+hosszú → középfok|hosszabb|hosszúbb/hoszabb|hosszú – hosszabb
+bátor → felsőfok|legbátrabb|legbátorabb/legbátorbb|bátor – bátrabb – legbátrabb
+gyors → középfok|gyorsabb|gyorsebb/gyorssabb|gyors – gyorsabb
+nehéz → középfok|nehezebb|nehézebb/nehézbb|nehéz – nehezebb
+könnyű → felsőfok|legkönnyebb|legkönnyűbb/legkönyebb|könnyű – könnyebb – legkönnyebb
+okos → felsőfok|legokosabb|legokossabb/legokosobb|okos – okosabb – legokosabb`);
+
+/* ===== SZÁMNEVEK ===== */
+srt('n4_szamfaj','Milyen számnév?','Milyen számot, mennyiséget jelent?',['pontos szám (tőszámnév)','sorszám','törtszám','határozatlan mennyiség'],`
+három@0;tizenkettő@0;száz@0;ezer@0;huszonöt@0;
+harmadik@1;első@1;századik@1;ötödik@1;utolsó@1;
+fél@2;negyed@2;harmad@2;háromnegyed@2;
+sok@3;kevés@3;néhány@3;több@3;számtalan@3;minden@3`,it=>`„${it[0]}” → ${it[1]}.`);
+lst('n4_szamhely','Számnevek helyesírása','Melyik a helyes írásmód?',`
+2026 betűvel|kétezer-huszonhat|kétezerhuszonhat/kétezer huszonhat|2000 fölött az ezres után kötőjel.
+1848 betűvel|ezernyolcszáznegyvennyolc|ezer-nyolcszáznegyvennyolc/ezernyolcszáz-negyvennyolc|2000-ig egybeírjuk.
+3500 betűvel|háromezer-ötszáz|háromezerötszáz/három ezer ötszáz|2000 fölött: kötőjel.
+a 4. osztály|negyedik|négyedik/negyedík|A sorszámnév után pontot teszünk, ha számjeggyel írjuk: 4.
+3-szor betűvel|háromszor|három szor/háromszorr|A -szor, -szer, -ször toldalékot egybeírjuk.
+11 betűvel|tizenegy|tizen egy/tízenegy|tizenegy: rövid i.
+20 betűvel|húsz|huz/hússz|húsz: hosszú ú.
+22 betűvel|huszonkettő|húszonkettő/huszonkető|A húsz összetételben rövid u: huszon-.
+30 betűvel|harminc|harmic/harmincz|harminc
+90 betűvel|kilencven|kilencvenn/kilencvem|kilencven`);
+
+/* ===== KELTEZÉS ===== */
+lst('n4_kelt2','Keltezés','Melyik a helyes keltezés?',`
+ |Budapest, 2026. május 12.|Budapest 2026 május 12./budapest, 2026. Május 12.|Hely, vessző, év ponttal, hónap kisbetűvel, nap ponttal.
+ |Szeged, 2026. október 3.|Szeged, 2026, október 3/Szeged 2026. Október 3.|A hónap nevét kisbetűvel írjuk.
+ |Pécs, 2027. január 25.|Pécs, 2027. Január 25./Pécs, 2027 január 25.|Az évszám után pont áll.
+ |Eger, 2026. 11. 08.|Eger, 2026 11 08/Eger, 2026.11.08|Számjegyekkel: minden szám után pont és szóköz.`);
+
+/* ===== BETŰREND, ELVÁLASZTÁS, HANGOK ===== */
+lst('n4_betur2','Betűrend','Melyik szó áll ELSŐNEK betűrendben?',`
+csiga, cica, citrom|cica|csiga/citrom|A c előbb jön, mint a cs. A cica és a citrom közül a 3. betű dönt: a c előbb van, mint a t.
+szoba, sas, sün|sas|sün/szoba|Az s előbb jön, mint az sz.
+gyertya, gomba, gumi|gomba|gumi/gyertya|A g előbb jön, mint a gy. A gomba és a gumi közül a 2. betű dönt: o előbb van, mint az u.
+nyár, nap, nyúl|nap|nyár/nyúl|Az n előbb jön, mint az ny.
+zsiráf, zebra, zokni|zebra|zokni/zsiráf|z után jön a zs.
+alma, ágy, autó|ágy|alma/autó|Az a és az á egyenrangú: a 2. betű dönt: g &lt; l &lt; u.
+erdő, ébresztő, egér|ébresztő|egér/erdő|é = e az első körben: b &lt; g &lt; r.
+labda, lyuk, ló|labda|ló/lyuk|l: labda, ló; az ly a l után jön.`);
+lst('n4_elval2','Elválasztás','Melyik a helyes elválasztás?',`
+asztal|asz-tal|aszt-al/as-ztal|Két mássalhangzó között: az első marad, a második átmegy. Az sz egy betű!
+hóember|hó-em-ber|hóem-ber/hó-e-mber|Összetett szót az összetétel határán is elválasztunk.
+tollal|tol-lal|toll-al/to-llal|A kettőzött ll-t szétválasztjuk.
+hosszú|hosz-szú|hossz-ú/ho-sszú|A kettőzött ssz-t így választjuk el: sz-sz.
+asszony|asz-szony|assz-ony/as-szony
+madárfészek|ma-dár-fé-szek|madárfé-szek/ma-dárfész-ek|Szótagonként, az összetétel határán is.
+kertkapu|kert-ka-pu|ker-tka-pu/kertk-apu|Az előtagot (kert) egyben hagyjuk.
+iskola|is-ko-la|isk-ola/i-sko-la|Szótagolás: is-ko-la.
+virággal|vi-rág-gal|vi-rággal/virág-gal|A gg-t szétválasztjuk.
+gyümölcs|gyü-mölcs|gyüm-ölcs/gy-ümölcs|A gy egy betű, nem választjuk szét.`);
+srt('n4_hangrend','Hangrend','Milyen hangrendű a szó?',['mély hangrendű','magas hangrendű','vegyes hangrendű'],`
+kapu@0;alma@0;autó@0;dob@0;ablak@0;torony@0;bagoly@0;
+kerék@1;tükör@1;fésű@1;cipő@1;szem@1;erdő@1;gyümölcs@1;
+papír@2;kávé@2;virág@2;tulipán@2;sárgarépa@2;fiók@2;kocsi@2`,it=>it[1]==='mély hangrendű'?`${it[0]}: csak mély magánhangzó (a, á, o, ó, u, ú) van benne.`:it[1]==='magas hangrendű'?`${it[0]}: csak magas magánhangzó (e, é, i, í, ö, ő, ü, ű) van benne.`:`${it[0]}: mély és magas magánhangzó is van benne.`);
+lst('n4_maghossz','Rövid vagy hosszú?','Melyik a helyes írásmód?',`
+A ___ mélyéről vizet merítünk.|kút|kut/kútt|kút: hosszú ú
+Fáj a ___, mert megütöttem.|térdem|terdem/térddem|térd: hosszú é
+A ___ csörög a szekrényen.|óra|ora/órra|óra: hosszú ó
+Kövecske ___ a homokozóban.|ül|űl/üll|ül: rövid ü
+A ___ zöld a mezőn.|fű|fü/fűű|fű: hosszú ű
+Lili szép ___ fest.|képet|kepet/képpet|kép: hosszú é
+A ___ felolvasztja a havat.|napsütés|napsűtés/napsütéss|napsütés: rövid ü
+A ___ a bokor alatt alszik.|sün|sűn/sünn|sün: rövid ü`);
+
+/* ===== témák: új feladatok hozzárendelése, új témák ===== */
+const NA=(id,E,M,H)=>{const T=TOP[id];if(!T)return;E.forEach(g=>{if(!T.E.includes(g))T.E.push(g)});(M||E).forEach(g=>{if(!T.M.includes(g))T.M.push(g)});(H||M||E).forEach(g=>{if(!T.H.includes(g))T.H.push(g)})};
+NA('n4szoveg',['n4_szovsor']);
+NA('n4mf',['n4_mfkb','n4_mfjel'],['n4_mfkb','n4_mfmit','n4_mfjel'],['n4_mfmit','n4_mfat']);
+NA('n4szavak',['n4_kakukk'],['n4_kakukk','n4_tobbjel'],['n4_tobbjel']);
+NA('n4ossz',['n4_osszvagy','n4_osszkep'],['n4_osszkep','n4_osszbont2'],['n4_osszbont2','n4_osszvagy']);
+NA('n4ido',['n4_idokb'],['n4_idokb','n4_igealak'],['n4_igealak']);
+NA('n4szem',['n4_szemkb'],['n4_szemkb'],['n4_igealak']);
+NA('n4jly',['n4_jlyige']);
+NA('maskepp',['n4_mkhat']);
+NA('n4told',['n4_kerdes','n4_hova'],['n4_hova','n4_valvel'],['n4_valvel']);
+NA('n4tul',['n4_tulfaj2','n4_tulhely'],['n4_tulhely','n4_tuli'],['n4_tuli','n4_tulhely']);
+NA('n4tulaj',['n4_szofaj'],['n4_mfok2'],['n4_mfok2']);
+NA('n4szam',['n4_szamfaj'],['n4_szamfaj','n4_szamhely'],['n4_szamhely']);
+NA('n4kelt',['n4_kelt2']);
+NA('n4hang',['n4_hangrend'],['n4_maghossz'],['n4_hangrend']);
+T('n4szovfaj','Szövegfajták: hír, hirdetés, meghívó, levél',['n4_szovfaj'],['n4_szovfaj'],['n4_szovfaj'],'Minden szövegfajtának megvan a maga célja és formája.','');
+T('n4rokon','Rokon értelmű és ellentétes jelentésű szavak',['n4_rokon','ny_rokon'],['n4_ellent','ny_ellent'],['n4_rokon','n4_ellent'],'Hasonló vagy épp ellentétes a jelentésük.','');
+T('n4igekoto','Az igekötők',['n4_igekoto'],['n4_igekoto','n4_igekirasm'],['n4_igekirasm'],'fel, le, be, ki, el, meg, át, össze, vissza…','');
+T('n4tobbes','A közös nevek többes száma',['ny_tobbes'],['n4_tobbes2','ny_tobbes'],['n4_tobbes2'],'Egy ló, sok ló – két ló, de lovak!','');
+T('n4nevelo','Névelő és névutó',['n4_nevelo','n4_nevfajta'],['n4_nevuto','n4_nevfajta'],['n4_nevutoill','n4_nevuto'],'a, az, egy – alatt, fölött, mögött','');
+T('n4melkep','Tulajdonságot jelentő szavak képzése, helyesírása',['n4_melkep'],['n4_melkep','n4_melhely'],['n4_melhely'],'só → sós, Pécs → pécsi, kék szem → kék szemű','');
+T('n4betur','A betűrend',['ny_abc','n4_betur2'],['ny_betur','n4_betur2'],['ny_betur'],'Az első betű dönt – ha egyforma, a második.','');
+T('n4elval','Az elválasztás szabályai',['ny_elval'],['n4_elval2','ny_elval'],['n4_elval2'],'Szótagonként, de a kétjegyű betűt nem bontjuk!','');
+{const ins=(unit,after,id)=>{const u=CURR[4].magyar.find(x=>x[0]===unit);if(!u)return;const i=u[1].indexOf(after);u[1].splice(i<0?u[1].length:i+1,0,id)};
+ ins('Mondat és szöveg','n4mf','n4szovfaj');ins('A szavak','n4szavak','n4rokon');ins('Cselekvést, történést kifejező szavak','n4szem','n4igekoto');
+ ins('Valakit vagy valamit megnevező szavak','n4told','n4tobbes');ins('Valakit vagy valamit megnevező szavak','n4tul','n4nevelo');
+ ins('Tulajdonságot kifejező szavak','n4tulaj','n4melkep');ins('Ismételjünk!','n4hang','n4betur');ins('Ismételjünk!','n4betur','n4elval');}
+
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
 
@@ -4026,10 +4545,12 @@ const AN={
   for(let i=1;i<parts;i++){const yy=140-120*i/parts;t+=`<line x1="44" y1="${yy}" x2="62" y2="${yy}" stroke="#1f4fd6" stroke-width="2"/>`}
   t+=`<text x="75" y="14" text-anchor="middle" font-size="13" font-weight="800">${lab}</text>`;return AN._svg(150,150,t,150)},
  /* sorban felbukkanó dobozok (pl. helyiérték, lépések) */
- boxes(items,cols){const n=items.length,c=cols||n,bw=Math.min(78,320/c-8),rows=Math.ceil(n/c);let t='';
-  items.forEach((it,i)=>{const x=6+(i%c)*(bw+8),y=8+Math.floor(i/c)*62;const [top,big,col]=Array.isArray(it)?it:['',it,'#1f4fd6'];
-   t+=`<g class="an-p" ${AN._d(i)}><rect x="${x}" y="${y}" width="${bw}" height="54" rx="10" fill="${col||'#1f4fd6'}"/><text x="${x+bw/2}" y="${y+17}" font-size="11" text-anchor="middle" fill="#fff">${top}</text><text x="${x+bw/2}" y="${y+43}" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">${big}</text></g>`});
-  return AN._svg(c*(bw+8)+4,rows*62+8,t)},
+ boxes(items,cols){const n=items.length,P=items.map(it=>Array.isArray(it)?it:['',it,'#1f4fd6']),L=Math.max(...P.map(p=>String(p[1]).length),1);
+  let c=cols||n;const BW=c=>Math.min(c<=2?150:c===3?100:78,320/c-8),fsOf=c=>Math.min(20,Math.floor((BW(c)-6)/(L*.6)));if(!cols)while(c>2&&fsOf(c)<17)c--;
+  const bw=BW(c),fs=Math.max(11,fsOf(c)),rows=Math.ceil(n/c);let t='';
+  P.forEach((it,i)=>{const x=6+(i%c)*(bw+8),y=8+Math.floor(i/c)*62;const [top,big,col]=it,tl=String(top).length,tfs=Math.min(11,Math.floor((bw-4)/(Math.max(tl,1)*.58)));
+   t+=`<g class="an-p" ${AN._d(i)}><rect x="${x}" y="${y}" width="${bw}" height="54" rx="10" fill="${col||'#1f4fd6'}"/><text x="${x+bw/2}" y="${y+17}" font-size="${tfs}" text-anchor="middle" fill="#fff">${top}</text><text x="${x+bw/2}" y="${y+36+fs*.3}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="#fff">${big}</text></g>`});
+  return AN._svg(c*(bw+8)+4,rows*62+8,t,Math.min(340,c*(bw+8)+4))},
  /* iránytű: a tű megkeresi az északot */
  compass(){let t=`<circle cx="80" cy="80" r="66" fill="#fff" stroke="#334" stroke-width="3"/>`;[['É',80,28],['K',138,85],['D',80,144],['NY',22,85]].forEach((d,i)=>t+=`<text x="${d[1]}" y="${d[2]}" text-anchor="middle" font-size="16" font-weight="800" fill="${i?'#334':'#c92a2a'}">${d[0]}</text>`);
   t+=`<g class="an-needle"><polygon points="80,30 88,80 72,80" fill="#c92a2a"/><polygon points="80,130 88,80 72,80" fill="#adb5bd"/></g><circle cx="80" cy="80" r="5" fill="#334"/>`;return AN._svg(160,160,t,170)},
@@ -4259,6 +4780,187 @@ AC('m4ido',[
  {ic:'📅',h:'A hónapok napjai',t:'Ököl-trükk: számold a hónapokat a bütykeiden! A <b>bütyök</b> 31 napos, a <b>gödör</b> 30 (a február 28 vagy 29).<br>31 nap: jan, márc, máj, júl, aug, okt, dec.'},
  {ic:'⌛',h:'Mennyi ideig tart?',t:'Ugrálj kerek időpontig!<div class="ex">9:40 → 11:15<br>9:40 → 10:00 = 20 perc<br>10:00 → 11:00 = 1 óra<br>11:00 → 11:15 = 15 perc<br>Összesen: <b>1 óra 35 perc</b></div>'},
  {ic:'🏛️',h:'Évszázadok',t:'Egy <b>évszázad</b> 100 év. 1901–2000 a 20. század, 2001–2100 a <b>21. század</b> – most ebben élünk.'+LK.try('Hányadik században volt 1848?','A 19. században (1801–1900).')},
+]);
+
+/* ---- 4. osztály, magyar nyelv: bővített okosító kártyák ---- */
+const NL=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+const BX=AN.boxes;
+
+NL('n4szoveg',[
+ {ic:'🧵',h:'Mitől szöveg a szöveg?',t:'A szöveg mondatai <b>egy témáról</b> szólnak, és <b>összefüggnek</b>: egymásból következnek. Ha a mondatokat összekeverjük, a szöveg értelmetlen lesz.'},
+ {ic:'🏗️',h:'A szöveg részei',t:''+BX([['1.','bevezetés','#1f4fd6'],['2.','tárgyalás','#2f9e44'],['3.','befejezés','#e8590c']])+'A bevezetés elmondja, kiről, miről lesz szó. A tárgyalásban történik a lényeg. A befejezés lezárja a történetet.'},
+ {ic:'🏷️',h:'A jó cím',t:'A cím <b>röviden</b> elárulja, miről szól a szöveg, és kedvet csinál az olvasáshoz.<div class="ex">Szöveg egy kiscicáról, akit Panni talált → jó cím: <b>Panni új barátja</b></div>'},
+ {ic:'🔢',h:'A sorrend fontos!',t:'Gondold végig, mi történt <b>először</b>, mi <b>utána</b> és mi a <b>végén</b>. Segítenek az időt jelző szavak: <b>először, aztán, később, végül</b>.'+LK.try('Melyik jön előbb? „Megettük a palacsintát.” vagy „Kikevertük a tésztát.”','Előbb kikeverjük a tésztát.')},
+]);
+NL('n4mf',[
+ {ic:'🎭',h:'Öt mondatfajta egy képen',t:''+BX([['kijelentő','.','#1f4fd6'],['kérdő','?','#2f9e44'],['felkiáltó','!','#e8590c'],['felszólító','!','#7048e8'],['óhajtó','!','#c2255c']],5)+'A mondat fajtáját az dönti el, <b>mit akar</b> a beszélő: közöl, kérdez, érzelmet fejez ki, kér vagy kíván.'},
+ {ic:'💬',h:'Kijelentő mondat',t:'<b>Közöl</b> valamit, megállapít. A végén <b>pont</b>.<div class="ex">Kövecske homokvárat épít.</div>'},
+ {ic:'❓',h:'Kérdő mondat',t:'<b>Kérdez</b>, érdeklődik. A végén <b>kérdőjel</b>. Gyakran kérdőszóval kezdődik: ki, mi, hol, mikor, miért, hány…<div class="ex">Hol van a tornacipőm?</div>Kérdőszó nélkül is lehet: „Jössz velem?” – itt a hanglejtés mutatja a kérdést.'},
+ {ic:'😮',h:'Felkiáltó mondat',t:'<b>Erős érzelmet</b> fejez ki: örömöt, meglepődést, fájdalmat, ijedtséget. A végén <b>felkiáltójel</b>.<div class="ex">Jaj, de fáj! – Hurrá, győztünk!</div>'},
+ {ic:'👉',h:'Felszólító mondat',t:'<b>Kér, utasít, tilt</b>. A végén <b>felkiáltójel</b>.<div class="ex">Csukd be az ajtót! – Légy szíves, segíts! – Ne fuss a folyosón!</div>'},
+ {ic:'🌠',h:'Óhajtó mondat',t:'<b>Kívánságot, vágyat</b> fejez ki. Gyakran a <b>bárcsak, bár, de jó lenne</b> szavakkal kezdődik. A végén <b>felkiáltójel</b>.<div class="ex">Bárcsak esne a hó!</div>'+LK.try('Milyen mondat: „Bár velünk jöhetnél!”','<b>óhajtó</b>')},
+]);
+NL('n4szovfaj',[
+ {ic:'📰',h:'A hír',t:'Röviden, <b>tárgyilagosan</b> közöl egy friss eseményt. Felel a kérdésekre: <b>mi? hol? mikor? ki? hogyan?</b> A hírben nincs vélemény.<div class="ex">Tegnap új zsiráfkölyök született az állatkertben.</div>'},
+ {ic:'📌',h:'A hirdetés',t:'Rövid szöveg, amely <b>elad, keres vagy felajánl</b> valamit. Mindig legyen benne az <b>elérhetőség</b> (telefonszám, cím).<div class="ex">Eladó egy alig használt piros bicikli. Tel.: 06 30 123 4567</div>'},
+ {ic:'💌',h:'A meghívó',t:'Benne van:'+BX([['','alkalom','#1f4fd6'],['','időpont','#2f9e44'],['','helyszín','#e8590c'],['','meghívó','#7048e8']])+'<div class="ex">Kedves Bence! Szeretettel meghívlak a születésnapomra szombaton 3 órára, hozzánk. Panni</div>'},
+ {ic:'📣',h:'A felhívás',t:'<b>Cselekvésre buzdít</b>: arra kér, hogy tegyünk meg valamit. Gyakran felszólító mondatok vannak benne.<div class="ex">Gyűjtsünk papírt! Hozzátok be pénteken 8 órára!</div>'},
+ {ic:'🎙️',h:'A tudósítás',t:'Egy eseményről <b>részletesen, időrendben</b> számol be, mintha ott lennénk. Például egy meccsről, egy kirándulásról, egy iskolai ünnepségről.'},
+ {ic:'✉️',h:'A levél részei',t:''+BX([['1.','keltezés','#1f4fd6'],['2.','megszólítás','#2f9e44'],['3.','szöveg','#e8590c'],['4.','elköszönés','#7048e8'],['5.','aláírás','#c2255c']])+'<div class="ex">Kedves Nagyi! … Szeretettel ölel: Lili</div>'},
+ {ic:'📖',h:'Az elbeszélés',t:'Egy <b>történetet</b> mesél el: <b>bevezetés</b> (hol, mikor, kik), <b>tárgyalás</b> (mi történt), <b>befejezés</b> (hogyan végződött). Lehet igaz vagy kitalált.'},
+ {ic:'🧭',h:'Melyiket mikor?',t:'Meghívnál valakit → <b>meghívó</b><br>Elmesélnél egy eseményt → <b>elbeszélés</b>, <b>tudósítás</b><br>Eladnál valamit → <b>hirdetés</b><br>Írnál a nagyinak → <b>levél</b><br>Mozgósítanád az osztályt → <b>felhívás</b>'},
+]);
+NL('n4szavak',[
+ {ic:'🔀',h:'Többjelentésű szavak',t:'Ugyanaz a szó <b>több, egymással rokon</b> dolgot is jelenthet.<div class="ex">levél: a fa levele – a postán küldött levél<br>toll: a madár tolla – az íróeszköz</div>'},
+ {ic:'🥚',h:'Kakukktojás',t:'Ha egy sorban az egyik szó nem illik a többihez, keresd meg, <b>mi a közös</b> a többiben!<div class="ex">alma, körte, szilva, <b>répa</b> → a répa zöldség</div>'},
+ {ic:'🐦',h:'Hangutánzó, hangulatfestő szavak',t:'<b>Hangutánzó</b>: utánozza a hangot – csiripel, zúg, kopog, nyávog.<br><b>Hangulatfestő</b>: a mozgást, látványt festi le – totyog, cammog, lötyög, pislákol.'},
+ {ic:'✂️',h:'A szó és a mondat',t:'A mondat szavakból áll. A szavak között szóközt hagyunk. Ha meg akarod számolni a szavakat, a névelőt (a, az, egy) is számold!'},
+]);
+NL('n4rokon',[
+ {ic:'👯',h:'Rokon értelmű szavak',t:'<b>Hasonló</b> a jelentésük, de nem egészen ugyanaz.'+BX(['fut','szalad','rohan','iramodik'])+'A „rohan” gyorsabb, mint a „fut”!'},
+ {ic:'↔️',h:'Ellentétes jelentésű szavak',t:'A jelentésük <b>ellentétes</b>.'+BX([['','hideg','#1f4fd6'],['↔','',"#adb5bd"],['','meleg','#e8590c']])+'<div class="ex">nappal – éjjel, nyer – veszít, nyitva – zárva</div>'},
+ {ic:'🎨',h:'Miért jók a rokon értelmű szavak?',t:'Ha a fogalmazásodban mindig ugyanazt a szót ismétled, unalmas lesz. Válogass!<div class="ex">Ment, ment, ment… → <b>sétált, sietett, ballagott</b></div>'},
+ {ic:'🐘',h:'Megnevezések',t:'Főnevek is lehetnek rokon értelműek: <b>ház – lakás – otthon</b>, <b>út – ösvény – csapás</b>, <b>barát – pajtás – cimbora</b>.'},
+ {ic:'🌈',h:'Tulajdonságok',t:'<b>szép – csinos – gyönyörű</b><br><b>okos – értelmes – eszes</b><br>Ellentétben: <b>bátor ↔ gyáva</b>, <b>szorgalmas ↔ lusta</b>.'},
+ {ic:'🏃',h:'Cselekvések',t:'<b>beszél – mond – mesél – csacsog</b><br><b>néz – figyel – bámul – les</b><br>Ellentétben: <b>belép ↔ kilép</b>, <b>dicsér ↔ szid</b>.'},
+ {ic:'⚠️',h:'Csapda: nem mindig cserélhetők',t:'A rokon értelmű szót nem mindig lehet a helyére tenni. „Kövecske <b>szalad</b> a homokozóba.” – jó. „Az óra <b>szalad</b>.” – itt mást jelent!'},
+ {ic:'🧠',h:'Gyakorló tipp',t:'Mondj minden szóhoz egy rokon értelműt és egy ellentéteset!'+LK.try('gyors → rokon értelmű? ellentétes?','rokon: <b>sebes</b>, ellentétes: <b>lassú</b>')},
+]);
+NL('n4ossz',[
+ {ic:'🧩',h:'Hogy lesz belőle összetett szó?',t:''+BX([['előtag','hó','#1f4fd6'],['+',''],['utótag','ember','#e8590c']])+'Két önálló szóból egy <b>új jelentésű</b> szó lesz: <b>hóember</b>. Egybeírjuk!'},
+ {ic:'🔍',h:'Előtag és utótag',t:'Az <b>utótag</b> mondja meg, MI az: iskola<b>táska</b> → egy táska. Az <b>előtag</b> pontosítja: MILYEN táska? <b>iskola</b>táska.'},
+ {ic:'🚫',h:'Nem minden hosszú szó összetett',t:'A <b>szivárvány, televízió, katica</b> nem bontható két önálló szóra. Az <b>ablakkeret</b> igen: ablak + keret.'},
+ {ic:'✂️',h:'Elválasztásnál',t:'Az összetett szót a <b>két tag határán</b> is elválaszthatjuk: <b>hó-em-ber</b>, <b>kert-ka-pu</b>.'},
+]);
+NL('n4ido',[
+ {ic:'⏳',h:'Három idő',t:''+BX([['tegnap','múlt','#7048e8'],['ma','jelen','#2f9e44'],['holnap','jövő','#e8590c']])+'Az ige megmutatja, <b>mikor</b> történik a cselekvés.'},
+ {ic:'🕰️',h:'A múlt idő jele',t:'A múlt idő jele a <b>-t, -tt</b>.<div class="ex">olvas → olvas<b>t</b><br>ír → ír<b>t</b><br>ül → ül<b>t</b></div>'},
+ {ic:'🔮',h:'A jövő idő',t:'Kétféleképpen fejezhetjük ki:<br>1. a <b>fog</b> szóval: olvasni <b>fogok</b><br>2. jelen idejű alakkal és időt jelző szóval: <b>holnap</b> olvasok.'},
+ {ic:'🔁',h:'Tedd át!',t:'<div class="ex">Most <b>rajzolok</b>. (jelen)<br>Tegnap <b>rajzoltam</b>. (múlt)<br>Holnap <b>rajzolni fogok</b>. (jövő)</div>'+LK.try('Tedd múlt időbe: „Kövecske hintázik.”','Kövecske <b>hintázott</b>.')},
+]);
+NL('n4szem',[
+ {ic:'👥',h:'Hat személy',t:''+BX(['én','te','ő','mi','ti','ők'],6)+'Az ige végződése megmutatja, <b>ki</b> cselekszik.'},
+ {ic:'🧩',h:'A végződések',t:'<div class="ex">én olvas<b>ok</b> · te olvas<b>ol</b> · ő olvas<br>mi olvas<b>unk</b> · ti olvas<b>tok</b> · ők olvas<b>nak</b></div>Magas hangrendű igéknél a végződés is magas: kér<b>ek</b>, kér<b>sz</b>, kér, kér<b>ünk</b>, kér<b>tek</b>, kér<b>nek</b>.'},
+ {ic:'🙋',h:'Egyes és többes szám',t:'<b>Egyes szám</b>: én, te, ő – egy személy.<br><b>Többes szám</b>: mi, ti, ők – több személy.'},
+ {ic:'🎯',h:'Hogyan döntsd el?',t:'Tedd elé a személyes névmást, és nézd meg, melyik illik hozzá!'+LK.try('futtok → ki?','<b>ti</b> futtok')},
+]);
+NL('n4igekoto',[
+ {ic:'🧷',h:'Mi az igekötő?',t:'Kis szócska, amely az ige elé kapcsolódik, és <b>megváltoztatja</b> vagy <b>pontosítja</b> a jelentését.'+BX([['','fel','#1f4fd6'],['','le','#2f9e44'],['','be','#e8590c'],['','ki','#7048e8'],['','el','#c2255c'],['','meg','#0b7285']],6)},
+ {ic:'🧭',h:'Irányt mutat',t:'<div class="ex"><b>fel</b>megy – <b>le</b>megy<br><b>be</b>megy – <b>ki</b>megy<br><b>át</b>megy – <b>vissza</b>megy</div>Ugyanaz az ige, más irány!'},
+ {ic:'✅',h:'Befejezettséget jelez',t:'A <b>meg</b> igekötő gyakran azt mutatja, hogy a cselekvés <b>kész</b>: főz → <b>meg</b>főz (kész az étel), ír → <b>meg</b>ír (kész a lecke).'},
+ {ic:'🔗',h:'Mikor írjuk egybe?',t:'Ha az igekötő <b>közvetlenül az ige előtt</b> áll: <b>felmászott</b>, <b>beszaladt</b>, <b>megette</b>.'},
+ {ic:'✂️',h:'Mikor írjuk külön?',t:'Ha az igekötő <b>az ige után</b> kerül, vagy más szó áll közöttük:<div class="ex">Mássz <b>fel</b>! – Nem kapcsolta <b>le</b>. – <b>El</b> fog menni.</div>'},
+ {ic:'🔄',h:'Az igekötő vándorol',t:'<div class="ex">Kövecske <b>fel</b>mászott a csúszdára. (egybe)<br>Kövecske nem mászott <b>fel</b> a csúszdára. (külön)<br>Kövecske <b>fel</b> akart mászni. (külön)</div>'},
+ {ic:'🎨',h:'Új jelentés',t:'Az igekötő egészen új jelentést is adhat: <b>ír</b> – <b>fel</b>ír (jegyzetel) – <b>le</b>ír (lemásol) – <b>át</b>ír (kijavít) – <b>alá</b>ír (nevét írja rá).'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Melyik igekötő illik? „A labda ___gurult az ágy alá.”'+LK.try('A labda ___gurult az ágy alá.','<b>be</b>gurult')},
+]);
+NL('egybe',[
+ {ic:'🧺',h:'Emlékeztető',t:'Az igekötőt az ige elé <b>egybeírjuk</b> (beszalad), mögé <b>külön</b> (szalad be). A „nem” tagadószót mindig <b>külön</b> írjuk az igétől: nem tudom.'},
+ {ic:'🔮',h:'A fog szó',t:'„olvasni <b>fog</b>” – a fog külön szó. Igekötővel: „<b>el</b> fog menni” – mindhárom külön!'},
+ {ic:'👉',h:'Felszólításnál',t:'<div class="ex">Gyere <b>be</b>! (külön) – <b>Be</b>jöhetsz. (egybe)</div>'},
+ {ic:'🧠',h:'Tipp',t:'Olvasd fel hangosan! Ahol a hangsúly az igekötőn van, és az ige előtt áll, ott egybeírjuk.'},
+]);
+NL('maskepp',[
+ {ic:'🗣️',h:'Ahogy mondjuk ≠ ahogy írjuk',t:'Beszédben a hangok <b>hatnak egymásra</b>, de írásban megtartjuk a szó eredeti alakját (<b>szóelemzés</b>).'+BX([['mondjuk','[láttya]','#adb5bd'],['írjuk','látja','#2f9e44']],2)},
+ {ic:'🔉',h:'Zöngésség szerinti hasonulás',t:'<div class="ex">népdal [nébdal] · vasgolyó [vazsgolyó] · méztől [mésztől] · kútban [kúdban]</div>Írásban: a szó eredeti betűi maradnak.'},
+ {ic:'🧲',h:'Összeolvadás',t:'Két hang egy harmadikká olvad össze kiejtéskor:<div class="ex">látja [láttya] · adjon [aggyon] · hagyja [haggya] · tetszik [teccik]</div>'},
+ {ic:'🧠',h:'Hogyan jössz rá?',t:'Bontsd a szót <b>szótőre és toldalékra</b>! lát + ja → <b>látja</b>; egész + ség → <b>egészség</b>.'+LK.try('Hogyan írjuk: [aggyuk]?','ad + juk = <b>adjuk</b>')},
+]);
+NL('n4jly',[
+ {ic:'🔎',h:'Az igékben is figyelj!',t:'Ly-nal írjuk: <b>folyik, mosolyog, gomolyog, hömpölyög, golyózik, pályázik, lyukaszt</b>.'},
+ {ic:'👉',h:'Felszólító -j',t:'A felszólító mód jele <b>-j</b>: vár<b>j</b>, tanul<b>j</b>, köszön<b>j</b>. Ha az ige ll-re végződik: áll + j = <b>állj</b>, száll + j = <b>szállj</b>.'},
+ {ic:'🧠',h:'Rokon szavak segítenek',t:'Ha tudod, hogy <b>golyó</b>, akkor <b>golyózik</b>; ha <b>pálya</b>, akkor <b>pályázik</b>; ha <b>lyuk</b>, akkor <b>lyukaszt</b>.'},
+ {ic:'📚',h:'Olvass sokat!',t:'A ly-os szavakat <b>meg kell jegyezni</b>. A legjobb módszer: minél többet olvasol, annál jobban „látod”, melyik a helyes.'},
+]);
+NL('n4told',[
+ {ic:'🧱',h:'Szótő + toldalék',t:''+BX([['szótő','ház','#1f4fd6'],['toldalék','ban','#e8590c']],2)+'A toldalék a szótő végére kerül, és megváltoztatja a szó jelentését: ház → házban, házból, házat.'},
+ {ic:'🗺️',h:'Hová? Hol? Honnan?',t:'<div class="ex">Hová? → iskolá<b>ba</b>, pad<b>ra</b>, orvos<b>hoz</b><br>Hol? → iskolá<b>ban</b>, pad<b>on</b>, orvos<b>nál</b><br>Honnan? → iskolá<b>ból</b>, pad<b>ról</b>, orvos<b>tól</b></div>'},
+ {ic:'🔤',h:'Hangrend szerint',t:'A mély hangrendű szó mély toldalékot kap, a magas magasat: <b>ház-ban</b>, de <b>kert-ben</b>; <b>asztal-hoz</b>, de <b>szék-hez</b>, <b>tűz-höz</b>.'},
+ {ic:'🔗',h:'A -val, -vel hasonul',t:'Mássalhangzó után a <b>v</b> átalakul az előtte álló hanggá:'+BX([['','kés','#1f4fd6'],['+','vel','#adb5bd'],['=','késsel','#e8590c']],3)+'pad + val = <b>paddal</b>, ház + val = <b>házzal</b>. Magánhangzó után marad: autó<b>val</b>.'},
+ {ic:'🧮',h:'Kétjegyű betűnél',t:'Kétjegyű betűnél csak az <b>első jegyet</b> kettőzzük:<div class="ex">kulcs + val = <b>kulccsal</b><br>kosz + val = <b>kosszal</b><br>pénz + vel = <b>pénzzel</b></div>'},
+ {ic:'🅰️',h:'Az a és e megnyúlik',t:'Ha a szó a-ra vagy e-re végződik, toldaléknál megnyúlik: labd<b>a</b> → labd<b>á</b>ban, mes<b>e</b> → mes<b>é</b>vel.'},
+]);
+NL('n4tobbes',[
+ {ic:'🐴',h:'A többes szám jele: -k',t:''+BX([['egy','autó','#1f4fd6'],['sok','autók','#e8590c']],2)+'Sokszor kötőhang is kell: ház → ház<b>a</b>k, kert → kert<b>e</b>k, tükör → tükr<b>ö</b>k.'},
+ {ic:'🔄',h:'Változó szótő',t:'Néhány szónál a tő is megváltozik:<div class="ex">ló → <b>lovak</b> · kő → <b>kövek</b> · tó → <b>tavak</b> · fű → <b>füvek</b></div>'},
+ {ic:'✂️',h:'Kiesik egy hang',t:'<div class="ex">bokor → <b>bokrok</b> · sátor → <b>sátrak</b> · tükör → <b>tükrök</b> · majom → <b>majmok</b></div>A második szótag magánhangzója kiesik.'},
+ {ic:'📏',h:'Rövidül a hang',t:'<div class="ex">kéz → <b>kezek</b> · víz → <b>vizek</b> · út → <b>utak</b> · madár → <b>madarak</b> · kerék → <b>kerekek</b></div>'},
+ {ic:'🔢',h:'Számnév után egyes szám!',t:'Ha számnév áll előtte, <b>nem</b> tesszük többes számba: <b>három alma</b> (nem: három almák), <b>sok gyerek</b>.'},
+ {ic:'🧠',h:'Hogyan találd ki?',t:'Mondd ki: „sok …”! A fül általában eligazít.'+LK.try('Mi a többes száma: levél?','<b>levelek</b>')},
+ {ic:'👀',h:'Egyes vagy többes?',t:'A <b>-k</b> a szó végén általában többes számot jelez: virágo<b>k</b>, almá<b>k</b>. De vigyázz: a <b>bak</b>, <b>rák</b>, <b>pók</b> egyes számú szavak!'},
+ {ic:'📚',h:'Mire jó?',t:'A többes szám megmutatja, hogy <b>több</b> élőlényről, tárgyról van szó, ha nem mondjuk meg pontosan, hányról.'},
+]);
+NL('n4tul',[
+ {ic:'🏙️',h:'Településnevek',t:'Egybeírjuk, nagy kezdőbetűvel: <b>Kiskunfélegyháza, Mátraszentimre, Bükkszentkereszt</b>.'},
+ {ic:'⛰️',h:'Földrajzi nevek köznévvel',t:'Ha a névben köznév is van, kötőjellel kapcsoljuk, a köznév kisbetűs: <b>Fekete-tenger, Balaton-felvidék, Hévíz-patak</b>.'},
+ {ic:'🏛️',h:'Intézménynevek',t:'Minden tagja nagy kezdőbetűs: <b>Nemzeti Színház, Magyar Nemzeti Múzeum, Petőfi Sándor Általános Iskola</b>.'},
+ {ic:'📚',h:'Címek',t:'Csak az <b>első szó</b> nagy kezdőbetűs (és ami tulajdonnév): <b>A Pál utcai fiúk, Téli berek, Csodák palotája</b>. Az újságok neve kivétel: <b>Nemzeti Sport</b>.'},
+ {ic:'🔗',h:'Toldalékolás',t:'<div class="ex">Kovács + val = <b>Kováccsal</b><br>Pál + val = <b>Pállal</b><br>Kiss + sel = <b>Kiss-sel</b> (3 egyforma betűt nem írunk!)</div>'},
+ {ic:'⬇️',h:'Az -i képző kisbetűs!',t:'Ha a tulajdonnévhez -i kerül, kisbetűvel írjuk: Budapest → <b>budapesti</b>, Balaton → <b>balatoni</b>, Fekete-tenger → <b>fekete-tengeri</b>.'},
+]);
+NL('n4nevelo',[
+ {ic:'🔤',h:'A névelő',t:'A főnév <b>előtt</b> álló kis szó: <b>a, az, egy</b>.'+BX([['határozott','a, az','#1f4fd6'],['határozatlan','egy','#e8590c']],2)},
+ {ic:'🅰️',h:'a vagy az?',t:'<b>Mássalhangzó</b> előtt <b>a</b>: a kutya, a ház.<br><b>Magánhangzó</b> előtt <b>az</b>: az alma, az iskola, az óra.'},
+ {ic:'🎯',h:'Határozott: ismerjük',t:'„<b>A</b> kutya ugat.” – tudjuk, melyik kutya (a miénk).<br>„<b>Egy</b> kutya ugat.” – valamelyik kutya, nem tudjuk, melyik.'},
+ {ic:'🔢',h:'Számok előtt',t:'Az számít, hogyan <b>mondjuk ki</b> a számot: <b>az</b> 5. osztály (ötödik), <b>a</b> 2. emelet (második), <b>az</b> 1848-as év (ezernyolcszáz…).'},
+ {ic:'📍',h:'A névutó',t:'A főnév <b>után</b> álló, külön írt szó, amely helyet, időt fejez ki:'+BX(['alatt','fölött','mögött','előtt','mellett'])+'<div class="ex">a ház <b>mögött</b>, ebéd <b>után</b></div>'},
+ {ic:'↔️',h:'Hol? Hová? Honnan?',t:'A névutóknak is van iránya: az asztal <b>alá</b> (hová?), az asztal <b>alatt</b> (hol?), az asztal <b>alól</b> (honnan?).'},
+ {ic:'✂️',h:'Külön írjuk!',t:'A névutót <b>mindig külön</b> írjuk a főnévtől: a ház előtt, a fa felé, a doboz helyett.'},
+ {ic:'🧠',h:'Gyakorold!',t:'Melyik névelő illik? ___ udvar'+LK.try('___ udvar, ___ kapu','<b>az</b> udvar, <b>a</b> kapu')},
+]);
+NL('n4tulaj',[
+ {ic:'🎨',h:'Milyen? Milyenek?',t:'A tulajdonságot jelentő szavak (melléknevek) megmutatják, <b>milyen</b> valaki vagy valami: piros, okos, magas, budapesti.'},
+ {ic:'📶',h:'Három fok',t:''+BX([['alapfok','szép','#1f4fd6'],['középfok','szebb','#2f9e44'],['felsőfok','legszebb','#e8590c']],3)+'A középfok jele <b>-bb</b>, a felsőfoké <b>leg-…-bb</b>.'},
+ {ic:'🔀',h:'Rendhagyók',t:'<div class="ex">jó – <b>jobb</b> – legjobb<br>sok – <b>több</b> – legtöbb<br>kicsi – <b>kisebb</b> – legkisebb<br>bátor – <b>bátrabb</b> – legbátrabb</div>'},
+ {ic:'🧠',h:'Melyik szófaj?',t:'Kérdezz rá! <b>Ki? Mi?</b> → megnevezés · <b>Milyen?</b> → tulajdonság · <b>Mit csinál?</b> → cselekvés · <b>Hány? Mennyi?</b> → szám'},
+]);
+NL('n4melkep',[
+ {ic:'🏭',h:'Szóból új szó',t:'Megnevezésből tulajdonság lesz, ha képzőt teszünk hozzá:'+BX([['','só','#1f4fd6'],['+','s','#adb5bd'],['=','sós','#e8590c']],3)+'<div class="ex">virág → virágos · nap → napos · eső → esős</div>'},
+ {ic:'📍',h:'Az -i képző',t:'Helyhez, időhöz tartozást fejez ki: tavasz → <b>tavaszi</b>, iskola → <b>iskolai</b>, Pécs → <b>pécsi</b>.'},
+ {ic:'👁️',h:'Az -ú, -ű képző',t:'Valamilyen testrésszel, résszel rendelkező: <b>kék szemű</b>, <b>hosszú lábú</b>, <b>nagy fülű</b>. Mély hangrendű szónál -ú, magasnál -ű.'},
+ {ic:'✂️',h:'Külön írjuk!',t:'A kéttagú, -ú/-ű végű kifejezést <b>külön</b> írjuk: kék szemű, hosszú hajú, négy lábú.'},
+ {ic:'🔄',h:'Változó szótő',t:'<div class="ex">hó → <b>havas</b> · kő → <b>köves</b> · víz → <b>vizes</b> · ló → <b>lovas</b></div>'},
+ {ic:'⚠️',h:'Figyelj a végére!',t:'A tulajdonságot jelentő szavak végén általában <b>hosszú ú, ű</b> áll: szomorú, savanyú, hosszú, keserű, nagyszerű, kék szemű.'},
+ {ic:'🔤',h:'Kisbetű!',t:'A földrajzi névből képzett szó <b>kisbetűs</b>: Duna → <b>dunai</b>, Balaton → <b>balatoni</b>, Mátra → <b>mátrai</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Milyen? kő → ?'+LK.try('kő → milyen?','<b>köves</b> (köves út)')},
+]);
+NL('n4szam',[
+ {ic:'🔢',h:'Négyféle számnév',t:''+BX([['pontos','három','#1f4fd6'],['sorszám','harmadik','#2f9e44'],['tört','harmad','#e8590c'],['határozatlan','sok','#7048e8']],4)},
+ {ic:'✍️',h:'Betűvel 2000-ig',t:'2000-ig <b>egybeírjuk</b>: ezernyolcszáznegyvennyolc, kétezer.'},
+ {ic:'➖',h:'2000 fölött kötőjel',t:'Az ezres után kötőjel: <b>kétezer-huszonhat</b>, <b>háromezer-ötszáz</b>.'},
+ {ic:'🔢',h:'Sorszám ponttal',t:'Számjeggyel írt sorszám után <b>pont</b>: <b>4.</b> osztály, <b>3.</b> helyezés. A dátumban is: május <b>12.</b>'},
+]);
+NL('n4kelt',[
+ {ic:'📅',h:'A keltezés sorrendje',t:''+BX([['1.','hely','#1f4fd6'],['2.','év.','#2f9e44'],['3.','hónap','#e8590c'],['4.','nap.','#7048e8']],4)+'<div class="ex">Budapest, 2026. december 3.</div>'},
+ {ic:'🔤',h:'A hónap kisbetűvel',t:'A hónapok nevét <b>kisbetűvel</b> írjuk: január, május, december.'},
+ {ic:'🔢',h:'Számjegyekkel',t:'Minden szám után pont: <b>2026. 12. 03.</b> A pont után szóköz jár.'},
+ {ic:'✉️',h:'Hol használjuk?',t:'Levélben, meghívón, kérvényben, naplóban – mindenhol, ahol fontos, hogy <b>mikor és hol</b> írtuk.'},
+]);
+NL('n4betur',[
+ {ic:'🔤',h:'Az ábécé',t:'A magyar ábécének <b>44</b> betűje van. A kétjegyű (cs, dz, gy, ly, ny, sz, ty, zs) és a háromjegyű (dzs) betűk <b>külön betűnek</b> számítanak.'},
+ {ic:'1️⃣',h:'Az első betű dönt',t:'<div class="ex"><b>a</b>lma · <b>b</b>éka · <b>c</b>ica · <b>cs</b>iga · <b>d</b>inó</div>Ha az első betűk egyformák, a <b>második</b> dönt, aztán a harmadik…'},
+ {ic:'🔀',h:'c előbb, mint cs',t:'A kétjegyű betű a hozzá hasonló egyjegyű <b>után</b> jön: c → cs, g → gy, l → ly, n → ny, s → sz, t → ty, z → zs.<div class="ex">sas · sün · <b>sz</b>oba</div>'},
+ {ic:'🅰️',h:'a = á, e = é?',t:'Betűrendnél az <b>a</b> és <b>á</b>, az <b>e</b> és <b>é</b> (és a többi rövid–hosszú pár) először <b>egyformának</b> számít: <b>ágy, alma, autó</b> – a 2. betű dönt.'},
+ {ic:'📚',h:'Hol használjuk?',t:'Szótárban, telefonkönyvben, névsorban, könyvtárban, a tartalomjegyzékben és a számítógépes listákban.'},
+ {ic:'🧭',h:'Lépésről lépésre',t:'1. Írd fel az első betűket. 2. Rakd őket ábécérendbe. 3. Ahol egyforma az első betű, nézd a másodikat.'},
+ {ic:'👪',h:'Névsor',t:'Névsornál a <b>vezetéknév</b> dönt, aztán az utónév: Kiss Anna, Kiss Bence, Nagy Lili.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Melyik az első? nyár, nap, nyúl'+LK.try('nyár, nap, nyúl','<b>nap</b> – az n előbb jön, mint az ny.')},
+]);
+NL('n4elval',[
+ {ic:'✂️',h:'Szótagonként',t:'Annyi szótag van, ahány magánhangzó.'+BX(['is','ko','la'],3)+'iskola → <b>is-ko-la</b>'},
+ {ic:'1️⃣',h:'Egy mássalhangzó',t:'Két magánhangzó között egy mássalhangzó a <b>következő</b> sorba kerül: ba-ba, ce-ru-za.'},
+ {ic:'2️⃣',h:'Több mássalhangzó',t:'Ha több mássalhangzó van egymás után, csak az <b>utolsó</b> megy át: asz-tal, ken-der, gyü-mölcs.'},
+ {ic:'🔒',h:'A kétjegyű betű egy betű!',t:'A <b>cs, sz, gy, ny…</b> betűket nem választjuk szét: <b>asz-tal</b> (nem: as-ztal), <b>ka-csa</b>.'},
+ {ic:'👯',h:'Kettőzött betű',t:'<div class="ex">tol-lal · vi-rág-gal · <b>hosz-szú</b> · <b>asz-szony</b></div>A kettőzött kétjegyűt így bontjuk: ssz → sz-sz, ggy → gy-gy: meggyel → <b>megy-gyel</b>.'},
+ {ic:'🧩',h:'Összetett szavak',t:'Az összetett szót a <b>tagok határán</b> is elválaszthatjuk: hó-em-ber, kert-ka-pu, ma-dár-fé-szek.'},
+ {ic:'🚫',h:'Egy betű nem maradhat egyedül',t:'Egyetlen magánhangzót nem hagyunk a sor végén vagy elején: az <b>óra</b> szót nem választjuk el úgy, hogy „ó-” maradjon.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hogyan választod el: tollal?'+LK.try('tollal','<b>tol-lal</b>')},
+]);
+NL('n4hang',[
+ {ic:'🎼',h:'Mély, magas, vegyes',t:''+BX([['mély','kapu','#1f4fd6'],['magas','kerék','#e8590c'],['vegyes','papír','#2f9e44']],3)+'A toldalék is igazodik: kapu<b>ban</b>, kerék<b>ben</b>, papír<b>ban</b>.'},
+ {ic:'⏱️',h:'Rövid – hosszú',t:'A jelentés is változhat: <b>kor – kór</b>, <b>tör – tőr</b>, <b>hal – hall</b>, <b>kerek – kerék</b>.'},
+ {ic:'👂',h:'Hallgasd meg!',t:'Mondd ki lassan, nyújtva: kú-t, té-rd, ó-ra. Ha hosszan hangzik, ékezettel (´ vagy ˝) írjuk.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Milyen hangrendű: tulipán?'+LK.try('tulipán','<b>vegyes</b> (u, a mély; i magas)')},
 ]);
 
 /* ---------- Tárolás ---------- */
