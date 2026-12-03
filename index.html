@@ -157,6 +157,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 .an .an-pulse{animation:anPu 1.8s ease-in-out infinite alternate}@keyframes anPu{0%{opacity:.95}100%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.an *{animation:none!important}}
 /* kártya-felbukkanás */
+.tmap{margin:14px auto 0;text-align:center}.tmap .lsvg{max-width:420px}.tmapc{color:#5b6475;font-size:15px;margin:4px 0 0}
 .lcard{animation:cardIn .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes cardIn{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:none}}
 .tipcard{border:3px solid #f5c400;background:linear-gradient(180deg,#fffbe6,#fff 60%);animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}
@@ -5399,6 +5400,9 @@ NL('n4hang',[
 const KL=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
 const CITY={Pécs:['Pécs',18.23,46.07],Szeged:['Szeged',20.15,46.25],Debrecen:['Debrecen',21.63,47.53],Győr:['Győr',17.63,47.68],Miskolc:['Miskolc',20.78,48.1],Sopron:['Sopron',16.59,47.68],Eger:['Eger',20.38,47.9],Kecskemét:['Kecskemét',19.69,46.9],Veszprém:['Veszprém',17.91,47.09],Szombathely:['Szombathely',16.62,47.23],Kaposvár:['Kaposvár',17.8,46.36],Kőszeg:['Kőszeg',16.54,47.39]};
 const HU=(hl,cs)=>AN.hu(hl,(cs||[]).map(c=>CITY[c]));
+/* térképes kártyák előre kerülnek, hogy rögtön lássa */
+const KLF=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.unshift(...arr)}};
+const KMAP=(id,hl,cs,cap)=>{if(TOP[id])TOP[id].body=(TOP[id].body||'')+`<div class="tmap">${HU(hl,cs)}<p class="tmapc">${cap}</p></div>`};
 
 KL('k4lakh',[
  {ic:'🗺️',h:'Magyarország a térképen',t:''+HU('all',['Pécs','Szeged','Debrecen','Győr','Miskolc'])+'Hazánk Közép-Európában, a <b>Kárpát-medencében</b> fekszik. A fővárosunk <b>Budapest</b>.'},
@@ -5418,7 +5422,7 @@ KL('k4nagyt',[
  {ic:'🏷️',h:'A név elárulja',t:'A nagytáj neve utal a <b>felszínére</b>: <b>alföld</b> = alacsony síkság, <b>dombvidék</b> = dombok, <b>középhegység</b> = közepesen magas hegyek, <b>Alpokalja</b> = az Alpok alja.'},
 ]);
 KL('k4alfold',[
- {ic:'🌾',h:'Az Alföld a térképen',t:''+HU('alfold',['Debrecen','Szeged','Kecskemét'])+'A legnagyobb nagytájunk: az ország közel <b>felét</b> foglalja el.'},
+ {ic:'🌾',h:'Az Alföld a térképen',t:''+HU('alfold',['Debrecen','Szeged'])+'A legnagyobb nagytájunk: az ország közel <b>felét</b> foglalja el.'},
  {ic:'🌊',h:'Folyószabályozás',t:'Régen a Tisza gyakran kiöntött, mocsarak borították a tájat. A 19. században <b>gátakat</b> építettek, és kiegyenesítették a folyót. Így lett szántóföld a mocsárból.'},
 ]);
 KL('k4kisalf',[
@@ -5532,6 +5536,16 @@ KL('k4gazd',[
  {ic:'🧾',h:'A családi költségvetés',t:'A család kiadásai: lakás, rezsi (víz, villany, gáz), étel, ruha, közlekedés, iskola. Jó, ha marad <b>tartalék</b> is váratlan helyzetekre.'},
  {ic:'🎁',h:'Ami nem pénz',t:'A legértékesebb dolgok gyakran ingyen vannak: <b>idő</b> a családdal, barátság, egy közös séta. 🙂'},
 ]);
+
+/* a térképes kártyák a pakli elejére kerülnek, a témák oldalán is ott a térkép */
+['k4lakh','k4telep','k4bp','k4nagyt','k4alfold','k4kisalf','k4alpok','tajak'].forEach(id=>{const T=TOP[id];if(!T||!T.learn)return;const isM=c=>/stroke="#2b3a55"/.test(c.t||'');T.learn=[...T.learn.filter(isM),...T.learn.filter(c=>!isM(c))]});
+KMAP('k4nagyt','all',['Pécs','Szeged','Debrecen','Győr','Miskolc'],'Hazánk hat nagytája');
+KMAP('k4alfold','alfold',['Debrecen','Szeged'],'Az Alföld – a villogó sárga terület');
+KMAP('k4kisalf','kisalf',['Győr','Sopron'],'A Kisalföld – a villogó zöld terület');
+KMAP('k4alpok','alpok',['Sopron','Kőszeg','Szombathely'],'Az Alpokalja – a villogó terület a nyugati határon');
+KMAP('tajak',['dombv','dkh','ekh'],['Pécs','Eger','Miskolc'],'Dunántúli-dombvidék, Dunántúli-középhegység, Északi-középhegység');
+KMAP('k4lakh',null,['Pécs','Szeged','Debrecen','Győr','Miskolc'],'Magyarország és néhány nagyvárosa');
+KMAP('k4np',null,[],'Magyarország');
 
 /* ---- 4. osztály, olvasás: bővített okosító kártyák ---- */
 const OL=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
