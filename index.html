@@ -167,6 +167,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 .tipsrc{display:block;color:#5b6475;font-size:14px;margin-top:4px}
 .pakli .lic{animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ttopic{display:flex;flex-direction:column;align-items:flex-start;position:relative;text-align:left;text-decoration:none;background:#eaf1ff;border-left:7px solid #1f4fd6;border-radius:14px;padding:9px 40px 10px 14px;margin:12px 0 10px}.ttopic small{font-size:13px;font-weight:700;color:#5b6475;letter-spacing:.2px}.ttopic b{font-size:20px;line-height:1.25;color:#173a9e}.ttopic i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;color:#1f4fd6}
 .ptag{display:inline-block;background:#eaf1ff;color:#1f4fd6;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-decoration:none}
 .pakcta{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:3px solid #f5c400;background:#fffbe6}.pakcta span{font-size:40px}.pakcta small{display:block;color:#5b6475}
 .napi{border:2px dashed #f5c400;background:#fffdf3;position:relative;overflow:hidden}.napi .nin{animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}.napi h3{margin:6px 0}.napi .ltx{font-size:18px;margin:6px 0 10px}
@@ -5791,12 +5792,13 @@ function buildQueue(){
 }
 function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set(),tipAt:rnd(4,5),tips:new Set()};S.total=S.queue.length;nextPrac()}
 /* ---- 💡 Tudtad? – gyakorlás közben felbukkanó okosító kártya ---- */
+const tTopic=id=>{const w=where(id);return `<a class="ttopic" href="#t-${id}"><small>📚 ${w?esc(w.u):'Téma'}</small><b>${TOP[id].t}</b><i>›</i></a>`};
 const cardPool=id=>{const T=TOP[id];if(!T)return[];const ids=T.zaro&&T.ids?T.ids:[id],out=[];ids.forEach(k=>{const X=TOP[k];if(X&&X.learn)X.learn.forEach((c,i)=>{if(!c.try)out.push({c,id:k,i})})});return out};
 function showTip(){
   S.tipAt=S.n+rnd(4,6);const P=cardPool(CUR).filter(x=>!S.tips.has(x.id+':'+x.i));if(!P.length)return false;
   const x=pick(P);S.tips.add(x.id+':'+x.i);const left=S.queue.length;
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
-  <section class="card lcard tipcard" style="text-align:center"><span class="tiphd">💡 Tudtad?</span>${x.id!==CUR?`<span class="tipsrc">${TOP[x.id].t}</span>`:''}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
+  <section class="card lcard tipcard" style="text-align:center"><span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn blue" id="go" data-act="tipgo">Értem, jöhet a következő! ›</button></div></section>`;
   window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),spoken(x.c.t)]);return true}
 
@@ -5807,7 +5809,7 @@ function drawPakli(){
   const {g,s,deck}=S;if(!deck.length){app.innerHTML='<section class="card">Ehhez a tantárgyhoz még nincsenek kártyák.</section>';return}
   S.i=(S.i+deck.length)%deck.length;const x=deck[S.i],c=x.c,w=where(x.id);
   app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s],`o${g}-${s}`],['Okosító pakli']])+`<div class="top"><span>🎴 Okosító pakli</span><span>${S.i+1} / ${deck.length}</span><button class="link" data-act="pmix">🔀 Keverés</button></div>
-  <section class="card lcard pakli" style="text-align:center"><a class="ptag" href="#t-${x.id}">${TOP[x.id].t} ›</a><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
+  <section class="card lcard pakli" style="text-align:center">${tTopic(x.id)}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pprev">‹ Előző</button><button class="btn blue" data-act="pnext">Következő kártya ›</button></div></section>
   <p class="pinfo" style="text-align:center">Tipp: a kártyát el is húzhatod oldalra az ujjaddal.</p>`;
   window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),spoken(c.t)]);
@@ -5816,7 +5818,7 @@ function drawPakli(){
 let NAPI=null;
 function napiStart(g,s){clearInterval(NAPI);const deck=shuffle(deckOf(g,s));let i=0;if(!deck.length)return;
   const show=()=>{const el=document.getElementById('napi');if(!el){clearInterval(NAPI);return}const x=deck[i++%deck.length];
-    el.innerHTML=`<div class="nin"><span class="tiphd">💡 Tudtad?</span><h3>${x.c.ic||'💡'} ${x.c.h}</h3><div class="ltx">${x.c.t}</div><div class="row"><a class="ptag" href="#t-${x.id}">${TOP[x.id].t} ›</a><button class="link" data-act="napi">Másikat kérek ↻</button></div></div><i class="nbar"></i>`};
+    el.innerHTML=`<div class="nin"><span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<h3>${x.c.ic||'💡'} ${x.c.h}</h3><div class="ltx">${x.c.t}</div><div class="row"><a class="ptag" href="#t-${x.id}">Ugrás a témához ›</a><button class="link" data-act="napi">Másikat kérek ↻</button></div></div><i class="nbar"></i>`};
   show();NAPI=setInterval(show,14000);S.napi=show}
 
 function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=[null,T.E,T.M,T.H][S.lvl].filter(g=>gens.includes(g));if(!pool.length)pool=gens;const m=S.miss.filter(g=>gens.includes(g));return m.length&&Math.random()<.5?pick(m):pick(pool)}
