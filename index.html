@@ -172,10 +172,41 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 .pakcta{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:3px solid #f5c400;background:#fffbe6}.pakcta span{font-size:40px}.pakcta small{display:block;color:#5b6475}
 .napi{border:2px dashed #f5c400;background:#fffdf3;position:relative;overflow:hidden}.napi .nin{animation:tipIn .6s cubic-bezier(.2,1.5,.4,1)}.napi h3{margin:6px 0}.napi .ltx{font-size:18px;margin:6px 0 10px}
 .napi .nbar{position:absolute;left:0;bottom:0;height:4px;background:#f5c400;animation:nbar 14s linear infinite}@keyframes nbar{from{width:0}to{width:100%}}
+
+/* ---- hibajelzés ---- */
+.card>.flag{position:absolute;top:10px;right:10px;z-index:2}.card>.spk+.flag{right:76px}
+.flag{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#aab3c5;font-size:19px;line-height:34px;padding:0;cursor:pointer;opacity:.75}
+.flag:hover,.flag:focus-visible{color:#e8590c;background:#fff4e6;opacity:1}
+.fsheet{position:fixed;inset:0;background:rgba(20,30,60,0);display:flex;align-items:flex-end;justify-content:center;z-index:50;transition:background .25s}
+.fsheet.on{background:rgba(20,30,60,.45)}
+.fpanel{position:relative;background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.3,1);box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.fsheet.on .fpanel{transform:none}
+.fpanel h3{margin:0 40px 6px 0;font-size:22px}.fsub{color:#5b6475;margin:0 0 14px;font-size:16px}.fmsg{font-size:18px;margin:6px 0 16px}
+.fx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#f1f3f8;font-size:18px;cursor:pointer}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fchip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:16px;font-weight:700;cursor:pointer;color:#2b3a55}
+.fchip.sel{border-color:#1f4fd6;background:#eaf1ff;color:#1f4fd6}
+.fta{width:100%;min-height:70px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;margin-bottom:12px;box-sizing:border-box;resize:vertical}
+.fhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fsend{width:100%}.fsend:disabled{opacity:.45}
+.fanim{position:relative;height:130px;border-radius:16px;overflow:hidden;margin:4px 0 14px;background:#e8f4ff}
+.fanim>svg{position:absolute;inset:0;width:100%;height:100%}
+.fl-far{animation:flS 6s linear infinite}.fl-back{animation:flS 3.2s linear infinite}.fl-front{animation:flS 1.5s linear infinite}
+@keyframes flS{from{transform:translateX(0)}to{transform:translateX(-360px)}}
+.fl-kav{position:absolute;bottom:14px;left:-30%;width:92px;animation:flRun 3.4s cubic-bezier(.3,.7,.4,1) forwards}
+.fl-kav img{width:100%;display:block;animation:flBob .32s ease-in-out infinite alternate}
+.fl-env{position:absolute;width:30px;right:-10px;top:4px;animation:flEnv .32s ease-in-out infinite alternate}
+.fl-sw{position:absolute;left:-46px;top:30px;width:44px;height:16px;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(31,79,214,.35) 3px 5px);border-radius:8px;opacity:.8}
+@keyframes flRun{0%{left:-30%}35%{left:38%}70%{left:46%}100%{left:115%}}
+@keyframes flBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+@keyframes flEnv{from{transform:rotate(-10deg)}to{transform:rotate(6deg) translateY(-3px)}}
+.fthx{text-align:center;margin:0 0 4px!important;animation:tipIn .6s .3s both}
+@media (prefers-reduced-motion:reduce){.fl-far,.fl-back,.fl-front,.fl-kav,.fl-kav img,.fl-env{animation:none!important}.fl-kav{left:38%}}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
+<form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <main id="app"><p>Betöltés…</p></main>
-<footer>Az oldal nem gyűjt személyes adatot. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.</footer>
+<footer>Az oldal nem gyűjt személyes adatot (a ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül). Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.</footer>
 <script>
 {
 
@@ -5768,9 +5799,9 @@ function learn(i){
     if(S.tq){body=`<p class="ltry">Nézzük, megy-e már! Ez nem számít bele az eredményedbe.</p>${qHTML(S.tq)}<p class="hint" id="hint"></p><div id="fb"></div>`;btn='<button class="btn blue" id="lgo" data-act="lchk">Ellenőrzöm</button>'}
     else body='<div class="ltx">Most jöhet a gyakorlás!</div>'}
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
-  <section class="card lcard${c.try?' ltrycard':''}"><div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2>${body}
+  <section class="card lcard${c.try?' ltrycard':''}">${FLAGBTN}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2>${body}
   <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${btn}</div></section>`;
-  window.scrollTo(0,0);if(isVoice())say(c.try&&S.tq?qParts(S.tq):[spoken(c.h),spoken(c.t)]);
+  FLAGX=c.try&&S.tq?{q:S.tq,topic:CUR,hol:'Próbáld ki! kártya'}:{c,topic:CUR,hol:'okosító kártya'};window.scrollTo(0,0);if(isVoice())say(c.try&&S.tq?qParts(S.tq):[spoken(c.h),spoken(c.t)]);
 }
 function learnCheck(){
   const q=S.tq,a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
@@ -5800,9 +5831,9 @@ function showTip(){
   S.tipAt=S.n+rnd(4,6);const P=cardPool(CUR).filter(x=>!S.tips.has(x.id+':'+x.i));if(!P.length)return false;
   const x=pick(P);S.tips.add(x.id+':'+x.i);const left=S.queue.length;
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
-  <section class="card lcard tipcard" style="text-align:center"><span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
+  <section class="card lcard tipcard" style="text-align:center">${FLAGBTN}<span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn blue" id="go" data-act="tipgo">Értem, jöhet a következő! ›</button></div></section>`;
-  window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),spoken(x.c.t)]);return true}
+  FLAGX={c:x.c,topic:x.id,hol:'Tudtad? (gyakorlás közben)'};window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),spoken(x.c.t)]);return true}
 
 /* ---- 🎴 Okosító pakli: egy tantárgy összes kártyája, véletlen sorrendben ---- */
 const deckOf=(g,s)=>{const seen=new Set(),all=[];CURR[g][s].flatMap(u=>u[1]).filter(x=>TOP[x]&&!TOP[x].zaro).forEach(id=>(TOP[id].learn||[]).forEach(c=>{if(c.try)return;const k=c.h+'|'+c.t;if(seen.has(k))return;seen.add(k);all.push({c,id})}));return all};
@@ -5811,16 +5842,16 @@ function drawPakli(){
   const {g,s,deck}=S;if(!deck.length){app.innerHTML='<section class="card">Ehhez a tantárgyhoz még nincsenek kártyák.</section>';return}
   S.i=(S.i+deck.length)%deck.length;const x=deck[S.i],c=x.c,w=where(x.id);
   app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s],`o${g}-${s}`],['Okosító pakli']])+`<div class="top"><span>🎴 Okosító pakli</span><span>${S.i+1} / ${deck.length}</span><button class="link" data-act="pmix">🔀 Keverés</button></div>
-  <section class="card lcard pakli" style="text-align:center">${tTopic(x.id)}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
+  <section class="card lcard pakli" style="text-align:center">${FLAGBTN}${tTopic(x.id)}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pprev">‹ Előző</button><button class="btn blue" data-act="pnext">Következő kártya ›</button></div></section>
   <p class="pinfo" style="text-align:center">Tipp: a kártyát el is húzhatod oldalra az ujjaddal.</p>`;
-  window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),spoken(c.t)]);
+  FLAGX={c,topic:x.id,hol:'Okosító pakli'};window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),spoken(c.t)]);
 }
 /* ---- a tantárgy oldalán folyamatosan cserélődő okosság ---- */
 let NAPI=null;
 function napiStart(g,s){clearInterval(NAPI);const deck=shuffle(deckOf(g,s));let i=0;if(!deck.length)return;
   const show=()=>{const el=document.getElementById('napi');if(!el){clearInterval(NAPI);return}const x=deck[i++%deck.length];
-    el.innerHTML=`<div class="nin"><span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<h3>${x.c.ic||'💡'} ${x.c.h}</h3><div class="ltx">${x.c.t}</div><div class="row" style="justify-content:flex-end"><button class="link" data-act="napi">Másikat kérek ↻</button></div></div><i class="nbar"></i>`};
+    FLAGX={c:x.c,topic:x.id,hol:'Tudtad? doboz (tantárgy oldala)'};el.innerHTML=FLAGBTN+`<div class="nin"><span class="tiphd">💡 Tudtad?</span>${tTopic(x.id)}<h3>${x.c.ic||'💡'} ${x.c.h}</h3><div class="ltx">${x.c.t}</div><div class="row" style="justify-content:flex-end"><button class="link" data-act="napi">Másikat kérek ↻</button></div></div><i class="nbar"></i>`};
   show();NAPI=setInterval(show,14000);S.napi=show}
 
 function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T.H])].filter(g=>!(G[g]&&G[g].bank));let pool=[null,T.E,T.M,T.H][S.lvl].filter(g=>gens.includes(g));if(!pool.length)pool=gens;const m=S.miss.filter(g=>gens.includes(g));return m.length&&Math.random()<.5?pick(m):pick(pool)}
@@ -5835,8 +5866,8 @@ function nextPrac(){
 function drawPrac(){
   const left=S.queue.length+1;
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
-  <section class="card">${isVoice()?spk:''}${qHTML(S.q)}<p class="hint" id="hint"></p><div id="fb"></div><div class="row"><button class="btn" id="go" data-act="check">Ellenőrzés</button></div></section>`;
-  focusIn();if(isVoice())say(qParts(S.q));
+  <section class="card">${isVoice()?spk:''}${FLAGBTN}${qHTML(S.q)}<p class="hint" id="hint"></p><div id="fb"></div><div class="row"><button class="btn" id="go" data-act="check">Ellenőrzés</button></div></section>`;
+  FLAGX={q:S.q,topic:CUR,hol:'gyakorlás'};focusIn();if(isVoice())say(qParts(S.q));
 }
 function pracDone(){
   S.v='pdone';const again=S.total-S.first;
@@ -5870,8 +5901,8 @@ function test(){
 function drawTest(){
   const n=S.qs.length,i=S.i;
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Kilépek</button><span>Dolgozat: ${i+1} / ${n}</span></div><div class="bar"><i style="width:${i/n*100}%"></i></div>
-  <section class="card">${isVoice()?spk:''}${qHTML(S.qs[i])}<p class="hint" id="hint"></p><div class="row"><button class="btn" data-act="tnext">${i===n-1?'Beadom':'Tovább'}</button></div></section>`;
-  focusIn();if(isVoice())say(qParts(S.qs[i]));
+  <section class="card">${isVoice()?spk:''}${FLAGBTN}${qHTML(S.qs[i])}<p class="hint" id="hint"></p><div class="row"><button class="btn" data-act="tnext">${i===n-1?'Beadom':'Tovább'}</button></div></section>`;
+  FLAGX={q:S.qs[i],topic:CUR,hol:'dolgozat'};focusIn();if(isVoice())say(qParts(S.qs[i]));
 }
 function tnext(){
   const q=S.qs[S.i],a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
@@ -5918,7 +5949,7 @@ app.addEventListener('click',e=>{
   if(a==='say'){if(S.v==='prac')say(qParts(S.q));else if(S.v==='test')say(qParts(S.qs[S.i]));else say([spoken(TOP[CUR].t),spoken(TOP[CUR].say)]);return}
   stopSay();
   if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='lchk')learnCheck();else if(a==='test')test();
-  else if(a==='tipgo')nextPrac();else if(a==='pnext'){S.i++;drawPakli()}else if(a==='pprev'){S.i--;drawPakli()}else if(a==='pmix'){S.deck=shuffle(S.deck);S.i=0;drawPakli()}else if(a==='napi'){if(S.napi){clearInterval(NAPI);S.napi();NAPI=setInterval(S.napi,14000)}}
+  else if(a==='flag')flagOpen();else if(a==='tipgo')nextPrac();else if(a==='pnext'){S.i++;drawPakli()}else if(a==='pprev'){S.i--;drawPakli()}else if(a==='pmix'){S.deck=shuffle(S.deck);S.i=0;drawPakli()}else if(a==='napi'){if(S.napi){clearInterval(NAPI);S.napi();NAPI=setInterval(S.napi,14000)}}
   else if(a==='check')checkPrac();else if(a==='tnext')tnext();else if(a==='naplo')go('naplo');
   else if(a==='pick'){DB.cur=b.dataset.n;save();setWho();route()}
   else if(a==='copy'){const t=document.getElementById('code');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Kimásolva ✓'},()=>{b.textContent='Jelöld ki és másold'})}catch(x){b.textContent='Jelöld ki és másold'}}
@@ -6010,6 +6041,71 @@ app.addEventListener('change',e=>{const L=LAP;if(!L)return;const t=e.target;
   if(t.dataset.lt){t.checked?L.sel.add(t.dataset.lt):L.sel.delete(t.dataset.lt);const box=t.closest('.lapu');const all=[...box.querySelectorAll('[data-lt]')];box.querySelector('[data-lu]').checked=all.every(x=>x.checked)}
   else if(t.dataset.lu!==undefined){const box=t.closest('.lapu');box.querySelectorAll('[data-lt]').forEach(x=>{x.checked=t.checked;t.checked?L.sel.add(x.dataset.lt):L.sel.delete(x.dataset.lt)})}
   else if(t.id==='laprem')L.rem=t.checked});
+
+/* ---- ⚑ Hibajelzés: kis zászló a kártyákon → panel → Netlify űrlap (net nélkül sorban áll) ---- */
+var FLAGX=null;
+var FLAGBTN='<button class="flag" data-act="flag" aria-label="Hibát találtam" title="Hibát találtál? Jelezd nekünk!">⚑</button>';
+const FL_REASONS=['Rossz a megoldás','Furcsa vagy értelmetlen a mondat','Elírás','Nem működik valami','Egyéb'];
+const flTxt=h=>String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,' [rajz] ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const flHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+const flLS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function flContext(){
+  const X=FLAGX;if(!X)return null;const id=X.topic,T=TOP[id],w=id&&where(id);
+  const head=[w?`${w.g}. osztály · ${SUBN[w.s]||w.s} · ${w.u}`:'',T?`Téma: ${T.t} (${id})`:''].filter(Boolean);
+  let body=[],key;
+  if(X.q){const q=X.q;let ua='';try{if(X.ans!==undefined)ua=txt(q,X.ans);else if(S.done){const a=readAns(q);if(a!==null)ua=txt(q,a)}}catch(e){}
+    const opts=q.opts?q.opts.map((o,i)=>(i===q.ans?'✓ ':'')+flTxt(o)).join(' | '):'';
+    body=[`Hely: ${X.hol||''}`,`Kérdés: ${flTxt(q.q)}${q.big!==undefined?' — '+flTxt(typeof q.big==='number'?fmt(q.big):q.big):''}`,opts?`Válaszok: ${opts}`:`Jó válasz: ${flTxt(txt(q,q.ans))}`,ua?`A gyerek válasza: ${flTxt(ua)}`:'',q.ex?`Magyarázat: ${flTxt(q.ex)}`:'',`Feladattípus: ${q.t||'?'}${q.l?' (szint '+q.l+')':''}`];
+    key=id+'|'+flTxt(q.q)+'|'+flTxt(q.big)+'|'+(q.opts?flTxt(q.opts[q.ans]):'')}
+  else if(X.c){const c=X.c;body=[`Hely: ${X.hol||'okosító kártya'}`,`Kártya: ${flTxt(c.h)}`,`Szöveg: ${flTxt(c.t)}`];key=id+'|card|'+flTxt(c.h)}
+  return{key:flHash(key||Math.random()+''),text:[...head,...body.filter(Boolean),`Oldal: ${location.href.split('?')[0]}`,`Verzió: ${document.lastModified||''} · ${new Date().toLocaleString('hu-HU')}`].join('\n')}
+}
+function flagOpen(){
+  const ctx=flContext();if(!ctx)return;
+  const done=flLS.get('lo_flagged',[]),day=new Date().toDateString(),cnt=flLS.get('lo_flagday',{d:'',n:0});
+  let msg='';if(done.includes(ctx.key))msg='Ezt a feladatot már jelezted – köszönjük! Hamarosan megnézzük.';
+  else if(cnt.d===day&&cnt.n>=10)msg='Mára már sok jelzést küldtél – köszönjük a segítséget! Holnap újra jelezhetsz.';
+  const el=document.createElement('div');el.className='fsheet';
+  el.innerHTML=`<div class="fpanel" role="dialog" aria-label="Hiba jelzése"><button class="fx" data-f="close" aria-label="Bezárás">✕</button>
+   ${msg?`<h3>⚑ Hibajelzés</h3><p class="fmsg">${msg}</p><button class="btn blue" data-f="close">Rendben</button>`:
+   `<h3>⚑ Hibát találtál?</h3><p class="fsub">Mi a gond? Jelöld be, és elküldjük nekünk. A feladat adatait automatikusan hozzácsatoljuk.</p>
+   <div class="fchips">${FL_REASONS.map((r,i)=>`<button class="fchip" data-f="r" data-i="${i}">${r}</button>`).join('')}</div>
+   <textarea class="fta" maxlength="500" placeholder="Ha szeretnéd, írd le röviden (nem kötelező)"></textarea>
+   <input class="fhp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn blue fsend" data-f="send" disabled>Küldés</button>`}</div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  let reason='';
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(e.target===el){flClose(el);return}if(!b)return;
+    if(b.dataset.f==='close')flClose(el);
+    else if(b.dataset.f==='r'){el.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('sel',x===b));reason=b.textContent;el.querySelector('.fsend').disabled=false}
+    else if(b.dataset.f==='send'){if(el.querySelector('.fhp').value){flClose(el);return}
+      flSubmit({ok:reason,uzenet:el.querySelector('.fta').value.trim(),reszletek:ctx.text});
+      done.push(ctx.key);flLS.set('lo_flagged',done.slice(-300));flLS.set('lo_flagday',{d:day,n:(cnt.d===day?cnt.n:0)+1});
+      flThanks(el)}});
+}
+function flClose(el){el.classList.remove('on');setTimeout(()=>el.remove(),250)}
+function flSubmit(d){const q=flLS.get('lo_flagq',[]);q.push(d);flLS.set('lo_flagq',q);flFlush()}
+function flFlush(){
+  const q=flLS.get('lo_flagq',[]);if(!q.length||(typeof navigator!=='undefined'&&navigator.onLine===false))return;
+  const own=/loriokosit\.netlify\.app$/.test(location.hostname),url=own?'/':'https://loriokosit.netlify.app/';
+  const d=q[0],body=new URLSearchParams({'form-name':'hibajelzes','ok':d.ok,'uzenet':d.uzenet,'reszletek':d.reszletek,'bot-field':''}).toString();
+  fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,mode:own?'same-origin':'no-cors'})
+   .then(r=>{if(own&&!r.ok)throw 0;const rest=flLS.get('lo_flagq',[]).slice(1);flLS.set('lo_flagq',rest);if(rest.length)setTimeout(flFlush,400)}).catch(()=>{});
+}
+/* köszönő animáció: Kavics borítékkal suhan, mögötte elúsznak a házak, fák */
+function flThanks(el){
+  const P=el.querySelector('.fpanel'),hills=`<path d="M0,92 Q60,58 120,86 T240,80 T360,86 T480,80 T600,86 T720,92 V120 H0 Z" fill="#cfe8c4"/>`;
+  const house=(x,c)=>`<g transform="translate(${x},62)"><rect x="0" y="14" width="26" height="22" fill="${c}"/><path d="M-3,15 L13,2 L29,15 Z" fill="#c0504d"/><rect x="10" y="24" width="7" height="12" fill="#7a5230"/></g>`;
+  const tree=x=>`<g transform="translate(${x},60)"><rect x="6" y="26" width="5" height="16" fill="#7a5230"/><circle cx="8.5" cy="20" r="13" fill="#4caf50"/></g>`;
+  const back=[0,1].map(k=>`<g transform="translate(${k*360},0)">${house(30,'#f4d58d')}${house(150,'#a9cbe8')}${house(270,'#f2b8a0')}</g>`).join('');
+  const front=[0,1].map(k=>`<g transform="translate(${k*360},20)">${tree(10)}${tree(110)}${tree(200)}${tree(300)}</g>`).join('');
+  P.innerHTML=`<div class="fanim" aria-hidden="true"><svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMax slice"><rect width="360" height="120" fill="#e8f4ff"/><circle cx="310" cy="26" r="13" fill="#ffd43b"/>
+   <g class="fl-far">${hills}</g><g class="fl-back">${back}</g><rect y="112" width="360" height="8" fill="#9ccc65"/><g class="fl-front">${front}</g></svg>
+   <div class="fl-kav"><span class="fl-sw"></span><img src="img/kavics.png" alt=""><svg class="fl-env" viewBox="0 0 40 28"><rect x="1" y="1" width="38" height="26" rx="3" fill="#fff" stroke="#e8590c" stroke-width="2"/><path d="M2,3 L20,16 L38,3" fill="none" stroke="#e8590c" stroke-width="2"/></svg></div></div>
+   <h3 class="fthx">Köszönjük! Kavics már viszi is a hírt. 📮</h3><p class="fsub" style="text-align:center">Megnézzük, és ha kell, kijavítjuk.</p>`;
+  setTimeout(()=>{if(el.isConnected)flClose(el)},3600);
+}
+try{window.addEventListener('online',flFlush);setTimeout(flFlush,3000)}catch(e){}
 
 Object.assign(AUD,{"A buszon": "audio/0001.mp3", "A fán": "audio/0002.mp3", "A háromszög kék.": "audio/0003.mp3", "A háromszög piros.": "audio/0004.mp3", "A hosszúság mérése": "audio/0005.mp3", "A jó válasz:": "audio/0006.mp3", "A kosárban": "audio/0007.mp3", "A kör piros.": "audio/0008.mp3", "A kör zöld.": "audio/0009.mp3", "a közepén": "audio/0010.mp3", "A minták ismétlődnek. Figyeld meg, mi jön!": "audio/0011.mp3", "A négyzet kék.": "audio/0012.mp3", "A négyzet sárga.": "audio/0013.mp3", "A számok nulla-tól tíz-ig": "audio/0014.mp3", "A tömeg mérése": "audio/0015.mp3", "a végén": "audio/0016.mp3", "a, A": "audio/0017.mp3", "á, Á": "audio/0018.mp3", "almája van, Kavics papa ad neki még": "audio/0019.mp3", "almát. Hány almája lesz Kövecskének?": "audio/0020.mp3", "Április": "audio/0021.mp3", "Augusztus": "audio/0022.mp3", "az elején": "audio/0023.mp3", "Az idő: évszak, hónap, hét, óra": "audio/0024.mp3", "Az összeadás és a kivonás tagjai": "audio/0025.mp3", "Az űrtartalom mérése": "audio/0026.mp3", "b, B": "audio/0027.mp3", "Bontsd fel!": "audio/0028.mp3", "c, C": "audio/0029.mp3", "cs, Cs": "audio/0030.mp3", "d, D": "audio/0031.mp3", "December": "audio/0032.mp3", "e, E": "audio/0034.mp3", "é, É": "audio/0035.mp3", "elrepül. Hány madár marad a fán?": "audio/0036.mp3", "eltörik. Hány ép tojás marad?": "audio/0037.mp3", "Értelmes szó ez?": "audio/0038.mp3", "Értelmes szó vagy halandzsa?": "audio/0039.mp3", "Ez az!": "audio/0040.mp3", "Ez most nehéz volt. Nézd meg a megoldásokat, gyakorolj, és próbáld újra!": "audio/0041.mp3", "f, F": "audio/0042.mp3", "Február": "audio/0043.mp3", "Figyelj: a szó elején, közepén vagy végén?": "audio/0044.mp3", "g, G": "audio/0045.mp3", "gombát talált, aztán még": "audio/0046.mp3", "gombát. Hány gombát talált összesen?": "audio/0047.mp3", "gy, Gy": "audio/0048.mp3", "h, H": "audio/0049.mp3", "Ha a válaszokra koppintasz, felolvasom őket.": "audio/0050.mp3", "Hallgasd meg figyelmesen, mi történik!": "audio/0051.mp3", "Hallgasd meg, gondold végig, számold ki!": "audio/0052.mp3", "Hallod a „b” hangot ebben a szóban?": "audio/0053.mp3", "Hallod a „c” hangot ebben a szóban?": "audio/0054.mp3", "Hallod a „cs” hangot ebben a szóban?": "audio/0055.mp3", "Hallod a „d” hangot ebben a szóban?": "audio/0056.mp3", "Hallod a „dz” hangot ebben a szóban?": "audio/0057.mp3", "Hallod a „dzs” hangot ebben a szóban?": "audio/0058.mp3", "Hallod a „f” hangot ebben a szóban?": "audio/0059.mp3", "Hallod a „g” hangot ebben a szóban?": "audio/0060.mp3", "Hallod a „gy” hangot ebben a szóban?": "audio/0061.mp3", "Hallod a „h” hangot ebben a szóban?": "audio/0062.mp3", "Hallod a „j” hangot ebben a szóban?": "audio/0063.mp3", "Hallod a „k” hangot ebben a szóban?": "audio/0064.mp3", "Hallod a „l” hangot ebben a szóban?": "audio/0065.mp3", "Hallod a „ly” hangot ebben a szóban?": "audio/0066.mp3", "Hallod a „m” hangot ebben a szóban?": "audio/0067.mp3", "Hallod a „n” hangot ebben a szóban?": "audio/0068.mp3", "Hallod a „ny” hangot ebben a szóban?": "audio/0069.mp3", "Hallod a „p” hangot ebben a szóban?": "audio/0070.mp3", "Hallod a „r” hangot ebben a szóban?": "audio/0071.mp3", "Hallod a „s” hangot ebben a szóban?": "audio/0072.mp3", "Hallod a „sz” hangot ebben a szóban?": "audio/0073.mp3", "Hallod a „t” hangot ebben a szóban?": "audio/0074.mp3", "Hallod a „ty” hangot ebben a szóban?": "audio/0075.mp3", "Hallod a „v” hangot ebben a szóban?": "audio/0076.mp3", "Hallod a „z” hangot ebben a szóban?": "audio/0077.mp3", "Hallod a „zs” hangot ebben a szóban?": "audio/0078.mp3", "Hallod az „a” hangot ebben a szóban?": "audio/0079.mp3", "Hallod az „á” hangot ebben a szóban?": "audio/0080.mp3", "Hallod az „e” hangot ebben a szóban?": "audio/0081.mp3", "Hallod az „é” hangot ebben a szóban?": "audio/0082.mp3", "Hallod az „i” hangot ebben a szóban?": "audio/0083.mp3", "Hallod az „í” hangot ebben a szóban?": "audio/0084.mp3", "Hallod az „o” hangot ebben a szóban?": "audio/0085.mp3", "Hallod az „ó” hangot ebben a szóban?": "audio/0086.mp3", "Hallod az „ö” hangot ebben a szóban?": "audio/0087.mp3", "Hallod az „ő” hangot ebben a szóban?": "audio/0088.mp3", "Hallod az „u” hangot ebben a szóban?": "audio/0089.mp3", "Hallod az „ú” hangot ebben a szóban?": "audio/0090.mp3", "Hallod az „ü” hangot ebben a szóban?": "audio/0091.mp3", "Hallod az „ű” hangot ebben a szóban?": "audio/0092.mp3", "Hány órát mutat az óra?": "audio/0097.mp3", "Hány pötty van?": "audio/0098.mp3", "Hogy hívjuk ebben a műveletben ezt a számot:": "audio/0103.mp3", "Hol hallod a „b” hangot?": "audio/0104.mp3", "Hol hallod a „c” hangot?": "audio/0105.mp3", "Hol hallod a „cs” hangot?": "audio/0106.mp3", "Hol hallod a „d” hangot?": "audio/0107.mp3", "Hol hallod a „dz” hangot?": "audio/0108.mp3", "Hol hallod a „dzs” hangot?": "audio/0109.mp3", "Hol hallod a „f” hangot?": "audio/0110.mp3", "Hol hallod a „g” hangot?": "audio/0111.mp3", "Hol hallod a „gy” hangot?": "audio/0112.mp3", "Hol hallod a „h” hangot?": "audio/0113.mp3", "Hol hallod a „j” hangot?": "audio/0114.mp3", "Hol hallod a „k” hangot?": "audio/0115.mp3", "Hol hallod a „l” hangot?": "audio/0116.mp3", "Hol hallod a „ly” hangot?": "audio/0117.mp3", "Hol hallod a „m” hangot?": "audio/0118.mp3", "Hol hallod a „n” hangot?": "audio/0119.mp3", "Hol hallod a „ny” hangot?": "audio/0120.mp3", "Hol hallod a „p” hangot?": "audio/0121.mp3", "Hol hallod a „r” hangot?": "audio/0122.mp3", "Hol hallod a „s” hangot?": "audio/0123.mp3", "Hol hallod a „sz” hangot?": "audio/0124.mp3", "Hol hallod a „t” hangot?": "audio/0125.mp3", "Hol hallod a „ty” hangot?": "audio/0126.mp3", "Hol hallod a „v” hangot?": "audio/0127.mp3", "Hol hallod a „z” hangot?": "audio/0128.mp3", "Hol hallod a „zs” hangot?": "audio/0129.mp3", "Hol hallod a hangot?": "audio/0130.mp3", "Hol hallod az „a” hangot?": "audio/0131.mp3", "Hol hallod az „á” hangot?": "audio/0132.mp3", "Hol hallod az „e” hangot?": "audio/0133.mp3", "Hol hallod az „é” hangot?": "audio/0134.mp3", "Hol hallod az „i” hangot?": "audio/0135.mp3", "Hol hallod az „í” hangot?": "audio/0136.mp3", "Hol hallod az „o” hangot?": "audio/0137.mp3", "Hol hallod az „ó” hangot?": "audio/0138.mp3", "Hol hallod az „ö” hangot?": "audio/0139.mp3", "Hol hallod az „ő” hangot?": "audio/0140.mp3", "Hol hallod az „u” hangot?": "audio/0141.mp3", "Hol hallod az „ú” hangot?": "audio/0142.mp3", "Hol hallod az „ü” hangot?": "audio/0143.mp3", "Hol hallod az „ű” hangot?": "audio/0144.mp3", "Hoppá!": "audio/0145.mp3", "Hű, de ügyes vagy!": "audio/0146.mp3", "i, I, í, Í": "audio/0147.mp3", "igen, értelmes": "audio/0148.mp3", "Ismerkedjünk a számokkal nulla-tól tíz-ig!": "audio/0149.mp3", "Ismerkedjünk ezekkel a betűkkel: i, í!": "audio/0151.mp3", "Ismerkedjünk ezekkel a betűkkel: o, ó!": "audio/0152.mp3", "Ismerkedjünk ezekkel a betűkkel: ö, ő!": "audio/0153.mp3", "Ismerkedjünk ezekkel a betűkkel: u, ú!": "audio/0154.mp3", "Ismerkedjünk ezekkel a betűkkel: ü, ű!": "audio/0155.mp3", "Ismerkedjünk ezzel a betűvel: a!": "audio/0156.mp3", "Ismerkedjünk ezzel a betűvel: á!": "audio/0157.mp3", "Ismerkedjünk ezzel a betűvel: b!": "audio/0158.mp3", "Ismerkedjünk ezzel a betűvel: c!": "audio/0159.mp3", "Ismerkedjünk ezzel a betűvel: cs!": "audio/0160.mp3", "Ismerkedjünk ezzel a betűvel: d!": "audio/0161.mp3", "Ismerkedjünk ezzel a betűvel: e!": "audio/0162.mp3", "Ismerkedjünk ezzel a betűvel: é!": "audio/0163.mp3", "Ismerkedjünk ezzel a betűvel: f!": "audio/0164.mp3", "Ismerkedjünk ezzel a betűvel: g!": "audio/0165.mp3", "Ismerkedjünk ezzel a betűvel: gy!": "audio/0166.mp3", "Ismerkedjünk ezzel a betűvel: h!": "audio/0167.mp3", "Ismerkedjünk ezzel a betűvel: j!": "audio/0168.mp3", "Ismerkedjünk ezzel a betűvel: k!": "audio/0169.mp3", "Ismerkedjünk ezzel a betűvel: l!": "audio/0170.mp3", "Ismerkedjünk ezzel a betűvel: ly!": "audio/0171.mp3", "Ismerkedjünk ezzel a betűvel: m!": "audio/0172.mp3", "Ismerkedjünk ezzel a betűvel: n!": "audio/0173.mp3", "Ismerkedjünk ezzel a betűvel: ny!": "audio/0174.mp3", "Ismerkedjünk ezzel a betűvel: p!": "audio/0175.mp3", "Ismerkedjünk ezzel a betűvel: r!": "audio/0176.mp3", "Ismerkedjünk ezzel a betűvel: s!": "audio/0177.mp3", "Ismerkedjünk ezzel a betűvel: sz!": "audio/0178.mp3", "Ismerkedjünk ezzel a betűvel: t!": "audio/0179.mp3", "Ismerkedjünk ezzel a betűvel: ty!": "audio/0180.mp3", "Ismerkedjünk ezzel a betűvel: v!": "audio/0181.mp3", "Ismerkedjünk ezzel a betűvel: z!": "audio/0182.mp3", "Ismerkedjünk ezzel a betűvel: zs!": "audio/0183.mp3", "Itt minden előkerül, amit ebben a témakörben tanultál.": "audio/0184.mp3", "j, J": "audio/0185.mp3", "Január": "audio/0186.mp3", "Jó úton jársz! Gyakorolj még egy kicsit, aztán próbáld újra.": "audio/0187.mp3", "Jobbra, balra, alatt, fölött": "audio/0188.mp3", "Július": "audio/0189.mp3", "Június": "audio/0190.mp3", "k, K": "audio/0191.mp3", "Kavics papa": "audio/0192.mp3", "kék háromszög": "audio/0193.mp3", "kék kör": "audio/0194.mp3", "kék négyzet": "audio/0195.mp3", "Ki lakik a szám előtt és után?": "audio/0196.mp3", "Kis- és nagybetű párja": "audio/0197.mp3", "Kiváló munka! Ezt a témát tudod.": "audio/0198.mp3", "Kivonás tíz-ig": "audio/0199.mp3", "Kivonásnál valami elfogy, elmegy.": "audio/0200.mp3", "Koppints a mondatokra, és felolvasom őket.": "audio/0201.mp3", "Kőkemény tudás!": "audio/0202.mp3", "Kövecskének": "audio/0204.mp3", "l, L": "audio/0205.mp3", "leszáll. Hányan maradnak a buszon?": "audio/0206.mp3", "Lili": "audio/0207.mp3", "Logikai lapok és minták": "audio/0208.mp3", "ly, Ly": "audio/0209.mp3", "m meg a egyenlő ma": "audio/0210.mp3", "m, M": "audio/0211.mp3", "madár ül,": "audio/0212.mp3", "Majdnem!": "audio/0213.mp3", "Május": "audio/0214.mp3", "Március": "audio/0215.mp3", "matricát gyűjtött, Bence": "audio/0216.mp3", "matricát. Hány matricájuk van összesen?": "audio/0217.mp3", "Melyik a „b” nagybetűs párja?": "audio/0218.mp3", "Melyik a „c” nagybetűs párja?": "audio/0219.mp3", "Melyik a „cs” nagybetűs párja?": "audio/0220.mp3", "Melyik a „d” nagybetűs párja?": "audio/0221.mp3", "Melyik a „dz” nagybetűs párja?": "audio/0222.mp3", "Melyik a „dzs” nagybetűs párja?": "audio/0223.mp3", "Melyik a „f” nagybetűs párja?": "audio/0224.mp3", "Melyik a „g” nagybetűs párja?": "audio/0225.mp3", "Melyik a „gy” nagybetűs párja?": "audio/0226.mp3", "Melyik a „h” nagybetűs párja?": "audio/0227.mp3", "Melyik a „j” nagybetűs párja?": "audio/0228.mp3", "Melyik a „k” nagybetűs párja?": "audio/0229.mp3", "Melyik a „l” nagybetűs párja?": "audio/0230.mp3", "Melyik a „ly” nagybetűs párja?": "audio/0231.mp3", "Melyik a „m” nagybetűs párja?": "audio/0232.mp3", "Melyik a „n” nagybetűs párja?": "audio/0233.mp3", "Melyik a „ny” nagybetűs párja?": "audio/0234.mp3", "Melyik a „p” nagybetűs párja?": "audio/0235.mp3", "Melyik a „r” nagybetűs párja?": "audio/0236.mp3", "Melyik a „s” nagybetűs párja?": "audio/0237.mp3", "Melyik a „sz” nagybetűs párja?": "audio/0238.mp3", "Melyik a „t” nagybetűs párja?": "audio/0239.mp3", "Melyik a „ty” nagybetűs párja?": "audio/0240.mp3", "Melyik a „v” nagybetűs párja?": "audio/0241.mp3", "Melyik a „z” nagybetűs párja?": "audio/0242.mp3", "Melyik a „zs” nagybetűs párja?": "audio/0243.mp3", "Melyik a legalacsonyabb?": "audio/0244.mp3", "Melyik a leghosszabb?": "audio/0245.mp3", "Melyik a legmagasabb?": "audio/0246.mp3", "Melyik a legrövidebb?": "audio/0247.mp3", "Melyik a nehezebb?": "audio/0248.mp3", "Melyik az „a” nagybetűs párja?": "audio/0249.mp3", "Melyik az „á” nagybetűs párja?": "audio/0250.mp3", "Melyik az „e” nagybetűs párja?": "audio/0251.mp3", "Melyik az „é” nagybetűs párja?": "audio/0252.mp3", "Melyik az „i” nagybetűs párja?": "audio/0253.mp3", "Melyik az „í” nagybetűs párja?": "audio/0254.mp3", "Melyik az „o” nagybetűs párja?": "audio/0255.mp3", "Melyik az „ó” nagybetűs párja?": "audio/0256.mp3", "Melyik az „ö” nagybetűs párja?": "audio/0257.mp3", "Melyik az „ő” nagybetűs párja?": "audio/0258.mp3", "Melyik az „u” nagybetűs párja?": "audio/0259.mp3", "Melyik az „ú” nagybetűs párja?": "audio/0260.mp3", "Melyik az „ü” nagybetűs párja?": "audio/0261.mp3", "Melyik az „ű” nagybetűs párja?": "audio/0262.mp3", "Melyik betűt mondom?": "audio/0263.mp3", "Melyik évszakban van ez a hónap?": "audio/0264.mp3", "Melyik hónap jön a december előtt?": "audio/0265.mp3", "Melyik hónap jön a december után?": "audio/0266.mp3", "Melyik hónap jön a február előtt?": "audio/0267.mp3", "Melyik hónap jön a február után?": "audio/0268.mp3", "Melyik hónap jön a január előtt?": "audio/0269.mp3", "Melyik hónap jön a január után?": "audio/0270.mp3", "Melyik hónap jön a július előtt?": "audio/0271.mp3", "Melyik hónap jön a július után?": "audio/0272.mp3", "Melyik hónap jön a június előtt?": "audio/0273.mp3", "Melyik hónap jön a június után?": "audio/0274.mp3", "Melyik hónap jön a május előtt?": "audio/0275.mp3", "Melyik hónap jön a május után?": "audio/0276.mp3", "Melyik hónap jön a március előtt?": "audio/0277.mp3", "Melyik hónap jön a március után?": "audio/0278.mp3", "Melyik hónap jön a november előtt?": "audio/0279.mp3", "Melyik hónap jön a november után?": "audio/0280.mp3"});
 
