@@ -677,7 +677,7 @@ const sidesG=()=>{const k=pick(['háromszög','négyzet','téglalap','ötszög',
 function grid3(){const names=shuffle([['piros kör','kör','#e5484d'],['kék négyzet','négyzet','#2f6fdb'],['sárga háromszög','háromszög','#f2b705'],['zöld kör','kör','#2f9a5a'],['piros négyzet','négyzet','#e5484d'],['kék háromszög','háromszög','#2f6fdb'],['sárga kör','kör','#f2b705'],['zöld négyzet','négyzet','#2f9a5a'],['kék kör','kör','#2f6fdb']]);return names}
 const posG=()=>{const g=grid3(),i=rnd(0,8),r=Math.floor(i/3),c=i%3;const dirs=[];if(r>0)dirs.push(['fölött',i-3]);if(r<2)dirs.push(['alatt',i+3]);if(c>0)dirs.push(['mellett balra',i-1]);if(c<2)dirs.push(['mellett jobbra',i+1]);const d=pick(dirs);
   const html=`<div class="g3">${g.map(x=>`<span>${shapeSvg(x[1],x[2],40)}</span>`).join('')}</div>`;const o=choice([g[d[1]][0],...shuffle(g.filter((_,k)=>k!==d[1]&&k!==i)).slice(0,2).map(x=>x[0])]);
-  return{kind:'choice',q:`Mi van a ${g[i][0]} ${d[0]}?`,html,...o,ex:`A ${g[i][0]} ${d[0]}: ${g[d[1]][0]}.`}};
+  return{kind:'choice',q:`Mi van a ${g[i][0]} ${d[0]}?`,html,...o,exSay:[],ex:`A ${g[i][0]} ${d[0]}: ${g[d[1]][0]}.`}};
 const barsG=()=>{const w=pick([['magasabb','legmagasabb','legalacsonyabb'],['hosszabb','leghosszabb','legrövidebb']]),hs=shuffle([30,50,70,90,110]).slice(0,3),most=Math.random()<.5;const t=most?Math.max(...hs):Math.min(...hs);const vert=w[0]==='magasabb';
   const svg=`<svg class="nl" viewBox="0 0 300 140" style="max-width:320px">${hs.map((h,i)=>vert?`<rect x="${30+i*90}" y="${125-h}" width="50" height="${h}" rx="6" fill="${COL[i][1]}"/><text x="${55+i*90}" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${'ABC'[i]}</text>`:`<rect x="30" y="${10+i*42}" width="${h*2.2}" height="26" rx="6" fill="${COL[i][1]}"/><text x="14" y="${28+i*42}" font-size="14" font-weight="800" fill="currentColor">${'ABC'[i]}</text>`).join('')}</svg>`;
   return{kind:'choice',q:`Melyik a ${most?w[1]:w[2]}?`,html:svg,opts:['A','B','C'],ans:hs.indexOf(t),ex:`A ${'ABC'[hs.indexOf(t)]} a ${most?w[1]:w[2]}.`}};
@@ -2208,16 +2208,16 @@ const learned=k=>BGROUP.slice(0,k+1).flat();
 const aL=l=>(VOW.includes(l[0])?'az':'a')+' „'+l+'”';
 function letterGens(k){const g=BGROUP[k],prev=learned(k);const others=()=>{const o=shuffle(BETUK.filter(x=>!g.includes(x)&&(prev.includes(x)||Math.random()<.3))).slice(0,2);return o.length>=2?o:shuffle(BETUK.filter(x=>!g.includes(x))).slice(0,2)};
   const id=`b1_${k}`;
-  def(id+'h','Hol hallod?',()=>{const l=pick(g);const ws=W1.filter(w=>hasL(w,l)&&letters(w).filter(x=>x===l).length===1);const w=pick(ws.length?ws:['alma']);const p=posName(w,l);return{kind:'choice',q:`Hol hallod ${aL(l)} hangot?`,big:w,opts:POS,ans:POS.indexOf(p),ex:`${cap(w)}: ${aL(l)} hang ${p} van.`,say:[`Hol hallod ${aL(l)} hangot?`,w]}});
-  def(id+'n','Kis- és nagybetű',()=>{const l=pick(g);const c=choice([capL(l),...others().map(capL)]);return{kind:'choice',q:`Melyik ${aL(l)} nagybetűs párja?`,big:l,...c,ex:`${l} – ${capL(l)}`,say:[`Melyik ${aL(l)} nagybetűs párja?`]}});
-  def(id+'m','Melyik betűt mondom?',()=>{const l=pick(g);const c=choice([l,...others()]);return{kind:'choice',q:'Melyik betűt mondom?',...c,ex:`Ez ${aL(l)} betű.`,say:['Melyik betűt mondom?','hang:'+l]}});
-  def(id+'v','Hallod benne?',()=>{const l=pick(g);const yes=Math.random()<.5;const ws=W1.filter(w=>hasL(w,l)===yes);const w=pick(ws);return{kind:'choice',q:`Hallod ${aL(l)} hangot ebben a szóban?`,big:w,opts:['igen','nem'],ans:yes?0:1,ex:`${cap(w)}: ${yes?'igen, benne van':'nincs benne'} ${aL(l)} hang.`,say:[`Hallod ${aL(l)} hangot ebben a szóban?`,w]}});
+  def(id+'h','Hol hallod?',()=>{const l=pick(g);const ws=W1.filter(w=>hasL(w,l)&&letters(w).filter(x=>x===l).length===1);const w=pick(ws.length?ws:['alma']);const p=posName(w,l);return{kind:'choice',q:`Hol hallod ${aL(l)} hangot?`,big:w,opts:POS,ans:POS.indexOf(p),ex:`${cap(w)}: ${aL(l)} hang ${p} van.`,exSay:[w,`Ebben a szóban ez a hang ${p} van.`],say:[`Hol hallod ${aL(l)} hangot?`,w]}});
+  def(id+'n','Kis- és nagybetű',()=>{const l=pick(g);const c=choice([capL(l),...others().map(capL)]);return{kind:'choice',q:`Melyik ${aL(l)} nagybetűs párja?`,big:l,...c,ex:`${l} – ${capL(l)}`,exSay:[],say:[`Melyik ${aL(l)} nagybetűs párja?`]}});
+  def(id+'m','Melyik betűt mondom?',()=>{const l=pick(g);const c=choice([l,...others()]);return{kind:'choice',q:'Melyik betűt mondom?',...c,ex:`Ez ${aL(l)} betű.`,exSay:[],say:['Melyik betűt mondom?','hang:'+l]}});
+  def(id+'v','Hallod benne?',()=>{const l=pick(g);const yes=Math.random()<.5;const ws=W1.filter(w=>hasL(w,l)===yes);const w=pick(ws);return{kind:'choice',q:`Hallod ${aL(l)} hangot ebben a szóban?`,big:w,opts:['igen','nem'],ans:yes?0:1,ex:`${cap(w)}: ${yes?'igen, benne van':'nincs benne'} ${aL(l)} hang.`,exSay:[w,yes?'Igen, ebben a szóban benne van ez a hang.':'Ebben a szóban nincs benne ez a hang.'],say:[`Hallod ${aL(l)} hangot ebben a szóban?`,w]}});
 }
 BGROUP.forEach((_,k)=>letterGens(k));
 const CONS=['m','l','t','z','n','s','k','p','j','sz','v','c','b','d','g','h','r','f','ny','gy','ty','cs','zs'],V1=['a','á','e','é','i','í','o','ó','u','ú','ö','ő','ü','ű'];
 const CONS1=['m','l','t','z','n','s','k','p','j','sz','v','c'],V1s=['a','á','e','é','i','o','ó','u'];
-def('o1_szotag','Szótagok összeolvasása',()=>{const c=pick(CONS1),vs=shuffle(V1s).slice(0,3);const opts=vs.map(v=>c+v);const sel=rnd(0,2);return{kind:'choice',q:'Melyik szótagot mondom?',opts,ans:sel,ex:`${c} + ${vs[sel]} = ${opts[sel]}`,say:['Melyik szótagot mondom?','hang:'+opts[sel]]}});
-def('o1_ertelmes','Értelmes szó?',()=>{const w=pick(W1.filter(x=>letters(x).length>=3&&letters(x).length<=5));const yes=Math.random()<.5;let s=w;if(!yes){const L=letters(w);let r=1;do{s=L.slice(r).concat(L.slice(0,r)).join('');r++}while((s===w||W1.includes(s))&&r<L.length);if(s===w)return G.o1_ertelmes()}return{kind:'choice',q:'Értelmes szó ez?',big:s,opts:['igen, értelmes','nem, halandzsa'],ans:yes?0:1,ex:yes?`Igen: ${w}.`:`Ez halandzsa. Értelmes szó lenne: ${w}.`,say:['Értelmes szó ez?','hang:'+s]}});
+def('o1_szotag','Szótagok összeolvasása',()=>{const c=pick(CONS1),vs=shuffle(V1s).slice(0,3);const opts=vs.map(v=>c+v);const sel=rnd(0,2);return{kind:'choice',q:'Melyik szótagot mondom?',opts,ans:sel,ex:`${c} + ${vs[sel]} = ${opts[sel]}`,exSay:['hang:'+c,'meg','hang:'+vs[sel],'egyenlő','hang:'+opts[sel]],say:['Melyik szótagot mondom?','hang:'+opts[sel]]}});
+def('o1_ertelmes','Értelmes szó?',()=>{const w=pick(W1.filter(x=>letters(x).length>=3&&letters(x).length<=5));const yes=Math.random()<.5;let s=w;if(!yes){const L=letters(w);let r=1;do{s=L.slice(r).concat(L.slice(0,r)).join('');r++}while((s===w||W1.includes(s))&&r<L.length);if(s===w)return G.o1_ertelmes()}return{kind:'choice',q:'Értelmes szó ez?',big:s,opts:['igen, értelmes','nem, halandzsa'],ans:yes?0:1,ex:yes?`Igen: ${w}.`:`Ez halandzsa. Értelmes szó lenne: ${w}.`,exSay:yes?['Igen, ez értelmes szó.']:['Ez halandzsa. Értelmes szó lenne:',w],say:['Értelmes szó ez?','hang:'+s]}});
 def('o1_hol','Hol hallod a hangot?',()=>{const k=rnd(0,BGROUP.length-1);return G[`b1_${k}h`]()});
 def('o1_kisnagy','Kis- és nagybetű párja',()=>{const k=rnd(0,BGROUP.length-1);return G[`b1_${k}n`]()});
 const MKEP=[['kör','piros'],['háromszög','kék'],['négyzet','sárga'],['kör','zöld'],['háromszög','piros'],['négyzet','kék']];
@@ -2280,7 +2280,7 @@ T('o4szokincs','Szókincs',['o_szokincs'],['o_szokincs'],['o_szokincs'],'Régi �
 
 
 const HASONLO=[['a','e'],['t','l'],['n','m'],['k','t'],['a','á'],['p','t'],['u','n'],['o','u'],['j','l'],['d','p'],['ü','ö'],['ű','ő'],['f','t'],['f','v'],['g','k'],['g','d'],['ny','n'],['ny','j'],['sz','cs','s'],['b','d'],['b','p'],['ty','ny','t'],['zs','sz','z'],['gy','ty','ny']];
-def('o1_hasonlo','Hasonló betűk',()=>{const g=pick(HASONLO),l=pick(g);const c=choice([l,...g.filter(x=>x!==l)]);return{kind:'choice',q:'Melyik betűt mondom?',...c,ex:`Ez ${aL(l)} betű.`,say:['Melyik betűt mondom?','hang:'+l]}});
+def('o1_hasonlo','Hasonló betűk',()=>{const g=pick(HASONLO),l=pick(g);const c=choice([l,...g.filter(x=>x!==l)]);return{kind:'choice',q:'Melyik betűt mondom?',...c,ex:`Ez ${aL(l)} betű.`,exSay:[],say:['Melyik betűt mondom?','hang:'+l]}});
 T('o1hasonlo','Hasonló betűk megkülönböztetése',['o1_hasonlo'],['o1_hasonlo'],['o1_hasonlo'],'Figyelj jól! Ezek a betűk hasonlítanak egymásra.','<p>Például: <b>b – d</b>, <b>n – m</b>, <b>sz – cs – s</b>.</p>');
 CURR[1].olvasas=[['Betűk és hangok 1.',BGROUP.slice(0,7).map((_,k)=>'bt'+k)],['Betűk és hangok 2.',BGROUP.slice(7,14).map((_,k)=>'bt'+(k+7))],['Betűk és hangok 3.',BGROUP.slice(14,22).map((_,k)=>'bt'+(k+14))],['Betűk és hangok 4. (II. kötet)',BGROUP.slice(22).map((_,k)=>'bt'+(k+22))],['Olvasás',['o1hol','o1kisnagy','o1hasonlo','o1szotag','o1ertelmes','o1mondat']]];
 CURR[2].olvasas=[['Szövegértés',['o2szt']],['Mesék és versek',['o2mese','o2vers']],['Ünnepek',['o2unnep']]];
@@ -7597,7 +7597,7 @@ const AUD={};/* felvett klipek: szöveg → fájl (a narráció feldolgozása ut
 const isVoice=()=>{const w=where(CUR);return !!w&&String(w.g)==='1'};
 const NUMW=n=>n===0?'nulla':words(n);
 const UNITW={mm:'milliméter',cm:'centiméter',dm:'deciméter',m:'méter',km:'kilométer',l:'liter',dl:'deciliter',cl:'centiliter',ml:'milliliter',kg:'kilogramm',dkg:'dekagramm',g:'gramm'};
-const spoken=t=>String(t).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<details[\s\S]*?<\/details>/g,' ').replace(/&lt;/g,' kisebb, mint ').replace(/&gt;/g,' nagyobb, mint ').replace(/&nbsp;/g,' ').replace(/<span class="q">[^<]*<\/span>/g,' mennyi ').replace(/<[^>]+>/g,' ').replace(/(\d)\s*·\s*(\d)/g,'$1 szorozva $2').replace(/\s*·\s*/g,', ').replace(/(?<=(\d|mennyi) )(mm|cm|dm|km|ml|cl|dl|dkg|kg|m|l|g)(?![a-záéíóöőúüű])/g,u=>UNITW[u]).replace(/\d+/g,m=>NUMW(+m)).replace(/\s*\+\s*/g,' meg ').replace(/\s*−\s*/g,' mínusz ').replace(/\s*=\s*/g,' egyenlő ').replace(/\s*&lt;\s*|\s+<\s+/g,' kisebb, mint ').replace(/\s*&gt;\s*|\s+>\s+/g,' nagyobb, mint ').replace(/[_…]/g,' ').replace(/\s+/g,' ').trim();
+const spoken=t=>String(t).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu,' ').replace(/<details[\s\S]*?<\/details>/g,' ').replace(/&lt;/g,' kisebb, mint ').replace(/&gt;/g,' nagyobb, mint ').replace(/&nbsp;/g,' ').replace(/<span class="q">[^<]*<\/span>/g,' mennyi ').replace(/<\/?(b|i|em|strong|u|small|span)(\s[^>]*)?>/g,'').replace(/<[^>]+>/g,' ').replace(/(\d)\s*·\s*(\d)/g,'$1 szorozva $2').replace(/\s*·\s*/g,', ').replace(/(?<=(\d|mennyi) )(mm|cm|dm|km|ml|cl|dl|dkg|kg|m|l|g)(?![a-záéíóöőúüű])/g,u=>UNITW[u]).replace(/\d+/g,m=>NUMW(+m)).replace(/\s*\+\s*/g,' meg ').replace(/\s*−\s*/g,' mínusz ').replace(/\s*=\s*/g,' egyenlő ').replace(/\s*&lt;\s*|\s+<\s+/g,' kisebb, mint ').replace(/\s*&gt;\s*|\s+>\s+/g,' nagyobb, mint ').replace(/[_…]/g,' ').replace(/\s+/g,' ').trim();
 let huVoice=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();huVoice=vs.find(v=>/^hu/i.test(v.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const BO=t=>String(t).replace(/(?<![\wáéíóöőúüű])(dzs|cs|dz|gy|ly|ny|sz|ty|zs|[bcdfghjklmnpqrstvwxz])(?![\wáéíóöőúüű])/gi,m=>m.toLowerCase()+'ö').replace(/(\S+ö), \1(?=[.!?,]|$)/g,'$1');
@@ -7617,6 +7617,10 @@ const SYMW={'<':'kisebb','>':'nagyobb','=':'egyenlő'};
 const optPart=o=>{const t=String(o).replace(/<[^>]+>/g,'').trim();if(!t)return null;if(SYMW[t])return SYMW[t];return BETUK.includes(t.toLowerCase())||/^[a-zíéáóöőúüű]{1,3}$/i.test(t)&&t.length<=3&&!/^\d/.test(t)?'hang:'+t.toLowerCase():spoken(t)};
 const spk=`<button class="spk" data-act="say" aria-label="Kavics felolvassa"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
 let S={},CUR='helyiertek';
+const sentParts=t=>spoken(t||'').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>/[a-záéíóöőúüű0-9]/i.test(x));
+const bodyParts=b=>{const t=spoken(b||'');return t.replace(/[^a-záéíóöőúüű]/gi,'').length>6?sentParts(b):[]};
+const fbParts=(q,ok,tail)=>{const fbh=document.querySelector('.fb h3');const pr=fbh?fbh.textContent:'';const ex=q.exSay!==undefined?q.exSay:(q.ex?spParts(q.ex):[]);
+  return ok?[spoken(pr),...ex]:[spoken(pr.split(' A jó válasz:')[0]),'A jó válasz:',...spParts(txt(q,q.ans)),...ex,tail]};
 const PRAISE=['Szuper!','Ez az!','Pontosan!','Telitalálat!','Hű, de ügyes vagy!','Kőkemény tudás!'];
 const OOPS=['Majdnem!','Semmi baj, nézzük meg!','Hoppá!'];
 /* hol tartunk: kis, nem kattintható sor a feladatképernyők tetején */
@@ -7655,7 +7659,7 @@ function topic(id){
   ${T.learn||T.video?`<section class="card step"><h3><span class="stn">1</span> Tanuld meg!</h3><p>Először nézd át a kártyákat${T.video?' vagy a videót':''}. Ha valami nem világos, lapozz vissza nyugodtan.</p><div class="row">${T.learn?`<button class="btn blue" data-act="learn">📖 Okosító kártyák (${T.learn.length})</button>`:''}${T.video?`<a class="btn" href="${T.video}" target="_blank" rel="noopener">▶ Nézd meg a videót</a>`:''}</div></section>`:''}
   <section class="card step"><h3><span class="stn">${T.learn||T.video?2:1}</span> Gyakorolj!</h3><p>Sorra jönnek a kérdések. Amit eltévesztesz, az később visszajön, amíg meg nem tanulod.</p><div class="row"><button class="btn ${T.learn?'':'blue'}" data-act="prac">✏️ Gyakorlás</button></div></section>
   <section class="card step"><h3><span class="stn">${T.learn||T.video?3:2}</span> Ellenőrizd magad!</h3><p>Ha már jól megy, írj dolgozatot: 10 feladat, könnyűtől a nehézig. Az eredményt a végén látod.</p><div class="row"><button class="btn" data-act="test">📝 Dolgozat</button>${w&&!T.zaro?`<a class="btn ghost" href="#lap-${w.g}-${w.s}-${CUR}">🖨️ Nyomtatható feladatlap</a>`:''}</div></section>`;
-  window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),'Ha a válaszokra koppintasz, felolvasom őket.']);
+  window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),...bodyParts(T.body),'Ha a válaszokra koppintasz, felolvasom őket.']);
 }
 function route(){
   const h=location.hash.slice(1);let m;clearInterval(NAPI);
@@ -7719,7 +7723,7 @@ function learn(i){
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Vissza</button><span>📖 ${S.i+1} / ${L.length}</span><span></span></div><div class="bar"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
   <section class="card lcard${c.try?' ltrycard':''}">${FLAGBTN}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2>${body}
   <div class="row">${S.i?'<button class="btn ghost" data-act="lprev">‹ Előző</button>':''}${btn}</div></section>`;
-  FLAGX=c.try&&S.tq?{q:S.tq,topic:CUR,hol:'Próbáld ki! kártya'}:{c,topic:CUR,hol:'okosító kártya'};window.scrollTo(0,0);if(isVoice())say(c.try&&S.tq?qParts(S.tq):[spoken(c.h),spoken(c.t)]);
+  FLAGX=c.try&&S.tq?{q:S.tq,topic:CUR,hol:'Próbáld ki! kártya'}:{c,topic:CUR,hol:'okosító kártya'};window.scrollTo(0,0);if(isVoice())say(c.try?(S.tq?['Nézzük, megy-e már! Ez nem számít bele az eredményedbe.',...qParts(S.tq)]:['Most jöhet a gyakorlás!']):[spoken(c.h),...sentParts(c.t)]);
 }
 function learnCheck(){
   const q=S.tq,a=readAns(q);if(a===null){document.getElementById('hint').textContent='Előbb válaszolj!';return}
@@ -7727,7 +7731,7 @@ function learnCheck(){
   app.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===q.ans)o.classList.add('good');else if(o.classList.contains('sel'))o.classList.add('badx')});
   document.getElementById('hint').textContent='';
   document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>Majdnem! A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!</p></div></div>`;
-  if(isVoice()){const pr=document.querySelector('.fb h3').textContent;say([spoken(pr)])}
+  if(isVoice()){say(fbParts(q,ok,'Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!'))}
   const g=document.getElementById('lgo');g.textContent='Gyakorolj!';g.dataset.act='prac';
 }
 function buildQueue(){
@@ -7751,7 +7755,7 @@ function showTip(){
   app.innerHTML=here()+`<div class="top"><button class="link" data-act="topic">‹ Befejezem</button><span>Hátra: ${left}</span><span id="cnt">Jó: ${S.ok} / ${S.n}</span></div><div class="bar"><i style="width:${Math.min(100,(S.total-left)/S.total*100)}%"></i></div>
   <section class="card lcard tipcard" style="text-align:center">${FLAGBTN}<div class="tiptop">${pebble('kavics','wave',{cls:'tipmz'})}<span class="tiphd">💡 Tudtad?</span></div>${tTopic(x.id)}<div class="lic">${x.c.ic||'💡'}</div><h2 class="qt">${x.c.h}</h2><div class="ltx">${x.c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn blue" id="go" data-act="tipgo">Értem, jöhet a következő! ›</button></div></section>`;
-  FLAGX={c:x.c,topic:x.id,hol:'Tudtad? (gyakorlás közben)'};window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),spoken(x.c.t)]);return true}
+  FLAGX={c:x.c,topic:x.id,hol:'Tudtad? (gyakorlás közben)'};window.scrollTo(0,0);const g=document.getElementById('go');if(g&&g.focus)g.focus({preventScroll:true});if(isVoice())say(['Tudtad?',spoken(x.c.h),...sentParts(x.c.t)]);return true}
 
 /* ---- 🎴 Okosító pakli: egy tantárgy összes kártyája, véletlen sorrendben ---- */
 const deckOf=(g,s)=>{const seen=new Set(),all=[];CURR[g][s].flatMap(u=>u[1]).filter(x=>TOP[x]&&!TOP[x].zaro).forEach(id=>(TOP[id].learn||[]).forEach(c=>{if(c.try)return;const k=c.h+'|'+c.t;if(seen.has(k))return;seen.add(k);all.push({c,id})}));return all};
@@ -7763,7 +7767,7 @@ function drawPakli(){
   <section class="card lcard pakli" style="text-align:center">${FLAGBTN}${tTopic(x.id)}<div class="lic">${c.ic||'💡'}</div><h2 class="qt">${c.h}</h2><div class="ltx">${c.t}</div>
   <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pprev">‹ Előző</button><button class="btn blue" data-act="pnext">Következő kártya ›</button></div></section>
   <p class="pinfo" style="text-align:center">Tipp: a kártyát el is húzhatod oldalra az ujjaddal.</p>`;
-  FLAGX={c,topic:x.id,hol:'Okosító pakli'};window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),spoken(c.t)]);
+  FLAGX={c,topic:x.id,hol:'Okosító pakli'};window.scrollTo(0,0);if(String(g)==='1')say([spoken(c.h),...sentParts(c.t)]);
 }
 /* ---- a tantárgy oldalán folyamatosan cserélődő okosság ---- */
 let NAPI=null;
@@ -7807,7 +7811,7 @@ function checkPrac(){
   document.getElementById('cnt').textContent=`Jó: ${S.ok} / ${S.n}`;
   document.getElementById('hint').textContent='';
   document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>${pick(OOPS)} A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Ez a kérdés hamarosan visszajön.</p></div></div>`;
-  if(isVoice()){const pr=document.querySelector('.fb h3').textContent;say(ok?[pr]:[spoken(pr.split(' A jó válasz:')[0]),'A jó válasz:',spoken(txt(q,q.ans))])}
+  if(isVoice()){say(fbParts(q,ok,'Ez a kérdés hamarosan visszajön.'))}
   const g=document.getElementById('go');g.textContent=S.queue.length?'Következő':'Kész';g.focus();
 }
 function test(){
@@ -7836,7 +7840,7 @@ function result(){
   <div class="stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div><div class="score">${sc} / ${n}</div><p class="bubble" style="display:inline-block">Kavics papa szerint: ${msg}</p>
   <div class="row"><button class="btn" data-act="test">Új dolgozat</button><button class="btn blue" data-act="prac">Gyakorlás</button><button class="btn ghost" data-act="topic">Vissza a témához</button></div></section>
   <section class="card"><h3 style="font-size:24px">Megoldások</h3><ol class="rev">${S.qs.map((q,i)=>`<li><b class="${res[i]?'ok':'no'}">${res[i]?'✓ Jó':'✗ Nem jó'}</b> · ${q.q}${q.big!==undefined?` <span class="rb">${typeof q.big==='number'?fmt(q.big):q.big}</span>`:''}<small>Te: ${txt(q,S.a[i])}${res[i]?'':` · Jó válasz: ${txt(q,q.ans)}`}</small><small>${q.ex}</small></li>`).join('')}</ol></section>`;
-  window.scrollTo(0,0);if(isVoice())say([spoken(`${sc} / ${n}`.replace('/','a')),msg]);
+  window.scrollTo(0,0);if(isVoice())say([...spParts(`${sc} a ${n}`),'Kavics papa szerint:',msg]);
 }
 function naplo(){
   S={v:'naplo'};const names=Object.keys(DB.profiles),pr=prof(),cur=DB.cur||'Vendég';
