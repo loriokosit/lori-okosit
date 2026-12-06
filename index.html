@@ -119,7 +119,8 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px;
 .ptitle{font-family:Poppins,sans-serif;font-size:24px;margin:14px 0 6px;color:#111}.pname{display:flex;gap:24px;margin:6px 0 12px;font-weight:700}.pname span{flex:1;display:flex;gap:6px}.pname i,.pscore i{flex:1;border-bottom:1.5px solid #333;min-width:80px;display:inline-block}
 .premw{border:2px solid #f5d48a;background:#fffaf0;border-radius:10px;padding:8px 12px;margin:8px 0 12px;font-size:13px}.premt{font-weight:800;margin-bottom:4px}.prem p{margin:2px 0}.prem>b{display:block;margin-top:4px;color:#1f4fd6}.prem .ex{background:none;padding:0;margin:0}.prem ul{margin:2px 0 2px 18px;padding:0}
 .pinst{font-size:13px;color:#444;font-style:italic;margin:6px 0 10px}.pgh{font-family:Poppins,sans-serif;font-size:17px;margin:14px 0 4px;color:#1f4fd6;border-bottom:1px solid #dbe3f3}
-.pq{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #d5dbe8;break-inside:avoid;page-break-inside:avoid}.pn{font-weight:800;min-width:26px}.pb{flex:1}.pqt{font-weight:700}.pbig{font-size:19px;font-weight:800;margin:4px 0;color:#111}.pbig .q{color:#111}.ppt{font-size:12px;color:#777;white-space:nowrap}
+.pq{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #d5dbe8;break-inside:avoid;page-break-inside:avoid}.pn{font-weight:800;min-width:26px}.pb{flex:1}.pqt{font-weight:700}
+.ptxt{margin:14px 0 2px;break-inside:avoid;page-break-inside:avoid}.ptxth{font-weight:800;color:#1f4fd6;margin-bottom:4px}.ptxt .txt{margin:0 0 4px}.pbig{font-size:19px;font-weight:800;margin:4px 0;color:#111}.pbig .q{color:#111}.ppt{font-size:12px;color:#777;white-space:nowrap}
 .pb svg{max-width:300px;height:auto}.pb .opts,.pb .opt{display:none}
 .popts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:4px}.popts span{white-space:normal}.pans{margin-top:8px}.blank{display:inline-block;min-width:140px;border-bottom:1.5px solid #333;height:18px;vertical-align:bottom}.blank.sm{min-width:70px}
 .pscore{display:flex;gap:10px;align-items:flex-end;font-weight:800;margin-top:16px;font-size:16px}
@@ -7926,6 +7927,7 @@ xmasInit();route();
 /* ---- Nyomtatható feladatlap: témaválasztó, A4-es lap, külön megoldókulcs ---- */
 var LAP=null;
 const LAPD={k:'könnyű',v:'vegyes',n:'nehéz'};
+const psgOf=q=>{const m=String(q&&q.html||'').match(/<p class="txt">[\s\S]*?<\/p>/);return m?m[0]:''};
 const printable=q=>q&&['choice','num','fields'].includes(q.kind)&&!(q.say||[]).some(x=>String(x).startsWith('hang:'))&&!/<input|<button/.test(q.html||'');
 const lapTopics=(g,s)=>CURR[g][s].map(u=>[u[0],u[1].filter(x=>TOP[x]&&!TOP[x].zaro)]).filter(u=>u[1].length);
 function lapSel(g,s,pre){
@@ -7956,9 +7958,21 @@ function lapMake(){
   const lv=()=>L.d==='k'?1:L.d==='n'?pick([2,3,3]):pick([1,2,3]);
   const seen=new Set(),groups=[];let made=0;
   const per=ids.map((_,i)=>Math.floor(L.n/ids.length)+(i<L.n%ids.length?1:0));
-  ids.forEach((id,i)=>{const T=TOP[id],qs=[];let tries=0;
-    while(qs.length<per[i]&&tries<per[i]*40){tries++;const l=lv(),pool=[T.E,T.M,T.H][l-1].length?[T.E,T.M,T.H][l-1]:T.E;let q=null;try{q=gen(pick(pool),l)}catch(e){}
-      if(!printable(q))continue;const k=sig(q);if(seen.has(k))continue;seen.add(k);qs.push(q)}
+  ids.forEach((id,i)=>{const T=TOP[id],cand=[];let tries=0;const want=per[i];
+    /* bőven gyűjtünk jelölteket, hogy egy szöveghez több kérdés is jusson */
+    while(cand.length<want*6&&tries<want*60){tries++;const l=lv(),pool=[T.E,T.M,T.H][l-1].length?[T.E,T.M,T.H][l-1]:T.E;let q=null;try{q=gen(pick(pool),l)}catch(e){}
+      if(!printable(q))continue;const k=sig(q);if(seen.has(k)||cand.some(c=>sig(c)===k))continue;cand.push(q)}
+    const plain=cand.filter(q=>!psgOf(q)),byP=new Map();
+    cand.filter(psgOf).forEach(q=>{const k=psgOf(q);if(!byP.has(k))byP.set(k,[]);byP.get(k).push(q)});
+    let qs=[];
+    if(byP.size){
+      /* egy szöveg csak egyszer: a legtöbb kérdést adó szövegektől haladunk, szövegenként legfeljebb 5 kérdés */
+      const ps=shuffle([...byP.values()]).sort((a,b)=>b.length-a.length);
+      const at=(q,P)=>{const a=String(q.opts[q.ans]).replace(/<[^>]+>/g,'').toLowerCase(),i=P.toLowerCase().indexOf(a);return i<0?1e9:i};
+      for(const arr of ps){if(qs.length>=want)break;const P=psgOf(arr[0]);qs.push(...arr.slice(0,Math.min(5,want-qs.length)).sort((x,y)=>at(x,P)-at(y,P)))}
+      qs.push(...plain.slice(0,Math.max(0,want-qs.length)));
+    }else qs=plain.slice(0,want);
+    qs.forEach(q=>seen.add(sig(q)));
     made+=qs.length;if(qs.length)groups.push([id,qs])});
   return {groups,made};
 }
@@ -7970,11 +7984,12 @@ function lapDraw(newVar){
   const clean=t=>String(t||'').replace(/<details[\s\S]*?<\/details>/g,'').replace(/<div class="lpr">[\s\S]*?<\/div>/g,'');
   const rem=L.rem?groups.map(([id])=>{const C=(TOP[id].learn||[]).filter(c=>c.t&&!/<svg/.test(c.t)).slice(0,3);return C.length?`<div class="prem"><b>${TOP[id].t}</b>${C.map(c=>`<p><b>${c.h}:</b> ${clean(c.t)}</p>`).join('')}</div>`:''}).join(''):'';
   let n=0;const key=[];
-  const body=groups.map(([id,qs])=>`${groups.length>1?`<h3 class="pgh">${TOP[id].t}</h3>`:''}`+qs.map(q=>{n++;
+  const body=groups.map(([id,qs])=>`${groups.length>1?`<h3 class="pgh">${TOP[id].t}</h3>`:''}`+qs.map((q,qi)=>{n++;const P=psgOf(q),prevP=qi?psgOf(qs[qi-1]):'';
+    const pblk=P&&P!==prevP?`<div class="ptxt"><div class="ptxth">📖 Olvasd el a szöveget, és válaszolj a ${qs.filter(x=>psgOf(x)===P).length>1?'kérdésekre':'kérdésre'}!</div>${P}</div>`:'';
     const opts=q.kind==='choice'?`<div class="popts">${q.opts.map((o,i)=>`<span><b>${'abcdefgh'[i]})</b> ${o}</span>`).join('')}</div>`:'';
     const work=L.s==='matek'&&q.kind!=='choice'?'<div class="pwork"></div>':'';const ans=q.kind==='num'?`<div class="pans">Válasz: <span class="blank"></span></div>`:q.kind==='fields'?`<div class="pans">${q.fields.map(f=>`${f}: <span class="blank sm"></span>`).join(' &nbsp; ')}</div>`:'';
     key.push(`<li><b>${n}.</b> ${q.kind==='choice'?`${'abcdefgh'[q.ans]}) `:''}${txt(q,q.ans)}</li>`);
-    return `<div class="pq"><div class="pn">${n}.</div><div class="pb"><div class="pqt">${q.q}</div>${q.big!==undefined?`<div class="pbig">${typeof q.big==='number'?fmt(q.big):q.big}</div>`:''}${q.html||''}${opts}${work}${ans}</div><div class="ppt">1 p</div></div>`}).join('')).join('');
+    return `${pblk}<div class="pq"><div class="pn">${n}.</div><div class="pb"><div class="pqt">${q.q}</div>${q.big!==undefined?`<div class="pbig">${typeof q.big==='number'?fmt(q.big):q.big}</div>`:''}${P?(q.html||'').replace(P,''):(q.html||'')}${opts}${work}${ans}</div><div class="ppt">1 p</div></div>`}).join('')).join('');
   const head=`<div class="phead"><img src="img/logo.png" alt=""><div><div class="pbrand">Lóri <b>okosít</b></div><div class="psub">${sub}</div></div></div>`;
   app.innerHTML=`<div class="noprint">${crumbs([['Osztályok','start'],['Feladatlap','lap'],['Előnézet']])}
    <section class="card lapbar"><p>${made<L.n?`<b>${made}</b> feladat fért a lapra a kiválasztott témákból. `:''}Telefonon a nyomtatás ablakban a <b>„Mentés PDF-ként”</b> lehetőséggel PDF-et is készíthetsz.</p>
