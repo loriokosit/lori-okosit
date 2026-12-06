@@ -3636,8 +3636,8 @@ Lili ___ fog menni a postára.|el|elfog/el-fog|„el fog menni” – az igeköt
 A kutya ___ a házba.|beszaladt|be szaladt/be-szaladt|Igekötő elöl: egybe.`);
 lst('n4_jlyige','j vagy ly a cselekvést jelentő szavakban','Melyik a helyes írásmód?',`
 A patak csendesen fo_ik.|folyik|fojik/follyik|A folyik szót ly-nal írjuk.
-A gyerekek mosol_ognak.|mosolyognak|mosojognak/mosolygnak|mosolyog: ly
-A füst gomol_og.|gomolyog|gomojog/gomollyog|gomolyog: ly
+A gyerekek moso_ognak.|mosolyognak|mosojognak/mosolygnak|mosolyog: ly
+A füst gomo_og.|gomolyog|gomojog/gomollyog|gomolyog: ly
 A Duna hömpö_ög.|hömpölyög|hömpöjög/hömpöllyög|hömpölyög: ly
 Ál_ meg a zebránál!|Állj|Álly/Ál|áll + j = állj
 Szál_ be a buszba!|Szállj|Szálly/Száj|száll + j = szállj
@@ -3645,8 +3645,8 @@ Tanul_ szorgalmasan!|Tanulj|Tanully/Tanuj|tanul + j = tanulj
 Vár_ egy kicsit!|Várj|Várly/Vájr|vár + j = várj
 Fú_ a szél.|fúj|fúly/fújj|fúj: j
 Ki_ukasztotta a jegyet a kalauz.|kilyukasztotta|kijukasztotta/kilukasztotta|lyuk → lyukaszt
-Hova menjünk? Mel_ik úton?|Melyik|Mejik/Mellik|melyik: ly
-Bátyám pál_ázik egy versenyre.|pályázik|pájázik/pálljázik|pálya → pályázik
+Hova menjünk? Me_ik úton?|Melyik|Mejik/Mellik|melyik: ly
+Bátyám pá_ázik egy versenyre.|pályázik|pájázik/pálljázik|pálya → pályázik
 Kövecske ügyesen go_ózik.|golyózik|gojózik/gollyózik|golyó → golyózik`);
 
 /* ===== MÁSSALHANGZÓK EGYMÁSRA HATÁSA ===== */
@@ -7904,7 +7904,7 @@ function naplo(){
 }
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='opt'){if(b.disabled)return;app.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');if(isVoice()){const q=S.v==='prac'?S.q:S.v==='learn'?S.tq:S.qs&&S.qs[S.i];const pp=q&&optPart(q.opts[+b.dataset.i]);if(pp)say([pp])}return}
+  if(a==='opt'){if(b.disabled)return;app.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');{const hn=document.getElementById('hint');if(hn&&hn.textContent==='Előbb válaszolj!')hn.textContent=''}if(isVoice()){const q=S.v==='prac'?S.q:S.v==='learn'?S.tq:S.qs&&S.qs[S.i];const pp=q&&optPart(q.opts[+b.dataset.i]);if(pp)say([pp])}return}
   if(a==='say'){if(S.v==='prac')say(qParts(S.q));else if(S.v==='test')say(qParts(S.qs[S.i]));else say([spoken(TOP[CUR].t),spoken(TOP[CUR].say)]);return}
   stopSay();
   if(a==='topic')topic();else if(a==='prac')prac();else if(a==='learn')learn(0);else if(a==='lnext')learn(S.i+1);else if(a==='lprev')learn(S.i-1);else if(a==='lchk')learnCheck();else if(a==='test')test();
