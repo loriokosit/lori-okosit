@@ -5016,12 +5016,16 @@ k3terkep:[
  {ic:'📍',h:'Jelek',t:'pont vagy kör – <b>település</b> · kék vonal – <b>folyó</b> · háromszög – <b>hegycsúcs</b> · piros vonal – <b>út</b>'}]
 });
 
+/* rögzített (felvett hanggal egyező) szólisták az 1. osztályos betűkártyákhoz */
+const FIXW={"a": ["autó", "alma", "ablak", "fa", "vaj"], "i": ["ing", "idő", "cica", "zsiráf", "virág"], "í": ["íj", "ír", "tíz", "víz", "gyík"], "m": ["meggy", "mama", "méz", "szem", "emu"], "l": ["labda", "lándzsa", "ló", "föld", "dzsungel"], "o": ["oroszlán", "orr", "bodza", "gomba", "tojás"], "ó": ["ócska", "óra", "róka", "folyó", "golyó"], "e": ["erdő", "emu", "eper", "ceruza", "fej"], "t": ["tojás", "tál", "toll", "kert", "kút"], "z": ["zebra", "zene", "víz", "ceruza", "őz"], "n": ["nap", "vonat", "ing", "póni"], "s": ["sas", "sün", "sajt", "ügyes", "kosár"], "k": ["kosár", "kakas", "kés", "zsák", "uborka"], "á": ["zsiráf", "száj", "ház"], "p": ["póni", "papa", "puli", "eper", "nap"], "u": ["uborka", "ujj", "cukor", "kutya", "dzsungel"], "ú": ["út", "kút", "tyúk", "nyúl"], "j": ["száj", "tojás", "hajó"], "sz": ["szív", "szél", "száj", "oroszlán", "ősz"], "é": ["ég", "ér", "él", "szél", "kés"], "v": ["vaj", "víz", "vonat", "üveg", "szív"], "c": ["ceruza", "cukor", "cipő"], "h": ["ház", "hegy", "hó"], "ö": ["ököl", "föld"], "ő": ["őz", "ősz", "erdő", "idő", "cipő"], "d": ["dinnye", "dob", "dió", "erdő", "idő"], "r": ["répa", "róka", "oroszlán", "orr", "ír"], "ü": ["ügyes", "üveg", "sün"], "ű": ["űr", "fű", "tűz"], "f": ["fej", "föld", "fű", "zsiráf"], "g": ["golyó", "gomba", "gólya", "meggy", "virág"], "ny": ["nyak", "nyúl", "dinnye"], "cs": ["csiga", "csizma", "ócska"], "b": ["bodza", "béka", "baba", "ablak", "zebra"], "ty": ["tyúk", "kutya"], "zs": ["zsák", "zsiráf"], "gy": ["gyík", "meggy", "ügyes", "hegy"], "dzs": ["dzsungel", "lándzsa"], "ly": ["golyó", "folyó", "gólya"], "dz": ["edző", "bodza"]};
+const FIXO={"autó": "föld", "ing": "zene", "méz": "tál", "levél": "ősz", "orr": "labda", "erdő": "sas", "tehén": "lila", "zene": "kés", "nadrág": "kés", "sajt": "tél", "kacsa": "orr", "ág": "méz", "pók": "ősz", "ujj": "fóka", "jegesmedve": "zsák", "szem": "nyak", "ég": "óra", "virág": "csizma", "citrom": "kapu", "ház": "sün", "őz": "póni", "dob": "zsiráf", "répa": "ócska", "üveg": "gyík", "fóka": "hegy", "gitár": "óra", "nyár": "tojás", "cseresznye": "puli", "béka": "víz", "kutya": "nap", "zsák": "tó", "gyertya": "golyó", "dzsúdó": "vaj", "király": "zene", "bodza": "autó"};
+
 /* ---- 1. osztály: okosító kártyák ---- */
 /* betűtémák: automatikusan, a tanult szavakból */
 BGROUP.forEach((g,k)=>{const T0=TOP['bt'+k];if(!T0)return;const L=[];
   const hl=(w,l)=>{const L0=letters(w),k0=L0.indexOf(l);const i=k0<0?-1:L0.slice(0,k0).join('').length;return i<0?w:w.slice(0,i)+'<u style="color:#e8590c;text-underline-offset:4px">'+w.slice(i,i+l.length)+'</u>'+w.slice(i+l.length)};
   L.push({ic:'🔤',h:`Ismerd meg: ${g.map(l=>l+', '+capL(l)).join(' · ')}`,t:g.map(l=>`Kisbetű: <b>${l}</b> &nbsp; Nagybetű: <b>${capL(l)}</b>`).join('<br>')+'<br>A nagybetűt a mondat és a nevek elején írjuk.'});
-  g.forEach(l=>{const st=W1.filter(w=>letters(w)[0]===l),inn=W1.filter(w=>letters(w).includes(l)&&letters(w)[0]!==l);const ws=[...shuffle(st).slice(0,3),...shuffle(inn).slice(0,3)].slice(0,5);
+  g.forEach(l=>{const st=W1.filter(w=>letters(w)[0]===l),inn=W1.filter(w=>letters(w).includes(l)&&letters(w)[0]!==l);const ws=FIXW[l]||[...st.slice(0,3),...inn.slice(0,3)].slice(0,5);
     if(ws.length)L.push({ic:'👂',h:`Hol hallod: ${l}?`,t:`Mondd ki lassan ezeket a szavakat, és figyeld, hol hallod ${aL(l)} hangot!<br><span style="font-size:28px;font-weight:700">${ws.map(w=>hl(w,l)).join(' · ')}</span>`})});
   if(g.length===2&&VOW.includes(g[0]))L.push({ic:'⏱️',h:'Rövid vagy hosszú?',t:`${aL(g[0])} <b>rövid</b> hang, ${aL(g[1])} <b>hosszú</b> hang. A hosszú hangot tovább mondjuk, és vesszőt (ékezetet) teszünk rá.`});
   if(g[0].length>1)L.push({ic:'🧩',h:g[0].length===3?'Háromjegyű betű':'Kétjegyű betű',t:`${aL(g[0])} ${g[0].length===3?'három':'két'} jelből áll, mégis <b>egy hangot</b> jelöl. Írásnál mindig együtt maradnak.${g[0]==='ly'?' Ugyanúgy hangzik, mint a <b>j</b>, ezért a ly-os szavakat meg kell jegyezni.':''}`});
@@ -7374,7 +7378,7 @@ A('m1add10',[
  {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 4 + 4?'+LK.try('4 + 4','<b>8</b> – ez a 4 duplája')},
 ]);
 A('m1sub10',[
- {ic:'🦘',h:'Ugrás vissza',t:''+AN.hops(8,-1,3,1,0,10,'−1')+'8 − 3: a 8-ról ugorj 3-at vissza → <b>5</b>'},
+ {ic:'🦘',h:'Ugrás vissza',t:''+AN.hops(8,-1,3,1,0,10,'−1')+'8 − 3: a nyolcról ugorj hármat vissza, így <b>5</b> lesz.'},
  {ic:'🐦',h:'Elrepült',t:'5 madár ült a fán, 2 elrepült. 🐦🐦🐦 maradt: 5 − 2 = <b>3</b>'},
  {ic:'🫙',h:'Mindet elveszem',t:'Ha mindent elveszünk, <b>0</b> marad: 4 − 4 = 0.'},
  {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 9 − 1?'+LK.try('9 − 1','<b>8</b> – az eggyel kisebb szám')},
@@ -7472,7 +7476,7 @@ A('m1dupla',[
 A('m1tagok',[
  {ic:'🏷️',h:'Nevek',t:''+AN.boxes([['tag','4','#1f4fd6'],['+',' ','#868e96'],['tag','3','#1f4fd6'],['=',' ','#868e96'],['összeg','7','#e8590c']],5)},
  {ic:'🔄',h:'Felcserélhető',t:'4 + 3 = 3 + 4 = <b>7</b>. Az összeadás tagjai helyet cserélhetnek!'},
- {ic:'⚠️',h:'Kivonásnál nem!',t:'7 − 3 = 4, de 3 − 7-et még nem tudjuk kiszámolni. A kivonásnál a <b>sorrend</b> számít.'},
+ {ic:'⚠️',h:'Kivonásnál nem!',t:'7 − 3 = 4, de háromból hetet még nem tudunk elvenni. A kivonásnál a <b>sorrend</b> számít.'},
  {ic:'🧠',h:'Próbáld ki!',t:'Mi az összeg: 5 + 6 = 11?'+LK.try('5 + 6 = 11','A <b>11</b>')},
 ]);
 A('m1szov20',[
@@ -7526,7 +7530,7 @@ A('m1szov20',[
   const hw=w=>{for(const l of g){if(w.includes(l))return hl(w,l)}return w};
   const nice=ws.map(([e,w])=>`<div style="font-size:22px;margin:4px 0">${e} ${hw(w)}</div>`).join('');
   const words=ws.map(x=>x[1]);
-  const other=pick(W1.filter(w=>!g.some(l=>w.includes(l))))||'ház';
+  const other=FIXO[words[1]]||W1.filter(w=>!g.some(l=>w.includes(l)))[0]||'ház';
   T0.learn.splice(Math.min(2,T0.learn.length),0,{ic:ws[0][0],h:'Szavak '+g.join(', ')+' betűvel',t:nice});
   T0.learn.push({ic:'💡',h:'Tudtad?',t:d[1]},{ic:'✍️',h:'Így írd!',t:d[2]},
    {ic:'🧠',h:'Próbáld ki!',t:`Melyik szóban van ${g.map(l=>aL(l)).join(' vagy ')}: <b>${words[1]}</b> vagy <b>${other}</b>?`+LK.try(words[1]+' – '+other,`A <b>${words[1]}</b> szóban.`)})});}
@@ -7596,8 +7600,11 @@ const starsOf=b=>b<0?'':b>=.9?'★★★':b>=.7?'★★☆':b>=.5?'★☆☆':'�
 const AUD={};/* felvett klipek: szöveg → fájl (a narráció feldolgozása után töltjük fel) */
 const isVoice=()=>{const w=where(CUR);return !!w&&String(w.g)==='1'};
 const NUMW=n=>n===0?'nulla':words(n);
+/* kivonás felolvasása: „9 − 6” → „kilencből hat” */
+const ELATL=[['nyolcvan','nyolcvanból'],['kilencven','kilencvenből'],['hetven','hetvenből'],['hatvan','hatvanból'],['ötven','ötvenből'],['negyven','negyvenből'],['harminc','harmincból'],['kilenc','kilencből'],['kettő','kettőből'],['három','háromból'],['nyolc','nyolcból'],['nulla','nullából'],['millió','millióból'],['négy','négyből'],['húsz','húszból'],['száz','százból'],['ezer','ezerből'],['egy','egyből'],['hat','hatból'],['hét','hétből'],['tíz','tízből'],['öt','ötből']];
+const ELAT=n=>{const w=NUMW(n);for(const[k,v]of ELATL)if(w.endsWith(k))return w.slice(0,-k.length)+v;return w};
 const UNITW={mm:'milliméter',cm:'centiméter',dm:'deciméter',m:'méter',km:'kilométer',l:'liter',dl:'deciliter',cl:'centiliter',ml:'milliliter',kg:'kilogramm',dkg:'dekagramm',g:'gramm'};
-const spoken=t=>String(t).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu,' ').replace(/<details[\s\S]*?<\/details>/g,' ').replace(/&lt;/g,' kisebb, mint ').replace(/&gt;/g,' nagyobb, mint ').replace(/&nbsp;/g,' ').replace(/<span class="q">[^<]*<\/span>/g,' mennyi ').replace(/<\/?(b|i|em|strong|u|small|span)(\s[^>]*)?>/g,'').replace(/<[^>]+>/g,' ').replace(/(\d)\s*·\s*(\d)/g,'$1 szorozva $2').replace(/\s*·\s*/g,', ').replace(/(?<=(\d|mennyi) )(mm|cm|dm|km|ml|cl|dl|dkg|kg|m|l|g)(?![a-záéíóöőúüű])/g,u=>UNITW[u]).replace(/\d+/g,m=>NUMW(+m)).replace(/\s*\+\s*/g,' meg ').replace(/\s*−\s*/g,' mínusz ').replace(/\s*=\s*/g,' egyenlő ').replace(/\s*&lt;\s*|\s+<\s+/g,' kisebb, mint ').replace(/\s*&gt;\s*|\s+>\s+/g,' nagyobb, mint ').replace(/[_…]/g,' ').replace(/\s+/g,' ').trim();
+const spoken=t=>String(t).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu,' ').replace(/<details[\s\S]*?<\/details>/g,' ').replace(/&lt;/g,' kisebb, mint ').replace(/&gt;/g,' nagyobb, mint ').replace(/&nbsp;/g,' ').replace(/<span class="q">[^<]*<\/span>/g,' mennyi ').replace(/<\/?(b|i|em|strong|u|small|span)(\s[^>]*)?>/g,'').replace(/<[^>]+>/g,' ').replace(/(\d)\s*·\s*(\d)/g,'$1 szorozva $2').replace(/\s*·\s*/g,', ').replace(/(?<=(\d|mennyi) )(mm|cm|dm|km|ml|cl|dl|dkg|kg|m|l|g)(?![a-záéíóöőúüű])/g,u=>UNITW[u]).replace(/(\d+)\s*−\s*(?=\d)/g,(m,x)=>ELAT(+x)+' ').replace(/\d+/g,m=>NUMW(+m)).replace(/\s*\+\s*/g,' meg ').replace(/\s*−\s*/g,' mínusz ').replace(/\s*=\s*/g,' egyenlő ').replace(/\s*&lt;\s*|\s+<\s+/g,' kisebb, mint ').replace(/\s*&gt;\s*|\s+>\s+/g,' nagyobb, mint ').replace(/[_…]/g,' ').replace(/\s+/g,' ').trim();
 let huVoice=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();huVoice=vs.find(v=>/^hu/i.test(v.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const BO=t=>String(t).replace(/(?<![\wáéíóöőúüű])(dzs|cs|dz|gy|ly|ny|sz|ty|zs|[bcdfghjklmnpqrstvwxz])(?![\wáéíóöőúüű])/gi,m=>m.toLowerCase()+'ö').replace(/(\S+ö), \1(?=[.!?,]|$)/g,'$1');
