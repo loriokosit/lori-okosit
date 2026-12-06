@@ -7604,8 +7604,11 @@ const BO=t=>String(t).replace(/(?<![\wáéíóöőúüű])(dzs|cs|dz|gy|ly|ny|sz
 let sayQ=[],sayOn=false,curAudio=null;
 function stopSay(){sayQ=[];sayOn=false;try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}}
 function sayNext(){if(!sayQ.length){sayOn=false;return}sayOn=true;const p=sayQ.shift();const key=p.replace(/^hang:/,'');
-  if(AUD[key]){try{curAudio=new Audio(AUD[key]);curAudio.onended=sayNext;curAudio.onerror=sayNext;curAudio.play().catch(sayNext);return}catch(e){}}
-  try{const u=new SpeechSynthesisUtterance(BO(key));u.lang='hu-HU';if(huVoice)u.voice=huVoice;u.rate=.9;u.onend=sayNext;u.onerror=sayNext;speechSynthesis.speak(u)}catch(e){sayOn=false}}
+  if(AUD[key]){try{let done=false;const fb=()=>{if(done)return;done=true;ttsSay(key)};curAudio=new Audio(AUDBASE+AUD[key]);curAudio.onended=()=>{done=true;sayNext()};curAudio.onerror=fb;curAudio.play().catch(fb);return}catch(e){}}
+  ttsSay(key)}
+/* a hangfájlok a saját oldalon helyben vannak; máshonnan (pl. Claude-artifact) a Netlify-ról jönnek, ha nem érhetők el, a beépített felolvasó szól */
+const AUDBASE=(typeof location!=='undefined'&&location.hostname&&!/netlify\.app$|^localhost$|^127\./.test(location.hostname))?'https://loriokosit.netlify.app/':'';
+function ttsSay(key){try{const u=new SpeechSynthesisUtterance(BO(key));u.lang='hu-HU';if(huVoice)u.voice=huVoice;u.rate=.9;u.onend=sayNext;u.onerror=sayNext;speechSynthesis.speak(u)}catch(e){sayOn=false}}
 function say(parts){stopSay();sayQ=parts.filter(Boolean);sayNext()}
 const NUMRX=/^(nulla|egy|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|tizen|húsz|huszon|meg|mínusz|egyenlő|szorozva|mennyi)/;
 const spParts=t=>{const raw=String(t).replace(/<span class="q">[^<]*<\/span>/g,' ? ').replace(/<[^>]+>/g,' ');if(!/\d/.test(raw))return [spoken(t)];const acc=[];let lastTok=true;spoken(t).split(' ').forEach(w=>{const tok=NUMRX.test(w);if(tok||lastTok||!acc.length)acc.push(w);else acc[acc.length-1]+=' '+w;lastTok=tok});return acc};
