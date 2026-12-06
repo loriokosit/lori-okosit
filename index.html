@@ -7716,7 +7716,8 @@ const isOk=(q,a)=>a==null?false:q.kind==='fields'?a.every((x,i)=>x===q.ans[i]):a
 const txt=(q,a)=>a==null?'nincs válasz':q.kind==='choice'?q.opts[a]:q.kind==='fields'?a.map((x,i)=>`${fmt(x)} (${q.fields[i]})`).join(', '):fmt(a);
 const focusIn=()=>{const i=app.querySelector('.ans');if(i)i.focus({preventScroll:true})};
 const poolOf=l=>[null,TOP[CUR].E,TOP[CUR].M,TOP[CUR].H][l];
-const sig=q=>(q.q||'')+'|'+(q.big||'')+'|'+(q.html||'')+'|'+[...(q.opts||[])].sort().join();
+/* ugyanaz a kérdés más rossz válaszokkal is ugyanannak számít → nem ismétlődik */
+const sig=q=>(q.q||'')+'|'+(q.big||'')+'|'+(q.html||'')+'|'+(q.kind==='choice'?(q.opts||[])[q.ans]:JSON.stringify(q.ans));
 /* hány különböző kérdést tud adni egy generátorlista (becslés) */
 const capOf=gs=>{const u=new Set();gs.forEach(g=>{for(const l of [1,2,3])for(let k=0;k<25;k++){try{u.add(sig(gen(g,l)))}catch(e){}}});return u.size};
 
