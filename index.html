@@ -3256,6 +3256,81 @@ M3('m3ker',['m4_ker_oldal','m4_kervster']);M3('m3ter',['m4_kervster']);M3('m3ido
 M3('m3valog',['m3_halmkb','m3_paros']);M3('m3testek',['m3_testkb','m4_test_szam']);M3('m3sokszog',['m3_testkb','m4_sikkb']);
 M3('m3tukor',['m3_tukorkb']);M3('m3esely',['m3_eselykb','m3_kombi']);M3('m3tort',['m3_tortkb','m4_tort_kep']);
 
+/* ---- 2. osztályos matek: új feladattípusok a munkafüzetek (OH-MAT02 MA I–II, MB, MC) mintájára, saját számokkal ---- */
+const TIZB=['','tíz','húsz','harminc','negyven','ötven','hatvan','hetven','nyolcvan','kilencven'],EGYB=['','egy','kettő','három','négy','öt','hat','hét','nyolc','kilenc'];
+const szamBetu=n=>{if(n===100)return'száz';const t=Math.floor(n/10),e=n%10;if(t===0)return EGYB[e]||'nulla';if(e===0)return TIZB[t];return(t===1?'tizen':t===2?'huszon':TIZB[t])+EGYB[e]};
+def('m2_betuvel','Számok betűvel',l=>{const n=rnd(21,99),t=Math.floor(n/10),e=n%10;if(!e)return G.m2_betuvel(l);const r=szamBetu(n);
+  const W=[(t===2?'húsz':TIZB[t])+' '+EGYB[e],t===2?'húszon'+EGYB[e]:szamBetu(n+(e<9?1:-1)),szamBetu(n-10)];
+  return{kind:'choice',q:'Hogyan írjuk betűvel?',big:String(n),...ch(r,W),ex:`${n} = ${r}. Egybeírjuk! 21-től 29-ig: huszon- (rövid u).`}});
+def('m2_szamol','Hány van?',l=>{const it=pick(['🥚','🍎','⚽','🌰','🐞']),t=rnd(2,l<2?5:9),e=rnd(0,9),n=t*10+e;
+  const row=k=>`<div style="font-size:18px;letter-spacing:1px;line-height:1.3">${it.repeat(k)}</div>`;let h='';for(let i=0;i<t;i++)h+=row(10);if(e)h+=row(e);
+  return{kind:'num',q:'Hány van összesen? (Egy sorban 10 van.)',html:`<div style="text-align:center;margin:6px 0">${h}</div>`,ans:n,ex:`${t} teli sor = ${t} tízes = ${t*10}, és még ${e}: ${n}.`}});
+def('m2_szomsz','Számszomszédok 100-ig',l=>{const n=rnd(11,98),t=rnd(0,1);if(t===0)return{kind:'choice',q:`Melyik ${artN(n)} ${n} két egyes szomszédja?`,...ch(`${n-1} és ${n+1}`,[`${n-10} és ${n+10}`,`${n-2} és ${n+2}`,`${n} és ${n+1}`]),ex:`Eggyel kisebb: ${n-1}, eggyel nagyobb: ${n+1}.`};
+  if(n%10===0)return G.m2_szomsz(l);const lo=Math.floor(n/10)*10;return{kind:'choice',q:`Melyik két kerek tízes között van ${artN(n)} ${n}?`,...ch(`${lo} és ${lo+10}`,[`${lo-10} és ${lo}`,`${n-1} és ${n+1}`,`${lo+10} és ${lo+20}`]),ex:`${lo} < ${n} < ${lo+10}.`}});
+def('m2_sor','Folytasd a sorozatot!',l=>{const st=pick(l<2?[2,5,10]:[2,3,4,5,10]),up=Math.random()<.65,a=up?rnd(0,40):rnd(55,99);const s=[0,1,2,3].map(i=>a+(up?1:-1)*i*st),n=a+(up?1:-1)*4*st;if(n<0||n>100)return G.m2_sor(l);
+  return{kind:'num',q:'Mi a következő szám?',big:s.join(', ')+', …',ans:n,ex:`Mindig ${up?'+':'−'}${st}: ${s[3]} ${up?'+':'−'} ${st} = ${n}.`}});
+def('m2_gondolt','Melyik számra gondoltam?',l=>{const t=pick(['add','sub','mul']);if(t==='mul'){const k=rnd(2,10),x=rnd(2,10);return{kind:'num',q:`Gondoltam egy számra. Ha megszorzom ${VEL[k]}, ${x*k} lesz. Melyik számra gondoltam?`,ans:x,ex:`${x*k} : ${k} = ${x}.`}}
+  const y=rnd(5,40),k=rnd(3,20);return t==='add'?{kind:'num',q:`Gondoltam egy számra. Ha hozzáadok ${k}-${[1,2,4,5,7,9].includes(k%10)&&k!==10&&k!==20?'et':'at'}, ${y+k} lesz. Melyik számra gondoltam?`,ans:y,ex:`${y+k} − ${k} = ${y}.`}:{kind:'num',q:`Gondoltam egy számra. Ha elveszek belőle ${k}-${[1,2,4,5,7,9].includes(k%10)&&k!==10&&k!==20?'et':'at'}, ${y} marad. Melyik számra gondoltam?`,ans:y+k,ex:`${y} + ${k} = ${y+k}.`}});
+def('m2_muvjel','Melyik műveleti jel hiányzik?',l=>{const t=pick(['+','−','·',':']);let a,b,r;if(t==='+'){a=rnd(10,60);b=rnd(2,30);r=a+b}else if(t==='−'){a=rnd(20,90);b=rnd(2,a-5);r=a-b}else if(t==='·'){a=rnd(2,10);b=rnd(2,10);r=a*b}else{b=rnd(2,10);r=rnd(2,10);a=b*r}
+  if(t!=='·'&&t!==':'&&(a*b===r))return G.m2_muvjel(l);return{kind:'choice',q:'Melyik jel kell a □ helyére?',big:`${a} □ ${b} = ${r}`,opts:['+','−','·',':'],ans:['+','−','·',':'].indexOf(t),ex:`${a} ${t} ${b} = ${r}.`}});
+def('m2_penz','Mennyi pénz van a pénztárcában?',l=>{const C=[50,20,10,5,2,1];let a=[],s=0;const n=rnd(3,6);for(let i=0;i<n;i++){const c=pick(C);if(s+c>100)break;a.push(c);s+=c}a.sort((x,y)=>y-x);if(a.length<2)return G.m2_penz(l);
+  return{kind:'num',q:'Mennyi pénz van a pénztárcában? (forint)',html:coins(a),ans:s,ex:`${a.join(' + ')} = ${s} Ft.`}});
+def('m2_vasar','Mennyit kell fizetni?',l=>{const it=shuffle([['matrica',rnd(2,9)*5],['radír',rnd(3,9)*5],['ceruza',rnd(4,12)*5],['füzet',rnd(6,18)*5]]).slice(0,2),t=rnd(0,1);
+  if(t===0)return{kind:'num',q:`Egy ${it[0][0]} ${it[0][1]} Ft, egy ${it[1][0]} ${it[1][1]} Ft. Mennyit fizetünk a kettőért?`,ans:it[0][1]+it[1][1],ex:`${it[0][1]} + ${it[1][1]} = ${it[0][1]+it[1][1]} Ft.`};
+  const p=100;return{kind:'num',q:`Egy ${it[0][0]} ${it[0][1]} Ft. 100 Ft-tal fizetünk. Mennyi a visszajáró?`,ans:p-it[0][1],ex:`100 − ${it[0][1]} = ${100-it[0][1]} Ft.`}});
+def('m2_kombi','Hányféleképpen?',l=>{const n=pick([3,4]),t=rnd(0,1);
+  if(t===0)return{kind:'num',q:`${n} különböző matrica közül 2-t veszek meg. Hányféleképpen választhatok?`,ans:n*(n-1)/2,ex:n===3?'A, B, C közül: AB, AC, BC – 3 lehetőség.':'A, B, C, D közül: AB, AC, AD, BC, BD, CD – 6 lehetőség.'};
+  return{kind:'num',q:'Hányféle sorrendben állhat sorba 3 gyerek: Lili, Bence és Panni?',ans:6,ex:'LBP, LPB, BLP, BPL, PLB, PBL – 6 sorrend.'}});
+def('m2_het','Napok és hetek',l=>{const t=rnd(0,3);if(t===0){const h=rnd(2,4);return{kind:'num',q:`Hány nap ${h} hét?`,ans:7*h,ex:`1 hét = 7 nap, ${h} · 7 = ${7*h}.`}}
+  if(t===1){const d=rnd(2,4)*7;return{kind:'num',q:`Hány hét ${d} nap?`,ans:d/7,ex:`${d} : 7 = ${d/7}.`}}
+  const D=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];if(t===2){const i=rnd(0,6),k=rnd(1,5);return{kind:'choice',q:`Ma ${D[i]} van. Milyen nap lesz ${k} nap múlva?`,...choice([D[(i+k)%7],...D.filter((_,j)=>j!==(i+k)%7).slice(0,3)]),ex:`${D[i]} után ${k} nappal: ${D[(i+k)%7]}.`}}
+  const i=rnd(0,6);return{kind:'choice',q:`Ma ${D[i]} van. Milyen nap volt tegnap?`,...choice([D[(i+6)%7],...D.filter((_,j)=>j!==(i+6)%7).slice(0,3)]),ex:`${D[i]} előtti nap: ${D[(i+6)%7]}.`}});
+def('m2_oramulva','Mennyi lesz az idő?',l=>{const h=rnd(1,10),half=Math.random()<.4,d=pick(half?[30]:[1,2,3]);const st=h*60+(half?0:pick([0,30])),e=st+(half?30:d*60),f=x=>`${Math.floor(x/60)%12||12}:${String(x%60).padStart(2,'0')}`;
+  return{kind:'choice',q:`Most ${f(st)} van. Mennyi lesz az idő ${half?'fél óra':d+' óra'} múlva?`,html:LK.clock(Math.floor(st/60)%12,st%60),...ch(f(e),[f(e+60),f(e-30),f(st)]),ex:`${f(st)} + ${half?'30 perc':d+' óra'} = ${f(e)}.`}});
+def('m2_ugras','Lépj a számegyenesen!',l=>{const a=rnd(10,80),k=rnd(2,9),j=Math.random()<.5;const b=j?a+k:a-k;if(b<0||b>100)return G.m2_ugras(l);
+  return{kind:'num',q:`A számegyenesen ${artN(a)} ${a} helyéről ${k} lépést teszünk ${j?'jobbra':'balra'}. Melyik számhoz érkezünk?`,ans:b,ex:`${j?'Jobbra nőnek':'Balra csökkennek'} a számok: ${a} ${j?'+':'−'} ${k} = ${b}.`}});
+def('m2_tobbsz','Többszörösök',l=>{const k=rnd(2,10),good=k*rnd(2,10),bad=shuffle([...Array(60).keys()].map(x=>x+2)).filter(x=>x%k).slice(0,3);
+  return{kind:'choice',q:`Melyik szám ${artN(k)} ${k} többszöröse (benne van ${artN(k)} ${k}-${['','','es','as','es','ös','os','es','as','es','es'][k]} szorzótáblában)?`,...ch(good,bad),ex:`${good} = ${good/k} · ${k}.`}});
+def('m2_hasonl','Melyik a több?',l=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,9),d=rnd(2,9),x=a*b,y=c*d,s=x<y?'<':x>y?'>':'=';
+  return{kind:'choice',q:'Melyik jel kell a két szorzat közé?',big:`${a} · ${b}  □  ${c} · ${d}`,opts:['<','>','='],ans:['<','>','='].indexOf(s),ex:`${a} · ${b} = ${x}, ${c} · ${d} = ${y}, tehát ${x} ${s} ${y}.`}});
+def('m2_hibas','Melyik eredmény hibás?',l=>{const ex=[];while(ex.length<4){const a=rnd(2,10),b=rnd(2,10);if(!ex.some(e=>e[0]===a&&e[1]===b))ex.push([a,b])}const bi=rnd(0,3);const txt=ex.map((e,i)=>`${e[0]} · ${e[1]} = ${i===bi?e[0]*e[1]+pick([1,-1,2,10]):e[0]*e[1]}`);
+  return{kind:'choice',q:'Melyik szorzás eredménye hibás?',opts:txt,ans:bi,ex:`Helyesen: ${ex[bi][0]} · ${ex[bi][1]} = ${ex[bi][0]*ex[bi][1]}.`}});
+def('m2_szovszor','Szöveges feladat: szorzás, osztás',l=>{const t=rnd(0,5);
+  if(t===0){const n=rnd(3,8),k=rnd(2,7);return{kind:'num',q:`Egy falevélen ${k} katicabogár ül. Hány katicabogár van ${n} levélen?`,ans:n*k,ex:`${n} · ${k} = ${n*k}.`}}
+  if(t===1){const p=rnd(2,9);return{kind:'num',q:`Hány darab kesztyűt kell venni, ha ${p} gyereknek veszünk 1-1 pár kesztyűt?`,ans:2*p,ex:`Egy pár = 2 darab, ${p} · 2 = ${2*p}.`}}
+  if(t===2){const r=rnd(3,8),s=rnd(4,8);return{kind:'num',q:`A teremben ${r*s} széket ${s}-ével sorba raktak. Hány sorba került szék?`,ans:r,ex:`${r*s} : ${s} = ${r}.`}}
+  if(t===3){const f=rnd(2,6),k=rnd(3,8);return{kind:'num',q:`${f*k} pogácsán ${f} barát osztozott egyformán. Hány pogácsát kapott egy barát?`,ans:k,ex:`${f*k} : ${f} = ${k}.`}}
+  if(t===4){const c=rnd(2,4),b=pick([5,10]);return{kind:'num',q:`Egy csomagban ${b} répa van. Hány répát csomagoltak be, ha ${c} csomaguk van?`,ans:c*b,ex:`${c} · ${b} = ${c*b}.`}}
+  const b=rnd(12,30)&~1;return{kind:'num',q:`${b} szem babból 2-esével csomagokat készítünk. Hány csomag lesz?`,ans:b/2,ex:`${b} : 2 = ${b/2}.`}});
+def('m2_romho','Hónapok római számmal',l=>{const H=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'],R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'],i=rnd(0,11),t=rnd(0,1);
+  if(t)return{kind:'choice',q:`Melyik hónapot jelöli a ${R[i]}.?`,...choice([H[i],...shuffle(H.filter((_,j)=>j!==i)).slice(0,3)]),ex:`${R[i]} = ${i+1}: az év ${i+1}. hónapja ${/^[aáeéiíoóöőuúüű]/.test(H[i])?'az':'a'} ${H[i]}.`};
+  return{kind:'choice',q:`Hogyan írjuk római számmal: ${H[i]}?`,...choice([R[i],...shuffle(R.filter((_,j)=>j!==i)).slice(0,3)]),ex:`${/^[aáeéiíoóöőuúüű]/.test(H[i])?'Az':'A'} ${H[i]} az év ${i+1}. hónapja: ${R[i]}.`}});
+kb('m2_formkb','Formák, tükrözés',[
+ ['Hány oldala van a négyzetnek?','4',['3','5','6'],''],['Hány csúcsa van a háromszögnek?','3',['4','2','5'],''],
+ ['Melyik síkidomnak nincs oldala, csak egy görbe vonala?','a körnek',['a négyzetnek','a téglalapnak','a háromszögnek'],''],
+ ['Melyik test gurul?','a gömb',['a kocka','a téglatest','a gúla'],''],['Melyik test a dobókocka?','kocka',['gömb','henger','téglatest'],''],
+ ['Melyik tárgy henger alakú?','egy konzervdoboz',['egy labda','egy dobókocka','egy könyv'],''],['Melyik tárgy gömb alakú?','egy narancs',['egy doboz','egy ceruza','egy tégla'],''],
+ ['Melyik betű szimmetrikus?','M',['F','L','R'],''],['Melyik szám szimmetrikus?','0',['2','5','9'],''],
+ ['Mit kapunk, ha egy négyzetet átlósan félbevágunk?','két háromszöget',['két kört','két négyzetet','egy téglalapot'],''],
+ ['A tükörkép megfordul: ami jobbra volt, balra kerül.',true,''],['A kör sokszög.',false,'A kört görbe vonal határolja, nincsenek oldalai.'],
+ ['Hány lapja van a kockának?','6',['4','8','12'],''],['Melyik a négyzet különlegessége a téglalaphoz képest?','minden oldala egyforma hosszú',['nincs csúcsa','5 oldala van','gömbölyű'],''],
+]);
+kb('m2_merkb','Mérések',[
+ ['Mivel mérjük a hosszúságot?','vonalzóval, mérőszalaggal',['mérleggel','órával','hőmérővel'],''],['Mivel mérjük a tömeget?','mérleggel',['vonalzóval','pohárral','órával'],''],
+ ['Hány cm egy méter?','100',['10','1000','50'],''],['Melyik lehet 1 méter hosszú?','egy nagy lépés',['egy ceruza','egy hangya','egy autó'],''],
+ ['Melyik nehezebb: egy alma vagy egy görögdinnye?','a görögdinnye',['az alma','egyformák','nem lehet tudni'],''],['Mennyi víz fér kb. egy vödörbe?','10 liter',['1 liter','100 liter','1 dl'],''],
+ ['Melyik mértékegységgel mérünk folyadékot?','literrel',['méterrel','kilogrammal','órával'],''],['Melyik a hosszabb: 1 m vagy 50 cm?','1 m',['50 cm','egyformák','nem lehet tudni'],'1 m = 100 cm.'],
+ ['Hány 50 cm-es darab jön ki 1 méterből?','2',['5','10','50'],''],['Melyik mértékegységgel mérjük a tömeget?','kilogrammal',['literrel','centiméterrel','perccel'],''],
+ ['Mennyi a fél liter fele?','negyed liter',['egy liter','fél liter','két liter'],''],['Egy zacskó cukor tömege kb. 1 kg.',true,''],
+]);
+const M2=(id,gs,lv)=>{const T=TOP[id];if(!T)return;(lv||'EMH').split('').forEach(k=>gs.forEach(g=>{if(G[g]&&!T[k].includes(g))T[k].push(g)}))};
+M2('m2ism20',['m2_gondolt','m2_muvjel']);M2('m2szov20',['m2_gondolt']);
+M2('m2szorzas',['m2_szovszor','m2_hasonl','m2_kombi']);M2('m2osztas',['m2_szovszor','m2_muvjel']);M2('m2marad',['m2_szovszor']);
+M2('m2t248',['m2_tobbsz','m2_hibas']);M2('m2t369',['m2_tobbsz','m2_hibas']);M2('m2t510',['m2_tobbsz','m2_hibas','m2_penz']);M2('m2t7',['m2_het','m2_hibas']);
+M2('m2szam100',['m2_szamol','m2_betuvel','m2_szomsz','m2_sor','m2_ugras']);M2('m2kerek',['m2_szomsz','m2_penz']);M2('m2as100',['m2_vasar','m2_gondolt','m2_sor']);
+M2('m2romai',['m2_romho']);M2('m2szov100',['m2_vasar','m2_szovszor','m2_kombi']);
+M2('m2forma',['m2_formkb']);M2('m2szimm',['m2_formkb','m3_tukorkb']);M2('m2mer',['m2_merkb']);M2('m2ora',['m2_oramulva']);M2('m2ev',['m2_het','m2_romho']);
+
 /* ---- 4. osztály, magyar nyelv: új feladatbankok a munkafüzetek feladattípusai alapján (saját mondatokkal) ---- */
 /* kb2: [kérdés, kiemelt szöveg, jó válasz, [rossz válaszok], magyarázat] */
 const bankQ2=b=>({kind:'choice',q:b[0],big:b[1]||undefined,f:b[1]?1:undefined,...choice([b[2],...b[3]]),ex:b[4]||`Helyesen: <b>${b[2]}</b>.`});
@@ -3879,6 +3954,200 @@ T('n3szoveg','Szövegalkotás: hír, hirdetés, meghívó, elbeszélés',['n4_sz
  ins('Cselekvést, történést kifejező szavak','n3ido','n3szem');ins('Cselekvést, történést kifejező szavak','n3szem','n3jly');ins('Cselekvést, történést kifejező szavak','n3jly','n3mkhat');
  M.push(['Szövegalkotás',['n3szoveg']]);}
 
+/* ---- 2. osztály, magyar nyelv: bővítés az OH-MNY02 TA/TB leckéi szerint, saját szavakkal, mondatokkal ---- */
+srt('n2_maghossz','Rövid vagy hosszú magánhangzó?','Rövid vagy hosszú magánhangzót jelöl ez a betű?',['rövid','hosszú'],`
+a@0;e@0;i@0;o@0;ö@0;u@0;ü@0;á@1;é@1;í@1;ó@1;ő@1;ú@1;ű@1`,it=>it[1]==='rövid'?`<b>${it[0]}</b> – rövid magánhangzó. Rövidek: a, e, i, o, ö, u, ü.`:`<b>${it[0]}</b> – hosszú magánhangzó, ékezettel jelöljük. Hosszúak: á, é, í, ó, ő, ú, ű.`);
+lst('n2_rejtett','Rejtett szavak','Melyik szó rejtőzik itt? (Kimaradtak a magánhangzók.)',`
+t_l_p_n|tulipán|telefon/trapéz|t-u-l-i-p-á-n: a magánhangzók: u, i, á.
+m_csk_|macska|mókus/medve|m-a-cs-k-a
+zs_r_f|zsiráf|zsemle/szarvas|zs-i-r-á-f
+_l_f_nt|elefánt|elnök/lufi|e-l-e-f-á-n-t
+kr_k_d_l|krokodil|karika/kakadu|k-r-o-k-o-d-i-l
+n_pr_f_rg_|napraforgó|nyuszi/ünnep|n-a-p-r-a-f-o-r-g-ó
+h_v_r_g|hóvirág|hegymászó/havazás|h-ó-v-i-r-á-g
+p_p_g_j|papagáj|paprika/pulóver|p-a-p-a-g-á-j
+_rg_n_|orgona|ruha/rigó|o-r-g-o-n-a
+sz_m_c_|szamóca|szoba/szemüveg|sz-a-m-ó-c-a
+k_t_c_|katica|kutya/kacsa|k-a-t-i-c-a
+p_ng_v_n|pingvin|pongyola/pénztárca|p-i-n-g-v-i-n`);
+lst('n2_vegzod','Szóvégi ó, ő, ú, ű, i','Melyik szó illik a mondatba?',`
+A fán egy ___ fütyörészik.|rigó|rigo/rigóó|A szavak végén az <b>ó</b> hosszú: rigó.
+A ___ partján horgászunk.|folyó|folyo/follyó|A szavak végén az ó hosszú: folyó.
+Az ___ tele van magas fákkal.|erdő|erdö/erdőő|A szavak végén az <b>ő</b> hosszú: erdő.
+Pipacsok nyílnak a ___.|mezőn|mezön/mezzőn|mező – a szó végén hosszú ő.
+Nyáron a ___ partján nyaralunk.|tó|to/tóó|Az ó a szó végén hosszú.
+Esik, vigyél ___!|esernyőt|esernyöt/essernyőt|esernyő – a szó végén hosszú ő.
+Nyitva maradt a kert ___.|kapuja|kapúja/kappuja|A kapu kivétel: a végén rövid u.
+Jó éjszakát, ___!|anyu|anyú/annyu|Az anyu kivétel: rövid u.
+A ___ focizik az udvaron.|fiú|fiu/fijú|A szavak végén az ú általában hosszú: fiú.
+Az építkezésen egy magas ___ emeli a gerendát.|daru|darú/darru|A daru kivétel: a végén rövid u.
+A ___ a fa ágán károg.|varjú|varju/varjjú|varjú – a szó végén hosszú ú.
+A kertben zöldell a ___.|fű|fü/füű|A szavak végén az <b>ű</b> általában hosszú: fű.
+Az A az ábécé első ___.|betűje|betüje/bettűje|betű – a szó végén hosszú ű.
+Nagymama a ___ söpri a konyhát.|seprűvel|seprüvel/sepprűvel|seprű – hosszú ű.
+Mi a mai ___? Leves és palacsinta.|menü|menű/mennü|A menü kivétel: a végén rövid ü.
+Piros az új ___.|biciklim|biciklím/bicikklim|A szavak végén legtöbbször rövid az <b>i</b>: bicikli.
+Elveszett az egyik ___.|zoknim|zokním/zokknim|zokni – a szó végén rövid i.
+Beállt a ___ a garázsba.|kocsi|kocsí/kochi|A szó végén rövid i: kocsi.
+Friss és ropogós ez a ___.|kifli|kiflí/kiffli|kifli – a szó végén rövid i.
+Ez a kavics szép ___.|gömbölyű|gömbölyü/gömbölyú|gömbölyű – a szó végén hosszú ű.`);
+lst('n2_bol','-ból, -ből, -ról, -ről, -tól, -től','Melyik a helyes?',`
+Kövecske kiszaladt a ___.|házból|házbol/hazból|A -ból, -ből toldalékban mindig <b>hosszú</b> ó, ő van.
+Leszálltunk a ___.|buszról|buszrol/buszrul|-ról: hosszú ó.
+Délben hazaértem az ___.|iskolából|iskolábol/iskolábúl|-ból: hosszú ó.
+Levelet kaptam a ___.|nagymamától|nagymamátol/nagymamátúl|-tól: hosszú ó.
+Kivettem a ceruzát a ___.|tolltartóból|tolltartóbol/tolltartobol|-ból: hosszú ó.
+Lepottyant egy alma a ___.|fáról|fárol/farol|-ról: hosszú ó.
+Mesét hallottunk a ___.|tanító nénitől|tanító nénitöl/tanító nénitól|Magas hangú szónál -től: hosszú ő.
+Kiszökött a cica a ___.|kertből|kertböl/kertbol|kert → kertből: hosszú ő.
+A mókus leugrott a ___.|fenyőről|fenyőröl/fenyőrol|-ről: hosszú ő.
+Ezt a labdát a ___ kaptam.|papától|papátol/papatól|-tól: hosszú ó.
+Kinéztünk az ___.|ablakból|ablakbol/abblakból|-ból: hosszú ó.
+Mesélj a ___!|nyaralásról|nyaralásrol/nyaralasról|-ról: hosszú ó.
+Ezt a ___ hallottam.|szomszédtól|szomszédtol/szomszédtől|szomszéd: mély hangú szó → -tól.
+Hideg szél fúj az ___.|erdőből|erdőböl/erdőbol|erdő → erdőből: hosszú ő.`);
+lst('n2_t','A -t toldalék','Melyik szó illik a mondatba?',`
+Kövecske egy ___ rajzolt.|házat|házt/házzat|Kit? Mit? – a -t toldalékot kapja: házat.
+Kavics papa ___ olvas.|újságot|újságat/újság|Mit olvas? Újságot.
+Megsimogattam a ___.|kutyát|kutyat/kutyáat|A szó végi <b>a</b> megnyúlik: kutya → kutyát.
+Megettem az ___.|almát|almat/almáat|alma → almát: az a-ból á lesz.
+Kinyitottam az ___.|ablakot|ablakat/ablakott|Mit nyitottam ki? Ablakot.
+Lóri a kosárra dobja a ___.|labdát|labdat/labdáat|labda → labdát.
+Megkerestük a ___.|cicát|cicat/cicáat|cica → cicát.
+Messziről hallom a ___.|vonatot|vonatat/vonatt|Mit hallok? Vonatot.
+Kérek egy pohár ___.|vizet|vízet/vizt|víz → vizet: itt az í megrövidül!
+Találtam egy szép ___.|követ|kövt/kővet|kő → követ.
+Megsimogattuk a ___.|lovat|lót/lovot|ló → lovat.
+A szél felkapta a ___.|levelet|levélet/levelt|levél → levelet: az é megrövidül.
+Ettem egy ___.|kiflit|kiflít/kiflitt|kifli → kiflit.`);
+srt('n2_tulnev','Közös név vagy saját név?','Közös név vagy saját név?',['közös név','saját név'],`
+város@0;Budapest@1;folyó@0;Duna@1;kutya@0;Bodri@1;fiú@0;Lóri@1;hegy@0;Kékes@1;tó@0;Balaton@1;ország@0;Magyarország@1;cica@0;Cirmi@1;lány@0;Panni@1;iskola@0;falu@0;Tisza@1;Szeged@1;Kövecske@1;kavics@0;sziget@0;Csepel-sziget@1`,it=>it[1]==='saját név'?`<b>${it[0]}</b> – saját név: csak egyetlen ilyen van. Nagy kezdőbetűvel írjuk.`:`<b>${it[0]}</b> – közös név: sok ilyen van. Kisbetűvel írjuk.`);
+lst('n2_nagyb','Kis vagy nagy kezdőbetű?','Melyik a helyes írásmód?',`
+egy folyó neve|Tisza|tisza/TIsza|A folyók nevét nagy kezdőbetűvel írjuk.
+egy város neve|Debrecen|debrecen/DEbrecen|A város neve saját név: nagy kezdőbetű.
+egy kutya neve|Morzsi|morzsi/MOrzsi|Az állatok saját nevét nagy kezdőbetűvel írjuk.
+egy tó neve|Balaton|balaton/BAlaton|Saját név: nagy kezdőbetű.
+egy állat (nem a neve)|macska|Macska/MAcska|Ez közös név, kisbetűvel írjuk.
+egy ország neve|Ausztria|ausztria/AUsztria|Az országok nevét nagy kezdőbetűvel írjuk.
+a hét egyik napja|hétfő|Hétfő/HÉtfő|A hét napjait <b>kisbetűvel</b> írjuk!
+egy hónap neve|január|Január/JAnuár|A hónapok nevét <b>kisbetűvel</b> írjuk!
+egy fiú neve|Bence|bence/BEnce|A keresztnevet nagy kezdőbetűvel írjuk.
+egy hegy neve|Kékes|kékes/KÉkes|A hegyek neve saját név.
+egy gyümölcs|körte|Körte/KÖrte|Közös név, kisbetűvel írjuk.
+egy utca neve|Petőfi utca|petőfi utca/Petőfi Utca|A név nagybetűs, az „utca” szót kisbetűvel írjuk.`);
+srt('n2_szocs','A szavak csoportosítása','Mit jelent ez a szó?',['Ki? Mi? – név','Mit csinál? – cselekvés','Milyen? – tulajdonság'],`
+asztal@0;fut@1;piros@2;kutya@0;énekel@1;magas@2;virág@0;ugrál@1;puha@2;tanító@0;olvas@1;vidám@2;ceruza@0;rajzol@1;hideg@2;Kövecske@0;nevet@1;kerek@2;alma@0;úszik@1;édes@2;felhő@0;repül@1;gyors@2`,it=>`<b>${it[0]}</b> → ${it[1]}.`);
+kb('n2_gyujto','Mi a közös nevük?',[
+ ['Mi a közös nevük: alma, körte, szilva?','gyümölcsök',['zöldségek','virágok','bútorok'],'Az alma, a körte és a szilva gyümölcs.'],
+ ['Mi a közös nevük: répa, borsó, paprika?','zöldségek',['gyümölcsök','fák','edények'],''],
+ ['Mi a közös nevük: asztal, szék, szekrény?','bútorok',['szerszámok','járművek','ruhák'],''],
+ ['Mi a közös nevük: kalapács, fűrész, csavarhúzó?','szerszámok',['hangszerek','bútorok','edények'],''],
+ ['Mi a közös nevük: tulipán, rózsa, ibolya?','virágok',['fák','zöldségek','gyümölcsök'],''],
+ ['Mi a közös nevük: kutya, macska, tehén?','háziállatok',['vadállatok','madarak','rovarok'],''],
+ ['Mi a közös nevük: veréb, fecske, cinege?','madarak',['rovarok','halak','háziállatok'],''],
+ ['Mi a közös nevük: piros, kék, sárga?','színek',['formák','számok','évszakok'],''],
+ ['Mi a közös nevük: hétfő, szerda, péntek?','a hét napjai',['hónapok','évszakok','ünnepek'],''],
+ ['Mi a közös nevük: busz, villamos, vonat?','járművek',['épületek','szerszámok','bútorok'],''],
+ ['Mi a közös nevük: ing, nadrág, kabát?','ruhák',['cipők','bútorok','edények'],''],
+ ['Mi a közös nevük: tányér, bögre, lábas?','edények',['szerszámok','ruhák','bútorok'],''],
+ ['Mi a közös nevük: tölgy, bükk, fenyő?','fák',['virágok','bokrok','zöldségek'],''],
+ ['Mi a közös nevük: hangya, méh, katica?','rovarok',['madarak','halak','emlősök'],''],
+ ['Mi a közös nevük: dob, furulya, hegedű?','hangszerek',['játékok','szerszámok','edények'],''],
+ ['Mi a közös nevük: tavasz, nyár, ősz, tél?','évszakok',['hónapok','napszakok','ünnepek'],''],
+ ['Melyik NEM gyümölcs?','krumpli',['barack','cseresznye','szőlő'],'A krumpli zöldség.'],
+ ['Melyik NEM madár?','denevér',['gólya','rigó','galamb'],'A denevér repül, de nem madár: emlős.'],
+]);
+lst('n2_szorend','Szóról szóra, mondatról mondatra','Melyik mondatot írták le helyesen?',`
+mókus, fán, ül|A mókus a fán ül.|a mókus a fán ül./A mókus a fán ül|A mondatot <b>nagy kezdőbetűvel</b> kezdjük, a végére írásjelet teszünk.
+esik, eső|Esik az eső.|esik az eső./Az eső esik|A mondat elején nagybetű, a végén pont.
+Kövecske, homokvárat, épít|Kövecske homokvárat épít.|kövecske homokvárat épít./Homokvárat Kövecske épít|Kövecske saját név, és a mondat eleje is: nagybetű.
+hol, a, labdám|Hol van a labdám?|hol van a labdám?/Hol van a labdám.|Kérdezünk, ezért a végére kérdőjel kell.
+gyere, ide, gyorsan|Gyere ide gyorsan!|gyere ide gyorsan!/Gyere ide gyorsan?|Felszólítunk: a végére felkiáltójel kerül.
+cica, tejet, iszik|A cica tejet iszik.|A cica tejet iszik/a cica tejet iszik.|Nagybetű az elején, pont a végén.
+holnap, kirándulni, megyünk|Holnap kirándulni megyünk.|holnap kirándulni megyünk./Holnap kirándulni megyünk|Nagybetű az elején, pont a végén.
+milyen, szép, szivárvány|Milyen szép a szivárvány!|milyen szép a szivárvány!/Milyen szép a szivárvány?|Itt nem kérdezünk, hanem csodálkozunk: felkiáltójel kell.
+Lóri, kosárlabdázik|Lóri kosárlabdázik.|lóri kosárlabdázik./Lóri Kosárlabdázik.|A név nagybetűs, a mondat többi szava kisbetűs.
+ki, ajtót, nyitva, hagyta|Ki hagyta nyitva az ajtót?|ki hagyta nyitva az ajtót?/Ki hagyta nyitva az ajtót.|A kérdés végére kérdőjel kerül.`);
+lst('n2_mondhat','Hány mondat?','Hány mondatból áll ez a szöveg?',`
+Esik az eső. Kövecske esernyőt vesz. Kimegy a kertbe.|3|2/4|Minden mondat végén írásjel áll. Itt 3 pont van: 3 mondat.
+Hol van a sapkám? Itt hagytam a széken.|2|1/3|Egy kérdőjel és egy pont: 2 mondat.
+Juhú, itt a nyár! Megyünk a strandra! Gyere velünk!|3|2/4|Három felkiáltójel: 3 mondat.
+Kavics papa kertészkedik.|1|2/3|Egyetlen pont van a végén: 1 mondat.
+Reggel van. Felkel a nap. A madarak énekelnek. Ébredj!|4|3/5|Három pont és egy felkiáltójel: 4 mondat.
+Szereted a fagyit? Én a csokisat szeretem.|2|1/3|Egy kérdőjel és egy pont: 2 mondat.
+Bárcsak esne a hó! Szánkóznék egy nagyot.|2|1/3|Egy felkiáltójel és egy pont: 2 mondat.
+A mókus diót gyűjt, mert közeleg a tél.|1|2/3|A vessző nem zárja le a mondatot! Csak egy pont van: 1 mondat.`);
+kb('n2_szolas','Szólások, közmondások',[
+ ['Mit jelent: „Lassan járj, tovább érsz.”?','Aki nem kapkod, többre jut.',['Aki lassan sétál, eltéved.','Mindig gyalog kell menni.','A futás nem egészséges.'],''],
+ ['Mit jelent: „Aki korán kel, aranyat lel.”?','Aki időben nekilát a munkának, sikeres lesz.',['Reggel aranyat lehet találni.','Korán kell lefeküdni.','Aki korán kel, mindig fáradt.'],''],
+ ['Mit jelent: „Sok lúd disznót győz.”?','Sokan együtt erősebbek.',['A libák erősebbek a disznónál.','A disznó fél a libától.','Sok libát érdemes tartani.'],''],
+ ['Mit jelent: „Nem esik messze az alma a fájától.”?','A gyerek hasonlít a szüleihez.',['Az alma mindig a fa alá esik.','Az almafa kicsi.','Szedd le az almát időben!'],''],
+ ['Mit jelent: „Többet ésszel, mint erővel.”?','Okos gondolkodással többre megyünk, mint erővel.',['Mindig a legerősebb győz.','Gondolkodni fárasztó.','Sokat kell edzeni.'],''],
+ ['Mit jelent: „Ajándék lónak ne nézd a fogát!”?','Örülj az ajándéknak, ne a hibáját keresd!',['A lovak foga hosszú.','Lovat ne adj ajándékba!','Mindig nézd meg, mit kapsz!'],''],
+ ['Mit jelent: „Addig üsd a vasat, amíg meleg!”?','Használd ki a jó alkalmat, amíg lehet!',['A kovács dolgozik a vassal.','Ne nyúlj a forró vashoz!','Télen nem lehet dolgozni.'],''],
+ ['Mit jelent: „Madarat tolláról, embert barátjáról.”?','A barátai alapján meg lehet ismerni valakit.',['A madarak tolla színes.','Az embereknek is van tolla.','Csak madarakkal barátkozz!'],''],
+ ['Mit jelent: „Fülig ér a szája.”?','nagyon örül',['nagyon éhes','kiabál','fáj a füle'],'Olyan szélesen mosolyog, hogy a szája a füléig ér.'],
+ ['Mit jelent: „Két legyet üt egy csapásra.”?','egyszerre két dolgot intéz el',['legyet kerget','ügyetlen','nagyon mérges'],''],
+ ['Mit jelent: „Majd ha piros hó esik!”?','soha',['télen','holnap','karácsonykor'],'Piros hó nem esik, tehát: soha.'],
+ ['Mit jelent: „Ég a keze alatt a munka.”?','gyorsan, ügyesen dolgozik',['megégette a kezét','lusta','rosszul dolgozik'],''],
+ ['Mit jelent: „Égnek áll a haja.”?','nagyon megijed vagy felháborodik',['fésülködik','fodrászhoz megy','szél fúj'],''],
+ ['Mit jelent: „Kéz kezet mos.”?','segítünk egymásnak',['kezet mosunk evés előtt','piszkos a kezünk','nem segítünk senkinek'],''],
+]);
+kb('n2_talalos','Találós kérdések',[
+ ['Nappal alszik, éjjel huhog, nagy szemével a sötétben is lát. Ki az?','a bagoly',['a mókus','a rigó','a sün'],''],
+ ['Házát a hátán hordja, lassan araszol a levélen. Ki az?','a csiga',['a katica','a teknős','a hangya'],'A teknős is a hátán hordja a páncélját, de nem a levélen mászik.'],
+ ['Van számlapja és két mutatója, nem beszél, csak ketyeg. Mi az?','az óra',['a telefon','a naptár','a vonalzó'],''],
+ ['Télen fehér takarót terít a földre, tavaszra elolvad. Mi az?','a hó',['a köd','az eső','a jég a tavon'],''],
+ ['Tüskés kabátban jár, ha megijed, gombóccá gömbölyödik. Ki az?','a sün',['a mókus','a vakond','a nyúl'],''],
+ ['Piros a ruhája, fekete pöttyök vannak rajta. Ki az?','a katica',['a méh','a pillangó','a szöcske'],''],
+ ['Esőben kinyitom, napsütésben összecsukom. Mi az?','az esernyő',['az ablak','a kabát','a sátor'],''],
+ ['Hosszú a nyaka, foltos a bundája, a fák tetejéről legel. Ki az?','a zsiráf',['a teve','a ló','az elefánt'],''],
+ ['Csak áll a polcon, de ha kinyitod, messzi tájakra visz. Mi az?','a könyv',['a bőrönd','az ajtó','a térkép'],''],
+ ['Tavasszal elsőként dugja ki fehér fejét a hó alól. Mi az?','a hóvirág',['a tulipán','a pipacs','a napraforgó'],''],
+ ['Két kereke van, a pedálját tekerjük, csengője is van. Mi az?','a bicikli',['a roller','az autó','a szánkó'],''],
+ ['Hegyes az orra, és ahogy rajzolsz vele, egyre rövidebb lesz. Mi az?','a ceruza',['a toll','az ecset','a radír'],''],
+ ['Ősszel délre repül, tavasszal visszatér, sárból rakja a fészkét. Ki az?','a fecske',['a veréb','a varjú','a bagoly'],''],
+ ['Reggel feljön, este lenyugszik, nappal melegít. Mi az?','a Nap',['a Hold','a csillag','a felhő'],''],
+]);
+lst('n2_helyes','Helyesírási gyakorló','Melyik szót írták helyesen?',`
+ezzel írunk|toll|tol/tóll|toll: hosszú ll.
+a fán énekel|madár|madar/maddár|madár: hosszú á, rövid d.
+a hét második napja|kedd|ked/kéd|kedd: hosszú dd.
+ebben alszunk|ágy|agy/ággy|ágy: hosszú á. (Az agy a fejünkben van.)
+a kert bejárata|kapu|kapú/kappu|A kapu kivétel: rövid u.
+a réten nő|fű|fü/füü|fű: a szó végén hosszú ű.
+lyukat ás a földben|vakond|vakont/vakkond|vakond: a végén d.
+kis rés a zokniban|lyuk|juk/lyúk|A lyuk szót ly-nal írjuk.
+mézet gyűjt|méh|mé/méhh|méh: a végén h van, nem halljuk jól!
+amikor sötét van|éjjel|éjel/ejjel|éjjel: hosszú jj.
+nem gyerek már|felnőtt|felnőt/felnött|felnőtt: hosszú ő, hosszú tt.
+vízben él, uszonya van|hal|hall/hál|hal: rövid a, rövid l. (A „hall” mást jelent: hallja a hangot.)
+a legmelegebb évszak|nyár|nyar/nyárr|nyár: hosszú á.
+ő a mama mamája|nagymama|nagy mama/nagymamma|A nagymama egybeírt szó.
+piros, apró szemű gyümölcs|eper|epper/éper|eper: rövid e-k, rövid p.
+fehér, télen esik|hó|ho/hóó|hó: a szó végén hosszú ó.
+ünnep, amikor fát díszítünk|karácsony|karácson/karácsonny|karácsony: a végén ny.
+a kutya hangja|ugat|ugatt/úgat|ugat: rövid u, rövid t.`);
+
+T('n2beszed','A beszéd és az írás',['n3_jelek'],['n3_jelek','n2_talalos'],['n3_jelek','n2_talalos'],'Beszéddel, írással és jelekkel is üzenhetünk.','');
+T('n2maghossz','Rövid és hosszú magánhangzók',['n2_maghossz'],['n2_maghossz','n2_rejtett'],['n2_rejtett','ny_rovhossz'],'a – á, e – é, i – í…','');
+T('n2vegzod','Szóvégi ó, ő, ú, ű, i',['n2_vegzod'],['n2_vegzod','ny_iioo'],['n2_vegzod','ny_uuuu'],'rigó, erdő, fiú, fű – de: kapu, menü!','');
+T('n2toldalek','Szótő és toldalék',['ny_szoto','ny_tobbes'],['n2_t','n2_bol'],['n2_bol','n2_t','ny_szoto'],'ház + ból = házból','');
+T('n2nevek','Közös név, saját név',['n2_tulnev'],['n2_tulnev','n2_nagyb'],['n2_nagyb','ny_nagybetu'],'folyó – Duna, kutya – Bodri','');
+T('n2szocsop','A szavak csoportosítása',['n2_szocs'],['n2_szocs','n2_gyujto'],['n2_gyujto','n2_szocs'],'Ki? Mi? – Mit csinál? – Milyen?','');
+T('n2szojel','Hasonló és ellentétes jelentés',['ny_ellent'],['ny_rokon','ny_ellent'],['ny_rokon'],'nagy – óriási, nagy – kicsi','');
+T('n2szolas','Szólások, közmondások, találós kérdések',['n2_talalos'],['n2_szolas','n2_talalos'],['n2_szolas'],'Lassan járj, tovább érsz!','');
+T('n2mondfaj','Felkiáltó, felszólító, óhajtó mondat',['ny_mf5'],['ny_mfp5','ny_mf5'],['n4_mfkb','ny_mfp5'],'Mit akar a beszélő? Közöl, kérdez, felkiált, kér vagy óhajt?','');
+T('n2szorend','Szóról szóra, mondatról mondatra',['n2_szorend'],['n2_szorend','n2_mondhat'],['n2_mondhat','n2_szorend'],'Nagybetűvel kezdjük, írásjellel zárjuk.','');
+T('n2gyak','Gyakoroljunk! Helyesírás',['n2_helyes'],['n2_helyes','n2_vegzod'],['n2_helyes','n2_bol','mk_valaszt'],'Másold, diktáld, ellenőrizd!','');
+{const M=CURR[2].magyar,U=n=>M.find(x=>x[0]===n),ins=(unit,after,id)=>{const u=U(unit);if(!u)return;const i=u[1].indexOf(after);u[1].splice(i<0?u[1].length:i+1,0,id)};
+ M.unshift(['A beszéd és az írás',['n2beszed']]);
+ ins('Hangok és betűk','n2mag','n2maghossz');ins('Hangok és betűk','n2uuuu','n2vegzod');
+ const si=M.findIndex(x=>x[0]==='Szótagolás és elválasztás');M.splice(si+1,0,['Szótő és toldalék',['n2toldalek']]);
+ ['n2nevek','n2szocsop','n2szojel','n2szolas'].forEach(id=>ins('A szavak',null,id));
+ ins('A mondat','n2mondat','n2mondfaj');ins('A mondat','n2mondfaj','n2szorend');
+ M.push(['Gyakoroljunk!',['n2gyak']]);}
+
 /* ---- 4. osztály, környezetismeret: bővítés a munkafüzet (OH-KOR04MA) leckéi szerint, saját kérdésekkel ---- */
 const KA=(id,items)=>{if(KB[id]||(G[id]&&G[id].bank))kbAdd(id,items)};
 
@@ -4365,6 +4634,152 @@ T('o3jelkep','Nemzeti jelképeink, szent királyaink',['o3_jelkep'],['o3_jelkep'
 T('o3vizlev','Kincsünk, a víz és a levegő',['o3_vizlev','o4_term'],['o3_vizlev','o4_term'],['o3_vizlev','o4_term'],'Ismeretterjesztő szövegek a természetről.','');
 {const O=CURR[3].olvasas,i=O.findIndex(u=>u[0].startsWith('Mesék'));if(i>=0){O[i][1].push('o3tanmese');O.splice(i+1,0,['Mondák, történelem',['o3monda','o3jelkep']])}
  const n=O.findIndex(u=>u[0]==='Nyár');if(n>=0)O[n][1].push('o3vizlev');}
+
+/* ---- 2. osztály, olvasás: új témák az OH-MIR02 témakörei szerint, saját szövegekkel ---- */
+const ISK2=[
+ {t:'Szeptember első napján Kövecske izgatottan ébredt. Az új táskájában ott lapult a tolltartó, a füzetek és a kedvenc kék ceruzája. Az iskola kapujában Kavics várta. „Másodikosok lettünk!” – kiáltotta boldogan. A tanító néni mosolyogva köszöntötte őket, és mindenki elmesélte, mit csinált nyáron.',q:[
+  ['Melyik napon játszódik a történet?','szeptember első napján',['karácsonykor','júniusban','egy vasárnapon']],
+  ['Ki várta Kövecskét az iskola kapujában?','Kavics',['a nagymamája','Kavics papa','a tanító néni']],
+  ['Hányadikosok lettek a gyerekek?','másodikosok',['elsősök','harmadikosok','negyedikesek']]]},
+ {t:'A ceruza belsejében nem ólom van, hanem grafit. A grafitot agyaggal keverik, és vékony rudakká formálják. A rudat két fa félbe ragasztják, így lesz belőle ceruza. A színes ceruzák belsejében festékanyag és viasz van. Egy ceruzával akár 50 kilométer hosszú vonalat is lehet húzni!',q:[
+  ['Mi van a grafitceruza belsejében?','grafit',['ólom','szén','festék']],
+  ['Mi van a színes ceruzák belsejében?','festékanyag és viasz',['grafit és agyag','tinta','homok']],
+  ['Milyen hosszú vonalat lehet húzni egy ceruzával?','akár 50 kilométert',['csak 1 métert','10 centimétert','egy füzetnyit']]]},
+ {t:'A könyvtárban sok-sok könyv sorakozik a polcokon. A könyveket ki lehet kölcsönözni, haza lehet vinni, de időben vissza kell hozni. A könyvtárban halkan beszélünk, hogy ne zavarjuk a többieket. A könyvtáros segít megtalálni, amit keresünk. A régi időkben a könyveket kézzel másolták, ezért nagyon drágák voltak.',q:[
+  ['Hogyan beszélünk a könyvtárban?','halkan',['hangosan','kiabálva','sehogy, ott tilos megszólalni']],
+  ['Mit kell tenni a kikölcsönzött könyvvel?','időben vissza kell hozni',['meg lehet tartani','el kell ajándékozni','ki kell színezni']],
+  ['Miért voltak régen drágák a könyvek?','mert kézzel másolták őket',['mert aranyból voltak','mert nagyon nehezek voltak','mert csak egy volt belőlük']]]},
+];
+const CSAL2=[
+ {t:'Vasárnap Kavics papa palacsintát sütött. Kövecske kavarta a tésztát, Kavics pedig megterítette az asztalt. A palacsintát baracklekvárral és kakaóval töltötték meg. Evés után közösen mosogattak, aztán társasjátékoztak. „Ez volt a legjobb vasárnap!” – mondta Kövecske.',q:[
+  ['Mit sütött Kavics papa?','palacsintát',['kenyeret','pogácsát','tortát']],
+  ['Mit csinált Kavics?','megterítette az asztalt',['kavarta a tésztát','mosogatott egyedül','a kertben játszott']],
+  ['Mit csináltak evés után?','közösen mosogattak és társasjátékoztak',['lefeküdtek aludni','elmentek moziba','tévét néztek']]]},
+ {t:'Kövecske nagymamájának születésnapja volt. Kövecske egy rajzot készített neki: a nagymama kertjét rajzolta le a sok virággal. Kavics verset tanult, és a születésnapon szépen elmondta. A nagymama elérzékenyült, és mindkettőjüket megölelte. „A legszebb ajándék az, amit szeretetből készítetek” – mondta.',q:[
+  ['Kinek volt a születésnapja?','a nagymamának',['Kövecskének','Kavics papának','Kavicsnak']],
+  ['Mit rajzolt Kövecske?','a nagymama kertjét',['egy tortát','a házukat','egy kutyát']],
+  ['Mi a nagymama szerint a legszebb ajándék?','amit szeretetből készítenek',['ami a legdrágább','ami a legnagyobb','amit a boltban vesznek']]]},
+];
+const MATY2=[
+ {t:'Mátyás király egyszer szegény vándornak öltözött, és elindult az országban. Szerette volna megtudni, hogyan élnek az emberek. Egy faluban egy öreg paraszt megosztotta vele a vacsoráját. Másnap a király meghívta a palotába, és gazdagon megajándékozta. Az öreg csak ekkor tudta meg, hogy magát a királyt vendégelte meg.',q:[
+  ['Minek öltözött Mátyás király?','szegény vándornak',['lovagnak','katonának','kereskedőnek']],
+  ['Mit akart megtudni a király?','hogyan élnek az emberek',['hol van a kincs','ki a legerősebb','merre van a tenger']],
+  ['Mit kapott az öreg paraszt a jótettéért?','gazdag ajándékot',['büntetést','semmit','egy lovat kölcsön']]]},
+ {t:'Egy gazdag ember elvette a szegény szomszédja tehenét, és azt mondta, az az övé. A szegény ember Mátyás királyhoz fordult. A király mindkettőjüket kikérdezte, aztán okosan kitalálta, kié lehet az állat: elengedte a tehenet, és az egyenesen a szegény ember istállójába ballagott. A gazdagnak vissza kellett adnia, és meg is büntették.',q:[
+  ['Mit vett el a gazdag ember?','a szomszédja tehenét',['a lovát','a házát','a kertjét']],
+  ['Hogyan derült ki az igazság?','a tehén hazament a saját istállójába',['a gazdag ember bevallotta','egy madár elárulta','megszámolták a foltjait']],
+  ['Milyennek mutatja a mese Mátyás királyt?','igazságosnak',['kegyetlennek','lustának','félénknek']]]},
+];
+const TUD2=[
+ {t:'A macskák a nap nagy részét alvással töltik: akár 15 órát is alszanak naponta. Kiválóan látnak a félhomályban. A bajszukkal érzékelik, hogy átférnek-e egy szűk résen. Ha egy macska dorombol, általában jól érzi magát. A macska farka is beszél: ha felfelé tartja, barátságos.',q:[
+  ['Mennyit alszik a macska naponta?','akár 15 órát',['csak 2 órát','egyáltalán nem alszik','pontosan 8 órát']],
+  ['Mire jó a macska bajsza?','érzékeli, hogy átfér-e egy résen',['azzal eszik','azzal úszik','csak díszként van']],
+  ['Mit jelent, ha a macska dorombol?','általában jól érzi magát',['éhes','fél','mérges']]]},
+ {t:'Ősszel a fákról lehulló levelek vastag réteget alkotnak az erdő talaján: ez az avar. Az avar takaróként védi a földet a fagytól. Alatta rovarok, gombák és apró állatok telelnek. Sok sün is az avarban készít magának téli fészket. Tavaszra az avar elkorhad, és táplálja a talajt.',q:[
+  ['Mi az avar?','a lehullott levelek rétege',['egy fafajta','egy madár','egy gomba neve']],
+  ['Ki készít télen fészket az avarban?','a sün',['a gólya','a hal','a fecske']],
+  ['Mi lesz tavaszra az avarból?','elkorhad és táplálja a talajt',['újra a fára nő','elrepül','kővé válik']]]},
+ {t:'A fecskék ősszel útra kelnek, és messzi, meleg Afrikába repülnek. Ott töltik a telet, mert nálunk télen nincs rovar, amivel táplálkozhatnának. Tavasszal hazatérnek, és sokszor ugyanabba a fészekbe költöznek vissza. A fészküket sárból és fűszálakból rakják az eresz alá. Aki fecskefészket lát, ne bántsa: a fecskék védett madarak.',q:[
+  ['Hová repülnek a fecskék ősszel?','Afrikába',['az Északi-sarkra','a hegyek tetejére','sehova, itthon maradnak']],
+  ['Miből rakják a fecskék a fészküket?','sárból és fűszálakból',['kövekből','papírból','fadarabokból']],
+  ['Miért mennek el télen?','mert nincs rovar, amivel táplálkozhatnának',['mert unatkoznak','mert félnek a hótól','mert nincs fészkük']]]},
+];
+const VAK2=[
+ {t:'Végre itt a vakáció! Kövecske és Kavics a Balatonhoz utaztak Kavics papával. Minden reggel bekenték magukat naptejjel, és sapkát vettek. Csak ott fürödtek, ahol Kavics papa látta őket, és ahol leért a lábuk. Délben, a legnagyobb melegben az árnyékban pihentek és sokat ittak.',q:[
+  ['Hová utaztak a gyerekek?','a Balatonhoz',['a hegyekbe','Budapestre','a nagymamához']],
+  ['Mivel védekeztek a nap ellen?','naptejjel és sapkával',['esernyővel','kabáttal','semmivel']],
+  ['Mit csináltak a legnagyobb melegben?','az árnyékban pihentek és ittak',['a napon futkostak','hosszan úsztak','focimeccset játszottak']]]},
+];
+def('o2_iskola','Szól a csengő',szB(ISK2));
+def('o2_csalad','Otthon, család',szB(CSAL2));
+def('o2_matyas','Mátyás király meséi',szB(MATY2));
+def('o2_tudod','Jó, ha tudod!',szB(TUD2));
+def('o2_vakacio','Vakációváró',szB(VAK2));
+kb('o2_iskkb','Az iskola',[
+ ['Mit csinálunk, ha mondani szeretnénk valamit órán?','jelentkezünk',['bekiabálunk','felállunk a padra','fütyülünk']],
+ ['Mit jelez az iskolában a csengő?','az óra kezdetét vagy végét',['tűzriadót mindig','az ebédet','a hazamenetelt csak']],
+ ['Mit kell tenni a szünetben, mielőtt kimennénk?','előkészíteni a következő órára a felszerelést',['elpakolni mindent a táskába','megenni a tízórait az órán','semmit']],
+ ['Hogyan kezeljük a könyveinket?','vigyázunk rájuk, nem firkálunk bele',['összehajtjuk a lapokat','kitépjük a képeket','a földön tartjuk']],
+ ['Mi az órarend?','a heti órák beosztása',['a tanító néni neve','egy könyv címe','a csengő hangja']],
+ ['Mit csinálunk, ha előbb végeztünk a feladattal?','csendben átnézzük, ellenőrizzük',['hangosan szólunk mindenkinek','a padtársunkat zavarjuk','kimegyünk a teremből']],
+ ['Mi a teendő, ha nem értünk valamit?','megkérdezzük a tanító nénit',['szégyenkezünk és hallgatunk','hazamegyünk','kitaláljuk']],
+]);
+kb('o2_csalkb','A család',[
+ ['Ki az édesapád édesanyja?','a nagymamád',['a nagynénéd','az unokatestvéred','a testvéred']],
+ ['Ki az édesanyád testvére?','a nagynénéd vagy a nagybátyád',['a nagypapád','az unokád','a szomszéd']],
+ ['Kik az unokatestvéreid?','a nagynénéd és nagybátyád gyerekei',['a testvéreid','a nagyszüleid','az osztálytársaid']],
+ ['Kinek vagy te az unokája?','a nagyszüleidnek',['a testvérednek','a szüleidnek','a barátodnak']],
+ ['Mikor van anyák napja?','május első vasárnapján',['karácsonykor','március 15-én','szilveszterkor']],
+ ['Mi a névnap?','a keresztnevünkhöz tartozó ünnepnap a naptárban',['a születésnapunk','a nagymama ünnepe','egy iskolai szünet']],
+ ['Hogyan segíthetsz otthon?','megterítek, elpakolom a játékaimat',['csak tévét nézek','szétszórom a ruháimat','semmit sem csinálok']],
+ ['Mit mondunk, ha valaki segített nekünk?','köszönöm',['nem kértem','na és','semmit']],
+]);
+kb('o2_hazakb','Szülőföldünk, hazánk',[
+ ['Mi hazánk fővárosa?','Budapest',['Debrecen','Szeged','Pécs']],
+ ['Melyik folyó szeli ketté Budapestet?','a Duna',['a Tisza','a Rába','a Dráva']],
+ ['Milyen színű a magyar zászló?','piros, fehér, zöld',['kék, sárga','piros, fehér','fehér, zöld, kék']],
+ ['Mi Magyarország legnagyobb tava?','a Balaton',['a Velencei-tó','a Tisza-tó','a Fertő']],
+ ['Mi a nemzeti imánk címe?','Himnusz',['Szózat','Nemzeti dal','Altató']],
+ ['Ki írta a Himnuszt?','Kölcsey Ferenc',['Petőfi Sándor','Arany János','Móra Ferenc']],
+ ['Mi a szülőföld?','az a hely, ahol születtünk és felnövünk',['egy szántóföld','egy messzi ország','egy város neve']],
+ ['Melyik ünnepen tűzünk kokárdát?','március 15-én',['karácsonykor','húsvétkor','szilveszterkor']],
+ ['Mi a neve Budapest két részének a Duna két partján?','Buda és Pest',['Óbuda és Újpest','Kelet és Nyugat','Észak és Dél']],
+]);
+kb('o2_unnkb','Jeles napok, ünnepek',[
+ ['Mikor jön a Mikulás?','december 6-án',['december 24-én','január 1-jén','március 15-én']],
+ ['Mit teszünk ki az ablakba a Mikulásnak?','kitisztított cipőt vagy csizmát',['egy kalapot','egy tányért','egy virágcserepet']],
+ ['Mikor van szenteste?','december 24-én',['december 6-án','december 31-én','január 6-án']],
+ ['Mit díszítünk karácsonykor?','a karácsonyfát',['a húsvéti tojást','a májusfát','a kokárdát']],
+ ['Mi a szilveszter?','az év utolsó napja, december 31.',['az év első napja','egy farsangi jelmez','egy tavaszi ünnep']],
+ ['Mit csinálunk farsangkor?','jelmezbe öltözünk és mulatunk',['tojást festünk','fát ültetünk','ajándékot csomagolunk']],
+ ['Melyik szokás tartozik a húsvéthoz?','a tojásfestés és a locsolkodás',['a fenyőfa díszítése','a kokárdakitűzés','a tűzijáték']],
+ ['Melyik nemzeti ünnepünk tavasszal van?','március 15.',['augusztus 20.','október 23.','december 6.']],
+ ['Mikor van a gyereknap?','május utolsó vasárnapján',['december 6-án','január 1-jén','szeptember 1-jén']],
+ ['Ki szokta hozni a húsvéti tojást a mesében?','a húsvéti nyuszi',['a Mikulás','a Jézuska','a gólya']],
+]);
+kb('o2_illem','Illemkockák',[
+ ['Ki köszön előbb az utcán?','a fiatalabb az idősebbnek',['mindig az idősebb','senki','aki magasabb']],
+ ['Hogyan köszönünk egy felnőttnek reggel?','Jó reggelt kívánok!',['Szia!','Helló!','Csá!']],
+ ['Hogyan viselkedünk evés közben?','teli szájjal nem beszélünk',['csámcsogunk','énekelünk','a telefonon játszunk']],
+ ['Hová tesszük a szalvétát evés közben?','az ölünkbe',['a fejünkre','a földre','a zsebünkbe']],
+ ['Mikor kelhetünk át az úton a gyalogátkelőnél?','ha zöld a lámpa, és körülnéztünk',['ha piros a lámpa','bármikor futva','ha nem néz senki']],
+ ['Mit teszünk a kiránduláson a szeméttel?','hazavisszük vagy a kukába dobjuk',['eldobjuk az erdőben','elássuk','a patakba dobjuk']],
+ ['Hogyan viselkedünk a múzeumban?','halkan beszélünk, és nem nyúlunk a kiállított tárgyakhoz',['futkosunk','mindent megfogunk','hangosan kiabálunk']],
+ ['Mit mondunk, ha kérünk valamit?','kérem szépen',['add ide','most azonnal','semmit']],
+ ['Mit teszünk a buszon, ha idős ember száll fel?','átadjuk neki a helyünket',['úgy teszünk, mintha aludnánk','elfoglaljuk a mellettünk lévő helyet is','leszállunk']],
+ ['Mit mondunk, ha véletlenül meglöktünk valakit?','Bocsánat!',['Vigyázz már!','Semmit.','Ez nem az én hibám.']],
+]);
+kb('o2_matkb','Mátyás király',[
+ ['Milyen jelzővel emlegetik Mátyás királyt?','igazságos',['kegyetlen','gonosz','lusta']],
+ ['Miért öltözött álruhába Mátyás király a mesékben?','hogy megtudja, hogyan élnek az emberek',['hogy elbújjon','hogy jelmezbálba menjen','hogy ne fázzon']],
+ ['Melyik madár szerepel Mátyás király címerében?','a holló',['a sas','a galamb','a gólya']],
+ ['Mit tart a csőrében a holló Mátyás címerében?','egy gyűrűt',['egy kardot','egy almát','egy virágot']],
+ ['Mit szerettek Mátyásban a mesék szerint az egyszerű emberek?','hogy igazságot tett a szegényeknek is',['hogy sok adót szedett','hogy mindig harcolt','hogy sosem jött ki a palotából']],
+ ['Melyik mesében hoz a lány ajándékot is, meg nem is a királynak?','Az okos lány',['A kis gömböc','A három nyúl','Az égig érő fa']],
+]);
+kb('o2_vakkb','Biztonságos nyár',[
+ ['Hol szabad fürödni?','kijelölt strandon, felnőtt felügyelete mellett',['bárhol a folyóban','egyedül a mély vízben','a kútban']],
+ ['Mikor a legerősebb a napsütés nyáron?','délben',['kora reggel','este','éjjel']],
+ ['Mit vigyünk magunkkal kirándulásra a melegben?','vizet és sapkát',['csak csokit','téli kabátot','semmit']],
+ ['Mit tegyünk, ha villámlik és dörög?','menjünk fedett helyre, ne álljunk magányos fa alá',['álljunk a legmagasabb fa alá','menjünk fürödni','fussunk ki a rétre']],
+ ['Mit csinálunk, ha eltévedtünk?','megállunk és segítséget kérünk egy felnőttől',['elfutunk','elbújunk','sírva mászkálunk']],
+ ['Milyen számot hívunk baj esetén?','112',['111','100','123']],
+]);
+
+T('o2iskola','Szól a csengő, kezdődik az iskola',['o2_iskola','o2_iskkb'],['o2_iskola','o2_iskkb'],['o2_iskola','o2_iskkb'],'Iskolai történetek és érdekességek.','');
+T('o2tudod','Jó, ha tudod! Érdekes szövegek',['o2_tudod'],['o2_tudod'],['o2_tudod','o2_iskola'],'Macskák, fecskék, avar, ceruza, könyvtár.','');
+T('o2csalad','Otthon, család, szeretet',['o2_csalad','o2_csalkb'],['o2_csalad','o2_csalkb'],['o2_csalad','o2_csalkb'],'Családi történetek, rokonok, ünnepek otthon.','');
+T('o2haza','Szülőföldünk, hazánk',['o2_hazakb'],['o2_hazakb','o3_jelkep'],['o2_hazakb','o3_jelkep'],'Budapest, a Duna, a zászló, a Himnusz.','');
+T('o2jelesnap','Jeles napok, magyar ünnepek',['o2_unnkb'],['o2_unnkb','o_unnep'],['o2_unnkb','o_unnep'],'Mikulás, karácsony, farsang, húsvét, március 15.','');
+T('o2matyas','Mátyás király meséi',['o2_matyas','o2_matkb'],['o2_matyas','o2_matkb'],['o2_matyas','o2_matkb'],'Az igazságos király kalandjai.','');
+T('o2illem','Illemkockák',['o2_illem'],['o2_illem'],['o2_illem'],'Köszönés, étkezés, közlekedés, kirándulás.','');
+T('o2vakacio','Vakációváró',['o2_vakacio','o2_vakkb'],['o2_vakacio','o2_vakkb'],['o2_vakacio','o2_vakkb'],'Biztonságosan a nyári szünetben.','');
+{const O=CURR[2].olvasas;
+ O.unshift(['Szól a csengő',['o2iskola','o2tudod']]);
+ const mi=O.findIndex(u=>u[0].startsWith('Mesék'));if(mi>=0)O[mi][1].push('o2matyas');
+ const ni=O.findIndex(u=>u[0]==='Nyár');
+ O.splice(ni<0?O.length:ni,0,['Otthon, haza, ünnepek',['o2csalad','o2haza','o2jelesnap','o2illem']]);
+ if(ni>=0)O[O.findIndex(u=>u[0]==='Nyár')][1].push('o2vakacio');else O.push(['Vakációváró',['o2vakacio']]);}
 
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
@@ -6433,6 +6848,345 @@ K3('k3gazd',(TOP.k4gazd&&TOP.k4gazd.learn||[]).slice());
  ['o3osz','o3oszinfo','o3tel','o3tavasz','o3nyar'].forEach(id=>borrow(id,['o4szt','o4termeszet'],8));
  borrow('o3osznap',['o4unnep','o3telnap','o3tavasznap'],8);borrow('o3telnap',['o4unnep'],8);borrow('o3tavasznap',['o4unnep'],8);
  borrow('o3mese',['o4mese'],8);borrow('o3vers',['o4vers'],8);borrow('o3szolas',['o4szolas'],8);borrow('o3szokincs',['o4szokincs'],8);}
+
+/* ---- 2. osztály, matek: bővített kártyák ---- */
+{const A=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+A('m2ism20',[
+ {ic:'🦘',h:'Ugrás a 10-en át',t:''+AN.hops(8,2,1,1,5,15,'+2')+AN.hops(10,3,1,1,5,15,'+3')+'8 + 5 = 8 + <b>2</b> + 3 = 10 + 3 = <b>13</b>'},
+ {ic:'🤝',h:'Barát számok 10-re',t:''+AN.boxes(['1+9','2+8','3+7','4+6','5+5'],5)+'Ezeket érdemes fejből tudni!'},
+ {ic:'🔁',h:'Kivonás visszafelé',t:'14 − 6: lépj le előbb a 10-ig (−4), aztán még 2-t: 10 − 2 = <b>8</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 7 + 6?'+LK.try('7 + 6','7 + 3 = 10, 10 + 3 = <b>13</b>')},
+]);
+A('m2szov20',[
+ {ic:'🔍',h:'Kulcsszavak',t:'„<b>összesen</b>, még, kapott” → összeadás<br>„<b>maradt</b>, elvesztett, elment” → kivonás'},
+ {ic:'🖍️',h:'Rajzold le!',t:'Rajzolj karikákat a szereplőknek! Ha látod, könnyebb kiszámolni.'+AN.boxes(['🍎🍎🍎🍎🍎','🍎🍎🍎'],2)+'5 + 3 = <b>8</b> alma'},
+ {ic:'✔️',h:'Ellenőrizd visszafelé!',t:'Ha 12 − 4 = 8, akkor 8 + 4-nek 12-nek kell lennie. Ha kijön, jó a megoldásod!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Panninak 12 matricája van, 4-et elajándékoz. Mennyi marad?'+LK.try('12 matrica, 4-et ad','12 − 4 = <b>8 matrica</b>')},
+]);
+A('m2szorzas',[
+ {ic:'🍪',h:'Szorzás képpel',t:''+AN.squares(5,2,24)+'2 sor, mindegyikben 5: 2 · 5 = <b>10</b>'},
+ {ic:'➕',h:'Ismételt összeadás',t:'3 + 3 + 3 + 3 = <b>4 · 3</b> = 12. Ha ugyanazt adjuk össze többször, szorozhatunk!'},
+ {ic:'0️⃣',h:'Szorzás 0-val és 1-gyel',t:'1 · 6 = <b>6</b> (egyszer hat az hat).<br>0 · 6 = <b>0</b> (ha nincs egy doboz sem, nincs benne semmi).'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 5 + 5 + 5?'+LK.try('5 + 5 + 5','3 · 5 = <b>15</b>')},
+]);
+A('m2osztas',[
+ {ic:'🍬',h:'Osztás képpel',t:'12 cukrot 3 gyereknek osztunk egyformán.'+AN.boxes(['🍬🍬🍬🍬','🍬🍬🍬🍬','🍬🍬🍬🍬'],3)+'Mindenki <b>4</b>-et kap: 12 : 3 = 4'},
+ {ic:'1️⃣',h:'Osztás 1-gyel és önmagával',t:'7 : 1 = <b>7</b> (egy gyerek mindet megkapja).<br>7 : 7 = <b>1</b> (hét gyerek, mindenki egyet kap).'},
+ {ic:'🔗',h:'A szorzás párja',t:'Ha tudod, hogy 4 · 3 = 12, akkor azt is tudod: 12 : 3 = 4 és 12 : 4 = 3.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 20 : 5?'+LK.try('20 : 5','Mert 4 · 5 = 20, ezért <b>4</b>')},
+]);
+A('m2marad',[
+ {ic:'🍪',h:'Képpel',t:'11 kekszet osztunk 3 gyereknek.'+AN.boxes(['🍪🍪🍪','🍪🍪🍪','🍪🍪🍪','🍪🍪'],4)+'Mindenki 3-at kap, <b>2 marad</b>.'},
+ {ic:'🎯',h:'Ha nincs maradék',t:'12 : 3 = 4, maradék <b>0</b>. Ilyenkor azt mondjuk: az osztás <b>maradék nélkül</b> elvégezhető.'},
+ {ic:'✔️',h:'Ellenőrzés',t:'<div class="ex">11 : 3 = 3, maradék 2<br>Ellenőrzés: 3 · 3 + 2 = 11 ✓</div>'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 17 : 5?'+LK.try('17 : 5','3, maradék <b>2</b> (3 · 5 = 15)')},
+]);
+A('m2t248',[
+ {ic:'🦘',h:'Kettesével ugrálunk',t:''+AN.hops(0,2,6,2,0,14,'+2')+'2, 4, 6, 8, 10, 12 – mind <b>páros</b>!'},
+ {ic:'🔢',h:'Mind páros!',t:'A 2-es, 4-es és 8-as sor minden száma <b>páros</b>: 0-ra, 2-re, 4-re, 6-ra vagy 8-ra végződik.'},
+ {ic:'🐞',h:'Hol látod?',t:'A katicának 6 lába van, a póknak 8, a kutyának 4 – szorozz, ha több állatod van!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 6 · 4?'+LK.try('6 · 4','6 · 2 = 12, a duplája <b>24</b>')},
+]);
+A('m2t369',[
+ {ic:'🦘',h:'Hármasával ugrálunk',t:''+AN.hops(0,3,5,3,0,15,'+3')+'3, 6, 9, 12, 15'},
+ {ic:'🖐️',h:'A 9-es trükk',t:'Hajtsd be az ujjaid közül a szorzónyit: 3 · 9 → a 3. ujj behajtva: balra 2, jobbra 7 → <b>27</b>!'},
+ {ic:'➕',h:'A 9-es sor titka',t:'18 → 1 + 8 = 9, 27 → 2 + 7 = 9, 36 → 3 + 6 = 9. A 9-es sor számjegyeit összeadva mindig <b>9</b> jön ki!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 7 · 3?'+LK.try('7 · 3','<b>21</b>')},
+]);
+A('m2t510',[
+ {ic:'🪙',h:'Ötforintosok',t:''+coins([5,5,5,5])+'4 · 5 = <b>20 Ft</b>'},
+ {ic:'🖐️',h:'Kezek és ujjak',t:'Egy kézen 5 ujj van. 3 gyerek egy-egy kezén: 3 · 5 = <b>15</b> ujj.'},
+ {ic:'🔚',h:'Mire végződik?',t:'Az 5-ös sor számai mindig <b>0</b>-ra vagy <b>5</b>-re végződnek: 5, 10, 15, 20, 25…'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 8 · 5?'+LK.try('8 · 5','8 · 10 = 80, a fele <b>40</b>')},
+]);
+A('m2t7',[
+ {ic:'📅',h:'A hét napjai',t:'Egy hét = 7 nap. 2 hét = 2 · 7 = <b>14 nap</b>, 3 hét = <b>21 nap</b>.'},
+ {ic:'🦘',h:'Hetesével',t:''+AN.hops(0,7,4,7,0,28,'+7')+'7, 14, 21, 28'},
+ {ic:'🐞',h:'Hétpettyes katica',t:'A hétpettyes katica hátán 7 pötty van. 3 katicán: 3 · 7 = <b>21</b> pötty.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 7 · 8?'+LK.try('7 · 8','<b>56</b> (5, 6, 7, 8 – „56 = 7 · 8”)')},
+]);
+A('m2szam100',[
+ {ic:'🥚',h:'Tízesével számolj!',t:'Egy tojástartóban 10 tojás van. 4 tele tartó és még 3 tojás: <b>43</b>.'},
+ {ic:'✍️',h:'Betűvel',t:'21–29: <b>huszon</b>- (huszonegy, huszonöt). 11–19: <b>tizen</b>- (tizenkettő). A többi: harmincegy, negyvenhét… – mindig <b>egybeírjuk</b>!'},
+ {ic:'🦘',h:'Lépj a számegyenesen!',t:''+AN.hops(30,10,4,10,0,80)+'30, 40, 50, 60, <b>70</b>'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hány tízes van a 68-ban?'+LK.try('68','<b>6</b> tízes és 8 egyes')},
+]);
+A('m2kerek',[
+ {ic:'🪙',h:'Tízforintosok',t:''+coins([10,10,10,10,10])+'5 tízes = <b>50 Ft</b>'},
+ {ic:'🤝',h:'Barát tízesek 100-ra',t:''+AN.boxes(['10+90','20+80','30+70','40+60','50+50'],5)},
+ {ic:'🧮',h:'Kerek tízesek összeadása',t:'40 + 30 = <b>70</b> – mint a 4 + 3 = 7, csak tízesekkel.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 90 − 40?'+LK.try('90 − 40','<b>50</b>')},
+]);
+A('m2as100',[
+ {ic:'🦘',h:'Ugrás tízes átlépéssel',t:''+AN.hops(36,4,1,10,30,50,'+4')+AN.hops(40,3,1,10,30,50,'+3')+'36 + 7 = 36 + 4 + 3 = <b>43</b>'},
+ {ic:'🎯',h:'Kerekíts, aztán javíts!',t:'38 + 25: a 38 helyett 40-nel könnyebb. 40 + 25 = 65, de 2-vel többet adtunk: 65 − 2 = <b>63</b>.'},
+ {ic:'🛒',h:'A boltban',t:'Egy radír 35 Ft, egy ceruza 40 Ft: 35 + 40 = <b>75 Ft</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 63 − 8?'+LK.try('63 − 8','63 − 3 = 60, 60 − 5 = <b>55</b>')},
+]);
+A('m2romai',[
+ {ic:'🧱',h:'Építsük fel!',t:''+AN.boxes([['10','X','#1f4fd6'],['5','V','#2f9e44'],['1','I','#e8590c'],['1','I','#e8590c']])+'XVII = 10 + 5 + 1 + 1 = <b>17</b>'},
+ {ic:'📅',h:'Hónapok római számmal',t:'A dátumban a hónapot római számmal is írhatjuk: <b>III.</b> = március, <b>XII.</b> = december.'},
+ {ic:'🕰️',h:'Az óra számlapján',t:'Sok régi órán római számok vannak: I, II, III … XII.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi a XIV?'+LK.try('XIV','10 + 4 = <b>14</b>')},
+]);
+A('m2szov100',[
+ {ic:'🪜',h:'Lépésről lépésre',t:'1. Olvasd el kétszer! 2. Mit kérdeznek? 3. Írd le a műveletet! 4. Számold ki! 5. Válaszolj mondattal!'},
+ {ic:'🖍️',h:'Rajzolj ábrát!',t:'„4 kosárban 5-5 alma van.”'+AN.boxes(['🍎×5','🍎×5','🍎×5','🍎×5'],4)+'4 · 5 = <b>20 alma</b>'},
+ {ic:'⚖️',h:'Mennyivel több?',t:'„Petinek 35 golyója van, Annának 20. <b>Mennyivel több</b> van Petinek?” → kivonás: 35 − 20 = <b>15</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Egy füzet 60 Ft. 100 Ft-tal fizetek. Mennyi a visszajáró?'+LK.try('100 − 60','<b>40 Ft</b>')},
+]);
+A('m2forma',[
+ {ic:'🔷',h:'Oldalak és csúcsok',t:''+AN.boxes([['3 oldal','△','#1f4fd6'],['4 oldal','□','#2f9e44'],['görbe','○','#e8590c']],3)+'A háromszögnek 3 csúcsa, a négyzetnek 4 csúcsa van. A körnek nincs csúcsa.'},
+ {ic:'🧊',h:'Testek körülöttünk',t:''+AN.cube()+'Dobókocka = <b>kocka</b>, labda = <b>gömb</b>, doboz = <b>téglatest</b>.'},
+ {ic:'🏠',h:'Formák körülöttünk',t:'Az ablak <b>téglalap</b>, a kerék <b>kör</b>, a háztető oldala <b>háromszög</b>. Keress még formákat a szobádban!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Milyen test a konzervdoboz?'+LK.try('konzervdoboz','<b>henger</b>')},
+]);
+A('m2szimm',[
+ {ic:'🪞',h:'Tükörkép',t:''+AN.mirror()+'Ami jobbra volt, a tükörben balra kerül.'},
+ {ic:'🦋',h:'Pillangó',t:'Ha egy pillangót középen összehajtanánk, a két szárnya <b>fedné</b> egymást: szimmetrikus.'},
+ {ic:'✂️',h:'Hajtogass!',t:'Hajts félbe egy papírt, vágj bele egy formát, és nyisd ki: szimmetrikus alakot kapsz!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Szimmetrikus-e az A betű?'+LK.try('A','<b>Igen</b>, függőleges tengellyel.')},
+]);
+A('m2mer',[
+ {ic:'📏',h:'Méter és centiméter',t:'1 m = <b>100 cm</b>. Egy nagy lépés kb. 1 méter.'},
+ {ic:'⚖️',h:'Melyik nehezebb?',t:''+AN.scale('1 kg','🍎',-1)+'Egy zacskó cukor (1 kg) nehezebb, mint egy alma.'},
+ {ic:'🫗',h:'Liter',t:''+AN.jug(2,'1 l')+'Egy tejesdobozba általában <b>1 liter</b> fér.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mivel mérjük a víz mennyiségét?'+LK.try('víz','<b>literrel</b> (mérőpohárral)')},
+]);
+A('m2ora',[
+ {ic:'⏰',h:'Forog a mutató',t:''+AN.clock(3,0,4,0)+'A kismutató egy számmal lép tovább: eltelt <b>1 óra</b>.'},
+ {ic:'🕧',h:'Fél óra',t:''+AN.clock(5,0,5,30)+'A nagymutató fél kört tesz meg: <b>fél óra</b> = 30 perc.'},
+ {ic:'⏱️',h:'Hány perc?',t:'1 óra = <b>60 perc</b><br>fél óra = 30 perc<br>negyedóra = 15 perc'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Most 2 óra van. Mennyi lesz 3 óra múlva?'+LK.try('2 óra + 3 óra','<b>5 óra</b>')},
+]);
+A('m2ev',[
+ {ic:'✊',h:'Ököl-trükk',t:'Számold a hónapokat az öklöd bütykein és a bütykök közti mélyedéseken! Bütyökre esik: <b>31 nap</b>, mélyedésre: 30 nap (a február 28 vagy 29).'},
+ {ic:'🗓️',h:'Hány nap egy év?',t:'Egy év <b>365 nap</b>. Négyévente a február 29 napos, ilyenkor az év 366 napos: ez a <b>szökőév</b>.'},
+ {ic:'🎂',h:'Mikor van a születésnapod?',t:'Keresd meg a naptárban! Hányadik hónapban van? Melyik évszakban?'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hányadik hónap a május?'+LK.try('május','Az <b>5.</b> (V.)')},
+]);}
+
+/* ---- 2. osztály, magyar: kártyák – saját 2.-os kártyák + a 3.-os párhuzamos témák illő kártyái ---- */
+{const borrow=(to,froms,max=9)=>{const T=TOP[to];if(!T)return;T.learn=T.learn||[];const have=new Set(T.learn.map(c=>c.h));
+  for(const f of froms){const F=TOP[f];if(!F||!F.learn)continue;for(const c of F.learn){if(T.learn.length>=max)return;if(c.try||have.has(c.h))continue;have.add(c.h);T.learn.push(c)}}};
+ const own=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+ own('n2beszed',[
+  {ic:'🗣️',h:'Beszéd és írás',t:'Gondolatainkat <b>beszéddel</b> (hangokkal) vagy <b>írással</b> (betűkkel) közöljük. A beszédet halljuk, az írást látjuk.'},
+  {ic:'✉️',h:'Miért jó az írás?',t:'Ami le van írva, az <b>megmarad</b>: elolvashatjuk holnap, sőt száz év múlva is. A kimondott szó elszáll.'},
+  {ic:'👂',h:'Figyelj a másikra!',t:'Beszélgetéskor egyszerre csak <b>egy ember</b> beszél, a többiek figyelnek. Aztán cserélünk!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hogyan üzensz a barátodnak, ha a terem másik végében ül, és csendben kell maradni?'+LK.try('csendben üzenni','Integetsz, mutatsz, mosolyogsz – vagy írsz egy cetlit!')},
+ ]);
+ own('n2maghossz',[
+  {ic:'🔤',h:'Párok',t:''+AN.boxes([['rövid','a','#1f4fd6'],['hosszú','á','#e8590c'],['rövid','e','#1f4fd6'],['hosszú','é','#e8590c'],['rövid','o','#1f4fd6'],['hosszú','ó','#e8590c']],6)+'A hosszú magánhangzót <b>ékezettel</b> jelöljük.'},
+  {ic:'⏱️',h:'Mennyi ideig tart?',t:'A hosszú magánhangzót <b>tovább</b> ejtjük: kör – kőőr. Tapsold közben, és figyeld, meddig tart!'},
+  {ic:'🔀',h:'Más a hossz, más a szó!',t:'<b>kor</b> (életkor) – <b>kór</b> (betegség)<br><b>ver</b> (üt) – <b>vér</b> (piros folyadék)<br><b>sas</b> (madár) – <b>sás</b> (vízinövény)'},
+  {ic:'7️⃣',h:'Hét pár',t:'Rövid: <b>a, e, i, o, ö, u, ü</b><br>Hosszú: <b>á, é, í, ó, ő, ú, ű</b><br>Minden rövidnek van hosszú párja.'},
+  {ic:'🕵️',h:'Rejtett szavak',t:'Ha kihagyjuk a magánhangzókat, nehéz kitalálni a szót: <b>k_cs_</b> – kacsa? kocsi? Ezért fontosak a magánhangzók!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Melyik a hosszú párja az ö-nek?'+LK.try('ö','<b>ő</b> – két vesszővel')},
+ ]);
+ own('n2vegzod',[
+  {ic:'🐦',h:'ó, ő a szó végén',t:'A szavak végén az ó és ő <b>hosszú</b>: rigó, folyó, erdő, mező. (Kivétel: a no és a nono.)'},
+  {ic:'👦',h:'ú a szó végén',t:'A szavak végén az ú általában <b>hosszú</b>: fiú, varjú, ifjú.<br>Kivételek: anyu, apu, kapu, daru, falu, hamu, bábu.'},
+  {ic:'🌿',h:'ű a szó végén',t:'A szavak végén az ű is általában <b>hosszú</b>: fű, betű, seprű, sűrű.<br>Kivételek: eskü, menü.'},
+  {ic:'🚗',h:'i a szó végén',t:'A szavak végén az i legtöbbször <b>rövid</b>: kocsi, kifli, zokni, bicikli, taxi.'},
+  {ic:'📝',h:'Kivétel-mondóka',t:'Jegyezd meg így: <b>„Apu, anyu kapu elé áll, a daru a falu felett száll.”</b> – mind rövid u!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hogyan írjuk: erdo vagy erdő?'+LK.try('erd_','<b>erdő</b> – a szó végén hosszú ő')},
+ ]);
+ own('n2toldalek',[
+  {ic:'🌳',h:'Szótő + toldalék',t:''+AN.boxes([['szótő','ház','#1f4fd6'],['toldalék','ból','#e8590c']],2)+'A <b>szótő</b> a szó fő része, a <b>toldalék</b> hozzákapcsolódik és megváltoztatja a jelentést.'},
+  {ic:'📦',h:'-ból, -ből, -ról, -ről, -tól, -től',t:'Ezekben a toldalékokban <b>mindig hosszú</b> az ó és az ő: kertből, fáról, papától.'},
+  {ic:'🎯',h:'Kit? Mit? → -t',t:'Kit látsz? <b>Kutyát</b>. Mit eszel? <b>Almát</b>. A -t toldalék a „Kit? Mit?” kérdésre felel.'},
+  {ic:'🍎',h:'a → á, e → é',t:'Ha a szó a-ra vagy e-re végződik, toldaléknál megnyúlik: alma → alm<b>á</b>t, mese → mes<b>é</b>t.'},
+  {ic:'🍏',h:'Egy vagy több? → -k',t:'Egy alma – sok alm<b>ák</b>. A többes szám jele a <b>-k</b>.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mi a szótő ebben: almából?'+LK.try('almából','<b>alma</b> + ból')},
+ ]);
+ own('n2nevek',[
+  {ic:'🐕',h:'Közös név',t:'Sok ilyen van: kutya, város, folyó, fiú. Ezeket <b>kisbetűvel</b> írjuk.'},
+  {ic:'🏷️',h:'Saját név',t:'Csak egyetlen ilyen van: Bodri, Budapest, Duna, Lóri. Ezeket <b>nagy kezdőbetűvel</b> írjuk.'},
+  {ic:'🔁',h:'Párban',t:''+AN.boxes([['közös','folyó','#1f4fd6'],['saját','Duna','#e8590c'],['közös','kutya','#1f4fd6'],['saját','Bodri','#e8590c']],4)},
+  {ic:'📅',h:'Vigyázz!',t:'A hét napjait és a hónapokat <b>kisbetűvel</b> írjuk: hétfő, kedd, január, május.'},
+  {ic:'🏠',h:'A te címed',t:'A lakcímedben is van saját név: a város és az utca neve. Pl. <b>Kecskemét, Rákóczi utca</b> – az „utca” kisbetűs!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Kis- vagy nagybetűvel írjuk: balaton?'+LK.try('balaton','<b>Balaton</b> – saját név, a tó neve')},
+ ]);
+ own('n2szocsop',[
+  {ic:'❓',h:'Kérdezz rá!',t:''+AN.boxes([['Ki? Mi?','asztal','#1f4fd6'],['Mit csinál?','fut','#2f9e44'],['Milyen?','piros','#e8590c']],3)},
+  {ic:'🧸',h:'Megnevező szavak',t:'Élőlényeket és tárgyakat neveznek meg: <b>Kövecske, mókus, labda, ház</b>. Kérdésük: Ki? Mi?'},
+  {ic:'🏃',h:'Cselekvést jelentő szavak',t:'Azt mondják meg, mit csinál valaki: <b>fut, olvas, ugrál, nevet</b>. Kérdésük: Mit csinál?'},
+  {ic:'🎨',h:'Tulajdonságot jelentő szavak',t:'Megmondják, milyen valami: <b>piros, puha, magas, vidám</b>. Kérdésük: Milyen?'},
+  {ic:'🧺',h:'Közös név a csoportnak',t:'alma, körte, szilva → <b>gyümölcsök</b><br>asztal, szék, ágy → <b>bútorok</b>'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Milyen szó ez: ugrál?'+LK.try('ugrál','<b>cselekvést</b> jelent – Mit csinál?')},
+ ]);
+ own('n2szojel',[
+  {ic:'🤝',h:'Hasonló jelentés',t:'<b>nagy – óriási</b>, <b>fut – rohan</b>, <b>szép – csinos</b>. Ezek rokon értelmű szavak.'},
+  {ic:'↔️',h:'Ellentétes jelentés',t:''+AN.boxes([['','nagy ↔ kicsi','#1f4fd6'],['','meleg ↔ hideg','#e8590c'],['','nappal ↔ éjjel','#2f9e44']],1)},
+  {ic:'✍️',h:'Szebb mondatok',t:'Ne ismételd ugyanazt a szót! „A kutya <b>ment</b>, aztán <b>ment</b>…” helyett: „A kutya <b>szaladt</b>, aztán <b>sétált</b>.”'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mi az ellentéte: gyors?'+LK.try('gyors','<b>lassú</b>')},
+ ]);
+ own('n2szolas',[
+  {ic:'💬',h:'Szólás',t:'Képes beszéd: mást mondunk, mint amit értünk. „<b>Fülig ér a szája</b>” – vagyis nagyon örül.'},
+  {ic:'📜',h:'Közmondás',t:'Régi bölcsesség, tanácsot ad: „<b>Lassan járj, tovább érsz!</b>” – ne kapkodj!'},
+  {ic:'❓',h:'Találós kérdés',t:'Körülírja a dolgot, és neked kell kitalálnod: „Esőben kinyitom, napsütésben összecsukom.” – <b>esernyő</b>.'},
+  {ic:'🧩',h:'Írj te is!',t:'Válassz egy tárgyat, és mondd el 2-3 jellemzőjét a nevének kimondása nélkül! Kitalálják a többiek?'},
+  {ic:'👴',h:'Kavics papa kedvence',t:'„<b>Sok lúd disznót győz.</b>” – vagyis sokan együtt erősebbek vagyunk.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mit jelent: „Majd ha piros hó esik!”?'+LK.try('piros hó','<b>soha</b> – piros hó ugyanis nem esik')},
+ ]);
+ own('n2mondfaj',[
+  {ic:'❗',h:'Felkiáltó mondat',t:'Érzelmet fejez ki (öröm, ijedtség, csodálkozás): „<b>Jaj, de szép!</b>” A végén felkiáltójel.'},
+  {ic:'👉',h:'Felszólító mondat',t:'Kérünk, utasítunk: „<b>Gyere ide!</b>” „<b>Csukd be az ajtót!</b>” A végén felkiáltójel.'},
+  {ic:'🌠',h:'Óhajtó mondat',t:'Kívánságot fejez ki, gyakran „bárcsak” szóval: „<b>Bárcsak esne a hó!</b>” A végén felkiáltójel.'},
+  {ic:'🧭',h:'Öt mondatfajta',t:''+AN.boxes([['.','kijelentő','#1f4fd6'],['?','kérdő','#2f9e44'],['!','felkiáltó','#e8590c'],['!','felszólító','#c92a2a'],['!','óhajtó','#7048e8']],5)},
+  {ic:'🧠',h:'Próbáld ki!',t:'Milyen mondat ez: „Bárcsak itt lenne a nagypapa!”?'+LK.try('Bárcsak…!','<b>óhajtó</b> mondat')},
+ ]);
+ own('n2szorend',[
+  {ic:'🔠',h:'Nagybetűvel kezdjük',t:'Minden mondat első szavát <b>nagy kezdőbetűvel</b> írjuk.'},
+  {ic:'⏹️',h:'Írásjellel zárjuk',t:'A mondat végén <b>pont</b>, <b>kérdőjel</b> vagy <b>felkiáltójel</b> áll. Ebből tudjuk, hol ér véget.'},
+  {ic:'🧱',h:'A szavak sorrendje',t:'A szavakat úgy rakjuk sorba, hogy <b>értelmes</b> legyen: „Fán mókus a ül a.” ✗ → „A mókus a fán ül.” ✓'},
+  {ic:'␣',h:'Szóköz',t:'A szavak közé <b>szóközt</b> hagyunk. „Akutyaugat.” – így nehéz elolvasni!'},
+  {ic:'🔢',h:'Hány mondat?',t:'Számold meg az írásjeleket a mondatok végén! A <b>vessző</b> nem zárja le a mondatot.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mi a hiba: „a cica alszik.”?'+LK.try('a cica alszik.','A mondatot <b>nagybetűvel</b> kell kezdeni: A cica alszik.')},
+ ]);
+ own('n2gyak',[
+  {ic:'👀',h:'Másolás',t:'Másoláskor nézd meg a <b>szót egészében</b>, mondd ki magadban, aztán írd le. Végül vesd össze!'},
+  {ic:'👂',h:'Tollbamondás',t:'Figyelj a hangok <b>hosszára</b>: kor – kór, hal – hall. Tapsold el a szótagokat!'},
+  {ic:'🔍',h:'Ellenőrzés',t:'Írás után olvasd el újra: van-e <b>nagybetű</b> az elején, <b>írásjel</b> a végén, jó-e minden ékezet?'},
+  {ic:'🧩',h:'Gondolj a szótőre!',t:'Ha bizonytalan vagy, keress <b>rokon szót</b>: ad<b>j</b> – ad, lá<b>tj</b>a – lát.'},
+  {ic:'⭐',h:'Ly-os szavak',t:'Jegyezd meg őket: <b>lyuk, folyó, golyó, gólya, király, pólya, hely, mély, bagoly, sirály</b>.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hogyan írjuk: ked vagy kedd?'+LK.try('a hét 2. napja','<b>kedd</b> – hosszú dd')},
+ ]);
+ own('n2mag',[
+  {ic:'🎵',h:'Énekelhető hangok',t:'A magánhangzókat hosszan ki tudjuk tartani, akár énekelni is: <b>aaaa, ooooo</b>. A mássalhangzókat nem!'},
+  {ic:'🫁',h:'Hogyan keletkezik a hang?',t:'A tüdőből kiáramló levegő megrezegteti a <b>hangszalagokat</b>. A szánk, nyelvünk, ajkunk formálja a hangot.'},
+  {ic:'👄',h:'Figyeld a szádat!',t:'Mondd ki tükör előtt: <b>u</b> – csücsörít a szád, <b>i</b> – szétnyílik. Minden magánhangzónak más a szájállása.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hány magánhangzó van a „katica” szóban?'+LK.try('katica','<b>3</b>: a, i, a')},
+ ]);
+ own('n2kiejt',[
+  {ic:'🔊',h:'Mondd és írd!',t:''+AN.boxes([['így mondjuk','[láttya]','#e8590c'],['így írjuk','látja','#1f4fd6']],2)+'Nem úgy írjuk, ahogy kiejtjük!'},
+  {ic:'🤲',h:'Szótővel ellenőrizd',t:'<b>látja</b> → lát + ja; <b>adja</b> → ad + ja; <b>barátság</b> → barát + ság.'},
+  {ic:'💡',h:'Jegyezd meg',t:'<b>lj</b> – tanulja, <b>nj</b> – fonja, <b>dj</b> – adja, <b>tj</b> – látja, <b>ts</b> – barátság, <b>dt</b> – adtam.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hogyan írjuk: [hagyja] vagy hagyja?'+LK.try('hagy + ja','<b>hagyja</b> – a tő: hagy')},
+ ]);
+ own('n2mondat',[
+  {ic:'🧠',h:'Próbáld ki!',t:'Milyen írásjel kell: „Hol a radírom”?'+LK.try('Hol a radírom','<b>kérdőjel</b> – kérdezünk')},
+ ]);
+ own('n2abc',[
+  {ic:'🔢',h:'Hány betű?',t:'A magyar ábécében <b>44 betű</b> van – köztük kétjegyűek (cs, gy, ly, ny, sz, ty, zs) és egy háromjegyű: <b>dzs</b>.'},
+  {ic:'📚',h:'Hol használjuk?',t:'Betűrendben vannak a <b>szótárak</b>, a névsor a naplóban és a könyvtár polcai is.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Melyik van előbb betűrendben: cica vagy csiga?'+LK.try('cica – csiga','<b>cica</b> – a c előbb van, mint a cs')},
+ ]);
+ own('n2jly',[
+  {ic:'🦢',h:'Ly-os madarak',t:'<b>gólya, bagoly, sirály, karvaly, pulyka</b> – ezeket a madárneveket ly-nal írjuk.'},
+ ]);
+ borrow('n2beszed',['n3jelek'],8);borrow('n2rovmas',['n3hossz'],8);borrow('n2jly',['n3jly']);borrow('n2abc',['n3betur'],8);
+ borrow('n2szotag',['n3elval']);borrow('n2elval',['n3elval']);borrow('n2kiejt',['n3mkhat']);borrow('n2toldalek',['n3told','n3szoto','n3tobbes']);
+ borrow('n2nevek',['n3nagyb']);borrow('n2szojel',['n3rokon']);borrow('n2mondat',['n3mf']);borrow('n2mondfaj',['n3mf']);
+ borrow('n2iioo',['n3hossz'],7);borrow('n2uuuu',['n3hossz'],6);own('n2iioo',[{ic:'🧠',h:'Próbáld ki!',t:'Melyik a helyes: kőr vagy kör?'+LK.try('k_r (forma)','<b>kör</b> – rövid ö. A kőr a kártyában van.')}]);own('n2uuuu',[{ic:'🌲',h:'Szavak ü-vel és ű-vel',t:'<b>tüske, füzet, gyümölcs</b> – rövid ü<br><b>tűz, fűz, betű, gyűszű</b> – hosszú ű'},{ic:'🧠',h:'Próbáld ki!',t:'Melyik a helyes: kut vagy kút?'+LK.try('k_t (vizet húzunk belőle)','<b>kút</b> – hosszú ú')}]);borrow('n2mag',['n3hossz']);}
+
+/* ---- 2. osztály, olvasás: kártyák – saját 2.-os kártyák + a 3.-os témák illő kártyái ---- */
+{const borrow=(to,froms,max=9)=>{const T=TOP[to];if(!T)return;T.learn=T.learn||[];const have=new Set(T.learn.map(c=>c.h));
+  for(const f of froms){const F=TOP[f];if(!F||!F.learn)continue;for(const c of F.learn){if(T.learn.length>=max)return;if(c.try||have.has(c.h))continue;have.add(c.h);T.learn.push(c)}}};
+ const own=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+ own('o2iskola',[
+  {ic:'🔔',h:'Az iskolai csengő',t:'Régen a hivatalsegéd egy <b>kézi csengővel</b> járta végig a folyosót. Ma már a legtöbb iskolában elektromos csengő vagy zene szól.'},
+  {ic:'🎒',h:'Mi legyen a táskában?',t:'Tolltartó, füzetek, könyvek, órarend szerint. Este pakolj be, hogy reggel ne kelljen kapkodni!'},
+  {ic:'✏️',h:'A ceruza titka',t:'A ceruza belsejében nem ólom, hanem <b>grafit</b> van. Egy ceruzával akár 50 km hosszú vonalat is húzhatsz!'},
+  {ic:'📚',h:'A könyvtár',t:'A könyvtárból <b>kölcsönözhetünk</b> könyveket ingyen. Csak halkan beszélj, és időben vidd vissza a könyvet!'},
+  {ic:'🖋️',h:'Régen így írtak',t:'Régen a gyerekek <b>palatáblára</b> írtak palavesszővel, később tintába mártott tollal. A tinta könnyen elkenődött!'},
+  {ic:'🙋',h:'Jelentkezz!',t:'Ha mondani szeretnél valamit, <b>tedd fel a kezed</b>, és várd meg, amíg szólítanak. Így mindenki sorra kerül.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mi van a ceruza belsejében?'+LK.try('ceruza','<b>grafit</b> (és agyag)')},
+ ]);
+ own('o2tudod',[
+  {ic:'🐈',h:'A macskák',t:'A macska naponta akár <b>15 órát</b> is alszik. Bajszával érzékeli, hogy átfér-e egy résen, és jól lát a félhomályban.'},
+  {ic:'🍂',h:'Az avar',t:'A lehullott levelek rétege az <b>avar</b>. Takaróként védi a földet, alatta rovarok és sünök telelnek.'},
+  {ic:'🐦',h:'A fecske',t:'Ősszel Afrikába repül, tavasszal hazatér – sokszor ugyanabba a <b>sárfészekbe</b>, amit az eresz alá rakott.'},
+  {ic:'📅',h:'A kalendárium',t:'Régen a naptárat <b>kalendáriumnak</b> hívták. Benne voltak a névnapok, a holdfázisok, időjárási jóslatok és tanácsok a gazdáknak.'},
+  {ic:'🦔',h:'A sün',t:'A sün télen <b>téli álmot</b> alszik. Ha megijed, gombóccá gömbölyödik, és csak a tüskéi látszanak.'},
+  {ic:'🔎',h:'Ismeretterjesztő szöveg',t:'Valóságos dolgokról tanít: állatokról, növényekről, tárgyakról. Nincsenek benne varázslatok – <b>igaz tények</b> vannak benne.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hová repül télre a fecske?'+LK.try('fecske','<b>Afrikába</b>, a melegebb vidékekre')},
+ ]);
+ own('o2csalad',[
+  {ic:'👨‍👩‍👧',h:'A családfa',t:''+AN.boxes([['','👵👴 nagyszülők','#a0785a'],['','👩👨 szülők','#1f4fd6'],['','🧒 te és testvéreid','#2f9e44']],1)+'A család olyan, mint egy fa: a gyökerek a nagyszülők, az ágak a szülők, a levelek a gyerekek.'},
+  {ic:'👪',h:'Rokonok',t:'Szüleid testvérei: <b>nagynéni, nagybácsi</b>. Az ő gyerekeik: az <b>unokatestvéreid</b>. Te a nagyszüleid <b>unokája</b> vagy.'},
+  {ic:'🎂',h:'Születésnap és névnap',t:'A <b>születésnap</b> az a nap, amikor születtél. A <b>névnap</b> a keresztnevedhez tartozó nap a naptárban.'},
+  {ic:'🤲',h:'Segíts otthon!',t:'Teríts meg, öntözd a virágot, pakold el a játékaidat. A család akkor működik jól, ha <b>mindenki segít</b>.'},
+  {ic:'💐',h:'Anyák napja',t:'<b>Május első vasárnapján</b> köszöntjük az édesanyákat és a nagymamákat virággal, verssel, rajzzal.'},
+  {ic:'💬',h:'Varázsszavak',t:'<b>Kérem, köszönöm, bocsánat</b> – ezek a varázsszavak otthon is működnek!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Ki a nagynénéd gyereke?'+LK.try('nagynéni gyereke','Az <b>unokatestvéred</b>')},
+ ]);
+ own('o2haza',[
+  {ic:'🇭🇺',h:'A magyar zászló',t:'<b>Piros, fehér, zöld</b>. A piros az erőt, a fehér a hűséget, a zöld a reményt jelképezi.'},
+  {ic:'🏙️',h:'Budapest',t:'Hazánk fővárosa és legnagyobb városa. A <b>Duna</b> két részre osztja: <b>Buda</b> dombos, <b>Pest</b> sík.'},
+  {ic:'🎵',h:'A Himnusz',t:'Nemzeti imánkat <b>Kölcsey Ferenc</b> írta, <b>Erkel Ferenc</b> zenésítette meg. Éneklésekor felállunk.'},
+  {ic:'🌊',h:'A Balaton',t:'Közép-Európa legnagyobb tava, a „<b>magyar tenger</b>”. Nyáron sokan fürödnek benne.'},
+  {ic:'🏡',h:'Szülőföld',t:'Az a hely, ahol születtél és felnősz: a falud, a városod, az utcád. Mindenkinek a saját szülőföldje a legkedvesebb.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Melyik folyó folyik át Budapesten?'+LK.try('Budapest folyója','a <b>Duna</b>')},
+ ]);
+ own('o2jelesnap',[
+  {ic:'🎅',h:'Mikulás – december 6.',t:'Előző este kitisztított csizmát teszünk az ablakba. Szent Miklós püspök emlékére ünneplünk, aki titokban segítette a szegényeket.'},
+  {ic:'🎄',h:'Karácsony',t:'<b>December 24.</b> a szenteste: feldíszítjük a fát, és megajándékozzuk egymást. A szeretet ünnepe.'},
+  {ic:'🎆',h:'Szilveszter és újév',t:'December 31. az év utolsó napja, <b>január 1.</b> az új év első napja. Ilyenkor jókívánságokat mondunk.'},
+  {ic:'🎭',h:'Farsang',t:'Vízkereszttől (január 6.) húshagyó keddig tart. Jelmezbe öltözünk, fánkot eszünk – és <b>elűzzük a telet</b>!'},
+  {ic:'🎀',h:'Március 15.',t:'Az 1848-as forradalomra emlékezünk. <b>Kokárdát</b> tűzünk, Petőfi Sándor Nemzeti dalát szavaljuk.'},
+  {ic:'🥚',h:'Húsvét',t:'Tavaszi ünnep: <b>tojást festünk</b>, a fiúk meglocsolják a lányokat, és jön a húsvéti nyuszi.'},
+  {ic:'🎈',h:'Gyereknap',t:'<b>Május utolsó vasárnapján</b> a gyerekeket ünnepeljük játékkal, programokkal.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mikor tűzünk kokárdát?'+LK.try('kokárda','<b>március 15-én</b>')},
+ ]);
+ own('o2matyas',[
+  {ic:'👑',h:'Mátyás király',t:'Hunyadi Mátyás több mint 500 éve uralkodott. Az emberek „<b>igazságos Mátyásnak</b>” nevezték.'},
+  {ic:'🧥',h:'Álruhában',t:'A mesék szerint gyakran <b>álruhában</b> járta az országot, hogy megtudja, hogyan élnek az emberek.'},
+  {ic:'🐦‍⬛',h:'A holló',t:'Mátyás címerében egy <b>holló</b> van, csőrében gyűrűvel. Ezért hívták Mátyást Corvinusnak (a latin corvus jelentése holló).'},
+  {ic:'📚',h:'A Corvinák',t:'Mátyás hatalmas könyvtárat gyűjtött. Csodaszép, kézzel festett könyveit <b>corvináknak</b> hívjuk.'},
+  {ic:'⚖️',h:'A mesék tanulsága',t:'A Mátyás-mesékben a <b>szegény, de okos</b> ember győz, a gazdag és gőgös pedig megszégyenül.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Melyik madár van Mátyás címerében?'+LK.try('Mátyás címere','a <b>holló</b>, gyűrűvel a csőrében')},
+ ]);
+ own('o2illem',[
+  {ic:'👋',h:'Köszönés',t:'A fiatalabb köszön előbb az idősebbnek: „<b>Jó napot kívánok!</b>” A barátainknak mondhatjuk: „Szia!”'},
+  {ic:'🍽️',h:'Az asztalnál',t:'Teli szájjal nem beszélünk, nem csámcsogunk, a szalvétát az ölünkbe tesszük. Evés után megköszönjük az ételt.'},
+  {ic:'🚸',h:'Közlekedés',t:'Csak a <b>zebrán</b> kelünk át, előtte körülnézünk: balra, jobbra, majd újra balra. Piros lámpánál megállunk!'},
+  {ic:'🚌',h:'A buszon',t:'Az idős embereknek, kismamáknak <b>átadjuk a helyünket</b>, és nem kiabálunk.'},
+  {ic:'🌲',h:'Kiránduláson',t:'A szemetet hazavisszük, a virágot nem tépjük le, az állatokat nem zavarjuk. <b>Csak lábnyomot hagyj magad után!</b>'},
+  {ic:'🖼️',h:'A múzeumban',t:'Halkan beszélünk, <b>nem nyúlunk</b> a kiállított tárgyakhoz, és nem futkosunk.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Ki köszön előbb: te vagy a nagypapa?'+LK.try('ki köszön előbb','<b>Te</b> – a fiatalabb köszön előbb')},
+ ]);
+ own('o2vakacio',[
+  {ic:'☀️',h:'Napvédelem',t:'Naptej, sapka, napszemüveg! Délben, <b>11 és 15 óra között</b> a legerősebb a napsütés – ilyenkor maradj árnyékban.'},
+  {ic:'🏊',h:'Fürdés',t:'Csak <b>kijelölt strandon</b> és felnőtt felügyelete mellett fürödj! Ne ugorj ismeretlen vízbe.'},
+  {ic:'💧',h:'Igyál sokat!',t:'Melegben sokat izzadunk, ezért <b>sok vizet</b> kell inni – akkor is, ha nem érzed szomjasnak magad.'},
+  {ic:'⛈️',h:'Ha vihar jön',t:'Menj be fedett helyre! Ne állj magányos fa alá, és szállj ki a vízből.'},
+  {ic:'📞',h:'Segélyhívó: 112',t:'Baj esetén a <b>112</b>-t hívd! Mondd meg a neved, hol vagy és mi történt.'},
+  {ic:'📖',h:'Nyári olvasás',t:'Nyáron is olvass! Válassz egy könyvet, amit <b>te</b> szeretnél – mesét, kalandot, állatos könyvet.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mikor a legerősebb a napsütés?'+LK.try('napsütés','<b>délben</b> (11 és 15 óra között)')},
+ ]);
+ own('o2mese',[
+  {ic:'🌳',h:'Az égig érő fa',t:'A magyar népmesék híres fája: a teteje az égig ér, ágain <b>hét ország</b> fér el. A szegény kanászfiú felmászik rá, hogy kiszabadítsa a királylányt.'},
+  {ic:'3️⃣',h:'Mesebeli számok',t:'A mesékben sokszor szerepel a <b>3</b> és a <b>7</b>: három próba, három testvér, hétfejű sárkány, hetedhét ország.'},
+  {ic:'🦊',h:'Állatmesék',t:'Az állatok beszélnek, és emberi tulajdonságaik vannak: a róka <b>ravasz</b>, a nyúl <b>gyáva</b>, a farkas <b>mohó</b>.'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Hogyan kezdődik a legtöbb magyar népmese?'+LK.try('mesekezdés','„<b>Egyszer volt, hol nem volt…</b>”')},
+ ]);
+ own('o2vers',[
+  {ic:'🥁',h:'Ritmus',t:'Tapsold a verset! A szótagok egyenletes lüktetése a <b>ritmus</b>. A mondókákat a ritmus miatt könnyű megjegyezni.'},
+  {ic:'👑',h:'Petőfi Sándor',t:'Az egyik legismertebb magyar költő. Tőle való az „Anyám tyúkja” és a „Nemzeti dal” is.'},
+  {ic:'✍️',h:'Írj te is!',t:'Keress rímpárokat: <b>hó – szánkó</b>, <b>nyár – madár</b>, <b>cica – mica</b>! Írj belőlük két sort!'},
+  {ic:'🧠',h:'Próbáld ki!',t:'Mi rímel a „ház” szóra?'+LK.try('ház','<b>száz, váz, máz</b> – például: „Hóból épült a ház, benne lakik száz…”')},
+ ]);
+ own('o2osz',[{ic:'🍎',h:'Őszi termések',t:'Ősszel érik a <b>szőlő, alma, körte, dió, gesztenye, tök</b>. Szüret idején leszedik a szőlőt.'},{ic:'🧠',h:'Próbáld ki!',t:'Melyik hónap ősszel van: július vagy október?'+LK.try('ősz','<b>október</b>')}]);
+ own('o2tel',[{ic:'❄️',h:'A hópehely',t:'Minden hópehely <b>hatágú</b>, és nincs két egyforma! Vízgőzből fagy meg a felhőkben.'},{ic:'🐦',h:'Madáretető',t:'Télen a cinegék, verebek nehezen találnak élelmet. <b>Napraforgómagot</b> és faggyút tehetsz ki nekik.'},{ic:'🧠',h:'Próbáld ki!',t:'Mit tegyél a madáretetőbe?'+LK.try('madáretető','<b>napraforgómagot</b>, faggyút – kenyeret ne!')}]);
+ own('o2tavasz',[{ic:'🌷',h:'Tavaszi virágok',t:'Elsőként a <b>hóvirág</b>, aztán az ibolya, a tulipán és a nárcisz nyílik.'},{ic:'🐸',h:'Ébred a természet',t:'A béka, a sün és a medve felébred téli álmából, és visszatérnek a <b>gólyák, fecskék</b>.'},{ic:'🧠',h:'Próbáld ki!',t:'Melyik virág nyílik elsőként tavasszal?'+LK.try('első virág','a <b>hóvirág</b>')}]);
+ own('o2nyar',[{ic:'🌾',h:'Aratás',t:'Nyáron aratják a <b>búzát</b>. Belőle liszt, a lisztből kenyér lesz.'},{ic:'🦗',h:'A tücsök',t:'A tücsök a <b>szárnyait dörzsöli össze</b>, így ciripel. Nyári estéken mindenhol hallani.'},{ic:'🧠',h:'Próbáld ki!',t:'Mivel ciripel a tücsök?'+LK.try('tücsök','a <b>szárnyaival</b>')}]);
+ borrow('o2osz',['o3osz'],9);borrow('o2oszinfo',['o3oszinfo','o3vizlev'],8);borrow('o2tel',['o3tel'],9);borrow('o2tavasz',['o3tavasz'],9);borrow('o2nyar',['o3nyar'],9);
+ borrow('o2osznap',['o3osznap'],8);borrow('o2telnap',['o3telnap'],8);borrow('o2tavasznap',['o3tavasznap'],8);borrow('o2mese',['o3mese'],9);borrow('o2vers',['o3vers'],9);
+ borrow('o2matyas',['o3monda'],8);borrow('o2haza',['o3jelkep'],9);}
+{const own=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];const p=TOP[id].learn.findIndex(c=>c.h==='Próbáld ki!');p<0?TOP[id].learn.push(...arr):TOP[id].learn.splice(p,0,...arr)}};
+ own('n2maghossz',[{ic:'⚫',h:'Pöttyök és vesszők',t:'<b>ö, ü</b> – két pont: rövid<br><b>ő, ű</b> – két vessző: hosszú<br><b>á, é, í, ó, ú</b> – egy vessző: hosszú'},{ic:'👂',h:'Szópárok',t:'<b>tör – tőr</b>, <b>irt – írt</b>, <b>örült – őrült</b>: egyetlen ékezet, és már egészen mást jelent!'}]);
+ own('n2vegzod',[{ic:'🧩',h:'Toldalékkal is',t:'Ha a szó toldalékot kap, a hosszú ó, ő legtöbbször megmarad: rigó → rig<b>ó</b>k, erdő → erd<b>ő</b>ben.'},{ic:'📖',h:'Ha bizonytalan vagy',t:'Nézd meg a <b>helyesírási szótárban</b>! Ott minden szó helyes alakja megtalálható.'}]);
+ own('n2szocsop',[{ic:'⚽',h:'Egy mondatban',t:'„A <b>piros</b> <b>labda</b> <b>gurul</b>.”<br>labda – Mi? · piros – Milyen? · gurul – Mit csinál?'},{ic:'🥚',h:'Kakukktojás',t:'alma, körte, <b>szék</b>, szilva – a szék nem gyümölcs, hanem bútor!'}]);
+ own('n2szorend',[{ic:'💬',h:'Párbeszéd',t:'Ha valaki beszél, a mondata elé <b>gondolatjelet</b> teszünk: <br>– Szia! – köszönt Kavics.'},{ic:'🔗',h:'Kötőszavak',t:'<b>és, de, aztán, mert</b> – ezek összekötik a gondolatokat: „Esett az eső, <b>ezért</b> otthon maradtunk.”'}]);
+ own('n2gyak',[{ic:'✌️',h:'Kettőzött betűk',t:'Figyelj a hosszú mássalhangzókra: <b>toll, kedd, mellett, ebben, szebb</b>.'},{ic:'🗣️',h:'Diktálj magadnak!',t:'Mondd ki a szót <b>szótagolva</b>, lassan, és közben írd le: ka-to-na, me-se-könyv.'}]);
+ own('o2iskola',[{ic:'🗓️',h:'Az órarend',t:'Az órarend megmutatja, melyik nap milyen órák vannak. Ragaszd be a füzetedbe, és este nézd meg, mit kell bepakolni!'}]);
+ own('o2tudod',[{ic:'🐕',h:'A kutya orra',t:'A kutya orra <b>sokszor erősebb</b> a miénknél: a szagokból tudja, ki járt arra, és mikor.'}]);
+ own('o2csalad',[{ic:'📸',h:'Családi emlékek',t:'Kérdezd meg a nagyszüleidet, milyen volt gyerekkorukban! Nézzétek meg együtt a <b>régi fényképeket</b>.'}]);
+ own('o2illem',[{ic:'📱',h:'Telefonálás',t:'Ha telefonon hívnak, mondd meg a neved: „<b>Halló, Kövecske vagyok.</b>” Idegeneknek ne mondd el a címedet!'}]);
+ own('o2vakacio',[{ic:'🚲',h:'Biciklizés',t:'Mindig vegyél <b>bukósisakot</b>! A bicikli legyen kivilágítva, és legyen rajta csengő.'},{ic:'🐝',h:'Darázs és méh',t:'Ha darázs repül körülötted, <b>ne csapkodj</b>! Maradj nyugodt, és lassan menj odébb.'},{ic:'🍉',h:'Nyári gyümölcsök',t:'Görögdinnye, barack, cseresznye, meggy – nyáron sok <b>friss gyümölcsöt</b> egyél!'}]);
+ const T2=TOP.n2szolas;if(T2){const have=new Set(T2.learn.map(c=>c.h));for(const c of (TOP.o3szolas&&TOP.o3szolas.learn)||[]){if(T2.learn.length>=8)break;if(!c.try&&!have.has(c.h)){T2.learn.splice(T2.learn.length-1,0,c);have.add(c.h)}}}}
 
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
