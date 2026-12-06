@@ -233,6 +233,7 @@ svg.mz{overflow:visible}
 @keyframes flEnv{from{transform:rotate(-10deg)}to{transform:rotate(6deg) translateY(-3px)}}
 .fthx{text-align:center;margin:0 0 4px!important;animation:tipIn .6s .3s both}
 @media (prefers-reduced-motion:reduce){.fl-far,.fl-back,.fl-front,.fl-kav,.fl-kav img,.fl-env{animation:none!important}.fl-kav{left:38%}}
+.opt.emo{font-size:34px;line-height:1.15}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
@@ -3331,6 +3332,60 @@ M2('m2szam100',['m2_szamol','m2_betuvel','m2_szomsz','m2_sor','m2_ugras']);M2('m
 M2('m2romai',['m2_romho']);M2('m2szov100',['m2_vasar','m2_szovszor','m2_kombi']);
 M2('m2forma',['m2_formkb']);M2('m2szimm',['m2_formkb','m3_tukorkb']);M2('m2mer',['m2_merkb']);M2('m2ora',['m2_oramulva']);M2('m2ev',['m2_het','m2_romho']);
 
+/* ---- 1. osztályos matek: új, képes feladattípusok az OH-MAT01 munkafüzetek mintájára, saját feladatokkal ---- */
+const M1E=['🍎','🍓','⚽','🐞','🐟','🌷','🧸','🚗','🐣','⭐','🍐','🎈'];
+const emo=(e,n,st='')=>`<span style="font-size:30px;letter-spacing:2px;${st}">${e.repeat(n)}</span>`;
+const M1N=['nulla','egy','kettő','három','négy','öt','hat','hét','nyolc','kilenc','tíz','tizenegy','tizenkettő','tizenhárom','tizennégy','tizenöt','tizenhat','tizenhét','tizennyolc','tizenkilenc','húsz'];
+const DICE=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+def('m1_osszkep','Összeadás képpel',l=>{const e=pick(M1E),a=rnd(1,l<2?4:6),b=rnd(1,(l<2?5:10)-a);
+  return{kind:'num',q:'Hány van összesen?',html:`<div style="text-align:center;margin:8px 0">${emo(e,a)} <b style="font-size:28px">+</b> ${emo(e,b)}</div>`,ans:a+b,say:[`${a} meg ${b}, hány van összesen?`],ex:`${a} + ${b} = ${a+b}.`}});
+def('m1_elvkep','Elvétel képpel',l=>{const t=pick([['🐦','elrepült'],['🍪','megettünk'],['🎈','elszállt'],['🐟','elúszott']]),a=rnd(3,l<2?6:10),b=rnd(1,a-1);
+  return{kind:'num',q:`${a} volt, ${b} ${t[1]}. Mennyi maradt?`,html:`<div style="text-align:center;margin:8px 0">${emo(t[0],a-b)}${emo(t[0],b,'opacity:.25;text-decoration:line-through')}</div>`,ans:a-b,ex:`${a} − ${b} = ${a-b}.`}});
+def('m1_kocka','Dobókocka',l=>{const a=rnd(1,6),b=rnd(1,6);if(l<2)return{kind:'num',q:'Hány pötty van a kockán?',html:`<div style="text-align:center;font-size:84px;line-height:1">${DICE[a]}</div>`,ans:a,ex:`${a} pötty.`};
+  return{kind:'num',q:'Hány pötty van a két kockán összesen?',html:`<div style="text-align:center;font-size:76px;line-height:1">${DICE[a]} ${DICE[b]}</div>`,ans:a+b,ex:`${a} + ${b} = ${a+b}.`}});
+def('m1_szamkep','Szám és betű',l=>{const max=l<2?10:20,n=rnd(0,max),t=Math.random()<.5;
+  if(t)return{kind:'choice',q:'Melyik számot írtuk le betűvel?',big:M1N[n],...ch(String(n),[...new Set([n+1,n-1,n<10?n+10:n-10,n+2].filter(x=>x>=0&&x<=max&&x!==n))].slice(0,3).map(String)),ex:`${M1N[n]} = ${n}`};
+  return{kind:'choice',q:'Hogyan írjuk betűvel?',big:String(n),...ch(M1N[n],[...new Set([n+1,n-1,n<10?n+10:n-10,n+2].filter(x=>x>=0&&x<=max&&x!==n))].slice(0,3).map(x=>M1N[x])),ex:`${n} = ${M1N[n]}`}});
+def('m1_tobbkev','Mennyivel több?',l=>{const e1=pick(M1E),e2=pick(M1E.filter(x=>x!==e1)),a=rnd(2,l<2?6:9);let b=rnd(1,a-1);
+  return{kind:'num',q:`Mennyivel több ${e1} van, mint ${e2}?`,html:`<div style="margin:8px 0;line-height:1.5">${emo(e1,a)}<br>${emo(e2,b)}</div>`,ans:a-b,say:['Mennyivel több van a felső sorban, mint az alsóban?'],ex:`${a} − ${b} = ${a-b}. Párosítsd össze őket: ${a-b} marad pár nélkül.`}});
+def('m1_paros','Páros vagy páratlan?',l=>{const n=rnd(1,l<2?10:20),pr=Math.floor(n/2),e=pick(['🧦','🧤','👟','🥾']);
+  const h=`<div style="text-align:center;margin:8px 0;line-height:1.6">${Array.from({length:pr},()=>`<span style="display:inline-block;border:2px dashed #b8c4e0;border-radius:12px;padding:0 4px;margin:2px">${emo(e,2)}</span>`).join('')}${n%2?`<span style="display:inline-block;border:2px solid #e8590c;border-radius:12px;padding:0 4px;margin:2px">${emo(e,1)}</span>`:''}</div>`;
+  return{kind:'choice',q:`${n} darab van. Páros vagy páratlan ez a szám?`,html:h,opts:['páros','páratlan'],ans:n%2,ex:n%2?`${n} páratlan: egy darab pár nélkül marad.`:`${n} páros: mindegyiknek van párja.`}});
+def('m1_dupla','Duplázás',l=>{const n=rnd(1,l<2?5:10);
+  return{kind:'num',q:`A katica mindkét szárnyán ${n} pötty van. Hány pötty van összesen?`,html:`<div style="text-align:center;margin:6px 0"><span style="font-size:26px">${'⚫'.repeat(n)}</span> 🐞 <span style="font-size:26px">${'⚫'.repeat(n)}</span></div>`,ans:2*n,ex:`${n} + ${n} = ${2*n}. Ez ${artN(n)} ${n} duplája.`}});
+def('m1_fele','Felezés',l=>{const n=2*rnd(1,l<2?5:10),e=pick(['🍪','🍬','🍓','🌰']);
+  return{kind:'num',q:`${n} ${e} van. Két gyerek egyformán osztozik. Mennyit kap egy gyerek?`,html:`<div style="text-align:center;margin:6px 0">${emo(e,n)}</div>`,ans:n/2,ex:`Egy gyerek ${n/2} darabot kap: ${n/2} + ${n/2} = ${n}. Ez ${artN(n)} ${n} fele.`}});
+def('m1_rejtett','Mennyi van elbújva?',l=>{const max=l<3?10:20,n=rnd(3,max),v=rnd(1,n-1),e=pick(M1E);
+  return{kind:'num',q:`Összesen ${n} ${e} van. Ennyi látszik, a többi a doboz alatt van. Hány van a doboz alatt?`,html:`<div style="text-align:center;margin:8px 0">${emo(e,v)} <span style="font-size:40px">📦</span></div>`,ans:n-v,ex:`${v} + ${n-v} = ${n}, tehát ${n-v} van elbújva.`}});
+def('m1_lepcso','Számlánc',l=>{const max=l<3?10:20;let a=rnd(1,max-2),s1=rnd(1,Math.min(5,max-a)),b=a+s1,s2=rnd(1,Math.min(5,b)),c=b-s2;
+  return{kind:'num',q:'Kövesd a nyilakat! Melyik szám kerül a végére?',big:`${a} → +${s1} → ? → −${s2} → ?`,ans:c,say:[`${a}, hozzáadunk ${s1}, majd elveszünk ${s2}. Mennyi lesz a végén?`],ex:`${a} + ${s1} = ${b}, ${b} − ${s2} = ${c}.`}});
+def('m1_nyitott','Nyitott mondatok',l=>{const max=l<2?10:20,a=rnd(0,max-2),b=rnd(1,max-a),c=rnd(Math.max(0,a+b-3),Math.min(max,a+b+3)),t=rnd(0,1);
+  if(t){return{kind:'choice',q:'Melyik jel kerül a helyére?',big:`${a} + ${b} <span class="q">○</span> ${c}`,f:1,opts:['<','>','='],ans:a+b<c?0:a+b>c?1:2,ex:`${a} + ${b} = ${a+b}, és ${a+b} ${a+b<c?'<':a+b>c?'>':'='} ${c}.`}}
+  const n=a+b;
+  return{kind:'num',q:'Melyik a legnagyobb szám, ami a doboz helyére írható?',big:`${a} + <span class="q">□</span> &lt; ${n}`,f:1,ans:b-1,ex:`${a} + ${b-1} = ${n-1}, ez még kisebb, mint ${n}. ${a} + ${b} már ${n} lenne.`}});
+def('m1_hosszabb','Hány kocka hosszú?',l=>{const n=rnd(2,l<2?6:10),t=pick([['✏️','a ceruza'],['🐛','a hernyó'],['🖍️','a zsírkréta'],['🐍','a kígyó']]);
+  return{kind:'num',q:`Hány kocka hosszú ${t[1]}?`,html:`<div style="margin:8px auto;max-width:330px"><div style="height:34px;width:${n*30}px;background:linear-gradient(90deg,#ffd43b,#fab005);border-radius:17px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font-size:24px">${t[0]}</div><div style="display:flex">${'<div style="width:28px;height:28px;margin:1px;background:#4dabf7;border-radius:4px"></div>'.repeat(n)}</div></div>`,ans:n,ex:`Pontosan ${n} kocka fér mellé.`}});
+const TUKR=[['➡️','⬅️',['⬆️','⬇️']],['⬅️','➡️',['⬆️','⬇️']],['↗️','↖️',['↘️','↙️']],['↘️','↙️',['↗️','↖️']],['👉','👈',['👆','👇']],['b','d',['p','q']],['p','q',['b','d']]];
+def('m1_tukor','Játék a tükörrel',l=>{const t=pick(TUKR);
+  return{kind:'choice',q:'Mit látsz a tükörben? (A tükör mellette áll.)',big:`${t[0]} │🪞`,...ch(t[1],t[2].concat([t[0]])),ex:`A tükörben a jobb és a bal oldal felcserélődik: ${t[0]} → ${t[1]}.`}});
+const ELOBB=[['reggelizünk','vacsorázunk'],['felkelünk','lefekszünk'],['fogat mosunk reggel','hazajövünk az iskolából'],['felvesszük a zoknit','felvesszük a cipőt'],['elültetjük a magot','kinő a virág'],['megsütjük a tortát','elfújjuk a gyertyákat'],['bemegyünk a boltba','fizetünk a pénztárnál'],['hétfő','kedd'],['tavasz','nyár'],['az ősz','a tél'],['kikel a tojásból a kiscsibe','nagy tyúk lesz belőle'],['becsöngetnek','kicsöngetnek']];
+def('m1_elobb','Mi történik előbb?',()=>{const t=pick(ELOBB),o=shuffle([t[0],t[1]]);return{kind:'choice',q:'Melyik történik előbb?',opts:o,ans:o.indexOf(t[0]),ex:`Előbb: ${t[0]}, utána: ${t[1]}.`}});
+def('m1_hanyadik','Hányadik a sorban?',l=>{const A=shuffle(['🐸','🐱','🐶','🐰','🦊','🐻','🐼','🐷']).slice(0,l<2?5:7),i=rnd(0,A.length-1),bal=Math.random()<.6;
+  const pos=bal?i+1:A.length-i;return{kind:'num',q:`Hányadik a ${A[i]} ${bal?'balról':'jobbról'} számolva?`,html:`<div style="text-align:center;font-size:34px;margin:8px 0">${A.join(' ')}</div>`,ans:pos,say:[`Hányadik ez az állat ${bal?'balról':'jobbról'} számolva?`],ex:`${bal?'Balról':'Jobbról'} kezdve számolj: ${A[i]} a ${pos}. a sorban.`}});
+def('m1_harom','Három tag',l=>{const max=l<3?10:20,a=rnd(1,4),b=rnd(1,4),c=rnd(1,Math.max(1,Math.min(5,max-a-b)));const e=[pick(M1E),pick(M1E),pick(M1E)];
+  return{kind:'num',q:'Mennyi összesen?',big:`${a} + ${b} + ${c}`,html:`<div style="text-align:center">${emo(e[0],a)} ${emo(e[1],b)} ${emo(e[2],c)}</div>`,ans:a+b+c,ex:`${a} + ${b} = ${a+b}, ${a+b} + ${c} = ${a+b+c}.`}});
+T('m1paros','Páros és páratlan számok',['m1_paros'],['m1_paros','m1_dupla'],['m1_paros','g_par20'],'Mindennek van párja? Akkor páros!','<p><b>Páros</b>: 0, 2, 4, 6, 8, 10. <b>Páratlan</b>: 1, 3, 5, 7, 9.</p>');
+T('m1nyitott','Nyitott mondatok',['m1_nyitott','g_miss10'],['m1_nyitott','m1_rejtett'],['m1_nyitott','m1_lepcso'],'Melyik szám kerül a doboz helyére?','<p><b>3 + □ = 5</b> → a doboz helyére 2 kerül.</p>');
+T('m1tukor','Játék a tükörrel',['m1_tukor'],['m1_tukor','g_sym'],['m1_tukor','g_sym'],'A tükörben a jobb és a bal helyet cserél!','');
+T('m1dupla','Duplázás és felezés',['m1_dupla'],['m1_dupla','m1_fele'],['m1_fele','m1_dupla'],'Ugyanannyi még egyszer – vagy két egyforma részre!','<p>3 duplája: <b>6</b>. 8 fele: <b>4</b>.</p>');
+{const M1=(id,gs,lv)=>{const T=TOP[id];if(!T)return;(lv||'EMH').split('').forEach(k=>gs.forEach(g=>{if(G[g]&&!T[k].includes(g))T[k].push(g)}))};
+ M1('m1osszeh',['m1_hosszabb']);M1('m1irany',['m1_tukor'],'MH');M1('m1szamlal',['m1_tobbkev','m1_kocka']);M1('m1szam10',['m1_szamkep','m1_kocka']);
+ M1('m1add10',['m1_osszkep','m1_harom']);M1('m1sub10',['m1_elvkep','m1_rejtett']);M1('m1szov10',['m1_rejtett','m1_lepcso']);
+ M1('m1sorsz',['m1_hanyadik']);M1('m1hossz',['m1_hosszabb']);M1('m1ido',['m1_elobb']);M1('m1szam20',['m1_szamkep','m1_paros']);
+ M1('m1szomsz',['m1_lepcso'],'MH');M1('m1as20',['m1_lepcso','m1_harom']);M1('m1tagok',['m1_nyitott']);M1('m1szov20',['m1_rejtett']);
+ const C=CURR[1].matek,ins=(u,after,id)=>{const U=C.find(x=>x[0]===u);if(!U)return;const i=U[1].indexOf(after);U[1].splice(i<0?U[1].length:i+1,0,id)};
+ ins('Számok 0-tól 10-ig','m1sub10','m1nyitott');ins('Számok 0-tól 10-ig','m1sorsz','m1paros');ins('Formák és mérések','m1formak','m1tukor');ins('Számok 0-tól 20-ig','m1as20','m1dupla');}
+
 /* ---- 4. osztály, magyar nyelv: új feladatbankok a munkafüzetek feladattípusai alapján (saját mondatokkal) ---- */
 /* kb2: [kérdés, kiemelt szöveg, jó válasz, [rossz válaszok], magyarázat] */
 const bankQ2=b=>({kind:'choice',q:b[0],big:b[1]||undefined,f:b[1]?1:undefined,...choice([b[2],...b[3]]),ex:b[4]||`Helyesen: <b>${b[2]}</b>.`});
@@ -4780,6 +4835,92 @@ T('o2vakacio','Vakációváró',['o2_vakacio','o2_vakkb'],['o2_vakacio','o2_vakk
  const ni=O.findIndex(u=>u[0]==='Nyár');
  O.splice(ni<0?O.length:ni,0,['Otthon, haza, ünnepek',['o2csalad','o2haza','o2jelesnap','o2illem']]);
  if(ni>=0)O[O.findIndex(u=>u[0]==='Nyár')][1].push('o2vakacio');else O.push(['Vakációváró',['o2vakacio']]);}
+
+/* ---- 1. osztály, olvasás: új témák az OH-MIR01 olvasókönyv témakörei szerint, saját rövid szövegekkel ---- */
+const MESE1=[
+ {t:'A róka éhes volt. Látott egy szőlőt a magasban. Ugrott egyet, de nem érte el. Ugrott még egyet, de most sem érte el. Akkor azt mondta: „Úgyis savanyú!” És elment.',q:[
+  ['Ki volt éhes?','a róka',['a nyúl','a medve','a cica']],
+  ['Mit látott a magasban?','szőlőt',['almát','sajtot','mézet']],
+  ['Mit mondott végül a róka?','Úgyis savanyú!',['Milyen finom!','Majd holnap!','Segítség!']]]},
+ {t:'Két kecske jött a pallón. Az egyik erről jött, a másik arról. Egyik sem akart hátrálni. Összeakasztották a szarvukat. Mind a kettő a vízbe esett.',q:[
+  ['Hány kecske jött a pallón?','kettő',['egy','három','öt']],
+  ['Mit nem akartak a kecskék?','hátrálni',['enni','aludni','úszni']],
+  ['Hová estek a kecskék?','a vízbe',['a fűbe','a hóba','a sárba']]]},
+ {t:'A kis egér bent ült a lyukban. Kint a cica várta. „Gyere ki, kis egér!” – hívta a cica. De az egér okos volt. „Nem megyek! Te megennél!” – felelte. És bent maradt.',q:[
+  ['Hol ült a kis egér?','a lyukban',['a fán','a kertben','a tóban']],
+  ['Ki várta kint?','a cica',['a kutya','a róka','a bagoly']],
+  ['Milyen volt a kis egér?','okos',['buta','lusta','mérges']]]},
+];
+const ALLAT1=[
+ {t:'A tyúk kotkodácsol. Tojást tojik a fészekbe. A kakas kukorékol. Reggel ő ébreszti a falut. A kiscsibe sárga és puha. A tyúk mellett szaladgál.',q:[
+  ['Mit tojik a tyúk?','tojást',['diót','almát','követ']],
+  ['Ki ébreszti reggel a falut?','a kakas',['a tyúk','a kacsa','a liba']],
+  ['Milyen a kiscsibe?','sárga és puha',['fekete és nagy','zöld és szúrós','kék és hideg']]]},
+ {t:'A fecske tavasszal jön haza. Sárból rakja a fészkét az eresz alá. A fiókák tátják a csőrüket. A fecske legyet hoz nekik. Ősszel a fecskék elrepülnek messzire.',q:[
+  ['Mikor jön haza a fecske?','tavasszal',['télen','ősszel','éjjel']],
+  ['Miből rakja a fészkét?','sárból',['kőből','hóból','papírból']],
+  ['Mit hoz a fiókáknak?','legyet',['kenyeret','almát','tejet']]]},
+ {t:'A jegesmedve bundája fehér, mint a hó. Hideg helyen él, ahol sok a jég. Jól úszik, halat és fókát fog. A kicsinyei hóbarlangban születnek.',q:[
+  ['Milyen a jegesmedve bundája?','fehér',['barna','fekete','csíkos']],
+  ['Hol él a jegesmedve?','hideg helyen, ahol sok a jég',['a sivatagban','az erdőben','a városban']],
+  ['Hol születnek a kicsinyei?','hóbarlangban',['fészekben','ólban','fa odvában']]]},
+];
+const CSAL1=[
+ {t:'Kövecske reggel korán kel. Megmossa az arcát, és fogat mos. Anya kakaót tesz az asztalra. Papa bepakolja a táskát. Aztán együtt indulnak az iskolába.',q:[
+  ['Mit mos meg Kövecske reggel?','az arcát',['az autót','a kutyát','az ablakot']],
+  ['Mit tesz anya az asztalra?','kakaót',['levest','tortát','fagyit']],
+  ['Hová indulnak együtt?','az iskolába',['a strandra','a boltba','a moziba']]]},
+ {t:'Délután Kavics és Kövecske a kertben segít. Kavics locsolja a virágokat. Kövecske a falevelet gyűjti egy kosárba. Papa megdicséri őket. Este együtt sütnek almás pitét.',q:[
+  ['Hol segítenek a gyerekek?','a kertben',['a konyhában','az iskolában','a boltban']],
+  ['Mit csinál Kavics?','locsolja a virágokat',['falevelet gyűjt','pitét süt','tévét néz']],
+  ['Mit sütnek este?','almás pitét',['pizzát','kenyeret','pogácsát']]]},
+];
+def('o1_mese','Rövid mesék',szB(MESE1));
+def('o1_allat','Állatos olvasmányok',szB(ALLAT1));
+def('o1_csal','Család, iskola',szB(CSAL1));
+kb('o1_hang','Hogy szól?',[
+ ['Hogy szól a kakas?','kukorékol',['ugat','brekeg','nyávog']],['Hogy szól a kutya?','ugat',['nyerít','hápog','béget']],
+ ['Hogy szól a macska?','nyávog',['röfög','bőg','kukorékol']],['Hogy szól a tehén?','bőg',['csipog','ugat','gágog']],
+ ['Hogy szól a ló?','nyerít',['mekeg','brekeg','hápog']],['Hogy szól a béka?','brekeg',['nyávog','kukorékol','bőg']],
+ ['Hogy szól a liba?','gágog',['ugat','nyerít','röfög']],['Hogy szól a kacsa?','hápog',['bőg','mekeg','ugat']],
+ ['Hogy szól a malac?','röfög',['csiripel','nyávog','brekeg']],['Hogy szól a bárány?','béget',['ugat','gágog','kukorékol']],
+ ['Hogy szól a kecske?','mekeg',['hápog','röfög','nyávog']],['Hogy szól a kiscsibe?','csipog',['bőg','ugat','nyerít']],
+ ['Hogy szól a bagoly?','huhog',['röfög','mekeg','gágog']],['Hogy szól a méhecske?','zümmög',['ugat','brekeg','nyerít']],
+]);
+kb('o1_kicsi','Kinek a kicsinye?',[
+ ['Ki a ló kicsinye?','a csikó',['a borjú','a bárány','a gida']],['Ki a tehén kicsinye?','a borjú',['a csikó','a malac','a kölyök']],
+ ['Ki a juh kicsinye?','a bárány',['a gida','a csibe','a borjú']],['Ki a kecske kicsinye?','a gida',['a bárány','a csikó','a malac']],
+ ['Ki a disznó kicsinye?','a malac',['a borjú','a gida','a csibe']],['Ki a tyúk kicsinye?','a csibe',['a malac','a bárány','a kölyök']],
+ ['Ki a kutya kicsinye?','a kölyökkutya',['a csikó','a gida','a borjú']],['Ki a macska kicsinye?','a kiscica',['a kiskacsa','a bárány','a csibe']],
+ ['Ki a béka kicsinye?','az ebihal',['a hernyó','a csiga','a halacska']],['Ki a lepke kicsinye?','a hernyó',['az ebihal','a csibe','a giliszta']],
+]);
+kb('o1_lak','Hol lakik?',[
+ ['Hol lakik a kutya?','az ólban vagy a házban',['a fészekben','a kaptárban','a barlangban']],['Hol lakik a madár?','a fészekben',['az ólban','a kaptárban','a kotorékban']],
+ ['Hol lakik a méh?','a kaptárban',['a fészekben','az istállóban','az akváriumban']],['Hol lakik a ló?','az istállóban',['a kaptárban','a fészekben','a lyukban']],
+ ['Hol lakik a róka?','a kotorékban',['az istállóban','a kaptárban','a fészekben']],['Hol lakik a medve télen?','a barlangban',['a fészekben','a kaptárban','az ólban']],
+ ['Hol lakik az aranyhal?','az akváriumban',['a fészekben','az ólban','a barlangban']],['Hol lakik a tyúk?','a tyúkólban',['a kaptárban','a barlangban','a fán']],
+ ['Hol lakik a mókus?','a fa odvában',['a vízben','az istállóban','a kaptárban']],['Hol lakik az egér?','a lyukban',['a kaptárban','a fészekben','a fa tetején']],
+]);
+kb('o1_munka','Ki mit dolgozik?',[
+ ['Ki gyógyítja a beteget?','az orvos',['a pék','a postás','a fodrász']],['Ki süti a kenyeret?','a pék',['a tűzoltó','az orvos','a buszvezető']],
+ ['Ki tanítja a gyerekeket?','a tanító',['a szakács','a postás','a kertész']],['Ki oltja el a tüzet?','a tűzoltó',['a pék','a fodrász','a tanító']],
+ ['Ki hozza a leveleket?','a postás',['az orvos','a pék','a festő']],['Ki vágja a hajat?','a fodrász',['a postás','a szakács','a tűzoltó']],
+ ['Ki főzi az ebédet az étteremben?','a szakács',['a fodrász','a postás','a tanító']],['Ki vezeti a buszt?','a buszvezető',['a pék','az orvos','a kertész']],
+ ['Ki gondozza a virágokat a parkban?','a kertész',['a postás','a szakács','a fodrász']],['Ki gyógyítja a beteg állatokat?','az állatorvos',['a pék','a tanító','a buszvezető']],
+]);
+kb('o1_kep','Melyik képhez illik?',[
+ ['A cica alszik.','😺💤',['🐶🦴','🐟🌊','🚗💨']],['A kutya csontot rág.','🐶🦴',['😺💤','🐰🥕','🐝🌻']],
+ ['Esik az eső.','🌧️☂️',['☀️😎','❄️⛄','🌙⭐']],['Süt a nap.','☀️😎',['🌧️☂️','❄️⛄','🌙⭐']],
+ ['A nyuszi répát eszik.','🐰🥕',['🐶🦴','🐿️🌰','🐝🌻']],['A méhecske virágon ül.','🐝🌻',['🐰🥕','🐟🌊','🐦🌳']],
+ ['A hóember az udvaron áll.','⛄❄️',['☀️😎','🌧️☂️','🍉🏖️']],['A mókus diót gyűjt.','🐿️🌰',['🐰🥕','🐶🦴','😺💤']],
+ ['A hal úszik a vízben.','🐟🌊',['🐦🌳','🐰🥕','🚗💨']],['Este a holdat nézzük.','🌙⭐',['☀️😎','🌧️☂️','🍉🏖️']],
+ ['A madár a fán énekel.','🐦🌳',['🐟🌊','😺💤','🐝🌻']],['Nyáron dinnyét eszünk a strandon.','🍉🏖️',['⛄❄️','🌧️☂️','🐿️🌰']],
+]);
+T('o1mesek','Mese, mese, mátka…',['o1_mese'],['o1_mese'],['o1_mese'],'Rövid mesék olvasása.','');
+T('o1allatok','Barátaink, az állatok',['o1_hang','o1_kicsi'],['o1_allat','o1_lak','o1_kicsi'],['o1_allat','o1_lak','o1_hang'],'Hogy szól? Hol lakik? Ki a kicsinye?','');
+T('o1csalad','Család és iskola',['o1_munka'],['o1_csal','o1_munka'],['o1_csal','o1_munka'],'Kövecske napja, szüleink munkája.','');
+T('o1kepolv','Mondat és kép',['o1_kep'],['o1_kep'],['o1_kep','o1_mondat'],'Olvasd el, és keresd meg a képet!','');
+CURR[1].olvasas.push(['Olvasmányok',['o1kepolv','o1mesek','o1allatok','o1csalad']]);
 
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
@@ -7188,6 +7329,257 @@ A('m2ev',[
  own('o2vakacio',[{ic:'🚲',h:'Biciklizés',t:'Mindig vegyél <b>bukósisakot</b>! A bicikli legyen kivilágítva, és legyen rajta csengő.'},{ic:'🐝',h:'Darázs és méh',t:'Ha darázs repül körülötted, <b>ne csapkodj</b>! Maradj nyugodt, és lassan menj odébb.'},{ic:'🍉',h:'Nyári gyümölcsök',t:'Görögdinnye, barack, cseresznye, meggy – nyáron sok <b>friss gyümölcsöt</b> egyél!'}]);
  const T2=TOP.n2szolas;if(T2){const have=new Set(T2.learn.map(c=>c.h));for(const c of (TOP.o3szolas&&TOP.o3szolas.learn)||[]){if(T2.learn.length>=8)break;if(!c.try&&!have.has(c.h)){T2.learn.splice(T2.learn.length-1,0,c);have.add(c.h)}}}}
 
+/* ---- 1. osztály, matek: bővített kártyák ---- */
+{const A=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+A('m1valog',[
+ {ic:'📏',h:'Nagyság szerint',t:''+AN.boxes([['','🐘','#1f4fd6'],['','🐭','#e8590c']],2)+'Az elefánt <b>nagy</b>, az egér <b>kicsi</b>. Ez is lehet a válogatás szabálya.'},
+ {ic:'🧺',h:'Rakj rendet!',t:'Pakold el a játékaidat: az autók egy dobozba, a kockák egy másikba. Ez is <b>válogatás</b>!'},
+ {ic:'🍓',h:'Gyümölcs vagy zöldség?',t:''+AN.boxes([['gyümölcs','🍎🍐🍓','#2f9e44'],['zöldség','🥕🥒🌽','#e8590c']],2)},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi nem illik ide: 🐶 🐱 🚗 🐰?'+LK.try('🐶 🐱 🚗 🐰','Az <b>autó</b> – a többi állat.')},
+]);
+A('m1osszeh',[
+ {ic:'🪜',h:'Sorba rendezés',t:''+AN.boxes([['kicsi','🐭','#2f9e44'],['nagyobb','🐶','#1f4fd6'],['legnagyobb','🐘','#e8590c']],3)},
+ {ic:'⚖️',h:'Nehezebb, könnyebb',t:'A görögdinnye <b>nehezebb</b>, mint az alma. Az alma <b>könnyebb</b>, mint a dinnye.'},
+ {ic:'🧊',h:'Kockákkal mérve',t:'Rakj kockákat egymás mellé! Amelyik mellé <b>több</b> kocka fér, az a hosszabb.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Ki a magasabb: te vagy a zsiráf?'+LK.try('te – zsiráf','A <b>zsiráf</b> – akár 5 méter magas is lehet!')},
+]);
+A('m1logikai',[
+ {ic:'🔵',h:'Négy tulajdonság',t:'A logikai lapnak van <b>színe</b>, <b>alakja</b>, <b>nagysága</b> – és lehet lyukas vagy teli.'},
+ {ic:'🔁',h:'Ismétlődik',t:'🔴🔵🔴🔵🔴 … mi jön? <b>🔵</b>! Ugyanaz a két szín váltja egymást.'},
+ {ic:'🎨',h:'Csak egyben más',t:'🔴 nagy kör → 🔴 kis kör: csak a <b>nagyság</b> változott. Keresd meg, mi más!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi jön: ⭐🌙⭐🌙⭐ …?'+LK.try('⭐🌙⭐🌙⭐','<b>🌙</b>')},
+]);
+A('m1irany',[
+ {ic:'✋',h:'Melyik a jobb kezed?',t:'Azzal a kezeddel köszönsz, azzal rajzolsz? A legtöbb gyereknek az a <b>jobb keze</b>. (Van, aki balkezes – az is rendben van!)'},
+ {ic:'🚶',h:'Előtted, mögötted',t:'Amit látsz magad előtt, az <b>előtted</b> van. Ami a hátad mögött van, azt nem látod – az <b>mögötted</b> van.'},
+ {ic:'📦',h:'Bent és kint',t:'A cica <b>a dobozban</b> ül – bent van. Ha kiugrik, <b>a doboz mellett</b> lesz.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hol van a tető: a ház fölött vagy alatt?'+LK.try('tető','A ház <b>tetején</b>, a falak <b>fölött</b>.')},
+]);
+A('m1szamlal',[
+ {ic:'👉',h:'Mutass rá!',t:'Számoláskor minden tárgyra <b>egyszer</b> mutass rá, és mondd ki a következő számot. Ne hagyj ki egyet sem!'},
+ {ic:'🔗',h:'Párosítás',t:''+AN.boxes([['','🐶🐶🐶','#1f4fd6'],['','🦴🦴','#e8590c']],2)+'Minden kutya kap egy csontot? Nem! Egy kutyának nem jut – <b>több</b> a kutya.'},
+ {ic:'🎲',h:'Dobókocka',t:'A dobókocka oldalain 1-től 6-ig vannak a pöttyök. Az ellentétes oldalakon összesen mindig <b>7</b> pötty van!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Melyikből van több: 🍎🍎🍎 vagy 🍐🍐?'+LK.try('3 alma – 2 körte','<b>Almából</b>: 3 > 2')},
+]);
+A('m1szam10',[
+ {ic:'🦘',h:'Ugrálj a számegyenesen!',t:''+AN.hops(0,1,5,1,0,10,'+1')+'0, 1, 2, 3, 4, 5 – minden ugrással eggyel több.'},
+ {ic:'✍️',h:'Betűvel is',t:'egy, kettő, három, négy, öt, hat, hét, nyolc, kilenc, <b>tíz</b>'},
+ {ic:'🖐️',h:'Két kéz = 10',t:'Két kezeden összesen <b>10</b> ujj van. Az 5 egy kéz, a 10 két kéz.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Melyik szám jön a 7 után?'+LK.try('7, ?','<b>8</b>')},
+]);
+A('m1add10',[
+ {ic:'🦘',h:'Ugrás előre',t:''+AN.hops(3,1,4,1,0,10,'+1')+'3 + 4: a 3-ról ugorj 4-et előre → <b>7</b>'},
+ {ic:'🍎',h:'Képpel',t:'🍎🍎🍎 + 🍎🍎 = 🍎🍎🍎🍎🍎<br>3 + 2 = <b>5</b>'},
+ {ic:'0️⃣',h:'Nullát adunk hozzá',t:'Ha <b>0</b>-t adunk hozzá, nem változik semmi: 6 + 0 = 6.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 4 + 4?'+LK.try('4 + 4','<b>8</b> – ez a 4 duplája')},
+]);
+A('m1sub10',[
+ {ic:'🦘',h:'Ugrás vissza',t:''+AN.hops(8,-1,3,1,0,10,'−1')+'8 − 3: a 8-ról ugorj 3-at vissza → <b>5</b>'},
+ {ic:'🐦',h:'Elrepült',t:'5 madár ült a fán, 2 elrepült. 🐦🐦🐦 maradt: 5 − 2 = <b>3</b>'},
+ {ic:'🫙',h:'Mindet elveszem',t:'Ha mindent elveszünk, <b>0</b> marad: 4 − 4 = 0.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 9 − 1?'+LK.try('9 − 1','<b>8</b> – az eggyel kisebb szám')},
+]);
+A('m1nyitott',[
+ {ic:'📦',h:'Mi van a dobozban?',t:'<div class="ex" style="font-size:26px">3 + □ = 5</div>Hány kell még a 3-hoz, hogy 5 legyen? <b>2</b>!'},
+ {ic:'🐊',h:'A krokodil szája',t:''+AN.boxes([['kisebb','3 < 5','#1f4fd6'],['nagyobb','7 > 2','#e8590c'],['egyenlő','4 = 4','#2f9e44']],3)+'A krokodil mindig a <b>nagyobbat</b> akarja megenni!'},
+ {ic:'🔍',h:'Próbálgatás',t:'Ha nem tudod, próbálgass! 2 + □ = 6: 2 + 3 = 5, kevés… 2 + 4 = <b>6</b>, ez jó!'},
+ {ic:'🔁',h:'Több megoldás',t:'□ < 3: a doboz helyére írható a <b>0, 1 és 2</b> is. Néha több jó megoldás van!'},
+ {ic:'🧱',h:'Bontás',t:'Az 5 felbontható: 0 + 5, 1 + 4, 2 + 3, 3 + 2, 4 + 1, 5 + 0.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi kerül a dobozba: □ + 4 = 7?'+LK.try('□ + 4 = 7','<b>3</b>, mert 3 + 4 = 7')},
+]);
+A('m1sorsz',[
+ {ic:'🏅',h:'Dobogó',t:''+AN.boxes([['2.','🥈','#868e96'],['1.','🥇','#fab005'],['3.','🥉','#a0785a']],3)+'Az első aranyérmet, a második ezüstöt, a harmadik bronzot kap.'},
+ {ic:'✍️',h:'Így írjuk',t:'első = <b>1.</b>, második = <b>2.</b>, harmadik = <b>3.</b> A pont jelzi, hogy sorszám!'},
+ {ic:'🚪',h:'Emeletek',t:'Kövecske a <b>harmadik</b> emeleten lakik, Kavics a <b>földszinten</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hányadik nap a szerda a héten?'+LK.try('hétfő, kedd, szerda','A <b>harmadik</b>')},
+]);
+A('m1paros',[
+ {ic:'🧦',h:'Mindennek van párja?',t:''+AN.boxes([['páros','🧦🧦 🧦🧦','#2f9e44'],['páratlan','🧦🧦 🧦','#e8590c']],2)+'Ha mindegyiknek jut pár, a szám <b>páros</b>. Ha egy pár nélkül marad: <b>páratlan</b>.'},
+ {ic:'🦘',h:'Kettesével',t:''+AN.hops(0,2,5,1,0,10,'+2')+'0, 2, 4, 6, 8, 10 – ezek a <b>páros</b> számok.'},
+ {ic:'1️⃣',h:'A páratlanok',t:'<b>1, 3, 5, 7, 9</b> – páratlan számok. Váltakoznak: páros, páratlan, páros, páratlan…'},
+ {ic:'👟',h:'Hol van pár?',t:'A cipő, a zokni, a kesztyű <b>párban</b> jár. A szemünk, a fülünk, a kezünk is!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Páros vagy páratlan a 7?'+LK.try('7','<b>Páratlan</b> – 3 pár és még 1')},
+]);
+A('m1szov10',[
+ {ic:'🎨',h:'Rajzold le!',t:'A szöveges feladatot lerajzolhatod: karikák, pálcikák. Aztán <b>számold meg</b>!'},
+ {ic:'📦',h:'Elbújt',t:'Összesen 6 tojás volt, ennyi látszik: 🥚🥚🥚🥚. Hány van a dobozban? 6 − 4 = <b>2</b>'},
+ {ic:'✍️',h:'Írd le számokkal!',t:'„3 cica játszik, jön még 2.” → <b>3 + 2 = 5</b>'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Kövecskének 5 golyója van, 1-et elgurít. Mennyi marad?'+LK.try('5 − 1','<b>4 golyó</b>')},
+]);
+A('m1formak',[
+ {ic:'🧊',h:'Testek',t:''+AN.cube()+'A kocka, a gömb (labda) és a henger (konzervdoboz) <b>testek</b> – meg lehet fogni őket.'},
+ {ic:'🏠',h:'Formák körülöttünk',t:'Az ablak <b>téglalap</b>, a tányér <b>kör</b>, a háztető <b>háromszög</b>.'},
+ {ic:'✏️',h:'Vonalzóval',t:'Egyenes vonalat <b>vonalzóval</b> húzunk. Görbe vonalat szabad kézzel.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Milyen forma a pizza?'+LK.try('pizza','<b>kör</b>')},
+]);
+A('m1tukor',[
+ {ic:'🪞',h:'A tükörkép',t:''+AN.mirror()+'A tükörben a <b>jobb és a bal</b> helyet cserél.'},
+ {ic:'✋',h:'Integess a tükörnek!',t:'Ha a <b>jobb</b> kezeddel integetsz, a tükörképed a <b>bal</b> kezével integet vissza.'},
+ {ic:'🦋',h:'Szimmetria',t:'A pillangó két szárnya egymás <b>tükörképe</b>. Ha félbehajtanád, pont fednék egymást.'},
+ {ic:'🔤',h:'Tükrös betűk',t:'Az <b>A, H, M, O, T, U, V</b> tükörben is ugyanolyan! A <b>b</b> tükörképe viszont <b>d</b>.'},
+ {ic:'🖍️',h:'Festékes lepke',t:'Csöppents festéket egy papír egyik felére, hajtsd össze, nyisd ki: <b>tükrös</b> pillangót kapsz!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mit látsz a tükörben, ha jobbra mutatsz? 👉'+LK.try('👉','<b>👈</b> – balra mutat')},
+]);
+A('m1hossz',[
+ {ic:'🦶',h:'Más a lába!',t:'Ha Kavics papa és Kövecske is lépésekkel mér, más szám jön ki – mert más hosszú a lépésük. Ezért kell a <b>méter</b>!'},
+ {ic:'📏',h:'A vonalzó',t:'A vonalzón a <b>0</b>-tól kezdjük a mérést! A kis vonalak között 1 cm van.'},
+ {ic:'🧱',h:'Kockákkal',t:''+AN.squares(5,1,24)+'Ez a csík <b>5 kocka</b> hosszú.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi hosszabb: 1 méter vagy 1 deciméter?'+LK.try('1 m – 1 dm','<b>1 méter</b> – abban 10 dm van')},
+]);
+A('m1tomeg',[
+ {ic:'⚖️',h:'A mérleg',t:''+AN.scale('🍉','🍎',-1)+'A nehezebb oldal <b>lejjebb</b> billen.'},
+ {ic:'🪶',h:'Nagy, de könnyű',t:'Egy nagy léggömb <b>könnyebb</b>, mint egy kis kő. Nem mindig a nagyobb a nehezebb!'},
+ {ic:'🛒',h:'A boltban',t:'A lisztet, a cukrot <b>kilogrammban</b> (kg) vesszük. 1 kg cukor egy zacskó.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi a nehezebb: egy toll vagy egy könyv?'+LK.try('toll – könyv','A <b>könyv</b>')},
+]);
+A('m1urt',[
+ {ic:'🫗',h:'Töltögessünk!',t:''+AN.jug(3,'1 l')+'Melyik edénybe fér több víz? Öntsd át, és meglátod!'},
+ {ic:'🥛',h:'Egy pohár',t:'Egy pohárba körülbelül <b>2 dl</b> fér. Egy literes üvegből 5 pohár tele lesz.'},
+ {ic:'🛁',h:'A kád',t:'A fürdőkádba nagyon sok víz fér: akár <b>150 liter</b>!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hány deciliter 1 liter?'+LK.try('1 l = ? dl','<b>10 dl</b>')},
+]);
+A('m1ido',[
+ {ic:'⏰',h:'Egész órák',t:''+AN.clock(7,0,8,0)+'Ha a nagymutató a <b>12</b>-n áll, egész óra van. Most 8 óra.'},
+ {ic:'📅',h:'A hét napjai',t:'hétfő, kedd, szerda, csütörtök, péntek, <b>szombat, vasárnap</b> – hétvége!'},
+ {ic:'🌅',h:'Előbb és utána',t:'Előbb <b>reggelizünk</b>, utána indulunk iskolába. Előbb zoknit veszünk, utána cipőt.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Milyen nap jön a péntek után?'+LK.try('péntek, ?','<b>szombat</b>')},
+]);
+A('m1szam20',[
+ {ic:'🥚',h:'Tízes és egyes',t:''+AN.squares(10,1,20)+AN.squares(4,1,20)+'Egy teli tízes és még 4: <b>14</b>'},
+ {ic:'✍️',h:'Betűvel',t:'tizenegy, tizenkettő, tizenhárom … tizenkilenc, <b>húsz</b>. A „tizen-” azt jelenti: tíz és még valamennyi.'},
+ {ic:'🦘',h:'Tovább a számegyenesen',t:''+AN.hops(10,1,5,1,8,20,'+1')+'10, 11, 12, 13, 14, 15'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hány egyes van a 17-ben?'+LK.try('17','1 tízes és <b>7</b> egyes')},
+]);
+A('m1szomsz',[
+ {ic:'🏠',h:'Szomszéd házak',t:''+AN.boxes([['előtte','11','#1f4fd6'],['','12','#e8590c'],['utána','13','#1f4fd6']],3)+'A 12 két szomszédja: <b>11 és 13</b>.'},
+ {ic:'🔍',h:'Kerek tízes szomszédok',t:'A 14 két kerek tízes szomszédja: <b>10 és 20</b>. A 14 közelebb van a 10-hez.'},
+ {ic:'🚂',h:'Számvonat',t:'Minden kocsi száma eggyel nagyobb az előzőnél: 15, 16, <b>17</b>, 18.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Ki a 20 előtti szomszéd?'+LK.try('? , 20','<b>19</b>')},
+]);
+A('m1as20',[
+ {ic:'🦘',h:'Tízes átlépés',t:''+AN.hops(8,2,1,1,5,15,'+2')+AN.hops(10,3,1,1,5,15,'+3')+'8 + 5 = 8 + 2 + 3 = <b>13</b>'},
+ {ic:'🧩',h:'Tíz fölött könnyű',t:'12 + 3: csak az egyesekkel számolj: 2 + 3 = 5, tehát <b>15</b>.'},
+ {ic:'⛓️',h:'Számlánc',t:'4 → +5 → <b>9</b> → −3 → <b>6</b>. Lépésről lépésre haladj!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi 9 + 3?'+LK.try('9 + 3','9 + 1 = 10, 10 + 2 = <b>12</b>')},
+]);
+A('m1dupla',[
+ {ic:'🐞',h:'A katica szárnya',t:'A katica mindkét szárnyán ugyanannyi pötty van. 3 + 3 = <b>6</b>: a 3 <b>duplája</b> 6.'},
+ {ic:'✌️',h:'Duplák',t:''+AN.boxes(['1+1=2','2+2=4','3+3=6','4+4=8','5+5=10'],5)+'Ezeket érdemes fejből tudni!'},
+ {ic:'🍪',h:'Felezés',t:'8 kekszet két gyerek egyformán megoszt: mindenki <b>4</b>-et kap. A 8 <b>fele</b> 4.'},
+ {ic:'🔁',h:'Dupla és fele',t:'A 4 duplája 8, a 8 fele 4. A felezés a duplázás <b>fordítottja</b>.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mennyi a 10 fele?'+LK.try('10 fele','<b>5</b> – mert 5 + 5 = 10')},
+]);
+A('m1tagok',[
+ {ic:'🏷️',h:'Nevek',t:''+AN.boxes([['tag','4','#1f4fd6'],['+',' ','#868e96'],['tag','3','#1f4fd6'],['=',' ','#868e96'],['összeg','7','#e8590c']],5)},
+ {ic:'🔄',h:'Felcserélhető',t:'4 + 3 = 3 + 4 = <b>7</b>. Az összeadás tagjai helyet cserélhetnek!'},
+ {ic:'⚠️',h:'Kivonásnál nem!',t:'7 − 3 = 4, de 3 − 7-et még nem tudjuk kiszámolni. A kivonásnál a <b>sorrend</b> számít.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Mi az összeg: 5 + 6 = 11?'+LK.try('5 + 6 = 11','A <b>11</b>')},
+]);
+A('m1szov20',[
+ {ic:'🧺',h:'Kettőt is lépünk',t:'„A kosárban 9 alma volt. Tettünk bele 6-ot, aztán 4-et megettünk.” 9 + 6 = 15, 15 − 4 = <b>11</b>'},
+ {ic:'📦',h:'Mennyi bújt el?',t:'Összesen 15 kocka, ennyi látszik: 10. Mennyi bújt el? 15 − 10 = <b>5</b>'},
+ {ic:'✅',h:'Ellenőrizd!',t:'Ha 15 − 4 = 11, akkor 11 + 4 = 15 is igaz. Ha nem jön ki, számold újra!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Kavics papa 12 virágot ültetett, aztán még 5-öt. Mennyit ültetett összesen?'+LK.try('12 + 5','<b>17 virágot</b>')},
+]);}
+
+/* ---- 1. osztály, olvasás: betűnként szókártya, érdekesség, írás-tipp, próbáld ki + az új olvasmány-témák kártyái ---- */
+{const BD=[
+ ['🍎 alma|🚗 autó|🪟 ablak|🍍 ananász','Az <b>a</b> az egyik leggyakoribb hangunk. Tátsd ki a szád, és már mondod is: aaa!','A kis <b>a</b>: egy kerek has, jobb oldalán egy pálcikával.'],
+ ['🏹 íj|👕 ing|🏫 iskola|✍️ írás','Az <b>i</b> fölé pontot, az <b>í</b> fölé vesszőt teszünk. Az í hosszabb: iii – ííííí.','Egy kis pálcika, a tetején egy pont. Ne felejtsd el a pöttyöt!'],
+ ['🐻 medve|🍯 méz|🐒 majom|🐿️ mókus','Az <b>m</b>-et összezárt szájjal mondjuk: mmmm – mint amikor valami nagyon finomat eszel!','A kis <b>m</b> két kis domb egymás mellett.'],
+ ['🎈 lufi|🍃 levél|⚽ labda|🐴 ló','Az <b>l</b>-nél a nyelved hegye felér a fogad mögé. Próbáld ki: lalala!','Egy magas, egyenes vonal – mint egy kis létra lába.'],
+ ['🦁 oroszlán|👃 orr|⏰ óra|🦒 óriás zsiráf','Az <b>o</b>-nál kerekre formálod a szádat, olyan, mint maga a betű!','Egy szép kerek karika. Az <b>ó</b> tetején még egy vessző is van.'],
+ ['🍓 eper|🌲 erdő|🐭 egér|🐘 elefánt','Az <b>e</b> a leggyakoribb betű a magyar szövegekben!','Egy kis vízszintes vonal, majd körülötte egy félkör.'],
+ ['🥚 tojás|🐄 tehén|🌷 tulipán|🔥 tűz','A <b>t</b> olyan, mint az óra ketyegése: t-t-t-t.','Hosszú pálcika, felül egy kis keresztvonallal.'],
+ ['🦓 zebra|🎵 zene|🧦 zokni|🍏 zöld alma','A <b>z</b> hangja olyan, mint a méhecske zümmögése: zzzz.','Vízszintes vonal, ferde vonal, megint vízszintes – mint egy kis villám.'],
+ ['☀️ nap|👖 nadrág|🌻 napraforgó|🍊 narancs','Az <b>n</b>-t az orrunkon át mondjuk. Fogd be az orrod, és próbáld ki – nem megy!','Egy kis domb – mint egy kapu.'],
+ ['🧢 sapka|🧀 sajt|🦅 sas|🦔 sün','Az <b>s</b> hangja olyan, mint amikor a mozdony kiengedi a gőzt: sssss.','Kanyargós vonal, mint egy kis kígyó.'],
+ ['🐶 kutya|🦆 kacsa|🎩 kalap|🐐 kecske','A <b>k</b>-t a torkunk mélyén képezzük: k-k-k, mint a kopogás.','Egy magas vonal, mellette két ferde vonalka.'],
+ ['🛏️ ágy|🌿 ág|🔤 ábécé|🐾 állat','Az <b>á</b> az <b>a</b> hosszú párja: tovább tart, és a szád is jobban nyitva van.','Olyan, mint az a, csak a tetején egy vessző.'],
+ ['🦜 papagáj|🕷️ pók|🐧 pingvin|🍕 pizza','A <b>p</b>-nél összezárod az ajkad, aztán pukkantasz egyet: p!','Lefelé lógó pálcika, a tetején egy kerek hassal.'],
+ ['🥒 uborka|☝️ ujj|🛣️ út|🏊 úszás','Az <b>u</b>-nál csücsörítünk, mintha puszit adnánk.','Mint egy kis bögre: le, kanyar, fel – és mellé egy pálcika.'],
+ ['🍦 jégkrém|🐻‍❄️ jegesmedve|🧸 játék|👍 jó','A <b>j</b> hangot kétféle betűvel is írhatjuk: <b>j</b> és <b>ly</b>.','Lefelé lógó horog, a tetején egy pont.'],
+ ['❤️ szív|👁️ szem|🪑 szék|🍇 szőlő','Az <b>sz</b> két betű, de csak <b>egy hang</b>. Úgy sziszeg, mint a kígyó: szszsz.','Egy <b>s</b> és egy <b>z</b> szorosan egymás mellett.'],
+ ['🙋 én|🌌 ég|🍬 édesség|⏰ ébresztő','Az <b>é</b> az <b>e</b> hosszú párja. Mosolyogva mondjuk: ééé!','Olyan, mint az e, csak a tetején egy vessző.'],
+ ['💧 víz|🌸 virág|🚂 vonat|🏰 vár','A <b>v</b>-nél a felső fogad az alsó ajkadhoz ér. Érzed, hogy zümmög?','Két ferde vonal, amelyek lent összeérnek.'],
+ ['🐱 cica|🍋 citrom|👟 cipő|🍬 cukor','A <b>c</b> olyan, mintha egy gyors t-t és sz-t mondanál egyszerre: c-c-c.','Mint egy karika, amely jobb oldalt nyitva maradt.'],
+ ['🐟 hal|🏠 ház|🌙 hold|⛄ hóember','A <b>h</b> csak egy kis lehelet – mintha a hideg kezedre fújnál: hhh.','Magas pálcika, mellette egy kis domb.'],
+ ['✊ ököl|🦌 őz|🍂 ősz|👴 öregapó','Az <b>ö</b> fölé két pontot, az <b>ő</b> fölé két vesszőt teszünk.','Egy kerek karika, a tetején két ponttal vagy két vesszővel.'],
+ ['🍉 dinnye|🥁 dob|🌰 dió|🐬 delfin','A <b>d</b> a <b>t</b> testvére, csak a d-nél zümmög a torkod.','Egy kerek has, jobb oldalán egy magas pálcika.'],
+ ['🦊 róka|🥕 répa|🚀 rakéta|🌹 rózsa','Az <b>r</b>-nél pereg a nyelved: rrrrr – mint egy kismotor!','Rövid pálcika, a tetején egy kis kampó.'],
+ ['🎉 ünnep|🫙 üveg|🚀 űrhajó|🌌 űr','Az <b>ü</b> fölé két pontot, az <b>ű</b> fölé két vesszőt teszünk.','Mint az u, csak a tetején két pont vagy két vessző.'],
+ ['🌳 fa|🦭 fóka|🍦 fagyi|🐦 fecske','Az <b>f</b>-nél fújsz egyet: ffff – mint a szél.','Egy magas, felül kampós vonal, középen áthúzva.'],
+ ['🍄 gomba|🎸 gitár|🐦 gólya|🌰 gesztenye','A <b>g</b> a <b>k</b> testvére: a torkunk mélyén mondjuk, de zümmögve.','Kerek has, alatta lelógó horog.'],
+ ['🐇 nyúl|☀️ nyár|🦒 nyak|🏹 nyíl','Az <b>ny</b> két betű, de egy hang. Mondd: nya-nye-nyi-nyo-nyu!','Egy <b>n</b> és egy <b>y</b> egymás mellett.'],
+ ['🐌 csiga|🍒 cseresznye|⭐ csillag|👢 csizma','A <b>cs</b> két betű, de egy hang: csiri-csiri, csip-csip!','Egy <b>c</b> és egy <b>s</b> egymás mellett.'],
+ ['🍌 banán|🐸 béka|👶 baba|🚲 bicikli','A <b>b</b> a <b>p</b> testvére: összezárt ajakkal mondjuk, de zümmögve.','Magas pálcika, alul jobbra egy kerek has.'],
+ ['🐔 tyúk|🐶 kutya|🐞 pötty|👦 báty','A <b>ty</b> kevés szó elején áll – a legismertebb a <b>tyúk</b>. Inkább a szavak közepén és végén bújik meg: kutya, pötty.','Egy <b>t</b> és egy <b>y</b> egymás mellett.'],
+ ['🦒 zsiráf|🛍️ zsák|🥯 zsemle|👖 zseb','A <b>zs</b> két betű, de egy hang. Úgy zümmög, mint egy nagy bogár.','Egy <b>z</b> és egy <b>s</b> egymás mellett.'],
+ ['🦎 gyík|🕯️ gyertya|🍇 gyümölcs|🧒 gyerek','A <b>gy</b> két betű, de egy hang: gyere, gyorsan!','Egy <b>g</b> és egy <b>y</b> egymás mellett.'],
+ ['🌴 dzsungel|🥋 dzsúdó|🧥 dzseki|🍓 dzsem','A <b>dzs</b> az egyetlen <b>háromjegyű</b> betűnk: három betű, egy hang!','Egy <b>d</b>, egy <b>z</b> és egy <b>s</b> egymás mellett.'],
+ ['🐦 gólya|👑 király|🌊 folyó|🦉 bagoly','Az <b>ly</b>-t ugyanúgy mondjuk, mint a <b>j</b>-t. Az ly-os szavakat meg kell jegyezni!','Egy <b>l</b> és egy <b>y</b> egymás mellett.'],
+ ['🏃 edző|🌼 bodza|🧵 madzag|🏋️ edzés','A <b>dz</b> ritka betű: két betű, egy hang. Olyan, mint a c, csak zümmögve.','Egy <b>d</b> és egy <b>z</b> egymás mellett.'],
+];
+ const hl=(w,l)=>{const i=w.indexOf(l);return i<0?w:w.slice(0,i)+'<b style="color:#e8590c">'+l+'</b>'+w.slice(i+l.length)};
+ BGROUP.forEach((g,k)=>{const T0=TOP['bt'+k],d=BD[k];if(!T0||!d)return;T0.learn=T0.learn||[];
+  const ws=d[0].split('|').map(x=>{const sp=x.indexOf(' ');return[x.slice(0,sp),x.slice(sp+1)]});
+  const hw=w=>{for(const l of g){if(w.includes(l))return hl(w,l)}return w};
+  const nice=ws.map(([e,w])=>`<div style="font-size:22px;margin:4px 0">${e} ${hw(w)}</div>`).join('');
+  const words=ws.map(x=>x[1]);
+  const other=pick(W1.filter(w=>!g.some(l=>w.includes(l))))||'ház';
+  T0.learn.splice(Math.min(2,T0.learn.length),0,{ic:ws[0][0],h:'Szavak '+g.join(', ')+' betűvel',t:nice});
+  T0.learn.push({ic:'💡',h:'Tudtad?',t:d[1]},{ic:'✍️',h:'Így írd!',t:d[2]},
+   {ic:'🧠',h:'Próbáld ki!',t:`Melyik szóban van ${g.map(l=>aL(l)).join(' vagy ')}: <b>${words[1]}</b> vagy <b>${other}</b>?`+LK.try(words[1]+' – '+other,`A <b>${words[1]}</b> szóban.`)})});}
+{const A=(id,arr)=>{if(TOP[id]){TOP[id].learn=TOP[id].learn||[];TOP[id].learn.push(...arr)}};
+A('o1kepolv',[
+ {ic:'👀',h:'Olvasd el, aztán nézd!',t:'Először olvasd el a mondatot <b>lassan</b>, szavanként. Aztán keresd meg a hozzá illő képet.'},
+ {ic:'🔎',h:'Ki? Mit csinál?',t:'Minden mondatban keresd meg: <b>ki</b> a szereplő, és <b>mit csinál</b>. „A cica alszik.” → cica, alszik → 😺💤'},
+ {ic:'🗣️',h:'Hangosan is',t:'Olvasd fel a mondatot hangosan! Ha hallod, könnyebb megérteni.'},
+ {ic:'⏹️',h:'A mondat vége',t:'A mondat végén <b>pont</b>, <b>kérdőjel</b> vagy <b>felkiáltójel</b> áll. Ott kicsit megállunk.'},
+ {ic:'🎨',h:'Rajzold le!',t:'Írj egy rövid mondatot, és rajzolj mellé képet! Például: <b>A nap süt.</b> ☀️'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Melyik kép illik ide: „A hal úszik.”?'+LK.try('A hal úszik.','🐟🌊')},
+]);
+A('o1mesek',[
+ {ic:'📖',h:'Mese, mese, mátka',t:'A mesékben az állatok <b>beszélnek</b>, és csodák történnek. A mesét sokszor így kezdjük: „Egyszer volt, hol nem volt…”'},
+ {ic:'🦊',h:'A ravasz róka',t:'A mesékben a róka gyakran <b>ravasz</b>, a nyúl <b>gyors</b>, a medve <b>erős</b>, de kicsit lassú.'},
+ {ic:'🐐',h:'Két kecske',t:'Ha senki sem enged, mindenki rosszul jár – mint a két kecske a pallón. Néha jó <b>engedni</b>.'},
+ {ic:'🍇',h:'Savanyú a szőlő',t:'Ha valaki nem kapja meg, amit szeretne, és azt mondja: „Nem is kellett!” – arra mondjuk: <b>savanyú a szőlő</b>.'},
+ {ic:'👂',h:'Figyelj a végére!',t:'A mese végén gondold végig: <b>mit tanultunk</b> belőle?'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hogyan kezdődik sok magyar mese?'+LK.try('mesekezdés','„<b>Egyszer volt, hol nem volt…</b>”')},
+]);
+A('o1allatok',[
+ {ic:'🐓',h:'A baromfiudvar',t:'Tyúk, kakas, kacsa, liba, pulyka – ők a <b>baromfiak</b>. Tojást tojnak, és tollasak.'},
+ {ic:'🐣',h:'A kicsinyek',t:''+AN.boxes([['ló','🐴 csikó','#a0785a'],['tehén','🐄 borjú','#1f4fd6'],['juh','🐑 bárány','#2f9e44'],['tyúk','🐥 csibe','#e8590c']],2)},
+ {ic:'🔊',h:'Állathangok',t:'A kutya <b>ugat</b>, a macska <b>nyávog</b>, a tehén <b>bőg</b>, a béka <b>brekeg</b>, a kacsa <b>hápog</b>.'},
+ {ic:'🏠',h:'Hol laknak?',t:'A ló az <b>istállóban</b>, a méh a <b>kaptárban</b>, a róka a <b>kotorékban</b>, a madár a <b>fészekben</b>.'},
+ {ic:'🐻‍❄️',h:'A jegesmedve',t:'Fehér bundája elrejti a hóban. A bőre fekete, hogy jobban elnyelje a nap melegét!'},
+ {ic:'🐸',h:'Ebihalból béka',t:'A béka kicsinye az <b>ebihal</b>: a vízben úszik, farka van. Lassan lába nő, és békává alakul.'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Hogy szól a liba?'+LK.try('liba','<b>gágog</b>: gá-gá-gá!')},
+]);
+A('o1csalad',[
+ {ic:'👨‍👩‍👧',h:'A családom',t:'Anya, apa, testvérek, nagymama, nagypapa – ők a <b>család</b>. Szeretjük és segítjük egymást.'},
+ {ic:'🧑‍⚕️',h:'Szüleink munkája',t:''+AN.boxes([['','🧑‍⚕️ orvos','#1f4fd6'],['','🧑‍🍳 szakács','#e8590c'],['','🧑‍🚒 tűzoltó','#c92a2a'],['','🧑‍🏫 tanító','#2f9e44']],2)},
+ {ic:'🧹',h:'Én is segítek!',t:'Megterítek, elpakolom a játékaimat, locsolom a virágot. <b>Minden segítség számít!</b>'},
+ {ic:'🎒',h:'Iskolás vagyok',t:'Reggel bepakolom a táskámat, köszönök a tanító néninek, és figyelek az órán.'},
+ {ic:'📅',h:'Családi naptár',t:'Írjátok fel a naptárba a <b>születésnapokat</b> és a <b>névnapokat</b> – így senkiről sem feledkeztek meg!'},
+ {ic:'🧠',h:'Próbáld ki!',t:'Ki süti a kenyeret?'+LK.try('kenyér','a <b>pék</b>')},
+]);}
+{const A=(id,arr)=>{const T=TOP[id];if(!T)return;T.learn=T.learn||[];const p=T.learn.findIndex(c=>c.h==='Próbáld ki!');p<0?T.learn.push(...arr):T.learn.splice(p,0,...arr)};
+A('m1nyitott',[{ic:'⚖️',h:'Mint a mérleg',t:'Az egyenlőségjel két oldalán <b>ugyanannyi</b> van, mint a mérleg két serpenyőjében: 2 + 3 = 5.'},{ic:'✅',h:'Igaz vagy hamis?',t:'3 + 2 = 5 – <b>igaz</b>. 3 + 2 = 6 – <b>hamis</b>. Számold ki, és döntsd el!'}]);
+A('m1paros',[{ic:'🔚',h:'Nézd az utolsó számjegyet!',t:'A 12 páros, mert <b>2</b>-re végződik. A 15 páratlan, mert <b>5</b>-re végződik.'},{ic:'👫',h:'Párban sorakozunk',t:'Ha az osztály párban áll sorba, és mindenkinek jut pár, akkor <b>páros</b> számú gyerek van.'},{ic:'➕',h:'Két páros',t:'Két páros szám összege mindig <b>páros</b>: 2 + 4 = 6, 6 + 8 = 14.'}]);
+A('m1tukor',[{ic:'✒️',h:'Tükörírás',t:'Leonardo da Vinci, a híres festő <b>tükörírással</b> írt: a betűit csak tükörben lehetett rendesen elolvasni!'},{ic:'🍁',h:'Tükrös a természetben',t:'A falevél, a lepke, sőt <b>az arcunk</b> is majdnem tükrös: a bal és a jobb fele hasonló.'}]);
+A('m1dupla',[{ic:'🁫',h:'Dupla dominó',t:'Van olyan dominó, amelynek mindkét felén ugyanannyi pötty van. A 4–4 dominón összesen <b>8</b>.'},{ic:'🪞',h:'Duplázás tükörrel',t:'Tegyél 3 kockát egy tükör mellé: a tükörben is 3 látszik – összesen <b>6</b>!'},{ic:'🍎',h:'Fele-fele',t:'Ha egy almát félbevágunk, <b>két fél</b> almát kapunk. Két fél együtt egy egész.'}]);
+A('o1hol',[{ic:'🔤',h:'Az első hang',t:'Mondd ki lassan: <b>m</b>-a-m-a. Az első hang az <b>m</b>.'},{ic:'🔚',h:'Az utolsó hang',t:'Mondd ki lassan: h-a-<b>l</b>. Az utolsó hang az <b>l</b>.'},{ic:'👏',h:'Tapsolj!',t:'Minden hangnál tapsolj egyet: s-a-s → 3 taps, 3 hang.'},{ic:'🧠',h:'Próbáld ki!',t:'Mi az első hang: <b>tojás</b>?'+LK.try('tojás','a <b>t</b>')}]);
+A('o1kisnagy',[{ic:'🏙️',h:'Városok, folyók',t:'Budapest, Duna, Balaton – ezek is <b>nagybetűvel</b> kezdődnek.'},{ic:'🐶',h:'Állatnevek',t:'A kutya neve <b>Bodri</b> – nagybetű. De maga a szó, hogy <b>kutya</b>, kisbetűs.'},{ic:'✍️',h:'Írott és nyomtatott',t:'A könyvben <b>nyomtatott</b> betűk vannak, a füzetbe <b>írott</b> betűkkel írunk. Ugyanaz a betű, más a formája!'},{ic:'🧠',h:'Próbáld ki!',t:'Kis- vagy nagybetűvel írjuk: kövecske?'+LK.try('kövecske','<b>Kövecske</b> – ez egy név!')}]);
+A('o1hasonlo',[{ic:'🪞',h:'b és d',t:'A <b>b</b> hasa jobbra néz, a <b>d</b> hasa balra. Gondolj arra: a <b>b</b>-nek előbb van a pálcája!'},{ic:'⬇️',h:'p és b',t:'A <b>p</b> pálcája lefelé lóg, a <b>b</b> pálcája felfelé áll.'},{ic:'👂',h:'t és d, k és g',t:'Ezek <b>testvérhangok</b>: tál – dál? Csak a <b>tál</b> értelmes. kép – gép: mindkettő értelmes, de mást jelent!'},{ic:'🧠',h:'Próbáld ki!',t:'Melyik a helyes: <b>dob</b> vagy <b>bod</b>?'+LK.try('dob / bod','a <b>dob</b> 🥁')}]);
+A('o1szotag',[{ic:'🔤',h:'Ahány magánhangzó',t:'Ahány magánhangzó van a szóban, annyi szótag: <b>ma-ma</b> (2), <b>ci-ca</b> (2), <b>ház</b> (1).'},{ic:'🦘',h:'Ugrálj!',t:'Minden szótagnál ugorj egyet: <b>bi-cik-li</b> – három ugrás!'},{ic:'🧩',h:'Szótagkirakó',t:'<b>ma</b> + <b>dár</b> = madár, <b>al</b> + <b>ma</b> = alma. Rakj össze te is szavakat!'},{ic:'🧠',h:'Próbáld ki!',t:'Hány szótag: <b>pa-ra-di-csom</b>?'+LK.try('paradicsom','<b>4</b> szótag')}]);
+A('o1ertelmes',[{ic:'🔁',h:'Fordítsd meg!',t:'<b>sas</b> visszafelé is sas! A <b>ló</b> visszafelé <b>ól</b> – és az is értelmes szó!'},{ic:'➕',h:'Egy betűvel több',t:'<b>sá</b>? – halandzsa. <b>sál</b> – értelmes! Egyetlen betű is sokat számít.'},{ic:'🤪',h:'Halandzsa',t:'A halandzsa olyan szó, aminek <b>nincs jelentése</b>: „kuruttyó”, „bimbala”. Mondókákban vicces lehet!'},{ic:'🧠',h:'Próbáld ki!',t:'Értelmes szó-e: <b>mok</b>?'+LK.try('mok','<b>Nem</b> – de a „mák” igen!')}]);
+A('o1mondat',[{ic:'🔠',h:'Nagybetűvel kezdjük',t:'Minden mondat <b>nagy kezdőbetűvel</b> indul: <b>A</b> hold fényes.'},{ic:'❓',h:'Kérdés',t:'Ha kérdezünk, a mondat végén <b>kérdőjel</b> van: Hol a cica?'},{ic:'❗',h:'Felkiáltás',t:'Ha örülünk vagy kérünk, <b>felkiáltójel</b> áll a végén: Gyere ide!'},{ic:'🧠',h:'Próbáld ki!',t:'Milyen jel kell a végére: <b>Ki jön velem</b>?'+LK.try('Ki jön velem','<b>?</b> – kérdőjel')}]);
+A('o1kepolv',[{ic:'🧩',h:'Egy szó is számít',t:'„A cica <b>alszik</b>.” és „A cica <b>eszik</b>.” – csak egy szó más, mégis más képet keresünk!'},{ic:'🌈',h:'Színek a mondatban',t:'„A <b>piros</b> labda gurul.” – figyelj a színekre is!'}]);
+A('o1mesek',[{ic:'🗣️',h:'Mesélj te is!',t:'Mondd el a mesét a saját szavaiddal! <b>Ki</b> volt benne? <b>Mi</b> történt? Hogyan <b>végződött</b>?'},{ic:'🐁',h:'Az okos kicsi',t:'A mesékben sokszor a <b>kicsi, de okos</b> szereplő győz – mint az egér, aki nem ment ki a cicához.'}]);
+A('o1allatok',[{ic:'🦌',h:'Az erdő lakói',t:'Őz, szarvas, róka, vaddisznó, mókus, bagoly – ők <b>vadon élő</b> állatok, nem az ember gondozza őket.'}]);
+A('o1csalad',[{ic:'🌙',h:'Esti mese',t:'Este jó egy <b>mesét</b> olvasni együtt. Melyik a kedvenc mesekönyved?'},{ic:'💬',h:'Varázsszavak',t:'<b>Kérem, köszönöm, bocsánat, jó reggelt!</b> – otthon is, az iskolában is.'}]);}
+
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.profiles)DB=o}}catch(e){}
@@ -7297,7 +7689,7 @@ function qHTML(q){
   if(q.kind==='num')h+=`<input id="a0" class="ans" inputmode="numeric" autocomplete="off" aria-label="Válasz">`;
   if(q.kind==='fields')h+=`<div class="fields${q.fields.length===2?' two':''}">${q.fields.map(f=>`<label>${f}<input class="ans sm" inputmode="numeric" autocomplete="off"></label>`).join('')}</div>`;
   if(q.kind==='choice'&&isVoice())h+=`<p class="vh">Koppints a válaszokra – Kavics felolvassa őket.</p>`;
-  if(q.kind==='choice')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  if(q.kind==='choice')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt${/[\p{L}\p{N}]/u.test(String(o).replace(/<[^>]*>/g,''))?'':' emo'}" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
   return h;
 }
 function readAns(q){
