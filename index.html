@@ -256,14 +256,14 @@ svg.mz{overflow:visible}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.garland i{animation:none}}
 body.xmas{background-color:#eef4ff}
 body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 160%)}
-.xhello{display:inline-block;margin:0 0 6px;padding:6px 12px;border-radius:999px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:15px}
+.xhello{grid-column:1/-1;order:-2;margin:0;padding:12px 18px;border-radius:18px;background:#fee2e2;color:#991b1b;text-align:center;text-wrap:balance;line-height:1.35}.xhello b{display:block;font-size:20px;font-weight:800}.xhello .mzk{vertical-align:-8px;margin-right:2px}.xhello span{display:block;margin-top:4px;font-size:17px;font-weight:600}
 .mz .m-pom{transform-box:fill-box;transform-origin:center;animation:pom 2.4s ease-in-out infinite}
 @keyframes pom{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <main id="app"><p>Betöltés…</p></main>
-<footer>Az oldal nem gyűjt személyes adatot (a ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül). Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 1.1 · 2026.12.07.</span></footer>
+<footer>Az oldal nem gyűjt személyes adatot (a ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül). Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 1.2 · 2026.12.07.</span></footer>
 <script>
 {
 
@@ -596,7 +596,7 @@ function xmasInit(){if(!XMAS||!document.body||!document.body.classList)return;tr
     const col=['#EF4444','#FACC15','#22C55E','#3B82F6','#F97316'];g.innerHTML=Array.from({length:26},(_,i)=>`<i style="--c:${col[i%5]};--d:${(i%4)*.45}s"></i>`).join('');hd.after(g)}
   if(!document.querySelector('.snow')){const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
     s.innerHTML=Array.from({length:26},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--t:${(7+Math.random()*9).toFixed(1)}s;--dl:-${(Math.random()*14).toFixed(1)}s;--sz:${(8+Math.random()*12).toFixed(0)}px;--sw:${(Math.random()*40-20).toFixed(0)}px">${Math.random()<.5?'❄':'•'}</i>`).join('');document.body.appendChild(s)}}
-const xmasHello=()=>!XMAS?'':`<p class="xhello">${XDAY===6?'🎅 Ma van Mikulás napja! Remélem, sok finomság került a csizmádba!':XDAY>=24&&XDAY<=26?'🎄 Boldog karácsonyt kívánunk!':XDAY===31?'🎆 Boldog új évet kívánunk!':XDAY<6?'🎅 Ma éjjel jön a Mikulás! Tisztítsd ki a csizmádat, és tedd az ablakba!':'🎄 Kellemes téli ünnepeket! Kavicsék is készülnek a karácsonyra.'}</p>`;
+const xmasHello=()=>{if(!XMAS)return'';const m=(XDAY===6?'🎅 Ma van Mikulás napja! Remélem, sok finomság került a csizmádba!':XDAY===24?'🎄 Ma van szenteste! Boldog karácsonyt kívánunk!':XDAY>=25&&XDAY<=26?'🎄 Boldog karácsonyt kívánunk!':XDAY===31?'🎆 Ma van szilveszter! Boldog új évet kívánunk!':XDAY<6?'🎅 Ma éjjel jön a Mikulás! Tisztítsd ki a csizmádat, és tedd az ablakba!':XDAY>=27?'☃️ Jó pihenést a szünetben! Ha kedved tartja, oldj meg pár feladatot Kavicsékkal.':XDAY===18?'🎉 Ma van az utolsó iskolai nap! Holnaptól téli szünet – hajrá, már csak egy nap!':XDAY>=19?'⭐ Itt a szünet, és mindjárt karácsony! Szép készülődést – a bejgli mellé egy kis gyakorlás is belefér.':['🎄 Már nem sok van a szünetig, aztán jön a karácsony! Tarts ki, gyakoroljunk együtt!','{MK} Kavicsék már a mézeskalácsot díszítik! De előtte még gyakorolnak egy kicsit – tarts velük!','⭐ Hajrá, közeleg a téli szünet! Szép karácsonyi készülődést!'][XDAY%3]);const i=m.search(/[!?](\s|$)/);const h=i<0?m:m.slice(0,i+1),r=i<0?'':m.slice(i+2);const MK='<svg class="mzk" viewBox="0 0 40 44" width="30" height="33" aria-label="mézeskalács emberke"><g fill="#b9692c" stroke="#8a4a1c" stroke-width="1.2" stroke-linejoin="round"><circle cx="20" cy="9" r="7.5"/><path d="M14 15h12l9 4.5c2 1 1.4 4-1 3.6L27 21v7l5 9c1 2-1.5 3.6-3 2.2L20 31l-9 8.8c-1.5 1.4-4-.2-3-2.2l5-9v-7l-7 2.1c-2.4.4-3-2.6-1-3.6z"/></g><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M16.5 11.5q3.5 2.5 7 0"/><path d="M7 20.5l2 -.8M31 19.7l2 .8M11 36l2-2M27 34l2 2"/></g><circle cx="17.3" cy="7.5" r="1.2" fill="#fff"/><circle cx="22.7" cy="7.5" r="1.2" fill="#fff"/><circle cx="20" cy="19" r="1.4" fill="#e03131"/><circle cx="20" cy="23.5" r="1.4" fill="#2f9e44"/><circle cx="20" cy="28" r="1.4" fill="#e03131"/></svg>';return`<p class="xhello"><b>${h.replace('{MK}',MK)}</b>${r?`<span>${r}</span>`:''}</p>`};
 
 /* ---------- Témák ---------- */
 const TOP={
@@ -8305,7 +8305,7 @@ function nameBox(){const names=Object.keys(DB.profiles);return DB.cur?`<p><b>Szi
 function bindName(){const f=document.getElementById('nf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nm').value.trim().slice(0,20);if(!v)return;DB.cur=v;prof();save();setWho();route()})}
 function home(){
   S={v:'home'};
-  app.innerHTML=`<section class="card hero"><div>${xmasHello()}<h2>Gyakorolj velünk, mindig új feladatokkal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
+  app.innerHTML=`<section class="card hero">${xmasHello()}<div><h2>Gyakorolj velünk, mindig új feladatokkal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
   <div class="grades">${[1,2,3,4].map(g=>CURR[g]?`<a class="grade${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?'':' soon'}" href="#o${g}"><b>${g}.</b><span>osztály</span><em>${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?Object.keys(CURR[g]).length+' tantárgy':'készül'}</em></a>`:`<div class="grade off"><b>${g}.</b><span>osztály</span><em>hamarosan</em></div>`).join('')}</div>`;
   app.innerHTML+=(`<a class="card lapcta" href="#lap"><span>🖨️</span><div><b>Nyomtatható feladatlap</b><small>Válaszd ki a témákat, és nyomtass vagy ments PDF-et – megoldókulccsal.</small></div></a>`);
   bindName();
