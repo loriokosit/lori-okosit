@@ -8088,7 +8088,7 @@ function flagOpen(){
   const el=document.createElement('div');el.className='fsheet';
   el.innerHTML=`<div class="fpanel" role="dialog" aria-label="Hiba jelzése"><button class="fx" data-f="close" aria-label="Bezárás">✕</button>
    ${msg?`<h3>⚑ Hibajelzés</h3><p class="fmsg">${msg}</p><button class="btn blue" data-f="close">Rendben</button>`:
-   `<h3>⚑ Hibát találtál?</h3><p class="fsub">Mi a gond? Jelöld be, és elküldjük nekünk. A feladat adatait automatikusan hozzácsatoljuk.</p>
+   `<h3>⚑ Hibát találtál?</h3><p class="fsub">Mi a gond? Jelöld be, és küldd el nekünk! A feladat adatait automatikusan hozzácsatoljuk.</p>
    <div class="fchips">${FL_REASONS.map((r,i)=>`<button class="fchip" data-f="r" data-i="${i}">${r}</button>`).join('')}</div>
    <textarea class="fta" maxlength="500" placeholder="Ha szeretnéd, írd le röviden (nem kötelező)"></textarea>
    <input class="fhp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
