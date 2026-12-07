@@ -259,11 +259,12 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 .xhello{grid-column:1/-1;order:-2;margin:0;padding:12px 18px;border-radius:18px;background:#fee2e2;color:#991b1b;text-align:center;text-wrap:balance;line-height:1.35}.xhello b{display:block;font-size:20px;font-weight:800}.xhello .mzk{vertical-align:-8px;margin-right:2px}.xhello span{display:block;margin-top:4px;font-size:17px;font-weight:600}
 .mz .m-pom{transform-box:fill-box;transform-origin:center;animation:pom 2.4s ease-in-out infinite}
 @keyframes pom{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}
+.irs{margin:10px 0;text-align:center}.irs svg{display:block;margin:0 auto}.irs-cap{text-align:left;background:#eef4ff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:17px;line-height:1.45;min-height:4.4em}.irs-cap b:first-child{display:block;color:#1f4fd6;font-size:14px;margin-bottom:2px}.irs-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.irs-btns button{border:0;border-radius:12px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;background:#1f4fd6;color:#fff;cursor:pointer}.irs-btns button.sec{background:#e5ebf7;color:#1d2433}.irs-btns button:disabled{opacity:.35}.irs-new{animation:irsIn .7s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes irsIn{0%{opacity:0;transform:translateY(-10px) scale(1.3)}100%{opacity:1;transform:none}}.irs-arr{stroke-dasharray:80;stroke-dashoffset:80;animation:irsDraw .8s ease-out forwards}@keyframes irsDraw{to{stroke-dashoffset:0}}.irs-d{margin-top:10px}.irs-d summary{cursor:pointer;font-weight:800;color:#1f4fd6}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <main id="app"><p>Betöltés…</p></main>
-<footer>Az oldal nem gyűjt személyes adatot (a ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül). Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 1.2 · 2026.12.07.</span></footer>
+<footer>Az oldal nem gyűjt személyes adatot (a ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül). Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 1.3 · 2026.12.07.</span></footer>
 <script>
 {
 
@@ -746,10 +747,10 @@ const bont2G=digs=>()=>{const n=digs===2?rnd(10,99):rnd(100,999),d=String(n).spl
 const kerekG=(us)=>()=>{const u=pick(us),nm={10:'tízesre',100:'százasra',1000:'ezresre'}[u];let n;do{n=rnd(u+1,u*99>9999?9999:u*99)}while(n%u===0||n>(u===10?999:9999));const lo=Math.floor(n/u)*u,res=(n-lo)*2>=u?lo+u:lo;return{kind:'num',q:`Kerekítsd ${nm}!`,big:n,ans:res,ex:`${u===10?'Az egyesek':u===100?'A tízesek':'A százasok'} helyén ${Math.floor((n-lo)/(u/10))} áll: ${Math.floor((n-lo)/(u/10))>=5?'felfelé':'lefelé'} kerekítünk, ${fmt(res)}.`}};
 /* írásbeli műveletek */
 const colOp=(ns,o)=>`<table class="col"><tr><td></td><td>${ns[0]}</td></tr>${ns.slice(1).map((n,i)=>`<tr${i===ns.length-2?' class="u"':''}><td>${o}</td><td>${n}</td></tr>`).join('')}<tr><td></td><td class="q">?</td></tr></table>`;
-const wAddG=(lo,hi,cnt)=>()=>{const k=cnt&&Math.random()<.4?3:2;let ns;do{ns=Array.from({length:k},()=>rnd(lo,hi))}while(ns.reduce((a,b)=>a+b)>9999);const s=ns.reduce((a,b)=>a+b);return{kind:'num',q:'Végezd el írásban!',html:colOp(ns,'+'),ans:s,ex:`Az egyesekkel kezdd, és vidd tovább a maradékot! Az eredmény: ${fmt(s)}.`}};
-const wSubG=(lo,hi)=>()=>{const a=rnd(lo,hi),b=rnd(Math.floor(lo/2),a-1);return{kind:'num',q:'Végezd el írásban!',html:colOp([a,b],'−'),ans:a-b,ex:`Pótlással dolgozz az egyesektől kezdve! ${a} − ${b} = ${a-b}. Ellenőrzés: ${b} + ${a-b} = ${a}.`}};
-const wMulG=(lo,hi,m2)=>()=>{let a,b;do{a=rnd(lo,hi);b=m2?rnd(11,40):rnd(2,9)}while(a*b>9999);return{kind:'num',q:'Végezd el írásban!',html:`<table class="col"><tr><td></td><td>${a} · ${b}</td></tr><tr class="u"><td></td><td></td></tr><tr><td></td><td class="q">?</td></tr></table>`,ans:a*b,ex:m2?`Bontsd a szorzót: ${a} · ${Math.floor(b/10)*10} = ${a*Math.floor(b/10)*10}, ${a} · ${b%10} = ${a*(b%10)}; összesen ${fmt(a*b)}.`:`A legkisebb helyi értéken kezdd, és vidd tovább a maradékot! ${a} · ${b} = ${fmt(a*b)}.`}};
-const wDivG=()=>{const n=rnd(2,9),q=rnd(12,Math.floor(9999/n)),r=rnd(0,n-1),a=Math.min(9999,q*n+r);const Q=Math.floor(a/n),R=a%n;return{kind:'fields',q:'Végezd el írásban!',big:`${fmt(a)} : ${n}`,f:1,fields:['hányados','maradék'],ans:[Q,R],ex:`${fmt(a)} : ${n} = ${fmt(Q)}, maradék ${R}. Ellenőrzés: ${fmt(Q)} · ${n} + ${R} = ${fmt(a)}.`}};
+const wAddG=(lo,hi,cnt)=>()=>{const k=cnt&&Math.random()<.4?3:2;let ns;do{ns=Array.from({length:k},()=>rnd(lo,hi))}while(ns.reduce((a,b)=>a+b)>9999);const s=ns.reduce((a,b)=>a+b);return{kind:'num',q:'Végezd el írásban!',html:colOp(ns,'+'),ans:s,irs:['add',ns],ex:`Az egyesekkel kezdd, és vidd tovább a maradékot! Az eredmény: ${fmt(s)}.`}};
+const wSubG=(lo,hi)=>()=>{const a=rnd(lo,hi),b=rnd(Math.floor(lo/2),a-1);return{kind:'num',q:'Végezd el írásban!',html:colOp([a,b],'−'),ans:a-b,irs:['sub',[a,b]],ex:`Pótlással dolgozz az egyesektől kezdve! ${a} − ${b} = ${a-b}. Ellenőrzés: ${b} + ${a-b} = ${a}.`}};
+const wMulG=(lo,hi,m2)=>()=>{let a,b;do{a=rnd(lo,hi);b=m2?rnd(11,40):rnd(2,9)}while(a*b>9999);return{kind:'num',q:'Végezd el írásban!',html:`<table class="col"><tr><td></td><td>${a} · ${b}</td></tr><tr class="u"><td></td><td></td></tr><tr><td></td><td class="q">?</td></tr></table>`,ans:a*b,irs:['mul',[a,b]],ex:m2?`Bontsd a szorzót: ${a} · ${Math.floor(b/10)*10} = ${a*Math.floor(b/10)*10}, ${a} · ${b%10} = ${a*(b%10)}; összesen ${fmt(a*b)}.`:`A legkisebb helyi értéken kezdd, és vidd tovább a maradékot! ${a} · ${b} = ${fmt(a*b)}.`}};
+const wDivG=()=>{const n=rnd(2,9),q=rnd(12,Math.floor(9999/n)),r=rnd(0,n-1),a=Math.min(9999,q*n+r);const Q=Math.floor(a/n),R=a%n;return{kind:'fields',q:'Végezd el írásban!',big:`${fmt(a)} : ${n}`,f:1,fields:['hányados','maradék'],ans:[Q,R],irs:['div',[a,n]],ex:`${fmt(a)} : ${n} = ${fmt(Q)}, maradék ${R}. Ellenőrzés: ${fmt(Q)} · ${n} + ${R} = ${fmt(a)}.`}};
 const estG=(u)=>()=>{const a=rnd(u*2,u*9+u-1),b=rnd(u*2,u*9),o=pick(['+','−']);const ra=Math.round(a/u)*u,rb=Math.round(b/u)*u;const est=o==='+'?ra+rb:ra-rb;if(est<0)return estG(u)();const c=choice([String(est),String(est+u),String(Math.max(0,est-u)),String(est+2*u)].filter((x,i,arr)=>arr.indexOf(x)===i));return{kind:'choice',q:`Becsüld meg ${u===10?'tízesekre':'százasokra'} kerekítve!`,big:op2(a,o,b),f:1,...c,ex:`${a} ≈ ${ra}, ${b} ≈ ${rb}, ezért a becslés: ${ra} ${o} ${rb} = ${est}.`}};
 /* negatív számok */
 function thermo(t){const y=v=>120-(v+20)*2.5;let s=`<svg class="nl" viewBox="0 0 120 150" style="max-width:140px"><rect x="50" y="10" width="20" height="112" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="132" r="14" fill="#e5484d" stroke="currentColor" stroke-width="2"/><rect x="55" y="${y(t)}" width="10" height="${130-y(t)}" fill="#e5484d"/>`;
@@ -6362,10 +6363,10 @@ const AN={
   return AN._svg(220,180,g.join('')+`<path d="M30,150 L70,150 L70,110 L50,90 L30,110 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" class="an-grow" style="--k:${k}"/>`,240)},
  /* írásbeli művelet: a végeredmény jegyei jobbról balra jelennek meg */
  col(rows,res,carry){const w=Math.max(...rows.map(r=>r.length),res.length);const fs=26,cw=18,x0=20;let t='',y=30;
-  if(carry){t+=carry.split('').map((c,i)=>c.trim()?`<text x="${x0+(w-carry.length+i)*cw+cw*.75}" y="${y-8}" font-size="13" fill="#e8590c" font-weight="800" class="an-p" style="--d:${((carry.length-1-i)*.9+.4).toFixed(2)}s">${c}</text>`:'').join('');y+=4}
-  rows.forEach(r=>{t+=`<text x="${x0+(w-r.length)*cw}" y="${y+fs-6}" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" fill="#223">${r.replace(/ /g,' ')}</text>`;y+=fs+2});
+  if(carry){t+=carry.split('').map((c,i)=>c.trim()?`<text x="${x0+(w-carry.length+i)*cw+cw/2}" y="${y-8}" text-anchor="middle" font-size="14" fill="#e8590c" font-weight="800" class="an-p" style="--d:${((carry.length-1-i)*.9+.4).toFixed(2)}s">${c}</text>`:'').join('');y+=4}
+  rows.forEach(r=>{r.split('').forEach((c,i)=>{if(c.trim())t+=`<text x="${x0+(w-r.length+i)*cw+cw/2}" y="${y+fs-6}" text-anchor="middle" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" fill="#223">${c}</text>`});y+=fs+2});
   t+=`<line x1="${x0-4}" y1="${y+2}" x2="${x0+w*cw+6}" y2="${y+2}" stroke="#223" stroke-width="2"/>`;y+=4;
-  res.split('').forEach((c,i)=>{t+=`<text x="${x0+(w-res.length+i)*cw}" y="${y+fs-4}" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" font-weight="800" fill="#1f4fd6" class="an-p" style="--d:${((res.length-1-i)*.9).toFixed(2)}s">${c}</text>`});
+  res.split('').forEach((c,i)=>{if(c.trim())t+=`<text x="${x0+(w-res.length+i)*cw+cw/2}" y="${y+fs-4}" text-anchor="middle" font-size="${fs}" font-family="ui-monospace,Menlo,monospace" font-weight="800" fill="#1f4fd6" class="an-p" style="--d:${((res.length-1-i)*.9).toFixed(2)}s">${c}</text>`});
   return AN._svg(x0+w*cw+30,y+fs+6,t,x0+w*cw+60)},
  /* hőmérő: a higanyszál az egyik értékről a másikra mozog */
  thermo(a,b){const y=v=>118-(v+10)*3.5,sf=v=>((130-y(v))/117).toFixed(3);let t=`<rect x="44" y="8" width="18" height="118" rx="9" fill="#fff" stroke="#334" stroke-width="2"/><circle cx="53" cy="132" r="13" fill="#e03131"/>`;
@@ -7892,6 +7893,226 @@ A('m1szov20',[
  {ic:'🧠',h:'Próbáld ki!',t:'Kavics papa 12 virágot ültetett, aztán még 5-öt. Mennyit ültetett összesen?'+LK.try('12 + 5','<b>17 virágot</b>')},
 ]);}
 
+/* ---- IRAS: írásbeli műveletek lépésenkénti, „kézzel írt” bemutatója ----
+   IRAS.html(op,args): op = 'add' [n1,n2,...] | 'sub' [a,b] | 'mul' [a,m] (m egy- vagy kétjegyű) | 'div' [a,d] (d egyjegyű)
+   Minden lépésnél egy-egy új számjegy jelenik meg a helyén, alatta mondatban a magyarázat. Gombok: vissza, következő, lejátszás. */
+const IRAS=(()=>{
+ const NEV=['Egyesek','Tízesek','Százasok','Ezresek','Tízezresek'];
+ const back=n=>{n=Math.abs(n);if(n%10)return[3,6,8].includes(n%10);if(n===0)return true;if(n%100)return[20,30,60,80].includes(n%100);return n%1000!==0};
+ const ACC=n=>{const d=n%10;if(d)return{1:'et',2:'t',3:'at',4:'et',5:'öt',6:'ot',7:'et',8:'at',9:'et'}[d];return n===0?'t':back(n)?'at':'et'};
+ const HOZ=n=>back(n)?'hoz':(n%10===2||n%10===5)?'höz':'hez';
+ const RA=n=>back(n)?'ra':'re';
+ const BAN=n=>back(n)?'ban':'ben';
+ const BOL=n=>back(n)?'ból':'ből';
+ const SZOR=n=>back(n)?'szor':(n%10===5)?'ször':'szer';
+ const A=n=>artN(n),Ac=n=>{const a=artN(n);return a[0].toUpperCase()+a.slice(1)};
+ const dg=n=>String(n).split('').map(Number);
+ /* ---------- elrendezés-építő ---------- */
+ const mk=()=>{const L={els:[],steps:[],W:0,R:0};
+  L.d=(r,c,v,s,cls)=>{L.els.push({t:'d',r,c,v:String(v),s,cls});L.W=Math.max(L.W,c+1);L.R=Math.max(L.R,r+1)};
+  L.o=(r,c,v,s)=>{L.els.push({t:'o',r,c,v,s});L.W=Math.max(L.W,c+1);L.R=Math.max(L.R,r+1)};
+  L.sm=(r,c,v,s,pos)=>L.els.push({t:'s',r,c,v:String(v),s,pos});
+  L.ln=(r,c1,c2,s)=>L.els.push({t:'l',r,c1,c2,s});
+  L.ar=(r1,r2,c,s)=>L.els.push({t:'a',r1,r2,c,s});
+  L.st=(cap,hl)=>{L.steps.push({cap,hl:hl||[]});return L.steps.length-1};
+  return L};
+ /* ---------- összeadás ---------- */
+ const add=ns=>{const L=mk(),S=ns.reduce((a,b)=>a+b,0),ds=ns.map(n=>dg(n).reverse()),sd=dg(S).reverse(),n=Math.max(sd.length,...ds.map(x=>x.length)),col=p=>n-p,k=ns.length;
+  const s0=L.st('Írjuk egymás alá a számokat: egyes az egyes alá, tízes a tízes alá. Az egyesektől kezdünk, jobbról balra haladunk.');
+  ds.forEach((x,i)=>x.forEach((v,p)=>L.d(1+i,col(p),v,s0)));L.o(k,0,'+',s0);L.ln(k,0,n,s0);
+  let cin=0;
+  for(let p=0;p<sd.length;p++){const here=ds.map(x=>x[p]).filter(v=>v!==undefined),tot=here.reduce((a,b)=>a+b,0)+cin,w=tot%10,c=Math.floor(tot/10);
+   const hl=ds.map((x,i)=>x[p]!==undefined?[1+i,col(p)]:null).filter(Boolean);let cap;
+   if(!here.length)cap=`${NEV[p]||'Következő oszlop'}: itt csak a továbbvitt ${cin} van, ezt leírjuk.`;
+   else{cap=`${NEV[p]||'Következő oszlop'}: ${here.join(' + ')}${cin?` + ${cin} (a továbbvitt)`:''} = ${tot}. `;
+    cap+=c?`Leírjuk ${A(w)} ${w}-${ACC(w)}, ${A(c)} ${c}-${ACC(c)} pedig továbbvisszük a következő oszlop fölé.`:`Leírjuk ${A(w)} ${w}-${ACC(w)}.`}
+   if(!here.length&&cin>=10){/* nem fordul elő */}
+   const s=L.st(cap,hl);
+   if(!here.length){L.d(k+1,col(p),tot,s,'res');cin=0;continue}
+   L.d(k+1,col(p),w,s,'res');if(c&&p+1<sd.length)L.sm(1,col(p+1),c,s,'up');cin=c}
+  L.st(`Kész! ${ns.join(' + ')} = <b>${S}</b>.`,sd.map((v,p)=>[k+1,col(p)]));
+  return L};
+ /* ---------- kivonás pótlással ---------- */
+ const sub=(a,b)=>{const L=mk(),D=a-b,da=dg(a).reverse(),db=dg(b).reverse(),dl=String(D).length,n=da.length,col=p=>n-p;
+  const s0=L.st('Írjuk egymás alá a számokat: egyes az egyes alá, tízes a tízes alá. Pótlással számolunk: alulról felfelé kérdezzük, mennyi kell még. Az egyesektől kezdünk.');
+  da.forEach((v,p)=>L.d(1,col(p),v,s0));db.forEach((v,p)=>L.d(2,col(p),v,s0));L.o(2,0,'−',s0);L.ln(2,0,n,s0);
+  let cin=0;
+  for(let p=0;p<n;p++){const x=da[p],y=db[p],hl=[[1,col(p)]];if(y!==undefined)hl.push([2,col(p)]);let cap=(NEV[p]||'Következő oszlop')+': ',d,co=0;
+   if(y===undefined&&!cin){d=x;cap+=`a kivonandóban itt nincs jegy, ezért ${A(x)} ${x}-${ACC(x)} egyszerűen leírjuk.`}
+   else{const t=(y||0)+cin;if(cin)cap+=y!==undefined?`${y} + a maradt ${cin} = ${t}. `:`itt csak a maradt ${cin} van. `;
+    if(t<=x){d=x-t;cap+=`${t}-${HOZ(t)} mennyi kell, hogy ${x} legyen? ${d}.`}
+    else{d=x+10-t;co=1;cap+=`${t}-${HOZ(t)} mennyi kell, hogy ${x} legyen? Így nem megy, ezért ${x+10}-${RA(x+10)} pótolunk: ${t} + ${d} = ${x+10}.`}
+    if(p>=dl&&d===0)cap+=' A szám elejére nem írunk 0-t.';else cap+=` Leírjuk ${A(d)} ${d}-${ACC(d)}.`;
+    if(co)cap+=' Mivel 10-zel többre pótoltunk, marad 1. Ezt a kivonandó következő jegyéhez adjuk (kis piros szám).'}
+   const s=L.st(cap,hl);if(!(p>=dl&&d===0))L.d(3,col(p),d,s,'res');if(co)L.sm(2,col(p+1),1,s,'ul');cin=co}
+  L.st(`Kész! ${a} − ${b} = <b>${D}</b>. Ellenőrzés: ${D} + ${b} = ${a}.`,dg(D).map((v,i)=>[3,n-dl+1+i]));
+  return L};
+ /* ---------- szorzás (egy- vagy kétjegyű szorzó) ---------- */
+ const mul=(a,m)=>{const L=mk(),ad=dg(a),la=ad.length,md=dg(m),lm=md.length,R=a*m;
+  if(lm===1){const rd=dg(R),o=Math.max(0,rd.length-la),col=p=>o+la-1-p,ar=[...ad].reverse();
+   const s0=L.st('Az egyesektől kezdünk, jobbról balra haladunk. A szorzandó minden jegyét megszorozzuk a szorzóval.');
+   ad.forEach((v,i)=>L.d(1,o+i,v,s0));L.o(1,o+la,'·',s0);L.d(1,o+la+1,m,s0);L.ln(1,0,o+la+1,s0);
+   let cin=0;
+   for(let p=0;p<la;p++){const x=ar[p],pr=m*x+cin,last=p===la-1;let cap=`${NEV[p]}: ${m} · ${x} = ${m*x}${cin?`, meg a fejben tartott ${cin}: ${pr}`:''}. `;
+    if(last)cap+=pr>=10?`Ez volt az utolsó jegy, ezért az egészet leírjuk: ${pr}.`:`Leírjuk ${A(pr)} ${pr}-${ACC(pr)}.`;
+    else cap+=pr>=10?`Leírjuk ${A(pr%10)} ${pr%10}-${ACC(pr%10)}, ${A(Math.floor(pr/10))} ${Math.floor(pr/10)}-${ACC(Math.floor(pr/10))} fejben tartjuk.`:`Leírjuk ${A(pr)} ${pr}-${ACC(pr)}.`;
+    const s=L.st(cap,[[1,col(p)],[1,o+la+1]]);
+    if(last)dg(pr).reverse().forEach((v,i)=>L.d(2,col(p+i),v,s,'res'));else{L.d(2,col(p),pr%10,s,'res');if(pr>=10)L.sm(1,col(p+1),Math.floor(pr/10),s,'up')}
+    cin=Math.floor(pr/10)}
+   L.st(`Kész! ${a} · ${m} = <b>${R}</b>.`,rd.map((v,i)=>[2,col(rd.length-1-i)]));return L}
+  /* kétjegyű szorzó: a szorzó jegyeivel egyenként szorzunk, a nagyobb helyiértékkel kezdve */
+  const P=md.map(v=>a*v),endc=j=>la+1+j,sumEnd=la+lm;
+  let o=0;P.forEach((v,j)=>{o=Math.max(o,String(v).length-1-endc(j))});o=Math.max(o,String(R).length-1-sumEnd);
+  const s0=L.st(`Kétjegyű szorzónál a szorzó jegyeivel egyenként szorzunk, a nagyobb helyiértéken kezdve. Minden részeredmény utolsó jegye a szorzó azon jegye alá kerül, amellyel éppen szorzunk.`);
+  ad.forEach((v,i)=>L.d(1,o+i,v,s0));L.o(1,o+la,'·',s0);md.forEach((v,j)=>L.d(1,o+endc(j),v,s0));L.ln(1,0,o+sumEnd,s0);
+  const ar=[...ad].reverse();
+  md.forEach((mv,j)=>{let cin=0;const row=2+j,E=o+endc(j);
+   if(mv===0){const s=L.st(`Most a szorzó ${j===0?'első':'második'} jegyével, a 0-val szorzunk. Bármit 0-val szorzunk, 0 lesz, ezért ebbe a sorba csak egy 0-t írunk, a szorzó 0-ja alá.`,[[1,E]]);L.d(row,E,0,s,'res');return}
+   for(let p=0;p<la;p++){const x=ar[p],pr=mv*x+cin,last=p===la-1;
+    let cap=(p===0?`Most a szorzó ${j===0?'első':'második'} jegyével, ${A(mv)} ${mv}-${({0:'val',1:'gyel',2:'vel',3:'mal',4:'gyel',5:'tel',6:'tal',7:'tel',8:'cal',9:'cel'})[mv]} szorzunk. Az eredmény utolsó jegye ${A(mv)} ${mv} alá kerül. `:'')+`${mv} · ${x} = ${mv*x}${cin?`, meg a fejben tartott ${cin}: ${pr}`:''}. `;
+    if(last)cap+=pr>=10?`Ez volt az utolsó jegy, ezért az egészet leírjuk: ${pr}.`:`Leírjuk ${A(pr)} ${pr}-${ACC(pr)}.`;
+    else cap+=pr>=10?`Leírjuk ${A(pr%10)} ${pr%10}-${ACC(pr%10)}, ${A(Math.floor(pr/10))} ${Math.floor(pr/10)}-${ACC(Math.floor(pr/10))} fejben tartjuk.`:`Leírjuk ${A(pr)} ${pr}-${ACC(pr)}.`;
+    const s=L.st(cap,[[1,o+(la-1-p)],[1,E]]);
+    if(last)dg(pr).reverse().forEach((v,i)=>L.d(row,E-p-i,v,s,'res'));else L.d(row,E-p,pr%10,s,'res');cin=Math.floor(pr/10)}});
+  /* összeadás */
+  const rows=P.map((v,j)=>({ds:dg(v).reverse(),E:o+endc(j),r:2+j})),SR=2+lm,SE=o+sumEnd,sd=dg(R).reverse();
+  let cin=0;
+  for(let p=0;p<sd.length;p++){const c=SE-p,here=rows.map(x=>{const i=x.E-c;return i>=0&&i<x.ds.length?[x.r,c,x.ds[i]]:null}).filter(Boolean),tot=here.reduce((s,x)=>s+x[2],0)+cin,w=tot%10,cc=Math.floor(tot/10);
+   let cap=(p===0?'Most összeadjuk a részeredményeket, jobbról balra. ':'');
+   if(!here.length)cap+=`Itt csak a továbbvitt ${cin} van, ezt leírjuk.`;
+   else if(here.length===1&&!cin)cap+=`Ebben az oszlopban csak ${A(here[0][2])} ${here[0][2]} van, ezt leírjuk.`;
+   else cap+=`${here.map(x=>x[2]).join(' + ')}${cin?` + ${cin} (a továbbvitt)`:''} = ${tot}. `+(cc?`Leírjuk ${A(w)} ${w}-${ACC(w)}, ${A(cc)} ${cc}-${ACC(cc)} továbbvisszük.`:`Leírjuk ${A(w)} ${w}-${ACC(w)}.`);
+   const s=L.st(cap,here.map(x=>[x[0],x[1]]));if(p===0)L.ln(SR-1,0,o+sumEnd,s);
+   L.d(SR,c,here.length?w:tot,s,'res');cin=here.length?cc:0}
+  L.st(`Kész! ${a} · ${m} = <b>${R}</b>.`,sd.map((v,p)=>[SR,SE-p]));
+  return L};
+ /* ---------- osztás egyjegyű osztóval ---------- */
+ const div=(a,d)=>{const L=mk(),ad=dg(a),n=ad.length,Q=Math.floor(a/d),R=a%d,qc=n+3;
+  const s0=L.st(`Írjuk fel: ${a} : ${d} =. Az osztást balról, a legnagyobb helyiértéken kezdjük.`);
+  ad.forEach((v,i)=>L.d(1,i,v,s0));L.o(1,n,':',s0);L.d(1,n+1,d,s0);L.o(1,n+2,'=',s0);
+  let pos=0,cur=ad[0];
+  if(cur<d&&n>1){pos=1;cur=ad[0]*10+ad[1];L.st(`Az első jegyben, ${A(ad[0])} ${ad[0]}-${BAN(ad[0])}, nincs meg ${A(d)} ${d}. Ezért az első két jegyből, ${A(cur)} ${cur}-${BOL(cur)} indulunk.`,[[1,0],[1,1]])}
+  else L.st(`Az első jegyből, ${A(cur)} ${cur}-${BOL(cur)} indulunk.`,[[1,0]]);
+  let row=1,cells=pos===1?[[1,0],[1,1]]:[[1,0]],qi=0;
+  while(true){const q=Math.floor(cur/d),r=cur-q*d;
+   let s=L.st(q>0?`${Ac(cur)} ${cur}-${BAN(cur)} ${A(d)} ${d} megvan ${q}-${SZOR(q)}, mert ${q} · ${d} = ${q*d}.${r>0?` (${q+1} · ${d} = ${(q+1)*d} már több lenne.)`:''} ${Ac(q)} ${q}-${ACC(q)} a hányadosba írjuk.`:`${Ac(cur)} ${cur}-${BAN(cur)} nincs meg ${A(d)} ${d}, ezért a hányadosba 0-t írunk.`,[...cells,[1,n+1]]);
+   L.d(1,qc+qi,q,s,'res');qi++;
+   const dd=ad[pos];
+   s=L.st(`Pótlással: ${q*d}-${HOZ(q*d)} mennyi kell, hogy ${cur} legyen? ${r}. Ez a maradék, ezt ${A(dd)} ${dd} alá írjuk.`,cells);
+   L.d(row+1,pos,r,s,'rem');row++;
+   if(pos<n-1){const nd=ad[pos+1],c2=r*10+nd;
+    s=L.st(`Lehozzuk a következő jegyet, ${A(nd)} ${nd}-${ACC(nd)}, és a maradék mellé írjuk. Így ${c2} lett.`,[[1,pos+1]]);
+    L.ar(1,row,pos+1,s);L.d(row,pos+1,nd,s,'down');pos++;cur=c2;cells=[[row,pos-1],[row,pos]]}
+   else break}
+  L.st(`Elfogyott a szám, kész vagyunk! ${a} : ${d} = <b>${Q}</b>${R?`, és a maradék <b>${R}</b>`:''}. Ellenőrzés: ${Q} · ${d}${R?` + ${R}`:''} = ${a}.`,[...dg(Q).map((v,i)=>[1,qc+(qi-String(Q).length)+i]),[row,pos]]);
+  return L};
+
+ /* ---------- tükrözés négyzetrácson: x1,y1,x2,y2,x3,y3,tengely-x ---------- */
+ const tuk=v=>{const ax=v[6],P=[[v[0],v[1]],[v[2],v[3]],[v[4],v[5]]],N=['A','B','C'],M=P.map(([x,y])=>[2*ax-x,y]),L={els:[],steps:[]};
+  L.st=(cap)=>{L.steps.push({cap,hl:[]});return L.steps.length-1};
+  L.st('Itt a <b style="color:#e03131">piros szaggatott vonal</b> a tükörtengely. Balra egy háromszög van: A, B, C. Tükrözzük a tengelyre! Pontról pontra haladunk.');
+  const ev=[];P.forEach(([x,y],i)=>{const d=ax-x;ev.push({i,ph:1,s:L.st(`Az ${N[i]==='A'?'':''}${N[i]} pont ${d} kockára van a tengelytől. Számold meg a kis számokat!`.replace('Az B','A B').replace('Az C','A C'))});ev.push({i,ph:2,s:L.st(`A túloldalon is ${d} kockát lépünk a tengelytől. Itt lesz a tükörkép: ${N[i]}'.`)})});
+  L.st("Végül összekötjük az A', B', C' pontokat. Kész a tükörkép! Minden pont ugyanannyira van a tengelytől, mint az eredeti, csak a másik oldalon.");
+  const W=10,H=5,cs=30,ox=12,oy=14,X=x=>ox+x*cs,Y=y=>oy+y*cs,cx=P.reduce((s,p)=>s+p[0],0)/3,cy=P.reduce((s,p)=>s+p[1],0)/3,off=(x,y,m)=>{const dx=Math.sign((m?2*ax-x:x)-(m?2*ax-cx:cx))||1,dy=Math.sign(y-cy)||-1;return[dx*13,dy*13+5]};
+  L.drawFn=k=>{let g='';for(let i=0;i<=W;i++)g+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(H)}" stroke="#d5dcea" stroke-width="1"/>`;for(let j=0;j<=H;j++)g+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(W)}" y2="${Y(j)}" stroke="#d5dcea" stroke-width="1"/>`;
+   g+=`<line x1="${X(ax)}" y1="${Y(0)-6}" x2="${X(ax)}" y2="${Y(H)+6}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 5"/>`;
+   const tri=(Q,col,fill)=>`<polygon points="${Q.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${fill}" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+   g+=tri(P,'#1f4fd6','#1f4fd622');
+   const last=L.steps.length-1;if(k===last)g+=`<g class="irs-new">${tri(M,'#2f9e44','#2f9e4422')}</g>`;
+   P.forEach(([x,y],i)=>{g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#1f4fd6"/><text x="${X(x)+off(x,y)[0]}" y="${Y(y)+off(x,y)[1]}" font-size="15" font-weight="800" fill="#1f4fd6" text-anchor="middle">${N[i]}</text>`});
+   ev.forEach(e=>{if(e.s>k)return;const [x,y]=P[e.i],d=ax-x,cur=e.s===k,col=cur?'#e8590c':'#adb5bd';
+    if(e.ph===1){g+=`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(ax)}" y2="${Y(y)}" stroke="${col}" stroke-width="3"/>`;if(cur)for(let t=1;t<=d;t++)g+=`<text class="irs-new" style="animation-delay:${(t-1)*.35}s" x="${X(x+t)-cs/2}" y="${Y(y)-6}" font-size="14" font-weight="800" fill="#e8590c" text-anchor="middle">${t}</text>`}
+    else{const mx=2*ax-x;g+=`<line x1="${X(ax)}" y1="${Y(y)}" x2="${X(mx)}" y2="${Y(y)}" stroke="${col}" stroke-width="3"/>`;if(cur)for(let t=1;t<=d;t++)g+=`<text class="irs-new" style="animation-delay:${(t-1)*.35}s" x="${X(ax+t)-cs/2}" y="${Y(y)-6}" font-size="14" font-weight="800" fill="#e8590c" text-anchor="middle">${t}</text>`;
+     g+=`<circle${cur?' class="irs-new"':''} cx="${X(mx)}" cy="${Y(y)}" r="5.5" fill="#2f9e44"/><text${cur?' class="irs-new"':''} x="${X(mx)+off(x,y,1)[0]+3}" y="${Y(y)+off(x,y,1)[1]}" font-size="15" font-weight="800" fill="#2f9e44" text-anchor="middle">${N[e.i]}'</text>`}});
+   return `<svg viewBox="0 0 ${X(W)+14} ${Y(H)+18}" width="100%" style="max-width:340px">${g}</svg>`};
+  return L};
+
+ /* ---------- számpiramis: 'pir' = alulról felépítjük; 'pirh' = [felső, bal alsó] → hiányzó alsó szám ---------- */
+ const pirDraw=(rows,known,hl,nw,qm)=>{const bw=70,bh=38,n=rows[0].length,W=n*bw+20,H=rows.length*bh+20;let g='';
+  rows.forEach((row,r)=>row.forEach((v,i)=>{const x=10+(r*bw/2)+i*bw,y=H-10-(r+1)*bh,key=r+','+i,on=known.has(key),h=hl.has(key),isN=nw===key;
+   g+=`<rect x="${x+2}" y="${y+2}" width="${bw-4}" height="${bh-4}" rx="6" fill="${h?'#ffe08a':on?'#fff4e6':'#f1f3f5'}" stroke="${h?'#e8590c':'#c9a27a'}" stroke-width="${h?3:2}"/>`;
+   if(on)g+=`<text${isN?' class="irs-new"':''} x="${x+bw/2}" y="${y+bh/2+8}" font-size="21" font-weight="800" fill="${isN?'#1f4fd6':'#1d2433'}" text-anchor="middle">${v}</text>`;
+   else if(qm&&qm.has(key))g+=`<text x="${x+bw/2}" y="${y+bh/2+8}" font-size="21" font-weight="800" fill="#e03131" text-anchor="middle">?</text>`}));
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${Math.min(340,W)}px">${g}</svg>`};
+ const pir=b=>{const rows=[b.slice()];while(rows[rows.length-1].length>1){const p=rows[rows.length-1];rows.push(p.slice(1).map((v,i)=>p[i]+v))}
+  const L={els:[],steps:[]},S=[];const st=(cap,known,hl,nw)=>{L.steps.push({cap});S.push({known:new Set(known),hl:new Set(hl),nw})};
+  const kn=b.map((v,i)=>'0,'+i);st('Ez egy <b>számpiramis</b>. Az alsó sorban vannak a számok. Minden téglába az alatta lévő <b>két szám összege</b> kerül. Alulról építjük fel!',kn,[]);
+  for(let r=1;r<rows.length;r++)rows[r].forEach((v,i)=>{const a=rows[r-1][i],c=rows[r-1][i+1];kn.push(r+','+i);st(`Nézd a két sárga téglát: ${a} + ${c} = ${v}. Ez kerül föléjük.`,kn,[(r-1)+','+i,(r-1)+','+(i+1)],r+','+i)});
+  st(`Kész a piramis! A csúcsán ${rows[rows.length-1][0]} áll.`,kn,[(rows.length-1)+',0']);
+  L.drawFn=k=>pirDraw(rows,S[k].known,S[k].hl,S[k].nw);return L};
+ const pirh=([top,a])=>{const rows=[[a,top-a],[top]],L={els:[],steps:[]},S=[];const st=(cap,known,hl,nw,qm)=>{L.steps.push({cap});S.push({known:new Set(known),hl:new Set(hl),nw,qm:new Set(qm||[])})};
+  st(`Most fordítva: felül ${top} áll, alatta ${a} és egy <b style="color:#e03131">hiányzó szám</b>. Tudjuk, hogy ${a} + ? = ${top}.`,['1,0','0,0'],[],null,['0,1']);
+  st(`A hiányzó számot <b>kivonással</b> kapjuk meg: a felső számból elvesszük az ismertet. ${top} − ${a} = ${top-a}.`,['1,0','0,0','0,1'],['1,0','0,0'],'0,1');
+  st(`Ellenőrzés: ${a} + ${top-a} = ${top}. Stimmel!`,['1,0','0,0','0,1'],['0,0','0,1']);
+  L.drawFn=k=>pirDraw(rows,S[k].known,S[k].hl,S[k].nw,S[k].qm);return L};
+
+ /* ---------- ügyes csoportosítás: 4 tag párokba, hogy kerek ezres/százas legyen ---------- */
+ const csop=v=>{const n=v.length;let pr=null;for(const u of [1000,100,10]){const P=[[0,1,2,3],[0,2,1,3],[0,3,1,2]].find(([a,b,c,d])=>(v[a]+v[b])%u===0&&(v[c]+v[d])%u===0);if(P){pr=P;break}}if(!pr)pr=[0,1,2,3];
+  const [a,b,c,d]=pr,s1=v[a]+v[b],s2=v[c]+v[d],T=s1+s2,L={els:[],steps:[]},S=[];const st=(cap,o)=>{L.steps.push({cap});S.push(o)};
+  st(`Ezt a négy számot kell összeadni: ${v.join(' + ')}. Sorban haladva nehéz lenne. Keressünk <b>párokat</b>, amelyek együtt <b>kerek</b> számot adnak!`,{p1:0,p2:0,t:0});
+  st(`${Ac(v[a])} ${v[a]}-${HOZ(v[a])} ${v[b]} kell, hogy ${s1} legyen: ${v[a]} + ${v[b]} = <b>${s1}</b>. Ez kerek szám!`,{p1:2,p2:0,t:0});
+  st(`${Ac(v[c])} ${v[c]}-${HOZ(v[c])} ${v[d]} kell, hogy ${s2} legyen: ${v[c]} + ${v[d]} = <b>${s2}</b>. Ez is kerek!`,{p1:1,p2:2,t:0});
+  st(`Most már könnyű összeadni a két kerek számot: ${s1} + ${s2} = <b>${T}</b>.`,{p1:1,p2:1,t:1});
+  st(`Miért szabad így? Az összeadásban a tagok <b>sorrendje felcserélhető</b>, és bármelyiket összeadhatjuk előbb. Az eredmény ugyanaz: ${T}.`,{p1:1,p2:1,t:1});
+  L.drawFn=k=>{const o=S[k],bw=66,gap=16,x0=10,y=92,X=i=>x0+i*(bw+gap),C1='#e8590c',C2='#2f9e44';let g='';
+   v.forEach((val,i)=>{const in1=i===a||i===b,in2=i===c||i===d,col=in1&&o.p1?C1:in2&&o.p2?C2:'#adb5bd',hl=(in1&&o.p1===2)||(in2&&o.p2===2);
+    g+=`<rect x="${X(i)}" y="${y-26}" width="${bw}" height="38" rx="9" fill="${hl?'#ffe08a':'#fff'}" stroke="${col}" stroke-width="3"/><text x="${X(i)+bw/2}" y="${y}" font-size="19" font-weight="800" fill="#1d2433" text-anchor="middle">${val}</text>`;
+    if(i<n-1)g+=`<text x="${X(i)+bw+gap/2}" y="${y}" font-size="18" font-weight="800" fill="#555" text-anchor="middle">+</text>`});
+   const arc=(i,j,up,col,lab,nw)=>{const x1=X(i)+bw/2,x2=X(j)+bw/2,yy=up?y-28:y+14,h=up?-(30+(j-i)*6):(30+(j-i)*6),m=(x1+x2)/2;return `<path${nw?' class="irs-arr"':''} d="M${x1} ${yy} Q${m} ${yy+h*1.6} ${x2} ${yy}" fill="none" stroke="${col}" stroke-width="3"/><text${nw?' class="irs-new"':''} x="${m}" y="${up?yy+h*0.8-6:yy+h*0.8+16}" font-size="18" font-weight="800" fill="${col}" text-anchor="middle">${lab}</text>`};
+   if(o.p1)g+=arc(a,b,true,C1,s1,o.p1===2);if(o.p2)g+=arc(c,d,false,C2,s2,o.p2===2);
+   if(o.t)g+=`<text class="${k===3?'irs-new':''}" x="${X(0)+(n*(bw+gap)-gap)/2}" y="${y+100}" font-size="22" font-weight="800" text-anchor="middle"><tspan fill="${C1}">${s1}</tspan><tspan fill="#555"> + </tspan><tspan fill="${C2}">${s2}</tspan><tspan fill="#555"> = </tspan><tspan fill="#1f4fd6">${T}</tspan></text>`;
+   return `<svg viewBox="0 0 ${X(n)-gap+10} 205" width="100%" style="max-width:340px">${g}</svg>`};
+  return L};
+
+ /* ---------- hányféle sorrend? 3 gyerek összes sorrendje, lépésenként ---------- */
+ const sorr=()=>{const K=[['A','Anna','#e03131'],['B','Bence','#1f4fd6'],['C','Csilla','#2f9e44']],L={els:[],steps:[]},S=[];const st=(cap,o)=>{L.steps.push({cap});S.push(o)};
+  st('Három gyerek, <b style="color:#e03131">Anna</b>, <b style="color:#1f4fd6">Bence</b> és <b style="color:#2f9e44">Csilla</b> sorba áll. Hányféle sorrendben állhatnak? Írjuk fel mindet!',{g:0});
+  st('Az <b>első helyre</b> bárki állhat a 3 gyerek közül. Ezért 3 csoportunk lesz: Anna, Bence vagy Csilla áll elöl.',{g:3,r:0});
+  st('Ha <b style="color:#e03131">Anna</b> áll elöl, a második helyre már csak <b>2</b> gyerek maradt: Bence vagy Csilla. A harmadik helyre az áll, aki maradt. Ez 2 sorrend.',{g:3,r:1,hl:0});
+  st('Ha <b style="color:#1f4fd6">Bence</b> áll elöl, ugyanígy 2 sorrend van.',{g:3,r:2,hl:1});
+  st('Ha <b style="color:#2f9e44">Csilla</b> áll elöl, megint 2 sorrend van.',{g:3,r:3,hl:2});
+  st('Számoljuk össze! 3 csoport, mindegyikben 2 sorrend: 3 · 2 = <b>6</b>. Így is írhatjuk: 3 · 2 · 1 = 6, mert az első helyre 3, a másodikra 2, az utolsóra már csak 1 gyerek állhat.',{g:3,r:3,sum:1});
+  st('Ha <b>4</b> gyerek áll sorba: az első helyre 4, a másodikra 3, a harmadikra 2, az utolsóra 1 gyerek állhat. 4 · 3 · 2 · 1 = <b>24</b> sorrend. Ezt már nem rajzoljuk le, de kiszámolni könnyű!',{g:3,r:3,sum:2});
+  L.drawFn=k=>{const o=S[k],gw=112,cx=g=>12+g*gw+gw/2,R=12;let g='';
+   if(!o.g){K.forEach((c,i)=>{const x=80+i*90;g+=`<circle cx="${x}" cy="70" r="26" fill="${c[2]}"/><text x="${x}" y="79" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">${c[0]}</text><text x="${x}" y="118" font-size="14" font-weight="700" fill="${c[2]}" text-anchor="middle">${c[1]}</text>`})}
+   else K.forEach((f,gi)=>{const x=cx(gi),act=o.hl===gi;g+=`<rect x="${x-gw/2+4}" y="8" width="${gw-8}" height="${o.r>gi?150:52}" rx="12" fill="${act?'#fff4d6':'#f8f9fb'}" stroke="${act?'#e8590c':'#dde3ee'}" stroke-width="${act?3:1.5}"/>`;
+    g+=`<text x="${x}" y="26" font-size="11.5" fill="#666" text-anchor="middle">elöl: ${f[1]}</text><circle cx="${x}" cy="${40}" r="${R}" fill="${f[2]}"/><text x="${x}" y="45" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${f[0]}</text>`;
+    if(o.r>gi){const rest=K.filter(z=>z!==f);[[f,rest[0],rest[1]],[f,rest[1],rest[0]]].forEach((ord,ri)=>{const y=86+ri*44;ord.forEach((z,pi)=>{const xx=x-30+pi*30;g+=`<circle${act?' class="irs-new"':''} cx="${xx}" cy="${y}" r="${R}" fill="${z[2]}"/><text${act?' class="irs-new"':''} x="${xx}" y="${y+5}" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${z[0]}</text>`})})}});
+   if(o.sum)g+=`<text class="${o.sum===1&&k===5?'irs-new':''}" x="${12+1.5*gw}" y="190" font-size="20" font-weight="800" fill="#1f4fd6" text-anchor="middle">${o.sum===1?'3 · 2 · 1 = 6 sorrend':'4 · 3 · 2 · 1 = 24 sorrend'}</text>`;
+   return `<svg viewBox="0 0 ${24+3*gw} 205" width="100%" style="max-width:340px">${g}</svg>`};
+  return L};
+ const B={sorr:x=>sorr(x),csop:x=>csop(x),pir:x=>pir(x),pirh:x=>pirh(x),tuk:x=>tuk(x),add:x=>add(x),sub:x=>sub(x[0],x[1]),mul:x=>mul(x[0],x[1]),div:x=>div(x[0],x[1])},C={};
+ const lay=(op,args)=>{const k=op+':'+args.join(',');return C[k]||(C[k]=B[op](args))};
+ /* ---------- rajzolás ---------- */
+ const draw=(L,k)=>{if(L.drawFn)return L.drawFn(k);const cw=30,RH=44,top=40,lf=10,X=c=>lf+c*cw+cw/2,Y=r=>top+(r-1)*RH+22;let g='';
+  (L.steps[k].hl||[]).forEach(([r,c])=>{g+=`<rect x="${X(c)-cw/2+1}" y="${Y(r)-27}" width="${cw-2}" height="35" rx="7" fill="#ffe08a"/>`});
+  L.els.forEach(e=>{if(e.s>k)return;const nw=e.s===k&&k>0?' class="irs-new"':'';
+   if(e.t==='d'){const col=e.cls==='res'?'#1f4fd6':e.cls==='rem'?'#7048e8':e.cls==='down'?'#2b8a3e':'#1d2433';g+=`<text${nw} x="${X(e.c)}" y="${Y(e.r)}" font-size="28" font-weight="${e.cls?800:600}" fill="${col}" text-anchor="middle">${e.v}</text>`}
+   else if(e.t==='o')g+=`<text x="${X(e.c)}" y="${Y(e.r)}" font-size="26" font-weight="700" fill="#555" text-anchor="middle">${e.v}</text>`;
+   else if(e.t==='s')g+=e.pos==='ul'?`<text${nw} x="${X(e.c)-12}" y="${Y(e.r)-21}" font-size="15" font-weight="800" fill="#e03131" text-anchor="middle">${e.v}</text>`:`<text${nw} x="${X(e.c)}" y="${Y(e.r)-30}" font-size="16" font-weight="800" fill="#e03131" text-anchor="middle">${e.v}</text>`;
+   else if(e.t==='l')g+=`<line x1="${X(e.c1)-cw/2}" y1="${Y(e.r)+10}" x2="${X(e.c2)+cw/2}" y2="${Y(e.r)+10}" stroke="#1d2433" stroke-width="2.5"/>`;
+   else if(e.t==='a'&&e.s===k){const x=X(e.c)+cw/2-3,y1=Y(e.r1)+4,y2=Y(e.r2)-18;g+=`<path class="irs-arr" d="M${x} ${y1} L${x} ${y2}" stroke="#2b8a3e" stroke-width="2.5" fill="none" marker-end="url(#irsah)"/>`}});
+  const W=lf*2+L.W*cw,H=top+(L.R-1)*RH+14;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(340,W*1.15)}" style="max-width:100%"><defs><marker id="irsah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2b8a3e"/></marker></defs>${g}</svg>`};
+ const inner=(op,args,k)=>{const L=lay(op,args),N=L.steps.length;k=Math.max(0,Math.min(N-1,k));const end=k===N-1;
+  const cp=L.steps[k].cap.replace(/(\d) ([·+−:=]) (?=\d)/g,'$1&nbsp;$2&nbsp;').replace(/(\d) ([·+−:=]) (?=\d)/g,'$1&nbsp;$2&nbsp;').replace(/(\d)&nbsp;([·+−:])&nbsp;(\d+) =/g,'$1&nbsp;$2&nbsp;$3&nbsp;=');
+  return draw(L,k)+`<div class="irs-cap"><b>${k+1}. lépés (${N})</b> ${cp}</div><div class="irs-btns"><button class="sec" data-irs="prev"${k?'':' disabled'}>‹ Vissza</button>${end?'<button data-irs="restart">↺ Elölről</button>':'<button class="sec" data-irs="play">▶ Lejátszás</button><button data-irs="next">Következő lépés ›</button>'}</div>`};
+ const html=(op,args)=>`<div class="irs" data-op="${op}" data-a="${args.join(',')}" data-k="0">${inner(op,args,0)}</div>`;
+ const T=new WeakMap();
+ const go=(root,k)=>{const op=root.dataset.op,args=root.dataset.a.split(',').map(Number),N=lay(op,args).steps.length;k=Math.max(0,Math.min(N-1,k));root.dataset.k=k;root.innerHTML=inner(op,args,k);return k===N-1};
+ const stop=root=>{clearInterval(T.get(root));T.delete(root)};
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-irs]');if(!b)return;const root=b.closest('.irs');if(!root)return;e.preventDefault();e.stopPropagation();
+  const k=+root.dataset.k,act=b.dataset.irs;
+  if(act==='prev'){stop(root);go(root,k-1)}
+  else if(act==='next'){stop(root);go(root,k+1)}
+  else if(act==='restart'){stop(root);go(root,0)}
+  else if(act==='play'){if(T.has(root)){stop(root);go(root,k);return}
+   const op=root.dataset.op,N=lay(op,root.dataset.a.split(',').map(Number)).steps.length;let kk=k>=N-1?0:k;go(root,kk);
+   const tick=()=>{if(!root.isConnected){stop(root);return}kk++;const end=go(root,kk);const pb=root.querySelector('[data-irs="play"]');if(end)stop(root);else if(pb)pb.textContent='⏸ Megállít'};
+   T.set(root,setInterval(tick,2600));const pb=root.querySelector('[data-irs="play"]');if(pb)pb.textContent='⏸ Megállít'}},true);
+ return{html,lay,inner}})();
+globalThis.IRAS=IRAS;
+
 /* ---- 1. osztály, olvasás: betűnként szókártya, érdekesség, írás-tipp, próbáld ki + az új olvasmány-témák kártyái ---- */
 {const BD=[
  ['🍎 alma|🚗 autó|🪟 ablak|🍍 ananász','Az <b>a</b> az egyik leggyakoribb hangunk. Tátsd ki a szád, és már mondod is: aaa!','A kis <b>a</b>: egy kerek has, jobb oldalán egy pálcikával.'],
@@ -8123,12 +8344,12 @@ RW('m4irossz',8,'Ellenőrzés','Kivonás után add össze a különbséget és a
 const SZK={S:'#e8590c',T:'#2f9e44',E:'#1f4fd6',M:'#e03131'},SZC=(c,t)=>`<b style="color:${c}">${t}</b>`;
 const RAJZ_SZOR=()=>{const d=(x,y,t,c,fs=30,w=700)=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="${w}" fill="${c}" text-anchor="middle" font-family="monospace">${t}</text>`;
  return `<svg viewBox="0 0 300 175" width="100%" style="max-width:320px;display:block;margin:6px auto">`
- +d(150,22,'S','#888',13,600)+d(180,22,'T','#888',13,600)+d(210,22,'E','#888',13,600)
+ +d(150,22,'Sz','#888',13,600)+d(180,22,'T','#888',13,600)+d(210,22,'E','#888',13,600)
  +d(150,46,'1',SZK.M,16)+d(180,46,'1',SZK.M,16)
  +d(150,78,'2',SZK.S)+d(180,78,'4',SZK.T)+d(210,78,'3',SZK.E)+d(240,78,'·','#222')+d(270,78,'4','#222')
  +`<line x1="132" y1="92" x2="286" y2="92" stroke="#222" stroke-width="2.5"/>`
  +d(150,126,'9',SZK.S)+d(180,126,'7',SZK.T)+d(210,126,'2',SZK.E)
- +d(150,160,'S = százasok · T = tízesek · E = egyesek','#666',11.5,500).replace('x="150"','x="150"')
+ +d(150,160,'Sz = százasok · T = tízesek · E = egyesek','#666',11.5,500).replace('x="150"','x="150"')
  +`</svg>`};
 RW('m4irszor1',1,'1. lépés: egyesek','Számoljuk ki: <b>243 · 4</b>. Az egyesektől indulunk, jobbról balra. A kis piros szám a fejben tartott szám.'+RAJZ_SZOR()+EX(`1. ${SZC(SZK.E,'Egyesek')}: 4 · 3 = 12. Leírjuk a ${SZC(SZK.E,'2')}-t, az 1-et fejben tartjuk.<br>2. ${SZC(SZK.T,'Tízesek')}: 4 · 4 = 16. Hozzáadjuk a fejben tartott 1-et: 17. Leírjuk a ${SZC(SZK.T,'7')}-et, az 1-et megint fejben tartjuk.<br>3. ${SZC(SZK.S,'Százasok')}: 4 · 2 = 8. Hozzáadjuk a fejben tartott 1-et: 9. Leírjuk a ${SZC(SZK.S,'9')}-et.<br>Eredmény: 243 · 4 = <b>972</b>`),'Példa lépésről lépésre: 243 · 4');
 RW('m4irszor1',6,'Előbb szorozz, aztán adj hozzá!','A fejben tartott számot mindig a szorzás <b>után</b> adod hozzá, nem előtte!'+EX('24 · 3 = ?<br>1. 3 · 4 = 12. Leírjuk a 2-t, az 1-et megjegyezzük.<br>2. 3 · 2 = 6, és ehhez adjuk hozzá az 1-et: 7.<br>Eredmény: <b>72</b>.<br>Rossz lenne előbb hozzáadni: (2 + 1) · 3 = 9 – így hibás lenne az eredmény.'));
@@ -8211,12 +8432,12 @@ const DEL=(id,hs)=>{if(TOP[id])TOP[id].learn=TOP[id].learn.filter(c=>!hs.include
 const OSZ=(a,op,b,r,cr={})=>{const d=(x,y,t,c,fs=30,w=700)=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="${w}" fill="${c}" text-anchor="middle" font-family="monospace">${t}</text>`;
  const R=op==='·'?190:240,cw=30,X=i=>R-i*cw,col=(n,y)=>String(n).split('').reverse().map((g,i)=>d(X(i),y,g,C[HK[i]]||'#222')).join('');
  const n=Math.max(String(a).length,String(r).length,op==='·'?0:String(b).length);let s='';
- for(let i=0;i<n;i++)s+=d(X(i),20,HK[i]==='Z'?'Ez':HK[i],'#999',12,600);
+ const LB={E:'E',T:'T',S:'Sz',Z:'E'};for(let i=0;i<n;i++)s+=d(X(i),20,LB[HK[i]],'#999',12,600);
  for(const k in cr)s+=op==='−'?d(X(HK.indexOf(k)),98,cr[k],C.M,15):d(X(HK.indexOf(k)),45,cr[k],C.M,16);
  let H;
  if(op==='·'){s+=col(a,78)+d(R+30,78,'·','#222')+d(R+60,78,b,'#222')+`<line x1="${X(n-1)-20}" y1="92" x2="${R+76}" y2="92" stroke="#222" stroke-width="2.5"/>`+col(r,126);H=160}
  else{const g=op==='−'?10:0;s+=col(a,78)+col(b,114+g)+d(X(n-1)-34,114+g,op,'#222')+`<line x1="${X(n-1)-50}" y1="${128+g}" x2="${R+18}" y2="${128+g}" stroke="#222" stroke-width="2.5"/>`+col(r,162+g);H=196+g}
- const lg=HK.slice(0,n).map(k=>`<tspan fill="${C[k]}">${k==='Z'?'Ez':k}</tspan> = ${NEV[k]}`).join(' · ');
+ const lg=HK.slice(0,n).map(k=>`<tspan fill="${C[k]}">${LB[k]}</tspan> = ${NEV[k]}`).reverse().join(' · ');
  return `<svg viewBox="0 0 300 ${H+14}" width="100%" style="max-width:320px;display:block;margin:6px auto">${s}<text x="150" y="${H+4}" font-size="11" fill="#666" text-anchor="middle">${lg}</text></svg>`};
 const PIROS='A kis piros szám a fejben tartott (továbbvitt) szám.',PIROSK='A kis piros szám a maradék: ezt a kivonandó következő jegyéhez adjuk.';
 
@@ -8243,6 +8464,79 @@ DEL('m3irszor',['2. Tízesek','3. Százasok']);
 RW('m4irossz',3,'Példa','Számoljuk ki: <b>3457 + 2186</b>. Jobbról balra haladunk. '+PIROS+OSZ(3457,'+',2186,5643,{T:1,S:1})+EX(`1. ${B('E','Egyesek')}: 7 + 6 = 13. Leírjuk a ${B('E','3')}-at, az 1-et továbbvisszük.<br>2. ${B('T','Tízesek')}: 5 + 8 = 13, meg a továbbvitt 1 = 14. Leírjuk a ${B('T','4')}-et, az 1-et továbbvisszük.<br>3. ${B('S','Százasok')}: 4 + 1 = 5, meg a továbbvitt 1 = 6. Leírjuk a ${B('S','6')}-ot.<br>4. ${B('Z','Ezresek')}: 3 + 2 = 5. Leírjuk az ${B('Z','5')}-öt.<br>Eredmény: 3457 + 2186 = <b>5643</b>`),'Példa lépésről lépésre: 3457 + 2186');
 RW('m4irossz',4,'Nézd, hogyan születik!','Mindig az <b>egyesekkel</b> kezdünk, jobbról balra. A kis szám fent a továbbvitt szám.{SVG}'+EX('476 + 358 = ?<br>1. Egyesek: 6 + 8 = 14. Leírjuk a 4-et, az 1-et továbbvisszük.<br>2. Tízesek: 7 + 5 = 12, meg a továbbvitt 1 = 13. Leírjuk a 3-at, az 1-et továbbvisszük.<br>3. Százasok: 4 + 3 = 7, meg a továbbvitt 1 = 8. Leírjuk a 8-at.<br>Eredmény: <b>834</b>'));
 RW('m4irossz',6,'Kivonás pótlással','Pótlással vonunk ki: azt kérdezzük, mennyi kell még.{SVG}'+EX('532 − 174 = ?<br>1. Egyesek: 4-hez mennyi kell, hogy 2 legyen? Nem megy, ezért 12-re pótolunk: 4 + 8 = 12. Leírjuk a 8-at, 1 marad.<br>2. Tízesek: a maradt 1-et a kivonandó tízeséhez adjuk: 7 + 1 = 8. 8-hoz mennyi kell, hogy 3 legyen? Nem megy, ezért 13-ra pótolunk: 8 + 5 = 13. Leírjuk az 5-öt, 1 marad.<br>3. Százasok: 1 + 1 = 2. 2-höz mennyi kell, hogy 5 legyen? 3. Leírjuk a 3-at.<br>Eredmény: <b>358</b>'));
+/* ---------- 4. osztály: szöveges feladatok – a 4 lépés egy kártyán ---------- */
+RW('m4szov1000',0,'1. Olvasd el kétszer!','Nézzük meg egy példán, hogyan oldunk meg egy szöveges feladatot!'+EX('„Kövecske 125 kavicsot gyűjtött, Bence 38-cal többet. Hány kavicsot gyűjtöttek együtt?”')+EX('<b>1. Olvasd el kétszer!</b><br>Először csak értsd meg a történetet. Másodszor keresd meg a számokat és a kérdést.<br><br><b>2. Írd ki az adatokat!</b><br>Kövecske: 125 kavics.<br>Bence: 38-cal több, mint Kövecske.<br>Kérdés: hány kavicsuk van együtt?<br><br><b>3. Tervezz és számolj!</b><br>Előbb kiszámoljuk, mennyit gyűjtött Bence: 125 + 38 = 163.<br>Aztán összeadjuk kettőjükét: 125 + 163 = 288.<br><br><b>4. Válaszolj mondattal!</b><br>Együtt <b>288</b> kavicsot gyűjtöttek.<br>Végül gondold át: lehet ennyi? Igen, ez reális.'),'Így oldj meg egy szöveges feladatot!');
+RW('m4szov1000',7,'Kétlépéses feladat','Van, amikor két számolás kell egymás után.'+EX('„Egy dobozban 24 kréta van. Vettünk 5 dobozt, és már 30 krétát elhasználtunk. Hány kréta maradt?”<br><br>1. lépés: Hány kréta volt összesen? 5 doboz, mindegyikben 24 kréta: 5 · 24 = 120 kréta.<br>2. lépés: Ebből elhasználtunk 30-at: 120 − 30 = 90.<br>Válasz: <b>90 kréta</b> maradt.'));
+DEL('m4szov1000',['2. Írd ki az adatokat!','3. Terv és számolás','4. Válasz mondattal']);
+{const L=TOP.m4szov1000&&TOP.m4szov1000.learn;const c=L&&L.find(c=>c.h==='Így oldj meg egy szöveges feladatot!');if(c)c.ic='🧭'}
+
+/* ---------- 3. osztály, környezet: a víz körforgása – minden kártya magában is érthető ---------- */
+RW('k3korf',0,'1. Párolgás','A víz körforgása így kezdődik: a <b>Nap</b> melegíti a tengerek, tavak, folyók vizét. A víz <b>elpárolog</b>, és a pára felszáll a magasba.','A víz körforgása 1.: párolgás');
+RW('k3korf',1,'2. Felhő','A víz körforgásában a felszálló pára fent a hidegben apró vízcseppekké sűrűsödik. Így lesz belőle <b>felhő</b>.','A víz körforgása 2.: felhő');
+RW('k3korf',2,'3. Csapadék','A víz körforgásában a felhő cseppjei egyre nagyobbak lesznek, aztán lehullanak: <b>eső, hó, jégeső</b>. Ezek együtt a <b>csapadék</b>.','A víz körforgása 3.: csapadék');
+RW('k3korf',3,'4. Vissza a tengerbe','A víz körforgásának utolsó része: a lehullott eső egy része a talajba szivárog, és forrásokat táplál. Más része patakokba, folyókba, végül a tengerbe jut. Ott a Nap újra felmelegíti, és minden kezdődik elölről.','A víz körforgása 4.: vissza a tengerbe');
+RW('szorzas',7,'Mértékegységeknél is','A 10-zel, 100-zal, 1000-rel szorzás és osztás az átváltásnál is segít.'+EX('1 m = 100 cm, ezért 45 m = 45 · 100 = <b>4500 cm</b>.<br>1 kg = 1000 g, ezért 6000 g = 6000 : 1000 = <b>6 kg</b>.')+LK.try('Hány centiméter 7 méter?','1 m = 100 cm, ezért 7 · 100 = <b>700 cm</b>.'));
+/* ---------- méretarány: 1 km = 100&nbsp;000 cm, vagyis 1 : 100&nbsp;000 ---------- */
+RW('m4nagyit',5,'A térkép kicsinyítés','A térkép a valóság kicsinyített képe. A <b>méretarány</b> megmutatja, hányszorosára kicsinyítettek.'+EX('Ha a térképen <b>1 cm</b> a valóságban <b>1 km</b>:<br>1 km = 1000 m<br>1 m = 100 cm<br>Ezért 1 km = 1000 · 100 = <b>100&nbsp;000 cm</b>.<br><br>Vagyis a térképen 1 cm a valóságban 100&nbsp;000 cm. A valóságot 100&nbsp;000-ed részére kicsinyítették.<br>Így írjuk: <b>1 : 100&nbsp;000</b><br>Így olvassuk: „egy a százezerhez”.')+LK.try('Ezen a térképen két falu 3 cm-re van egymástól. Milyen messze vannak a valóságban?','1 cm = 1 km, ezért 3 cm = <b>3 km</b>.'),'A térkép: kicsinyített kép');
+RW('k4nagyt',5,'Méretarány, légvonal','A <b>méretarány</b> megmutatja, hányszorosára kicsinyítették a valóságot a térképen.'+EX('<b>1 : 100&nbsp;000</b> („egy a százezerhez”): a térképen 1 cm a valóságban 100&nbsp;000 cm.<br>Mivel 1 km = 1000 m = 100&nbsp;000 cm, ezért a térképen 1 cm a valóságban <b>1 km</b>.')+'A <b>légvonal</b> két pont közötti egyenes távolság. A valódi út ennél általában hosszabb, mert kanyarog.');
+/* ---------- fák és közök: rajz 5 fával és a 4 közzel ---------- */
+{const L=TOP.m4szov1000&&TOP.m4szov1000.learn,c=L&&L.find(c=>c.h==='Fák és közök');
+ if(c){const X=[35,100,165,230,295];let g='';
+  const fa=x=>`<rect x="${x-3}" y="62" width="6" height="16" rx="2" fill="#8a5a2b"/><circle cx="${x}" cy="50" r="15" fill="#2f9e44"/><circle cx="${x-6}" cy="45" r="7" fill="#40c057"/><text x="${x}" y="96" font-size="12" font-weight="700" fill="#2b8a3e" text-anchor="middle">${X.indexOf(x)+1}. fa</text>`;
+  g+='<g transform="translate(0,24)">';X.forEach(x=>g+=fa(x));
+  for(let i=0;i<4;i++){const a=X[i]+4,b=X[i+1]-4,m=(a+b)/2;
+   g+=`<path d="M${a} 40 Q${m} 24 ${b} 40" fill="none" stroke="#e8590c" stroke-width="2.5"/><text x="${m}" y="13" font-size="12" font-weight="800" fill="#e8590c" text-anchor="middle">${i+1}. köz</text><text x="${m}" y="54" font-size="11" font-weight="700" fill="#555" text-anchor="middle">4 m</text>`}
+  g+=`<line x1="${X[0]}" y1="112" x2="${X[4]}" y2="112" stroke="#1f4fd6" stroke-width="2.5"/><path d="M${X[0]} 106v12M${X[4]} 106v12" stroke="#1f4fd6" stroke-width="2.5"/><text x="165" y="132" font-size="13" font-weight="800" fill="#1f4fd6" text-anchor="middle">4 köz · 4 m = 16 m</text></g>`;
+  c.t='Ha fák állnak egy sorban, a fák között eggyel <b>kevesebb</b> köz van, mint ahány fa.'+`<svg viewBox="0 0 330 165" width="100%" style="max-width:360px;display:block;margin:8px auto">${g}</svg>`+EX('5 fa áll egy sorban, a szomszédos fák 4 méterre vannak egymástól. Milyen messze van egymástól az első és az utolsó fa?<br><br>Számold meg a rajzon: 5 fa között <b>4 köz</b> van.<br>Minden köz 4 méter, ezért a távolság: 4&nbsp;·&nbsp;4&nbsp;=&nbsp;<b>16&nbsp;méter</b>.')+LK.try('Hány köz van 8 fa között?','Eggyel kevesebb, mint ahány fa: <b>7 köz</b>.')}}
+/* ---------- lépésenkénti, „kézzel írt” bemutató az írásbeli műveletekhez ---------- */
+{const IR=(id,h,t,nh)=>{const c=(TOP[id]&&TOP[id].learn||[]).find(c=>c.h===h);if(!c){(globalThis.RWMISS=globalThis.RWMISS||[]).push(id+':'+h);return}c.t=t;if(nh)c.h=nh;c.ic='✍️'};
+ const GO='Nyomd meg a <b>Következő lépés</b> gombot, és nézd, mi hova kerül! A <b>Lejátszás</b> magától végigmegy.';
+ IR('m3irossz','Példa lépésről lépésre: 257 + 168','Számoljuk ki írásban: <b>257 + 168</b>. '+GO+IRAS.html('add',[257,168]));
+ IR('m3irossz','Nézd, hogyan születik!','Így születik a <b>258 + 136</b> eredménye, jegyről jegyre:'+IRAS.html('add',[258,136]));
+ IR('m3irkiv','Példa lépésről lépésre: 532 − 217','Számoljuk ki írásban: <b>532 − 217</b>. '+GO+IRAS.html('sub',[532,217]));
+ IR('m3irkiv','Nézd, hogyan születik!','Így születik az <b>532 − 218</b> eredménye, jegyről jegyre:'+IRAS.html('sub',[532,218]));
+ IR('m3irszor','Példa lépésről lépésre: 124 · 3','Számoljuk ki írásban: <b>124 · 3</b>. '+GO+IRAS.html('mul',[124,3]));
+ IR('m3irszor','Nézd, hogyan születik!','Így születik a <b>234 · 3</b> eredménye, jegyről jegyre:'+IRAS.html('mul',[234,3]));
+ IR('m4irossz','Példa lépésről lépésre: 3457 + 2186','Számoljuk ki írásban: <b>3457 + 2186</b>. '+GO+IRAS.html('add',[3457,2186]));
+ IR('m4irossz','Nézd, hogyan születik!','Így születik a <b>476 + 358</b> eredménye, jegyről jegyre:'+IRAS.html('add',[476,358]));
+ IR('m4irossz','Kivonás pótlással','Pótlással vonunk ki: alulról felfelé kérdezzük, mennyi kell még. Nézd meg az <b>532 − 174</b> kivonást:'+IRAS.html('sub',[532,174]));
+ IR('m4irossz','Ha nulla van benne','A nullák helyén is ugyanúgy pótolunk. Nézd meg: <b>6004 − 2378</b>'+IRAS.html('sub',[6004,2378]));
+ IR('m4irszor1','Példa lépésről lépésre: 243 · 4','Számoljuk ki írásban: <b>243 · 4</b>. '+GO+IRAS.html('mul',[243,4]));
+ IR('m4irszor1','Nézd végig!','Így születik a <b>247 · 3</b> eredménye, jegyről jegyre:'+IRAS.html('mul',[247,3]));
+ IR('m4irszor1','Nulla a szorzandóban','Ha 0 van a számban, a fejben tartott számot ott is hozzá kell adni! Nézd meg: <b>608 · 4</b>'+IRAS.html('mul',[608,4]));
+ IR('m4irszor2','Példa: 34 · 26','Kétjegyű szorzónál előbb a szorzó első jegyével, aztán a másodikkal szorzunk, végül összeadjuk a két sort. '+GO+IRAS.html('mul',[34,26]),'Példa lépésről lépésre: 34 · 26');
+ IR('m4iroszt','Példa','Számoljuk ki írásban: <b>756 : 3</b>. '+GO+IRAS.html('div',[756,3]),'Példa lépésről lépésre: 756 : 3');
+ IR('m4iroszt','Ha az első jegy kicsi','Ha az osztandó első jegye <b>kisebb</b>, mint az osztó, akkor az első <b>két</b> jeggyel kezdjük. Nézd meg: <b>156 : 4</b>'+IRAS.html('div',[156,4]));
+ IR('m4iroszt','Még egy példa: 256 : 4','Még egy példa arra, amikor az első jegyben nincs meg az osztó: <b>256 : 4</b>'+IRAS.html('div',[256,4]));
+ IR('m4iroszt','Nulla a hányadosban','Ha egy lépésben nincs meg az osztó, a hányadosba <b>0</b>-t írunk. Nem szabad kihagyni! Nézd meg: <b>624 : 3</b>'+IRAS.html('div',[624,3]));
+ IR('m4iroszt','Szöveges példa maradékkal','„130 tojást 6-os dobozokba rakunk. Hány doboz telik meg?”'+IRAS.html('div',[130,6])+EX('<b>21 doboz</b> telik meg, és 4 tojás kimarad.'));
+}
+/* ---------- szögek: rajz a három szögfajtáról ---------- */
+{const c=(TOP.m4sokszog&&TOP.m4sokszog.learn||[]).find(c=>c.h==='Szögek');
+ if(c){const P=(vx,vy,deg,col,name,sub)=>{const L=86,r=Math.PI*deg/180,ex=vx+L*Math.cos(r),ey=vy-L*Math.sin(r),R=26,ax=vx+R*Math.cos(r),ay=vy-R*Math.sin(r);
+   let g=`<line x1="${vx}" y1="${vy}" x2="${vx+L+6}" y2="${vy}" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/><line x1="${vx}" y1="${vy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>`;
+   if(deg===90)g+=`<path d="M${vx} ${vy-20}h20v20" fill="${col}33" stroke="${col}" stroke-width="2.5"/><circle cx="${vx+10}" cy="${vy-10}" r="2.5" fill="${col}"/>`;
+   else{g+=`<path d="M${vx} ${vy}L${vx+R} ${vy}A${R} ${R} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}Z" fill="${col}44" stroke="${col}" stroke-width="2.5"/>`;g+=`<line x1="${vx}" y1="${vy}" x2="${vx}" y2="${vy-74}" stroke="#999" stroke-width="1.8" stroke-dasharray="5 5"/>`}
+   g+=`<circle cx="${vx}" cy="${vy}" r="4" fill="#1d2433"/><text x="188" y="${vy-40}" font-size="19" font-weight="800" fill="${col}">${name}</text><text x="188" y="${vy-18}" font-size="12.5" fill="#444">${sub}</text>`;return g};
+  const svg=`<svg viewBox="0 0 340 300" width="100%" style="max-width:340px;display:block;margin:8px auto">${P(95,90,45,'#2f9e44','hegyesszög','kisebb a derékszögnél')}${P(95,190,90,'#1f4fd6','derékszög','mint a füzet sarka')}${P(95,290,135,'#e8590c','tompaszög','nagyobb a derékszögnél')}</svg>`;
+  c.t='Két szakasz egy pontból indul: ez a <b>szög</b>. Hogy mekkora, azt a <b>derékszöghöz</b> hasonlítjuk. A szaggatott vonal mutatja, hol lenne a derékszög.'+svg+EX('<b style="color:#1f4fd6">Derékszög</b>: pont olyan, mint a füzet vagy a könyv sarka. A kis négyzet jelöli.<br><b style="color:#2f9e44">Hegyesszög</b>: kisebb a derékszögnél, hegyes, mint a ceruza hegye.<br><b style="color:#e8590c">Tompaszög</b>: nagyobb a derékszögnél, szélesebbre nyílik.')+EX('Nézd meg az óra két mutatóját!<br>1 órakor: <b style="color:#2f9e44">hegyesszög</b><br>3 órakor: <b style="color:#1f4fd6">derékszög</b><br>5 órakor: <b style="color:#e8590c">tompaszög</b>')+LK.try('Milyen szöget zár be az óra két mutatója 2 órakor?','Kisebb a derékszögnél: <b>hegyesszög</b>.')}}
+/* ---------- tükrözés négyzetrácson: lépésenként ---------- */
+{for(const [id,h] of [['m4tukor','Négyzetrácson'],['m3tukor','Rácson']]){const c=(TOP[id]&&TOP[id].learn||[]).find(c=>c.h===h);if(!c)continue;
+  c.t='A négyzetrácson a kockákat számoljuk: minden pont a tükörtengely <b>másik oldalára</b> kerül, <b>ugyanannyi kockára</b> a tengelytől. Nyomd meg a <b>Következő lépés</b> gombot!'+IRAS.html('tuk',[2,1,4,3,1,4,5])}
+ const c=(TOP.m4tukor&&TOP.m4tukor.learn||[]).find(c=>c.h==='Négyzetrácson lépésről lépésre');if(c)c.t='Így tükrözz egy alakzatot négyzetrácson:'+EX('1. Keresd meg a tükörtengelyt.<br>2. Vedd az első csúcsot, és számold meg, hány kockára van a tengelytől.<br>3. A tengely túloldalán ugyanannyi kockát lépj, ugyanabban a sorban. Ott jelöld a pontot.<br>4. Ugyanezt csináld meg a többi csúccsal is.<br>5. Végül kösd össze a pontokat.')+IRAS.html('tuk',[3,1,1,3,4,4,5])}
+/* ---------- számpiramis: lépésenként felépítve ---------- */
+{const c=(TOP.fejszam&&TOP.fejszam.learn||[]).find(c=>c.h==='Számpiramis');
+ if(c)c.t='Nyomd meg a <b>Következő lépés</b> gombot, és nézd, hogyan épül fel a piramis!'+IRAS.html('pir',[30,50,20,40])+'Ha egy alsó szám hiányzik, <b>kivonással</b> kapod meg:'+IRAS.html('pirh',[90,40])}
+/* ---------- ügyes csoportosítás: lépésenként ---------- */
+{const c=(TOP.fejszam&&TOP.fejszam.learn||[]).find(c=>c.h==='Ügyes csoportosítás');
+ if(c)c.t='Sok számot könnyebb összeadni, ha előbb azokat párosítjuk, amelyek együtt <b>kerek ezrest</b> adnak. Nyomd meg a <b>Következő lépés</b> gombot!'+IRAS.html('csop',[1200,2500,500,800])}
+/* ---------- hányféle sorrend: lépésenként ---------- */
+{for(const id in TOP){const c=(TOP[id].learn||[]).find(c=>c.h==='Hányféle sorrend?');if(c)c.t='Nyomd meg a <b>Következő lépés</b> gombot, és nézd meg az összes sorrendet!'+IRAS.html('sorr',[3])}}
+/* ---------- osztás 10-zel, 100-zal, 1000-rel: áthúzott nullákkal ---------- */
+{const L=TOP.szorzas&&TOP.szorzas.learn||[],c=L.find(c=>c.h==='Osztás 10-zel, 100-zal');
+ const Z='<s style="color:#e03131;text-decoration-thickness:3px">',z=n=>Z+'0'.repeat(n)+'</s>',r=n=>'<b style="color:#e03131">'+'0'.repeat(n)+'</b>';
+ if(c)c.t='Nézd meg, hány <b style="color:#e03131">nulla</b> van az osztóban! Ugyanennyi nullát húzunk le a szám <b>végéről</b>.'+EX(`A 1${r(1)}-ben 1 nulla van → 1 nullát húzunk le:<br><span style="font-size:1.25em">450${z(1)} : 1${r(1)} = <b>450</b></span><br><br>A 1${r(2)}-ban 2 nulla van → 2 nullát húzunk le:<br><span style="font-size:1.25em">45${z(2)} : 1${r(2)} = <b>45</b></span><br><br>Az 1${r(3)}-ben 3 nulla van → 3 nullát húzunk le:<br><span style="font-size:1.25em">7${z(3)} : 1${r(3)} = <b>7</b></span>`)+'Miért? A 4500-ban <b>450 tízes</b> van, ezért 4500&nbsp;:&nbsp;10&nbsp;=&nbsp;450. A 4500-ban <b>45 száz</b> van, ezért 4500&nbsp;:&nbsp;100&nbsp;=&nbsp;45.';
+ const c2=L.find(c=>c.h==='Osztás: nullák el');if(c2)c2.t='10-zel osztáskor 1 nullát, 100-zal osztáskor 2 nullát, 1000-rel osztáskor 3 nullát húzunk le a szám végéről.'+EX(`840${z(1)} : 10 = <b>840</b><br>84${z(2)} : 100 = <b>84</b>`)+'Vigyázz: ez csak akkor megy maradék nélkül, ha a szám végén ott van ennyi nulla!'}
 /* a színes számjegy és a rag ne törjön külön sorba; a példakártyák ikonja */
 for(const id of ['m3irossz','m3irkiv','m3irszor','m4irossz','m4irszor1'])(TOP[id]&&TOP[id].learn||[]).forEach(c=>{c.t=String(c.t).replace(/(<b style="[^"]*">[^<]*<\/b>)(-[a-záéíóöőúüű]+)/g,'<span style="white-space:nowrap">$1$2</span>');if(/^Példa lépésről lépésre/.test(c.h))c.ic='🧮'});
 globalThis.OSZRAJZ=OSZ;
@@ -8357,7 +8651,7 @@ function route(){
   if(h==='lap')return lapSel();
   if((m=h.match(/^lap-(\d)-([a-z]+)(?:-([a-z0-9]+))?$/))&&CURR[m[1]])return lapSel(m[1],m[2],m[3]);
   if(h==='lap-nez'){if(LAP&&LAP.sheet&&LAP.sel.size)return lapDraw();return lapSel()}
-  if((m=h.match(/^dbg-([a-z0-9_]+)$/))&&G[m[1]]){const q=gen(m[1],3);app.innerHTML=`<section class="card">${qHTML(q)}<p>${q.ex}</p></section>`;return}
+  if((m=h.match(/^dbg-([a-z0-9_]+)$/))&&G[m[1]]){const q=gen(m[1],3);app.innerHTML=`<section class="card">${qHTML(q)}<p>${q.ex}</p>${q.irs?`<details class="irs-d"><summary>✍️ Nézd meg lépésről lépésre, hogyan kell leírni!</summary>${IRAS.html(...q.irs)}</details>`:''}</section>`;return}
   home();
 }
 function qHTML(q){
@@ -8402,7 +8696,7 @@ function learnCheck(){
   const ok=isOk(q,a);app.querySelectorAll('.ans,.opt').forEach(e=>e.disabled=true);
   app.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===q.ans)o.classList.add('good');else if(o.classList.contains('sel'))o.classList.add('badx')});
   document.getElementById('hint').textContent='';
-  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>Majdnem! A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!</p></div></div>`;
+  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p>${q.irs?`<details class="irs-d"><summary>✍️ Nézd meg lépésről lépésre, hogyan kell leírni!</summary>${IRAS.html(...q.irs)}</details>`:''}</div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>Majdnem! A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p>${q.irs?`<details class="irs-d"><summary>✍️ Nézd meg lépésről lépésre, hogyan kell leírni!</summary>${IRAS.html(...q.irs)}</details>`:''}<p class="hint">Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!</p></div></div>`;
   if(isVoice()){say(fbParts(q,ok,'Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!'))}
   const g=document.getElementById('lgo');g.textContent='Gyakorolj!';g.dataset.act='prac';
 }
@@ -8495,7 +8789,7 @@ function checkPrac(){
   app.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===q.ans)o.classList.add('good');else if(o.classList.contains('sel'))o.classList.add('badx')});
   document.getElementById('cnt').textContent=`Jó: ${S.ok} / ${S.n}`;
   document.getElementById('hint').textContent='';
-  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p></div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>${pick(OOPS)} A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p><p class="hint">Ez a kérdés hamarosan visszajön.</p></div></div>`;
+  document.getElementById('fb').innerHTML=ok?`<div class="fb ok">${pebble('kavics','cheer')}<div><h3>${pick(PRAISE)}</h3><p>${q.ex}</p>${q.irs?`<details class="irs-d"><summary>✍️ Nézd meg lépésről lépésre, hogyan kell leírni!</summary>${IRAS.html(...q.irs)}</details>`:''}</div></div>`:`<div class="fb no">${pebble('kovecske','oops')}<div><h3>${pick(OOPS)} A jó válasz: ${txt(q,q.ans)}</h3><p>${q.ex}</p>${q.irs?`<details class="irs-d"><summary>✍️ Nézd meg lépésről lépésre, hogyan kell leírni!</summary>${IRAS.html(...q.irs)}</details>`:''}<p class="hint">Ez a kérdés hamarosan visszajön.</p></div></div>`;
   if(isVoice()){say(fbParts(q,ok,'Ez a kérdés hamarosan visszajön.'))}
   const g=document.getElementById('go');g.textContent=S.queue.length?'Következő':'Kész';g.focus();
 }
