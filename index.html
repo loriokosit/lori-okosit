@@ -7614,6 +7614,48 @@ A('o1mesek',[{ic:'🗣️',h:'Mesélj te is!',t:'Mondd el a mesét a saját szav
 A('o1allatok',[{ic:'🦌',h:'Az erdő lakói',t:'Őz, szarvas, róka, vaddisznó, mókus, bagoly – ők <b>vadon élő</b> állatok, nem az ember gondozza őket.'}]);
 A('o1csalad',[{ic:'🌙',h:'Esti mese',t:'Este jó egy <b>mesét</b> olvasni együtt. Melyik a kedvenc mesekönyved?'},{ic:'💬',h:'Varázsszavak',t:'<b>Kérem, köszönöm, bocsánat, jó reggelt!</b> – otthon is, az iskolában is.'}]);}
 
+/* ---- Majdnem azonos kérdések kiszűrése ----
+   Két kérdés „majdnem ugyanaz”, ha ugyanaz a helyes válasz, és a kérdések
+   jellegzetes (a témában ritka) szavai nagyrészt egyeznek.
+   Pl. „Melyik hegység öleli körül a Kárpát-medencét?” és
+   „Mi a neve a Kárpát-medencét körülölelő hegyláncnak?” → mindkettő: Kárpátok. */
+const DDSTOP=new Set('a az egy és is mi mit melyik melyiket hogy hogyan hol honnan hova mikor ki kik kit miért milyen milyenek van vannak volt nem meg de ez azt ami amely amelyik vagy hány mennyi mely mire mivel mitől kinek minek ezt ennek annak neve nevezzük nevű szó szót szavak mondat ebben ezek azok lesz lett'.split(' '));
+const ddTxt=x=>String(x??'').replace(/<p class="txt">[\s\S]*?<\/p>/g,' ').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' ');
+const ddWords=q=>{const s=(ddTxt(q.q)+' '+(typeof q.big==='string'?ddTxt(q.big):'')).toLowerCase().replace(/[^a-záéíóöőúüű ]/g,' ');
+  return new Set(s.split(/\s+/).filter(w=>w.length>2&&!DDSTOP.has(w)).map(w=>w.slice(0,5)))};
+const ddAns=q=>{if(!q)return'';const a=q.kind==='choice'?ddTxt(q.opts[q.ans]):'';
+  return a.toLowerCase().replace(/^\s*(a|az|egy)\s+/,'').replace(/[.!?„”"()]/g,'').replace(/\s+/g,' ').trim()};
+/* témánként: melyik szó mennyire gyakori a téma kérdéseiben (a sablonszavak nem számítanak) */
+const DDF={};
+function ddFreq(id){
+  if(DDF[id])return DDF[id];const T=TOP[id],cnt=new Map();let n=0;
+  if(T){const gs=[...new Set([...T.E,...T.M,...T.H])];
+    gs.forEach(g=>{const f=G[g];if(!f)return;
+      if(f.bank&&f.at)f.bank.forEach((_,i)=>{try{const q=f.at(i);n++;ddWords(q).forEach(w=>cnt.set(w,(cnt.get(w)||0)+1))}catch(e){}});
+      else for(let k=0;k<12;k++){try{const q=f(rnd(1,3));n++;ddWords(q).forEach(w=>cnt.set(w,(cnt.get(w)||0)+1))}catch(e){}}})}
+  return DDF[id]={cnt,n:Math.max(1,n)};
+}
+const ddNums=q=>new Set((ddTxt(q.q)+' '+(typeof q.big==='string'?ddTxt(q.big):q.big!==undefined?String(q.big):'')).match(/\d+/g)||[]);
+/* nagybetűs szavak a kérdésben (az első szó kivételével): tulajdonnevek, pl. Bakony, Balaton */
+const ddCaps=q=>new Set(ddTxt(q.q).trim().split(/\s+/).slice(1).filter(w=>/^[A-ZÁÉÍÓÖŐÚÜŰ]/.test(w)).map(w=>w.toLowerCase().replace(/[^a-záéíóöőúüű-]/g,'').slice(0,5)).filter(Boolean));
+const ddJac=(A,B)=>{const i=[...A].filter(w=>B.has(w)).length;return i?i/new Set([...A,...B]).size:0};
+function nearDup(a,b,id){
+  if(!a||!b||a.kind!=='choice'||b.kind!=='choice')return false;
+  const x=ddAns(a);if(x.length<3||x!==ddAns(b))return false;
+  if(['igaz','hamis','igen','nem'].includes(x))return false;
+  const na=[...ddNums(a)].sort().join(),nb=[...ddNums(b)].sort().join();if((na||nb)&&na!==nb)return false;
+  const ca=ddCaps(a),cb=ddCaps(b);if(ca.size&&cb.size&&!ddJac(ca,cb))return false;
+  const ba=typeof a.big==='string'?ddTxt(a.big).trim():'',bb=typeof b.big==='string'?ddTxt(b.big).trim():'';
+  if(ba&&bb){if(ba.toLowerCase()===bb.toLowerCase())return true;
+    const w=s=>new Set(s.toLowerCase().replace(/[^a-záéíóöőúüű ]/g,' ').split(/\s+/).filter(t=>t.length>1).map(t=>t.slice(0,5)));
+    return ddJac(w(ba),w(bb))>=0.5}
+  const F=ddFreq(id||CUR),lim=Math.max(3,F.n*.2);
+  const keep=s=>new Set([...s].filter(w=>(F.cnt.get(w)||0)<=lim));
+  const A=keep(ddWords(a)),B=keep(ddWords(b));if(!A.size||!B.size)return false;
+  return ddJac(A,B)>=(ca.size&&cb.size?0.3:0.4);
+}
+const nearAny=(q,list,id)=>list.some(p=>nearDup(q,p,id));
+
 /* ---------- Tárolás ---------- */
 const KEY='lori-okosit-feladatok-v1';let DB={cur:'',profiles:{}};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.profiles)DB=o}}catch(e){}
@@ -7775,7 +7817,9 @@ function learnCheck(){
 function buildQueue(){
   const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
   const banks=all.filter(g=>G[g]&&G[g].bank),gens=all.filter(g=>!(G[g]&&G[g].bank));
-  banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=String(it[0])+"|"+String(it[1]);if(seen.has(key))return;seen.add(key);q.push({g,i})}));
+  const bq=[];banks.forEach(g=>G[g].bank.forEach((it,i)=>{const key=String(it[0])+"|"+String(it[1]);if(seen.has(key))return;seen.add(key);
+    /* majdnem azonos kérdés (más szavakkal ugyanaz) csak egyszer kerüljön a sorba */
+    let x=null;try{x=G[g].at(i)}catch(e){}if(x&&nearAny(x,bq,CUR))return;if(x)bq.push(x);q.push({g,i})}));
   /* csak generátoros téma: 20 kérdés; témakörzáró: résztémánként 8, 30–40 kérdés */
   const subs=T.zaro&&T.ids?T.ids.filter(k=>TOP[k]&&[...TOP[k].E,...TOP[k].M,...TOP[k].H].some(g=>G[g]&&!G[g].bank)):[];
   const nGen=!gens.length?0:T.zaro?Math.max(30-q.length,Math.min(40,subs.length*8)):Math.max(20-q.length,banks.length?Math.min(10,gens.length*3):20);
@@ -7783,7 +7827,7 @@ function buildQueue(){
   for(let n=0;n<Math.min(nGen,room);n++)q.push(subs.length?{g:null,sub:subs[n%subs.length]}:{g:null});
   const r=shuffle(q);return T.zaro?r.slice(0,40):r;
 }
-function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set(),tipAt:rnd(4,5),tips:new Set()};S.total=S.queue.length;nextPrac()}
+function prac(){S={v:'prac',lvl:1,st:0,wr:0,miss:[],ok:0,n:0,first:0,total:0,last:'',queue:buildQueue(),fail:new Set(),seen:new Set(),hist:[],tipAt:rnd(4,5),tips:new Set()};S.total=S.queue.length;nextPrac()}
 /* ---- 💡 Tudtad? – gyakorlás közben felbukkanó okosító kártya ---- */
 const tTopic=id=>`<a class="ttopic" href="#t-${id}">📚 ${TOP[id].t}&nbsp;›</a>`;
 const cardPool=id=>{const T=TOP[id];if(!T)return[];const ids=T.zaro&&T.ids?T.ids:[id],out=[];ids.forEach(k=>{const X=TOP[k];if(X&&X.learn)X.learn.forEach((c,i)=>{if(!c.try)out.push({c,id:k,i})})});return out};
@@ -7818,10 +7862,12 @@ function genSlot(sub){const T=TOP[sub||CUR],gens=[...new Set([...T.E,...T.M,...T
 function nextPrac(){
   if(!S.queue.length)return pracDone();
   S.slot=S.queue.shift();let q,i=0;
-  if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl})}
+  if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl});
+    /* ha egy korábbi kérdés más szavakkal ugyanezt kérdezte, ezt kihagyjuk */
+    if(!S.slot.failed&&nearAny(q,S.hist,CUR)){S.total=Math.max(1,S.total-1);return nextPrac()}}
   else if(S.slot.failed&&S.slot.q)q=S.slot.q;
-  else{do{const t=(S.slot.gg&&i<10)?S.slot.gg:i<20?genSlot(S.slot.sub):(()=>{const X=TOP[S.slot.sub||CUR];return pick([...new Set([...X.E,...X.M,...X.H])].filter(g=>!(G[g]&&G[g].bank)))})();q=gen(t,S.lvl)}while((S.seen.has(sig(q))||sig(q)===S.last)&&++i<40);S.slot.gg=q.t}
-  S.slot.q=q;S.seen.add(sig(q));S.q=q;S.last=sig(q);S.done=false;drawPrac();
+  else{do{const t=(S.slot.gg&&i<10)?S.slot.gg:i<20?genSlot(S.slot.sub):(()=>{const X=TOP[S.slot.sub||CUR];return pick([...new Set([...X.E,...X.M,...X.H])].filter(g=>!(G[g]&&G[g].bank)))})();q=gen(t,S.lvl)}while((S.seen.has(sig(q))||sig(q)===S.last||nearAny(q,S.hist,CUR))&&++i<40);S.slot.gg=q.t}
+  S.slot.q=q;if(!S.slot.failed)S.hist.push(q);S.seen.add(sig(q));S.q=q;S.last=sig(q);S.done=false;drawPrac();
 }
 function drawPrac(){
   const left=S.queue.length+1;
@@ -7854,7 +7900,7 @@ function checkPrac(){
 }
 function test(){
   const T=TOP[CUR],qs=[],seen=new Set();
-  const take=(arr,k,l)=>{const ts=shuffle([...new Set(arr)]);while(ts.length<k)ts.push(pick(arr));ts.slice(0,k).forEach(t=>{let q,i=0;do{q=gen(t,l)}while(seen.has(sig(q))&&++i<40);seen.add(sig(q));qs.push(q)})};
+  const take=(arr,k,l)=>{const ts=shuffle([...new Set(arr)]);while(ts.length<k)ts.push(pick(arr));ts.slice(0,k).forEach(t=>{let q,i=0;do{q=gen(t,l)}while((seen.has(sig(q))||nearAny(q,qs,CUR))&&++i<40);seen.add(sig(q));qs.push(q)})};
   take(T.E,4,1);take(T.M,4,2);take(T.H,2,3);
   S={v:'test',qs,i:0,a:[]};drawTest();
 }
@@ -7956,12 +8002,12 @@ function lapMake(){
   const L=LAP,ids=[...L.sel].filter(x=>TOP[x]);
   const units=lapTopics(L.g,L.s).flatMap(u=>u[1]);ids.sort((a,b)=>units.indexOf(a)-units.indexOf(b));
   const lv=()=>L.d==='k'?1:L.d==='n'?pick([2,3,3]):pick([1,2,3]);
-  const seen=new Set(),groups=[];let made=0;
+  const seen=new Set(),groups=[],picked=[];let made=0;
   const per=ids.map((_,i)=>Math.floor(L.n/ids.length)+(i<L.n%ids.length?1:0));
   ids.forEach((id,i)=>{const T=TOP[id],cand=[];let tries=0;const want=per[i];
     /* bőven gyűjtünk jelölteket, hogy egy szöveghez több kérdés is jusson */
     while(cand.length<want*6&&tries<want*60){tries++;const l=lv(),pool=[T.E,T.M,T.H][l-1].length?[T.E,T.M,T.H][l-1]:T.E;let q=null;try{q=gen(pick(pool),l)}catch(e){}
-      if(!printable(q))continue;const k=sig(q);if(seen.has(k)||cand.some(c=>sig(c)===k))continue;cand.push(q)}
+      if(!printable(q))continue;const k=sig(q);if(seen.has(k)||cand.some(c=>sig(c)===k)||nearAny(q,cand,id)||nearAny(q,picked,id))continue;cand.push(q)}
     const plain=cand.filter(q=>!psgOf(q)),byP=new Map();
     cand.filter(psgOf).forEach(q=>{const k=psgOf(q);if(!byP.has(k))byP.set(k,[]);byP.get(k).push(q)});
     let qs=[];
@@ -7972,7 +8018,7 @@ function lapMake(){
       for(const arr of ps){if(qs.length>=want)break;const P=psgOf(arr[0]);qs.push(...arr.slice(0,Math.min(5,want-qs.length)).sort((x,y)=>at(x,P)-at(y,P)))}
       qs.push(...plain.slice(0,Math.max(0,want-qs.length)));
     }else qs=plain.slice(0,want);
-    qs.forEach(q=>seen.add(sig(q)));
+    qs.forEach(q=>{seen.add(sig(q));picked.push(q)});
     made+=qs.length;if(qs.length)groups.push([id,qs])});
   return {groups,made};
 }
