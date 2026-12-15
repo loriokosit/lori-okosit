@@ -14,10 +14,10 @@ h1{font-size:22px;margin:4px 0 2px}
 .sub{color:var(--mut);font-size:14px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile>b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .tile span{color:var(--mut);font-size:13px}
-.tile.live b{color:var(--ok)}
-.tile.live b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin:0 8px 4px 0;animation:p 1.6s infinite}
+.tile.live>b{color:var(--ok)}
+.tile.live>b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin:0 8px 4px 0;animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.25}}
 h2{font-size:16px;margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;overflow-x:auto}
@@ -34,6 +34,17 @@ button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var
 button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
 .err{color:#d6336c;margin-top:8px}
 .foot{color:var(--mut);font-size:13px;margin-top:16px}
+h2 small{font-weight:400;color:var(--mut);font-size:13px}
+.seg,.hsw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.seg button,.hsw button{padding:7px 12px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.seg button.on,.hsw button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.hsw{margin:8px 0 6px}
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:130px;padding-top:8px}
+.hrs div{background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.hrs div.top{background:var(--ok)}
+.hl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mut);text-align:center;margin:4px 0 6px}
+#hbest{font-size:14px;margin:6px 0 4px}
+.by{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--mut)}.by b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -46,24 +57,29 @@ button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line
     <div class="err" id="err"></div>
   </div>
   <div id="dash" hidden>
-    <div class="grid">
-      <div class="tile live"><b id="act">–</b><span>aktív most (2 percen belül)</span></div>
-      <div class="tile"><b id="tdev">–</b><span>készülék ma</span></div>
-      <div class="tile"><b id="tvis">–</b><span>megnyitás ma</span></div>
-      <div class="tile"><b id="ttask">–</b><span>megoldott feladat ma</span></div>
+    <div class="grid"><div class="tile live"><b id="act">–</b><span>aktív most (2 percen belül)</span><div class="by" id="actby"></div></div></div>
+    <div class="seg" id="seg">
+      <button data-p="today" class="on">Ma</button><button data-p="thisWeek">Ez a hét</button><button data-p="lastWeek">Múlt hét</button>
+      <button data-p="thisMonth">Ez a hónap</button><button data-p="lastMonth">Múlt hónap</button><button data-p="total">Összesen</button>
     </div>
-    <h2>Összesen (az indulás óta)</h2>
     <div class="grid">
-      <div class="tile"><b id="adev">–</b><span>különböző készülék</span></div>
-      <div class="tile"><b id="avis">–</b><span>megnyitás</span></div>
-      <div class="tile"><b id="atask">–</b><span>megoldott feladat</span></div>
-      <div class="tile"><b id="aok">–</b><span>helyes válaszok aránya</span></div>
-      <div class="tile"><b id="atest">–</b><span>kitöltött dolgozat</span></div>
+      <div class="tile"><b id="pdev">–</b><span id="pdevl">különböző készülék</span></div>
+      <div class="tile"><b id="pvis">–</b><span>megnyitás</span></div>
+      <div class="tile"><b id="ptask">–</b><span>megoldott feladat</span></div>
+      <div class="tile"><b id="pok">–</b><span>helyes válaszok aránya</span></div>
+      <div class="tile"><b id="ptest">–</b><span>kitöltött dolgozat</span></div>
     </div>
-    <h2>Feladatok évfolyamonként (összesen)</h2>
-    <div class="card"><table id="gt"></table></div>
+    <h2>Milyen eszközön? <small id="plh"></small></h2>
+    <div class="card"><table id="pt"></table></div>
+    <h2>Mikor aktívak? <small>(az utolsó 30 nap, óránként)</small></h2>
+    <div class="card"><div class="hsw"><button data-h="visits" class="on">Megnyitás</button><button data-h="tasks">Feladat</button></div>
+      <div class="hrs" id="hrs"></div><div class="hl" id="hl"></div></div>
+    <h2>Havonta</h2>
+    <div class="card"><table id="mt"></table></div>
     <h2>Az utolsó 30 nap</h2>
     <div class="card"><table id="dt"></table></div>
+    <h2>Feladatok évfolyamonként <small>(összesen)</small></h2>
+    <div class="card"><table id="gt"></table></div>
     <div class="foot" id="upd"></div>
     <form onsubmit="return false"><button class="ghost" type="button" id="out">Kijelentkezés ezen a készüléken</button></form>
   </div>
@@ -71,25 +87,41 @@ button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line
 <script>
 const $=id=>document.getElementById(id),fmt=n=>(n||0).toLocaleString('hu-HU');
 let key='';try{key=localStorage.getItem('lo_admin')||''}catch(e){}
+let D=null,PER='today',HM='visits';
+const PDEV={today:'különböző készülék ma',thisWeek:'különböző készülék a héten',lastWeek:'különböző készülék a múlt héten',thisMonth:'különböző készülék a hónapban',lastMonth:'különböző készülék a múlt hónapban',total:'különböző készülék összesen'};
+const PL=[['pc','💻 Számítógép'],['android','🤖 Android telefon'],['iphone','🍏 iPhone'],['tablet','📱 Tablet (Android, iPad)']];
+const HUM=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
 function showLogin(msg){$('dash').hidden=true;$('login').hidden=false;$('err').textContent=msg||''}
+function period(){const p=(D&&D[PER])||{};
+  $('pdev').textContent=(p.dev||!p.visits)?fmt(p.dev):'–';$('pdevl').textContent=PDEV[PER];$('pvis').textContent=fmt(p.visits);$('ptask').textContent=fmt(p.tasks);
+  $('pok').textContent=p.tasks?Math.round(100*p.ok/p.tasks)+'%':'–';$('ptest').textContent=fmt(p.tests);
+  const pv=p.pv||{},pd=p.pd||{},pm=Math.max(1,...PL.map(x=>pv[x[0]]||0));
+  $('plh').textContent='('+$('seg').querySelector(`[data-p=${PER}]`).textContent.toLowerCase()+')';
+  $('pt').innerHTML='<tr><th>Eszköz</th><th>Készülék</th><th>Megnyitás</th></tr>'+PL.map(([k,l])=>`<tr><td>${l}</td><td>${(pd[k]||!pv[k])?fmt(pd[k]):'–'}</td><td><span class="bar" style="width:${Math.round(50*(pv[k]||0)/pm)}px"></span>${fmt(pv[k])}</td></tr>`).join('');
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===PER))}
+function hours(){const a=(D&&D.hours&&D.hours[HM])||Array(24).fill(0),mx=Math.max(1,...a),best=a.indexOf(Math.max(...a));
+  $('hrs').innerHTML=a.map((n,h)=>`<div class="${n&&h===best?'top':''}" style="height:${Math.round(100*n/mx)}%" title="${h}–${h+1} óra: ${fmt(n)}"></div>`).join('');
+  $('hl').innerHTML=a.map((_,h)=>`<span>${h%3===0?h:''}</span>`).join('')+`<span id="hbest" style="grid-column:1/-1;text-align:left;color:var(--ink)">${Math.max(...a)?`Legaktívabb: <b>${best}–${best+1} óra</b> (${fmt(a[best])} ${HM==='visits'?'megnyitás':'feladat'})`:'Még nincs elég adat.'}</span>`;
+  document.querySelectorAll('.hsw button').forEach(b=>b.classList.toggle('on',b.dataset.h===HM))}
+function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.activeBy||{};$('actby').innerHTML=PL.map(([k,l])=>`<span>${l.split(' ')[0]} ${l.split(' ').slice(1).join(' ').replace(/ \(.*\)/,'')}: <b>${fmt(ab[k])}</b></span>`).join('');period();hours();
+  const a=j.total||{},gm=Math.max(1,...[1,2,3,4].map(g=>(a.g||{})[g]||0));
+  $('gt').innerHTML='<tr><th>Évfolyam</th><th>Feladat</th></tr>'+[1,2,3,4].map(g=>{const n=(a.g||{})[g]||0;return`<tr><td>${g}. osztály</td><td><span class="bar" style="width:${Math.round(90*n/gm)}px"></span>${fmt(n)}</td></tr>`}).join('');
+  const ms=(j.months||[]).filter((m,i)=>i===0||m.visits||m.tasks),mm=Math.max(1,...ms.map(m=>m.tasks||0));
+  $('mt').innerHTML='<tr><th>Hónap</th><th>Készülék</th><th>Megnyitás</th><th>Feladat</th><th>Dolg.</th></tr>'+ms.map(m=>{const [y,mo]=m.month.split('-');return`<tr><td>${y}. ${HUM[+mo-1]}</td><td>${(m.dev||!m.visits)?fmt(m.dev):'–'}</td><td>${fmt(m.visits)}</td><td><span class="bar" style="width:${Math.round(40*(m.tasks||0)/mm)}px"></span>${fmt(m.tasks)}</td><td>${fmt(m.tests)}</td></tr>`}).join('');
+  const dm=Math.max(1,...j.days.map(d=>d.tasks||0));
+  $('dt').innerHTML='<tr><th>Nap</th><th>Készülék</th><th>Megnyitás</th><th>Feladat</th><th>Dolg.</th></tr>'+j.days.map(d=>{
+    const [y,m,dd]=d.day.split('-');return`<tr><td>${m}.${dd}.</td><td>${fmt(d.dev)}</td><td>${fmt(d.visits)}</td><td><span class="bar" style="width:${Math.round(40*(d.tasks||0)/dm)}px"></span>${fmt(d.tasks)}</td><td>${fmt(d.tests)}</td></tr>`}).join('');
+  $('upd').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' (30 másodpercenként magától frissül)'}
 async function load(){
   if(!key)return showLogin();
   const fail=m=>{if($('dash').hidden){$('login').hidden=false;$('err').textContent=m}else $('upd').textContent=m};
   let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){return fail('Nem sikerült elérni a szervert (nincs internet?).')}
   if(r.status===403){try{localStorage.removeItem('lo_admin')}catch(e){}key='';return showLogin('Hibás kulcs.')}
   if(!r.ok){let t='';try{t=(await r.text()).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}catch(e){}return fail(r.status===404?'A számláló még nincs telepítve a Netlify-on (404).':'A statisztika-szerver hibát adott ('+r.status+'). '+t)}
-  const j=await r.json();$('login').hidden=true;$('dash').hidden=false;
-  const t=j.today||{},a=j.total||{};
-  $('act').textContent=fmt(j.active);$('tdev').textContent=fmt(t.dev);$('tvis').textContent=fmt(t.visits);$('ttask').textContent=fmt(t.tasks);
-  $('adev').textContent=fmt(a.dev);$('avis').textContent=fmt(a.visits);$('atask').textContent=fmt(a.tasks);$('atest').textContent=fmt(a.tests);
-  $('aok').textContent=a.tasks?Math.round(100*a.ok/a.tasks)+'%':'–';
-  const gm=Math.max(1,...[1,2,3,4].map(g=>(a.g||{})[g]||0));
-  $('gt').innerHTML='<tr><th>Évfolyam</th><th>Feladat</th></tr>'+[1,2,3,4].map(g=>{const n=(a.g||{})[g]||0;return`<tr><td>${g}. osztály</td><td><span class="bar" style="width:${Math.round(90*n/gm)}px"></span>${fmt(n)}</td></tr>`}).join('');
-  const dm=Math.max(1,...j.days.map(d=>d.tasks||0));
-  $('dt').innerHTML='<tr><th>Nap</th><th>Készülék</th><th>Megnyitás</th><th>Feladat</th><th>Dolg.</th></tr>'+j.days.map(d=>{
-    const [y,m,dd]=d.day.split('-');return`<tr><td>${m}.${dd}.</td><td>${fmt(d.dev)}</td><td>${fmt(d.visits)}</td><td><span class="bar" style="width:${Math.round(40*(d.tasks||0)/dm)}px"></span>${fmt(d.tasks)}</td><td>${fmt(d.tests)}</td></tr>`}).join('');
-  $('upd').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' (30 másodpercenként magától frissül)';
+  D=await r.json();$('login').hidden=true;$('dash').hidden=false;render();
 }
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){PER=b.dataset.p;period()}};
+document.querySelector('.hsw').onclick=e=>{const b=e.target.closest('button');if(b){HM=b.dataset.h;hours()}};
 $('f').onsubmit=e=>{e.preventDefault();key=$('k').value.trim();try{localStorage.setItem('lo_admin',key)}catch(e){}load()};
 $('out').onclick=()=>{try{localStorage.removeItem('lo_admin')}catch(e){}key='';showLogin()};
 load();setInterval(()=>{if(key&&!document.hidden)load()},30000);
