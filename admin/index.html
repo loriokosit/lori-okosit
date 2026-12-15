@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lóri okosít – statisztika</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fd,#0f1830);--card:light-dark(#fff,#18244a);--ink:light-dark(#1b2440,#e8edfb);--mut:light-dark(#66708a,#9aa6c6);--acc:#2f6fe4;--ok:#1f9d55;--line:light-dark(#e3e8f4,#26345e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mut);font-size:13px}
+.tile.live b{color:var(--ok)}
+.tile.live b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin:0 8px 4px 0;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+h2{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;overflow-x:auto}
+@media(max-width:420px){table{font-size:13px}}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+th{color:var(--mut);font-weight:600}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--acc);vertical-align:middle;margin-right:6px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input{flex:1;min-width:180px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.err{color:#d6336c;margin-top:8px}
+.foot{color:var(--mut);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lóri okosít – statisztika</h1>
+  <div class="sub" id="sub">Névtelen darabszámok, személyes adat nélkül.</div>
+  <div id="login" hidden>
+    <p>Add meg az admin kulcsot. Ezen a készüléken megjegyzem, legközelebb nem kell újra beírni.</p>
+    <form id="f"><input id="k" type="password" autocomplete="current-password" placeholder="Admin kulcs"><button>Belépés</button></form>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="dash" hidden>
+    <div class="grid">
+      <div class="tile live"><b id="act">–</b><span>aktív most (2 percen belül)</span></div>
+      <div class="tile"><b id="tdev">–</b><span>készülék ma</span></div>
+      <div class="tile"><b id="tvis">–</b><span>megnyitás ma</span></div>
+      <div class="tile"><b id="ttask">–</b><span>megoldott feladat ma</span></div>
+    </div>
+    <h2>Összesen (az indulás óta)</h2>
+    <div class="grid">
+      <div class="tile"><b id="adev">–</b><span>különböző készülék</span></div>
+      <div class="tile"><b id="avis">–</b><span>megnyitás</span></div>
+      <div class="tile"><b id="atask">–</b><span>megoldott feladat</span></div>
+      <div class="tile"><b id="aok">–</b><span>helyes válaszok aránya</span></div>
+      <div class="tile"><b id="atest">–</b><span>kitöltött dolgozat</span></div>
+    </div>
+    <h2>Feladatok évfolyamonként (összesen)</h2>
+    <div class="card"><table id="gt"></table></div>
+    <h2>Az utolsó 30 nap</h2>
+    <div class="card"><table id="dt"></table></div>
+    <div class="foot" id="upd"></div>
+    <form onsubmit="return false"><button class="ghost" type="button" id="out">Kijelentkezés ezen a készüléken</button></form>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>(n||0).toLocaleString('hu-HU');
+let key='';try{key=localStorage.getItem('lo_admin')||''}catch(e){}
+function showLogin(msg){$('dash').hidden=true;$('login').hidden=false;$('err').textContent=msg||''}
+async function load(){
+  if(!key)return showLogin();
+  let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){$('upd').textContent='Nem sikerült frissíteni (nincs kapcsolat?).';return}
+  if(r.status===403){try{localStorage.removeItem('lo_admin')}catch(e){}key='';return showLogin('Hibás kulcs.')}
+  if(!r.ok){$('upd').textContent='A szerver most nem válaszol ('+r.status+').';return}
+  const j=await r.json();$('login').hidden=true;$('dash').hidden=false;
+  const t=j.today||{},a=j.total||{};
+  $('act').textContent=fmt(j.active);$('tdev').textContent=fmt(t.dev);$('tvis').textContent=fmt(t.visits);$('ttask').textContent=fmt(t.tasks);
+  $('adev').textContent=fmt(a.dev);$('avis').textContent=fmt(a.visits);$('atask').textContent=fmt(a.tasks);$('atest').textContent=fmt(a.tests);
+  $('aok').textContent=a.tasks?Math.round(100*a.ok/a.tasks)+'%':'–';
+  const gm=Math.max(1,...[1,2,3,4].map(g=>(a.g||{})[g]||0));
+  $('gt').innerHTML='<tr><th>Évfolyam</th><th>Feladat</th></tr>'+[1,2,3,4].map(g=>{const n=(a.g||{})[g]||0;return`<tr><td>${g}. osztály</td><td><span class="bar" style="width:${Math.round(90*n/gm)}px"></span>${fmt(n)}</td></tr>`}).join('');
+  const dm=Math.max(1,...j.days.map(d=>d.tasks||0));
+  $('dt').innerHTML='<tr><th>Nap</th><th>Készülék</th><th>Megnyitás</th><th>Feladat</th><th>Dolg.</th></tr>'+j.days.map(d=>{
+    const [y,m,dd]=d.day.split('-');return`<tr><td>${m}.${dd}.</td><td>${fmt(d.dev)}</td><td>${fmt(d.visits)}</td><td><span class="bar" style="width:${Math.round(40*(d.tasks||0)/dm)}px"></span>${fmt(d.tasks)}</td><td>${fmt(d.tests)}</td></tr>`}).join('');
+  $('upd').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' (30 másodpercenként magától frissül)';
+}
+$('f').onsubmit=e=>{e.preventDefault();key=$('k').value.trim();try{localStorage.setItem('lo_admin',key)}catch(e){}load()};
+$('out').onclick=()=>{try{localStorage.removeItem('lo_admin')}catch(e){}key='';showLogin()};
+load();setInterval(()=>{if(key&&!document.hidden)load()},30000);
+</script>
+</body>
+</html>
