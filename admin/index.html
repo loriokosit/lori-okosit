@@ -74,9 +74,10 @@ let key='';try{key=localStorage.getItem('lo_admin')||''}catch(e){}
 function showLogin(msg){$('dash').hidden=true;$('login').hidden=false;$('err').textContent=msg||''}
 async function load(){
   if(!key)return showLogin();
-  let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){$('upd').textContent='Nem sikerült frissíteni (nincs kapcsolat?).';return}
+  const fail=m=>{if($('dash').hidden){$('login').hidden=false;$('err').textContent=m}else $('upd').textContent=m};
+  let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){return fail('Nem sikerült elérni a szervert (nincs internet?).')}
   if(r.status===403){try{localStorage.removeItem('lo_admin')}catch(e){}key='';return showLogin('Hibás kulcs.')}
-  if(!r.ok){$('upd').textContent='A szerver most nem válaszol ('+r.status+').';return}
+  if(!r.ok){let t='';try{t=(await r.text()).slice(0,200)}catch(e){}return fail('A statisztika-szerver hibát adott ('+r.status+'). '+t)}
   const j=await r.json();$('login').hidden=true;$('dash').hidden=false;
   const t=j.today||{},a=j.total||{};
   $('act').textContent=fmt(j.active);$('tdev').textContent=fmt(t.dev);$('tvis').textContent=fmt(t.visits);$('ttask').textContent=fmt(t.tasks);
