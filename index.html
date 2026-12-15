@@ -262,11 +262,31 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 .irs{margin:10px 0;text-align:center}.irs svg{display:block;margin:0 auto}.irs-cap{text-align:left;background:#eef4ff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:17px;line-height:1.45;min-height:4.4em}.irs-cap b:first-child{display:block;color:#1f4fd6;font-size:14px;margin-bottom:2px}.irs-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.irs-btns button{border:0;border-radius:12px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;background:#1f4fd6;color:#fff;cursor:pointer}.irs-btns button.sec{background:#e5ebf7;color:#1d2433}.irs-btns button:disabled{opacity:.35}.irs-new{animation:irsIn .7s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes irsIn{0%{opacity:0;transform:translateY(-10px) scale(1.3)}100%{opacity:1;transform:none}}.irs-arr{stroke-dasharray:80;stroke-dashoffset:80;animation:irsDraw .8s ease-out forwards}@keyframes irsDraw{to{stroke-dashoffset:0}}.irs-d{margin-top:10px}.irs-d summary{cursor:pointer;font-weight:800;color:#1f4fd6}
 .seg{display:inline-block;max-width:100%}.segl{display:block;margin:.15em 0}body{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.88em;margin:0 .14em;font-weight:inherit}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em .05em}.frac>span:last-child{padding:.05em .18em 0}
 .lapcta{text-align:left}.lapcta>span{flex:0 0 auto;line-height:1}.lapcta>div{flex:1 1 auto;min-width:0}.instcta{width:100%;font:inherit;text-align:left;cursor:pointer;border:0}.instov{position:fixed;inset:0;background:rgba(10,20,50,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}.instbox{max-width:420px;width:100%;margin:0}.instbox ol{text-align:left;padding-left:22px;line-height:1.5}.instbox li{margin:6px 0}.movetoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:99;max-width:90vw;text-align:center}
+
+/* ===== Asztali / nagy képernyős nézet ===== */
+@media (min-width:980px){
+  main{max-width:920px}
+  body[data-v=home] main,body[data-v=grade] main,body[data-v=subject] main,body[data-v=topic] main,body[data-v=naplo] main,body[data-v=lap] main,body[data-v=lapsel] main{max-width:1180px}
+  body[data-v=home] .hero h2{font-size:44px}
+  body[data-v=home] .grades{gap:18px}
+  body[data-v=home] .grade{padding-top:26px;padding-bottom:26px}
+  body[data-v=home] #moveslot:empty,body[data-v=home] #instslot:empty{display:none}
+  .subjs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .units>.unit{margin:0}
+  .tgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:18px;align-items:start}
+  .tgrid>.tmain{margin:14px 0}
+  .tside{position:sticky;top:14px}
+}
+@media (min-width:1400px){
+  .units{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.instcta .instic{display:inline-flex;align-items:center;justify-content:center}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 1.9 · 2026.12.15.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.0 · 2026.12.15.</span></footer>
 <script>
 {
 
@@ -16550,18 +16570,18 @@ function grade(g){
 }
 function subject(g,s){
   S={v:'subject'};
-  app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s]]])+`<h2 class="ph s-${s}">${SUBN[s]}</h2><a class="btn ghost lapbtn" href="#lap-${g}-${s}">🖨️ Feladatlap ebből a tantárgyból</a>`+(deckOf(g,s).length?`<a class="card pakcta" href="#pakli-${g}-${s}"><span>🎴</span><div><b>Okosító pakli</b><small>${deckOf(g,s).length} kártya a tantárgy összes témájából, véletlen sorrendben</small></div></a><section class="card napi" id="napi"></section>`:'')+CURR[g][s].map(u=>{const ready=u[1].filter(x=>TOP[x]).length;
-    return `<details class="unit"${ready?' open':''}><summary><span>${u[0]}</span><em>${ready?`${ready} téma`:'hamarosan'}</em></summary>${u[1].map(x=>TOP[x]?`<a class="topic${TOP[x].zaro?' zaro':''}" href="#t-${x}"><span>${TOP[x].t}</span><em>${starsOf(bestOf(x))||'kezdés'} ›</em></a>`:`<div class="topic off"><span>${x}</span><em>hamarosan</em></div>`).join('')}</details>`}).join('');
+  app.innerHTML=crumbs([['Osztályok','start'],[`${g}. osztály`,`o${g}`],[SUBN[s]]])+`<h2 class="ph s-${s}">${SUBN[s]}</h2><a class="btn ghost lapbtn" href="#lap-${g}-${s}">🖨️ Feladatlap ebből a tantárgyból</a>`+(deckOf(g,s).length?`<a class="card pakcta" href="#pakli-${g}-${s}"><span>🎴</span><div><b>Okosító pakli</b><small>${deckOf(g,s).length} kártya a tantárgy összes témájából, véletlen sorrendben</small></div></a><section class="card napi" id="napi"></section>`:'')+'<div class="units">'+CURR[g][s].map(u=>{const ready=u[1].filter(x=>TOP[x]).length;
+    return `<details class="unit"${ready?' open':''}><summary><span>${u[0]}</span><em>${ready?`${ready} téma`:'hamarosan'}</em></summary>${u[1].map(x=>TOP[x]?`<a class="topic${TOP[x].zaro?' zaro':''}" href="#t-${x}"><span>${TOP[x].t}</span><em>${starsOf(bestOf(x))||'kezdés'} ›</em></a>`:`<div class="topic off"><span>${x}</span><em>hamarosan</em></div>`).join('')}</details>`}).join('')+'</div>';
   window.scrollTo(0,0);napiStart(g,s);
 }
 function topic(id){
   if(id)CUR=id;const T=TOP[CUR],w=where(CUR);S={v:'topic'};
-  app.innerHTML=(w?crumbs([['Osztályok','start'],[`${w.g}. osztály`,`o${w.g}`],[SUBN[w.s],`o${w.g}-${w.s}`],[w.u]]):'')+`
-  <section class="card"><h2 style="font-size:clamp(26px,5.5vw,38px)">${T.t}</h2>
-  <div class="say" style="margin-top:14px">${pebble('kavics')}<div class="bubble">${T.say}${isVoice()?spk:''}</div></div>${T.body}</section>
+  app.innerHTML=(w?crumbs([['Osztályok','start'],[`${w.g}. osztály`,`o${w.g}`],[SUBN[w.s],`o${w.g}-${w.s}`],[w.u]]):'')+`<div class="tgrid">
+  <section class="card tmain"><h2 style="font-size:clamp(26px,5.5vw,38px)">${T.t}</h2>
+  <div class="say" style="margin-top:14px">${pebble('kavics')}<div class="bubble">${T.say}${isVoice()?spk:''}</div></div>${T.body}</section><div class="tside">
   ${T.learn||T.video?`<section class="card step"><h3><span class="stn">1</span> Tanuld meg!</h3><p>Először nézd át a kártyákat${T.video?' vagy a videót':''}. Ha valami nem világos, lapozz vissza nyugodtan.</p><div class="row">${T.learn?`<button class="btn blue" data-act="learn">📖 Okosító kártyák (${T.learn.length})</button>`:''}${T.video?`<a class="btn" href="${T.video}" target="_blank" rel="noopener">▶ Nézd meg a videót</a>`:''}</div></section>`:''}
   <section class="card step"><h3><span class="stn">${T.learn||T.video?2:1}</span> Gyakorolj!</h3><p>Sorra jönnek a kérdések. Amit eltévesztesz, az később visszajön, amíg meg nem tanulod.</p><div class="row"><button class="btn ${T.learn?'':'blue'}" data-act="prac">✏️ Gyakorlás</button></div></section>
-  <section class="card step"><h3><span class="stn">${T.learn||T.video?3:2}</span> Ellenőrizd magad!</h3><p>Ha már jól megy, írj dolgozatot: 10 feladat, könnyűtől a nehézig. Az eredményt a végén látod.</p><div class="row"><button class="btn" data-act="test">📝 Dolgozat</button>${w&&!T.zaro?`<a class="btn ghost" href="#lap-${w.g}-${w.s}-${CUR}">🖨️ Nyomtatható feladatlap</a>`:''}</div></section>`;
+  <section class="card step"><h3><span class="stn">${T.learn||T.video?3:2}</span> Ellenőrizd magad!</h3><p>Ha már jól megy, írj dolgozatot: 10 feladat, könnyűtől a nehézig. Az eredményt a végén látod.</p><div class="row"><button class="btn" data-act="test">📝 Dolgozat</button>${w&&!T.zaro?`<a class="btn ghost" href="#lap-${w.g}-${w.s}-${CUR}">🖨️ Nyomtatható feladatlap</a>`:''}</div></section></div></div>`;
   window.scrollTo(0,0);if(isVoice())say([spoken(T.t),spoken(T.say),...bodyParts(T.body),'Ha a válaszokra koppintasz, felolvasom őket.']);
 }
 function route(){
@@ -17016,21 +17036,37 @@ const wrapSeg=root=>{const els=[root,...root.querySelectorAll('*')];
 const wrapAll=root=>{if(!root||root.nodeType!==1||WRAP_SKIP(root))return;try{wrapSeg(root);wrapText(root)}catch(e){}};
 if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'&&document.body){const mo2=new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrapAll(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)wrapAll(n.parentNode)}))});mo2.observe(document.body,{childList:true,subtree:true});wrapAll(document.body)}
 
-/* ---- 📲 Telepítés (PWA): kezdőoldali kártya, Android/asztal: rendszer-ablak, iPhone: lépések ---- */
+/* ---- 📲 Telepítés (PWA): kezdőoldali kártya, Android/asztal: rendszer-ablak, iPhone/iPad: lépések; szöveg és ikon eszköztípus szerint ---- */
 let INST_EV=null;
 const instIsApp=()=>(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const instIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const instOK=()=>!instIsApp()&&location.protocol==='https:'&&!/claude/.test(location.hostname)&&(INST_EV||instIOS());
-function instShow(){const el=document.getElementById('instslot');if(!el)return;
-  el.innerHTML=instOK()?`<button class="card lapcta instcta" data-inst="1" type="button"><span>📲</span><div><b>Telepítsd a telefonodra!</b><small>Így egy koppintással megnyílik, mint egy alkalmazás – a kezdőképernyőről.</small></div></button>`:''}
+// Eszköztípus: telefon / tablet / számítógép (a szöveg és az ikon ehhez igazodik)
+const instDev=()=>{if(typeof navigator!=='object')return'pc';const ua=navigator.userAgent||'',touch=(navigator.maxTouchPoints||0)>1,
+  sm=typeof screen==='object'?Math.min(screen.width||0,screen.height||0):0,coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
+  if(/ipad/i.test(ua)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>0))return'tablet';
+  if(/iphone|ipod/i.test(ua)||/android.+mobile|mobi/i.test(ua))return sm>=600?'tablet':'phone';
+  if(/android|tablet/i.test(ua))return'tablet';
+  if(coarse&&touch)return sm<600?'phone':'tablet';
+  return'pc'};
+const INST_IC={
+  phone:'<span class="instic"><svg viewBox="2 3 40 42" width="50" height="52" aria-hidden="true"><rect x="18" y="5" width="22" height="38" rx="3.5" fill="#2b3a6b"/><rect x="18" y="5" width="22" height="5" rx="2.5" fill="#46578f"/><rect x="21.5" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="27.1" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="32.7" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="21.5" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="27.1" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="32.7" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="21.5" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="27.1" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="32.7" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="21.5" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="27.1" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="32.7" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><path d="M3 22.3h14v-3.3l6.5 5.5-6.5 5.5v-3.3h-14z" fill="#3aa0e8"/></svg></span>',
+  tablet:'<span class="instic"><svg viewBox="2 3 40 42" width="50" height="52" aria-hidden="true"><rect x="18" y="5" width="22" height="38" rx="3.5" fill="#2b3a6b"/><rect x="18" y="5" width="22" height="5" rx="2.5" fill="#46578f"/><rect x="21.5" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="27.1" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="32.7" y="13.5" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="21.5" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="27.1" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="32.7" y="19.1" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="21.5" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><rect x="27.1" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="32.7" y="24.7" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="21.5" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#f08c2b"/><rect x="27.1" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#4fb3ff"/><rect x="32.7" y="30.299999999999997" width="3.8" height="3.8" rx="0.6" fill="#f5c518"/><path d="M3 22.3h14v-3.3l6.5 5.5-6.5 5.5v-3.3h-14z" fill="#3aa0e8"/></svg></span>',
+  pc:'<span class="instic"><svg viewBox="0 6 48 34" width="62" height="44" aria-hidden="true"><rect x="13" y="8" width="31" height="22" rx="2.5" fill="#2b3a6b"/><rect x="13" y="8" width="31" height="4" rx="2" fill="#46578f"/><rect x="17.0" y="15.0" width="3.6" height="3.6" rx="0.6" fill="#f08c2b"/><rect x="22.3" y="15.0" width="3.6" height="3.6" rx="0.6" fill="#4fb3ff"/><rect x="27.6" y="15.0" width="3.6" height="3.6" rx="0.6" fill="#f5c518"/><rect x="32.9" y="15.0" width="3.6" height="3.6" rx="0.6" fill="#f08c2b"/><rect x="38.2" y="15.0" width="3.6" height="3.6" rx="0.6" fill="#4fb3ff"/><rect x="17.0" y="20.3" width="3.6" height="3.6" rx="0.6" fill="#4fb3ff"/><rect x="22.3" y="20.3" width="3.6" height="3.6" rx="0.6" fill="#f5c518"/><rect x="27.6" y="20.3" width="3.6" height="3.6" rx="0.6" fill="#f08c2b"/><rect x="32.9" y="20.3" width="3.6" height="3.6" rx="0.6" fill="#4fb3ff"/><rect x="38.2" y="20.3" width="3.6" height="3.6" rx="0.6" fill="#f5c518"/><rect x="17" y="25.6" width="9" height="1.4" rx=".7" fill="#8e9ab8"/><path d="M9 31.5h39l-3 6.5H12z" fill="#3b4a7d"/><rect x="24" y="33" width="9" height="1.6" rx=".8" fill="#8e9ab8"/><path d="M1 17.3h11v-3.3l6.5 5.5-6.5 5.5v-3.3h-11z" fill="#3aa0e8"/></svg></span>'};
+const INST_TX={
+  phone:['Telepítsd a telefonodra!','Így egy koppintással megnyílik, mint egy alkalmazás – a kezdőképernyőről.'],
+  tablet:['Telepítsd a tabletedre!','Így egy koppintással megnyílik, mint egy alkalmazás – a kezdőképernyőről.'],
+  pc:['Telepítsd alkalmazásként!',`Így külön ablakban, egy kattintással megnyílik – ${/mac/i.test((typeof navigator==='object'&&navigator.platform)||'')?'a Dockból vagy a Launchpadből':'az asztalról vagy a Start menüből'}.`]};
+function instShow(){const el=document.getElementById('instslot');if(!el)return;const d=instDev(),t=INST_TX[d];
+  el.innerHTML=instOK()?`<button class="card lapcta instcta" data-inst="1" type="button">${INST_IC[d]}<div><b>${t[0]}</b><small>${t[1]}</small></div></button>`:''}
 if(typeof window.addEventListener==='function'&&typeof document.addEventListener==='function'){
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST_EV=e;instShow()});
 window.addEventListener('appinstalled',()=>{INST_EV=null;instShow()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst]');if(!b)return;e.preventDefault();
   if(INST_EV){INST_EV.prompt();try{await INST_EV.userChoice}catch(_){}INST_EV=null;instShow();return}
-  const d=document.createElement('div');d.className='instov';d.innerHTML=`<div class="card instbox"><h3>📲 Telepítés iPhone-ra</h3><ol>
+  const d=document.createElement('div');d.className='instov';d.innerHTML=`<div class="card instbox"><h3>📲 Telepítés ${instDev()==='tablet'?'iPadre':'iPhone-ra'}</h3><ol>
    <li>Nyisd meg ezt az oldalt a <b>Safari</b> böngészőben.</li>
-   <li>Koppints alul a <b>Megosztás</b> gombra (négyzet felfelé mutató nyíllal).</li>
+   <li>Koppints ${instDev()==='tablet'?'fent, a címsor mellett':'alul'} a <b>Megosztás</b> gombra (négyzet felfelé mutató nyíllal).</li>
    <li>Görgess le, és válaszd: <b>Hozzáadás a Főképernyőhöz</b>.</li>
    <li>Koppints a <b>Hozzáadás</b> gombra. Kész! 🎉</li></ol><button class="btn blue" type="button" data-instx="1">Rendben</button></div>`;
   document.body.appendChild(d);d.addEventListener('click',x=>{if(x.target===d||x.target.closest('[data-instx]'))d.remove()})});
@@ -17106,7 +17142,10 @@ if(typeof document!=='undefined'&&typeof document.addEventListener==='function')
 }
 
 /* indulás: minden modul betöltése után */
-xmasInit();route();
+// Asztali nézethez: a <body> megkapja az aktuális nézet nevét (data-v), így a CSS nézetenként szélesíthet.
+const viewMark=()=>{try{document.body.dataset.v=(S&&S.v)||''}catch(e){}};
+try{if(typeof MutationObserver==='function'&&app)new MutationObserver(viewMark).observe(app,{childList:true})}catch(e){}
+xmasInit();route();viewMark();
 
 }
 </script><script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){const sw=navigator.serviceWorker,had=!!sw.controller;let upd=0;
