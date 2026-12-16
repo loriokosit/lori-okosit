@@ -307,7 +307,7 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
   .ghero h2{font-size:30px;margin:0 0 2px}
   .ghero p{font-size:15px;margin:0;color:var(--mut)}
   .ghero .fam{display:flex;align-items:flex-end;gap:2px}
-  .ghero .fam svg{width:58px;height:auto}
+  .ghero .fam svg{width:68px;height:auto}.ghero .fam svg.small{width:44px}
   .subjc{grid-template-rows:none;row-gap:2px;padding:16px 16px 14px}
   .subjc .ic{grid-row:1/3}
   .subjc em{font-size:14px;line-height:1.45}
@@ -355,7 +355,7 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <div id="hirsav" hidden></div>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.6 · 2026.12.16.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.7 · 2026.12.16.</span></footer>
 <script>
 {
 
@@ -5744,13 +5744,13 @@ zokni:(o={})=>`<path d="M30 8 H62 V56 L80 70 Q90 80 80 90 Q72 96 62 90 L34 70 Q3
 kesztyu:(o={})=>`<path d="M28 92 V54 Q16 44 20 36 Q26 32 32 40 V18 Q32 12 38 12 Q44 12 44 18 V12 Q44 6 50 6 Q56 6 56 12 V16 Q56 10 62 10 Q68 10 68 16 V22 Q68 16 74 18 Q78 20 78 26 V62 Q78 76 70 92 Z" ${F(o.c||'#ffa94d')}/><path d="M28 82 H70" stroke="#fff" stroke-width="4"/>`,
 /* ---------- állatok ---------- */
 kutya:()=>`<ellipse cx="50" cy="56" rx="30" ry="28" ${F('#e3b26a')}/><path d="M22 36 Q10 46 14 66 Q24 66 28 50 Z" ${F('#8a5a2b')}/><path d="M78 36 Q90 46 86 66 Q76 66 72 50 Z" ${F('#8a5a2b')}/><ellipse cx="50" cy="68" rx="14" ry="10" fill="#fff4e6"/>${eye(40,50,3)}${eye(60,50,3)}<ellipse cx="50" cy="62" rx="5" ry="4" fill="${OL}"/><path d="M44 72 q6 5 12 0" fill="none" stroke="${OL}" stroke-width="2"/><path d="M50 74 q0 8 4 8 q4 0 3 -7" fill="#f783ac" stroke="${OL}" stroke-width="1.6"/>`,
-cica:(o={})=>`<path d="M22 38 L24 12 L42 28 Z M78 38 L76 12 L58 28 Z" ${F(o.c||'#ffa94d')}/><path d="M27 30 L27 19 L36 28 Z M73 30 L73 19 L64 28 Z" fill="#ffc9c9"/><ellipse cx="50" cy="54" rx="32" ry="30" ${F(o.c||'#ffa94d')}/><path d="M32 30 l4 8 M50 26 v9 M68 30 l-4 8" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/>${eye(38,52,3)}${eye(62,52,3)}<path d="M46 62 h8 l-4 4 Z" fill="#f783ac"/><path d="M50 66 q-4 6 -9 3 M50 66 q4 6 9 3" fill="none" stroke="${OL}" stroke-width="1.8"/><path d="M16 60 h14 M16 68 l14 -3 M84 60 h-14 M84 68 l-14 -3" stroke="${OL}" stroke-width="1.4"/>`,
+cica:(o={})=>`<path d="M22 38 L24 12 L42 28 Z M78 38 L76 12 L58 28 Z" ${F(o.c||'#ffa94d')}/><path d="M27 30 L27 19 L36 28 Z M73 30 L73 19 L64 28 Z" fill="#ffc9c9"/><ellipse cx="50" cy="54" rx="32" ry="30" ${F(o.c||'#ffa94d')}/><path d="M32 30 l4 8 M50 26 v9 M68 30 l-4 8" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/>${eye(38,52,3)}${eye(62,52,3)}<path d="M44.5 60.5 h11 l-5.5 6.5 Z" fill="#c2255c" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 66 q-4 6 -9 3 M50 66 q4 6 9 3" fill="none" stroke="${OL}" stroke-width="1.8"/><path d="M16 60 h14 M16 68 l14 -3 M84 60 h-14 M84 68 l-14 -3" stroke="${OL}" stroke-width="1.4"/>`,
 nyul:()=>`<ellipse cx="38" cy="22" rx="8" ry="20" ${F('#f1f3f5')}/><ellipse cx="62" cy="22" rx="8" ry="20" ${F('#f1f3f5')}/><ellipse cx="38" cy="22" rx="3.5" ry="13" fill="#ffc9c9"/><ellipse cx="62" cy="22" rx="3.5" ry="13" fill="#ffc9c9"/><ellipse cx="50" cy="62" rx="30" ry="28" ${F('#f1f3f5')}/>${eye(40,58,3)}${eye(60,58,3)}<path d="M46 68 h8 l-4 4 Z" fill="#f783ac"/><path d="M50 72 v4 M46 78 q4 3 8 0" fill="none" stroke="${OL}" stroke-width="1.8"/><rect x="45" y="78" width="10" height="7" rx="2" fill="#fff" stroke="${OL}" stroke-width="1.4"/>`,
 madar:(o={})=>`<ellipse cx="46" cy="56" rx="30" ry="24" ${F(o.c||'#4dabf7')}/><circle cx="68" cy="40" r="16" ${F(o.c||'#4dabf7')}/><path d="M82 38 L96 42 L82 46 Z" ${F('#fd7e14')}/><path d="M18 50 L4 40 L10 58 Z" ${F(o.c||'#4dabf7')}/><path d="M30 52 Q44 70 58 54" ${F('#74c0fc')}/>${eye(70,37,2.6)}<path d="M40 80 v10 M52 80 v10" ${SW}/>`,
 katica:(o={})=>{const n=o.n??3,S=[[30,40],[26,58],[36,72],[30,52],[40,30],[22,46]].slice(0,n);return`<circle cx="50" cy="20" r="12" ${F(OL)}/>${eye(45,18,2)}${eye(55,18,2)}<path d="M44 10 l-6 -8 M56 10 l6 -8" ${SW}/><ellipse cx="50" cy="56" rx="34" ry="36" ${F('#e03131')}/><path d="M50 22 V92" ${SW}/>${S.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${OL}"/><circle cx="${100-x}" cy="${y}" r="5.5" fill="${OL}"/>`).join('')}`},
 lepke:(o={})=>`<path d="M50 50 C 30 10, 4 14, 10 40 C 14 54, 34 54, 50 50 Z M50 50 C 70 10, 96 14, 90 40 C 86 54, 66 54, 50 50 Z" ${F(o.c||'#b197fc')}/><path d="M50 52 C 32 58, 18 76, 30 86 C 40 92, 48 72, 50 52 Z M50 52 C 68 58, 82 76, 70 86 C 60 92, 52 72, 50 52 Z" ${F(o.c2||'#f783ac')}/><circle cx="26" cy="34" r="6" fill="#fff" opacity=".7"/><circle cx="74" cy="34" r="6" fill="#fff" opacity=".7"/><ellipse cx="50" cy="56" rx="5" ry="26" ${F('#5f3dc4')}/><path d="M48 32 Q42 16 36 12 M52 32 Q58 16 64 12" fill="none" ${SW}/>`,
 hal:(o={})=>`<path d="M12 50 C 30 22, 62 22, 78 50 C 62 78, 30 78, 12 50 Z" ${F(o.c||'#ff922b')}/><path d="M76 50 L96 32 V68 Z" ${F(o.c||'#ff922b')}/><path d="M40 30 Q48 50 40 70" fill="none" stroke="#e8590c" stroke-width="2.4"/>${eye(26,46,3)}<path d="M14 54 q4 3 8 1" fill="none" stroke="${OL}" stroke-width="1.8"/>`,
-eger:()=>`<path d="M78 70 C 92 70, 96 52, 88 46" fill="none" stroke="#e78fb3" stroke-width="3" stroke-linecap="round"/><ellipse cx="52" cy="64" rx="30" ry="22" ${F('#b8b9c6')}/><circle cx="26" cy="50" r="18" ${F('#b8b9c6')}/><circle cx="30" cy="28" r="11" ${F('#f7c3d6')}/>${eye(22,48,2.6)}<circle cx="10" cy="54" r="3.4" fill="#e78fb3"/><path d="M10 56 l-8 -3 M10 57 l-8 3" stroke="${OL}" stroke-width="1.2"/>`,
+eger:()=>`<path d="M84 66 C 98 64, 100 48, 92 42" fill="none" stroke="#e78fb3" stroke-width="3" stroke-linecap="round"/><path d="M40 80 v6 M66 80 v6" stroke="${OL}" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="64" rx="27" ry="19" ${F('#b8b9c6')}/><path d="M48 48 C 34 42, 18 46, 11 55 C 7 60, 8 65, 14 67 C 24 72, 36 76, 48 76" fill="#b8b9c6" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="40" cy="40" r="11" ${F('#b8b9c6')}/><circle cx="40" cy="40" r="6" fill="#f7c3d6"/>${eye(26,55,2.6)}<path d="M19 56 L7 48 M20 59 L5 56 M19 62 L8 68" stroke="#868e96" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="59" r="4.4" fill="#d6336c" stroke="${OL}" stroke-width="1.4"/><path d="M15 63.5 q4 4 8.5 0.5" fill="none" stroke="${OL}" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="34" cy="67" rx="4" ry="2.4" fill="#f783ac" opacity=".55"/>`,
 csiga:()=>`<path d="M8 84 H86 Q92 84 92 78 Q92 70 84 70 H30" ${F('#ffe8a3')}/><circle cx="52" cy="52" r="28" ${F('#e8a33a')}/><path d="M52 52 m-4 0 a4 4 0 1 1 8 0 a10 10 0 1 1 -20 0 a16 16 0 1 1 32 0 a22 22 0 1 1 -44 0" fill="none" stroke="#a66a1f" stroke-width="2.6"/><path d="M84 70 L88 52 M90 70 L96 54" ${SW}/><circle cx="88" cy="50" r="3" fill="${OL}"/><circle cx="96" cy="52" r="3" fill="${OL}"/>`,
 beka:()=>`<ellipse cx="50" cy="66" rx="36" ry="24" ${F('#51cf66')}/><circle cx="32" cy="36" r="13" ${F('#51cf66')}/><circle cx="68" cy="36" r="13" ${F('#51cf66')}/>${eye(32,35,4.2)}${eye(68,35,4.2)}<path d="M32 66 Q50 80 68 66" fill="none" stroke="${OL}" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="22" cy="88" rx="12" ry="5" ${F('#40c057')}/><ellipse cx="78" cy="88" rx="12" ry="5" ${F('#40c057')}/>`,
 kacsa:()=>`<ellipse cx="46" cy="66" rx="34" ry="22" ${F('#ffe066')}/><circle cx="66" cy="34" r="17" ${F('#ffe066')}/><path d="M80 36 Q96 34 96 42 Q88 46 78 44 Z" ${F('#fd7e14')}/>${eye(68,30,2.8)}<path d="M22 60 Q40 76 60 62" fill="none" stroke="#f0b400" stroke-width="3"/><path d="M12 60 L4 50 L18 54" ${F('#ffe066')}/>`,
@@ -5938,6 +5938,20 @@ esernyo:()=>`<path d="M50 50 V82 Q50 92 40 92 Q32 92 32 84" fill="none" ${SW} st
 hullam:()=>`<path d="M4 50 q12 -12 24 0 t24 0 t24 0 t24 0 V96 H4 Z" ${F('#74c0fc')}/><path d="M4 70 q12 -10 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M60 30 q10 -22 26 -14 q-14 2 -12 14 q2 10 14 8 q-20 12 -28 -8 Z" ${F('#a5d8ff')} stroke-width="2"/>`,
 napszemuveg:()=>`<circle cx="50" cy="50" r="40" ${F('#ffd43b')}/><path d="M16 40 H84" ${SW} stroke-width="4"/><path d="M20 40 H46 Q46 58 33 58 Q20 58 20 40 Z M54 40 H80 Q80 58 67 58 Q54 58 54 40 Z" fill="${OL}"/><path d="M36 70 q14 10 28 0" fill="none" ${SW} stroke-width="3.4"/>`,
 iranynyil:(o={})=>`<g transform="rotate(${o.r||0} 50 50)"><path d="M12 42 H58 V24 L90 50 L58 76 V58 H12 Z" ${F(o.c||'#4dabf7')}/></g>`,
+rokateljes:(o={})=>{const j=o.ugrik,OR='#f76707';
+  const legs=j?`<path d="M42 68 L30 80 M50 70 L42 84 M70 68 L82 76 M76 66 L90 70" stroke="${OL}" stroke-width="6.4" stroke-linecap="round"/><path d="M42 68 L30 80 M50 70 L42 84 M70 68 L82 76 M76 66 L90 70" stroke="${OR}" stroke-width="3.6" stroke-linecap="round"/>`
+   :[40,48,66,74].map(x=>`<path d="M${x} 66 V86" stroke="${OL}" stroke-width="6.4" stroke-linecap="round"/><path d="M${x} 66 V86" stroke="${x==48||x==74?'#e8590c':OR}" stroke-width="3.6" stroke-linecap="round"/><path d="M${x} 80 V86" stroke="#343a40" stroke-width="3.6" stroke-linecap="round"/>`).join('');
+  const f=`${legs}
+  <path d="M76 62 C 92 64, 100 50, 98 34 C 96 26, 90 24, 88 30 C 90 42, 86 52, 74 54 Z" fill="${OR}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M98 34 C 96 26, 90 24, 88 30 C 89 34, 90 38, 90 42 C 94 40, 98 38, 98 34 Z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="58" cy="62" rx="22" ry="12" fill="${OR}" stroke="${OL}" stroke-width="2.4"/>
+  <path d="M40 32 L 44 14 L 34 26 Z" fill="#d9480f" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M42 54 C 38 46, 36 40, 38 34 L 36 16 L 28 27 C 22 28, 14 34, 6 42 C 5 45, 7 47, 10 47 C 18 48, 26 52, 34 68" fill="${OR}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M10 47 C 18 48, 26 52, 34 66 C 36 60, 36 56, 34 52 C 26 50, 18 46, 10 47 Z" fill="#fff"/>
+  <path d="M34 24 L33 20 L30 25 Z" fill="#3b3650"/>
+  ${eye(24,36,2.6)}<circle cx="6.5" cy="43.5" r="3.2" fill="${OL}"/>
+  <ellipse cx="54" cy="68" rx="12" ry="4" fill="#fff" opacity=".9"/>`;
+  return j?`<g transform="rotate(16 50 60)">${f}</g>`:f},
 /* ---------- formák, kéz ---------- */
 kor:(o={})=>`<circle cx="50" cy="50" r="38" ${F(o.c||'#e03131')}/>`,
 haromszog:(o={})=>`<path d="M50 12 L90 86 H10 Z" ${F(o.c||'#ffd43b')}/>`,
@@ -19112,15 +19126,7 @@ const elephant=`
  <path d="M178 56 C 150 52, 146 100, 172 108 C 182 100, 186 70, 178 56 Z" fill="#c3cad4" stroke="${OL}" stroke-width="2.3"/>
  ${eye(206,72,3.4)}
  <path d="M214 98 q10 8 4 16" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>`;
-const mouse=`
- <path d="M262 156 C 248 160, 246 144, 236 150" fill="none" stroke="#e78fb3" stroke-width="2.4" stroke-linecap="round"/>
- <ellipse cx="276" cy="152" rx="17" ry="11" fill="#b8b9c6" stroke="${OL}" stroke-width="2.2"/>
- <circle cx="294" cy="146" r="9" fill="#b8b9c6" stroke="${OL}" stroke-width="2.2"/>
- <circle cx="288" cy="135" r="6.5" fill="#f7c3d6" stroke="${OL}" stroke-width="2"/>
- ${eye(297,144,1.9)}
- <circle cx="303" cy="149" r="2" fill="#e78fb3"/>
- <path d="M303 150 l9 -3 M303 151 l9 2" stroke="${OL}" stroke-width="1" stroke-linecap="round"/>
- <path d="M268 162 v2 M282 162 v2" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`;
+const mouse=`<g transform="translate(236 96) scale(.8)">${RZ.D.eger()}</g>`;
 const nagy=W('0 0 330 186',`
  <line x1="18" y1="164" x2="320" y2="164" stroke="#6aa84f" stroke-width="4" stroke-linecap="round"/>
  ${elephant}${mouse}
@@ -19276,7 +19282,7 @@ put('m1irany','Melyik a jobb kezed?',W('0 0 300 120',`
 put('m1irany','Előtted, mögötted',W('0 0 300 150',`
  ${p('fa',104,0,76)}${RZ.ground(20,280,136)}${ch('kovecske',150,124,90)}${p('labda',184,100,44,{c:'#e03131'})}
  ${T(230,30,'mögötte',{size:13,fill:'#9c36b5',anchor:'start'})}${arr(226,26,186,34,'#9c36b5',2.4)}${T(238,128,'előtte',{size:13,fill:'#1f4fd6',anchor:'start'})}`,'Kövecske előtt a labda, mögötte a fa.'));
-put('m1irany','Próbáld ki!',W('0 0 260 120',`${p('haz',70,6,110)}${T(208,40,'tető',{size:14,fill:'#c92a2a'})}${arr(196,44,160,52,'#c92a2a',2.4)}`,'A ház teteje a falak fölött van.',260));
+put('m1irany','Próbáld ki!',W('0 0 260 120',`${p('haz',70,6,110)}${T(214,64,'?',{size:34,w:800,fill:'#e8590c'})}`,'Egy ház – hol van a teteje?',260));
 
 /* ===== Számlálás, összehasonlítás ===== */
 put('m1szamlal','Így számolj!',W('0 0 300 100',`
@@ -19369,14 +19375,14 @@ put('m1nyitott','Próbáld ki!',W('0 0 320 70',`${tile(10,16,'?',{dash:1,c:'#c92
 /* ===== Sorszámnevek ===== */
 const lineup=(names,lab,y0=8)=>names.map((n,i)=>p(n,10+i*62,y0,54)+T(37+i*62,y0+72,lab?lab(i):(i+1)+'.',{size:15,w:800,fill:'#1f4fd6'})).join('');
 put('m1sorsz','Hányadik?',W('0 0 320 92',`${lineup(['kacsa','kacsa','kacsa','kacsa','kacsa'])}${arr(300,40,316,40)}`,'Öt kacsa sorban: első, második, harmadik, negyedik, ötödik.'));
-put('m1sorsz','A futóversenyen',W('0 0 320 140',`${RZ.ground(4,316,118)}${p('zaszlo',8,14,96)}${ch('kovecske',96,118,70,'cheer')}${ch('kavics',186,118,80,'wave')}${ch('papa',272,118,80)}${T(96,136,'első',{size:13,w:800,fill:'#e67700'})}${T(186,136,'második',{size:13,w:800})}${T(272,136,'harmadik',{size:13,w:800})}`,'Kövecske ér elsőnek a célba, utána Kavics, aztán Kavics papa.'));
+put('m1sorsz','A futóversenyen',W('0 0 320 140',`${RZ.ground(4,316,118)}${p('zaszlo',8,14,96)}${ch('kovecske',96,118,54,'cheer')}${ch('kavics',186,118,80,'wave')}${ch('papa',272,118,80)}${T(96,136,'első',{size:13,w:800,fill:'#e67700'})}${T(186,136,'második',{size:13,w:800})}${T(272,136,'harmadik',{size:13,w:800})}`,'Kövecske ér elsőnek a célba, utána Kavics, aztán Kavics papa.'));
 put('m1sorsz','A vonat kocsijai',W('0 0 330 104',`${p('mozdony',4,8,86)}${[1,2,3].map(i=>p('vagon',14+i*76,22,72)+T(50+i*76,98,i+'.',{size:16,w:800,fill:'#1f4fd6'})).join('')}`,'A mozdony után az első, második, harmadik kocsi.'));
 put('m1sorsz','Így írjuk',W('0 0 320 70',`${[['1','első'],['2','második'],['3','harmadik']].map(([d,w],i)=>T(40+i*110,40,d,{size:34,w:800})+`<circle cx="${58+i*110}" cy="${36}" r="5" fill="#e03131"/>`+T(54+i*110,64,w,{size:13})).join('')}`,'1. első, 2. második, 3. harmadik – a pont jelzi a sorszámot.'));
 {const fl=['földszint','1. emelet','2. emelet','3. emelet'];
 put('m1sorsz','Emeletek',W('0 0 300 210',`<path d="M70 16 H210 V196 H70 Z" fill="#fff3bf" stroke="${OL}" stroke-width="2.6"/><path d="M60 18 L140 -2 L220 18 Z" fill="#e8590c" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>
  ${fl.map((f,i)=>{const y=152-i*44;return`<path d="M70 ${y+44} H210" stroke="${OL}" stroke-width="1.4" opacity=".4"/><rect x="${i?86:86}" y="${y+6}" width="34" height="30" rx="3" fill="#a5d8ff" stroke="${OL}" stroke-width="2"/><rect x="160" y="${y+6}" width="34" height="30" rx="3" fill="#a5d8ff" stroke="${OL}" stroke-width="2"/>`+T(216,y+28,f,{size:12,anchor:'start',fill:i==3?'#1f4fd6':i==0?'#e8590c':OL})}).join('')}
  ${RZ.ch('kovecske',158,24,38)}${RZ.ch('papa',84,158,38)}${RZ.ground(20,280,198)}`,'Kövecske a harmadik emeleten, Kavics papa a földszinten.'))}
-put('m1sorsz','Próbáld ki!',W('0 0 320 70',`${['hétfő','kedd','szerda'].map((d,i)=>tile(10+i*102,14,d,{w:94,h:36,z:15,f:i==2?'#d0ebff':'#fff'})+T(57+i*102,68,(i+1)+'.',{size:14,w:800,fill:'#1f4fd6'})).join('')}`,'Hétfő, kedd, szerda: a szerda a harmadik nap.'));
+put('m1sorsz','Próbáld ki!',W('0 0 320 70',`${['hétfő','kedd','szerda'].map((d,i)=>tile(10+i*102,14,d,{w:94,h:36,z:15,f:i==2?'#d0ebff':'#fff'})+T(57+i*102,68,i==2?'?':(i+1)+'.',{size:14,w:800,fill:i==2?'#e8590c':'#1f4fd6'})).join('')}`,'Hétfő, kedd, szerda – hányadik a szerda?'));
 swap('m1sorsz','Honnan számolunk?',W('0 0 330 132',`${T(14,18,'balról →',{size:13,w:800,fill:'#1f4fd6',anchor:'start'})}${T(316,18,'← jobbról',{size:13,w:800,fill:'#e8590c',anchor:'end'})}
  ${['beka','cica','kutya','nyul','roka'].map((n,i)=>p(n,12+i*62,28,54)+T(39+i*62,100,(i+1)+'.',{size:15,w:800,fill:'#1f4fd6'})+T(39+i*62,124,(5-i)+'.',{size:15,w:800,fill:'#e8590c'})).join('')}`,'Öt állat sorban: balról és jobbról is megszámolva.'));
 swap('m1sorsz','Dobogó',W('0 0 300 160',`<rect x="110" y="70" width="80" height="80" fill="#ffe066" stroke="${OL}" stroke-width="2.4"/><rect x="30" y="96" width="80" height="54" fill="#dee2e6" stroke="${OL}" stroke-width="2.4"/><rect x="190" y="112" width="80" height="38" fill="#f4a261" stroke="${OL}" stroke-width="2.4"/>
@@ -19389,7 +19395,7 @@ swap('m1paros','Mindennek van párja?',W('0 0 320 120',`${T(80,16,'páros',{size
  ${p('zokni',178,40,34,{c:'#f783ac'})+p('zokni',208,40,34,{c:'#f783ac'})+ring(211,58,34,24,'#2f9e44')}${p('zokni',266,40,34,{c:'#ffd43b'})}${T(283,112,'nincs párja',{size:12,fill:'#e8590c'})}`,'Páros: minden zoknink párban van. Páratlan: egy zokni pár nélkül marad.'));
 put('m1paros','A páratlanok',W('0 0 320 96',`${[1,3,5,7,9].map((n,i)=>{const x=14+i*62;let s='';for(let k=0;k<n;k++){const c=Math.floor(k/2),r=k%2;s+=dot(x+6+r*14,82-c*14,k==n-1?'#e8590c':'#4dabf7',6)}return s+T(x+13,94,n,{size:12,w:800})}).join('').replace(/cy="(\d+)"/g,(m,v)=>'cy="'+(+v-10)+'"')}`,'1, 3, 5, 7, 9: mindegyiknél egy pötty pár nélkül marad.'));
 put('m1paros','Hol van pár?',W('0 0 320 92',`${p('cipo',4,14,56,{c:'#e03131'})}${p('cipo',46,14,56,{c:'#e03131'})}${p('zokni',118,8,44)}${p('zokni',150,8,44)}${p('kesztyu',212,6,48)}<g transform="translate(316 0) scale(-1 1)">${p('kesztyu',10,6,48)}</g>${T(56,86,'cipő',{size:13})}${T(160,86,'zokni',{size:13})}${T(258,86,'kesztyű',{size:13})}`,'Cipő, zokni, kesztyű – mind párban jár.'));
-put('m1paros','Párban sorakozunk',W('0 0 320 120',`${[0,1,2].map(i=>ch('kovecske',38+i*100,64,44)+ch('kavics',78+i*100,64,48)).join('')}${[0,1,2].map(i=>ch('kavics',38+i*100,116,48)+ch('kovecske',78+i*100,116,44)).join('')}`,'Hat pár sorakozik: mindenkinek jut pár.'));
+put('m1paros','Párban sorakozunk',W('0 0 320 120',`${[0,1,2].map(i=>ch('kovecske',40+i*100,64,34)+ch('kavics',78+i*100,64,52)).join('')}${[0,1,2].map(i=>ch('kavics',40+i*100,116,52)+ch('kovecske',80+i*100,116,34)).join('')}`,'Hat pár sorakozik: mindenkinek jut pár.'));
 put('m1paros','Próbáld ki!',W('0 0 320 60',`${[0,1,2].map(i=>dot(30+i*48,20,'#4dabf7',9)+dot(30+i*48,44,'#4dabf7',9)+ring(30+i*48,32,16,26,'#2f9e44')).join('')}${dot(186,32,'#e8590c',9)}${T(260,37,'= 7',{size:20,w:800})}`,'7 pötty: 3 pár és még 1.'));
 
 /* ===== Szöveges feladatok 10-ig ===== */
@@ -19419,7 +19425,7 @@ put('m1tukor','Tükrös betűk',W('0 0 330 80',`${['A','H','M','O','T','U','V'].
 put('m1tukor','Festékes lepke',W('0 0 300 110',`<rect x="10" y="10" width="130" height="90" fill="#fff" stroke="${OL}" stroke-width="2"/>${dash(75,10,75,100)}<path d="M75 56 C 50 20, 20 30, 34 54 C 22 74, 52 86, 75 60" fill="#f783ac" stroke="none"/>${arr(150,55,174,55)}<rect x="180" y="10" width="110" height="90" fill="#fff" stroke="${OL}" stroke-width="2"/>${p('lepke',192,14,84)}`,'Festék a papír egyik felén, összehajtás után tükrös pillangó.'));
 put('m1tukor','Tükörírás',W('0 0 300 80',`${T(76,48,'Lóri',{size:34,w:800,fill:'#1f4fd6'})}<rect x="146" y="6" width="8" height="68" rx="3" fill="#99e9f2" stroke="${OL}" stroke-width="2"/><g transform="translate(300 0) scale(-1 1)">${T(76,48,'Lóri',{size:34,w:800,fill:'#1f4fd6'})}</g>`,'Egy szó és a tükörképe.'));
 put('m1tukor','Tükrös a természetben',W('0 0 300 110',`${p('level',20,6,96)}${dash(68,10,68,104,'#e03131').replace(/M68 10 L68 104/,'M20 96 L104 14')}${p('lepke',170,6,100)}${dash(220,0,220,110,'#e03131')}`,'A falevél és a lepke két fele hasonló.'));
-put('m1tukor','Próbáld ki!',W('0 0 260 90',`${p('mutat',20,10,80)}<rect x="126" y="4" width="8" height="82" rx="3" fill="#99e9f2" stroke="${OL}" stroke-width="2"/>${p('mutat',160,10,80,{bal:1})}`,'Jobbra mutatsz, a tükörben balra mutat.',260));
+put('m1tukor','Próbáld ki!',W('0 0 260 90',`${p('mutat',20,10,80)}<rect x="126" y="4" width="8" height="82" rx="3" fill="#99e9f2" stroke="${OL}" stroke-width="2"/>${tile(166,20,'?',{w:56,h:50,dash:1,z:30,c:'#e8590c'})}`,'Jobbra mutatsz – mit látsz a tükörben?',260));
 }
 
 /* ---- 1. osztály Matek: saját rajzok (3. rész) ---- */
@@ -19433,14 +19439,14 @@ put('m1hossz','Mérjünk araszolással!',W('0 0 320 140',`<rect x="10" y="78" wi
 put('m1hossz','Mérjünk lépéssel!',W('0 0 320 120',`${T(10,20,'gyerek',{size:12,anchor:'start'})}${[0,1,2,3,4,5].map(i=>p('talp',10+i*48,24,30)).join('')}${T(10,72,'felnőtt',{size:12,anchor:'start'})}${[0,1,2,3].map(i=>p('talp',10+i*76,76,42)).join('')}`,'A felnőtt lépése nagyobb, mint a gyereké.'));
 put('m1hossz','Miért kell méterrúd?',W('0 0 320 90',`${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${10+i*30}" y="34" width="30" height="20" fill="${i%2?'#fff':'#e03131'}" stroke="${OL}" stroke-width="2"/>`).join('')}${T(160,24,'1 méter',{size:15,w:800})}${T(160,80,'mindenkinek ugyanakkora',{size:13,fill:'#2f9e44'})}`,'A méterrúd mindenkinek ugyanakkora.'));
 put('m1hossz','Méter és deciméter',W('0 0 320 96',`${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${10+i*30}" y="30" width="30" height="22" fill="${i%2?'#d0ebff':'#4dabf7'}" stroke="${OL}" stroke-width="2"/>`+T(25+i*30,46,i+1,{size:12,w:800})).join('')}${brace(10,310,56,'1 m = 10 dm')}${T(25,22,'1 dm',{size:12,fill:'#1f4fd6'})}`,'Egy méter tíz deciméter.'));
-put('m1hossz','Próbáld ki!',W('0 0 320 80',`<rect x="10" y="12" width="300" height="20" rx="3" fill="#ffd43b" stroke="${OL}" stroke-width="2"/>${T(160,27,'1 m',{size:14,w:800})}<rect x="10" y="48" width="30" height="20" rx="3" fill="#69db7c" stroke="${OL}" stroke-width="2"/>${T(52,63,'1 dm',{size:14,w:800,anchor:'start'})}`,'Egy méter és egy deciméter egymás alatt.'));
+put('m1hossz','Próbáld ki!',W('0 0 300 70',`${tile(30,12,'1 m',{w:90,h:46,z:22})}${T(150,44,'?',{size:30,w:800,fill:'#e8590c'})}${tile(180,12,'1 dm',{w:90,h:46,z:22})}`,'1 méter és 1 deciméter: melyik hosszabb?'));
 
 /* ===== Tömeg ===== */
 swap('m1tomeg','A mérleg',W('0 0 320 140',`${merleg(160,132,(x,y)=>p('dinnye',x-34,y-46,68),(x,y)=>p('alma',x-18,y-36,36),1)}${T(48,30,'nehezebb',{size:13,w:800,fill:'#c92a2a'})}${T(272,26,'könnyebb',{size:13,w:800,fill:'#2f9e44'})}`,'A dinnye oldala lejjebb megy: a dinnye nehezebb.'));
 put('m1tomeg','Egyensúly',W('0 0 320 130',`${merleg(160,122,(x,y)=>p('alma',x-18,y-36,36),(x,y)=>p('alma',x-18,y-36,36,{c:'#2f9e44'}),0)}${T(160,20,'egyforma nehéz',{size:13,w:800,fill:'#2f9e44'})}`,'A két alma egyforma nehéz: a mérleg egyensúlyban.'));
 put('m1tomeg','Nagy, mégis könnyű',W('0 0 320 150',`${merleg(160,142,(x,y)=>p('lufi',x-26,y-66,52),(x,y)=>p('vasgolyo',x-24,y-62,48),-1)}${T(40,16,'nagy, de könnyű',{size:12,w:800,fill:'#2f9e44',anchor:'start'})}${T(310,140,'kicsi, de nehéz',{size:12,w:800,fill:'#c92a2a',anchor:'end'})}`,'A lufi könnyű, a vasgolyó nehéz.'));
 put('m1tomeg','A kilogramm',W('0 0 240 120',`${p('cukor',70,4,100)}${T(176,70,'= 1 kg',{size:20,w:800,anchor:'start'})}`,'Egy zacskó cukor 1 kilogramm.',240));
-put('m1tomeg','Próbáld ki!',W('0 0 320 140',`${merleg(160,132,(x,y)=>p('toll',x-24,y-50,48),(x,y)=>p('konyv',x-30,y-46,60,{c:'#e03131'}),-1)}${T(52,22,'toll',{size:13,w:800})}${T(300,92,'könyv',{size:13,w:800,anchor:'end'})}`,'Toll és könyv a mérlegen.'));
+put('m1tomeg','Próbáld ki!',W('0 0 320 130',`${p('toll',40,20,80)}${T(160,70,'?',{size:36,w:800,fill:'#e8590c'})}${p('konyv',196,24,90,{c:'#e03131'})}${T(80,124,'toll',{size:13,w:800})}${T(241,124,'könyv',{size:13,w:800})}`,'Toll és könyv: melyik a nehezebb?'));
 
 /* ===== Űrtartalom ===== */
 put('m1urt','Mennyi fér bele?',W('0 0 300 110',`${p('vodor',40,4,100)}${p('pohar',190,40,60)}${T(90,108,'vödör: sok',{size:13,w:800,fill:'#1f4fd6'})}${T(220,108,'pohár: kevés',{size:13,w:800})}`,'A vödörbe több víz fér, mint a pohárba.'));
@@ -19449,7 +19455,7 @@ put('m1urt','A liter',W('0 0 240 120',`${p('tejesuveg',60,4,110)}${T(176,68,'1 l
 put('m1urt','A deciliter',W('0 0 320 120',`${p('tejesuveg',4,8,104)}${op(118,66,'=')}${[0,1,2,3,4,5,6,7,8,9].map(i=>p('pohar',138+(i%5)*36,6+Math.floor(i/5)*54,34,{f:.25})).join('')}${T(228,118,'10 deciliter',{size:13,w:800,fill:'#1f4fd6'})}`,'1 liter annyi, mint 10 deciliter.'));
 put('m1urt','Egy pohár',W('0 0 320 110',`${p('tejesuveg',4,4,98)}${arr(104,54,124,54)}${[0,1,2,3,4].map(i=>p('pohar',128+i*38,28,40,{f:.75})+T(148+i*38,90,'2 dl',{size:11})).join('')}${T(226,108,'5 pohár',{size:13,w:800,fill:'#1f4fd6'})}`,'Egy literes üvegből 5 pohár telik meg.'));
 put('m1urt','A kád',W('0 0 260 110',`${p('kad',40,0,130)}${T(200,100,'150 l',{size:20,w:800,fill:'#1f4fd6'})}`,'A fürdőkádba nagyon sok víz fér.',260));
-put('m1urt','Próbáld ki!',W('0 0 300 70',`${T(70,44,'1 l',{size:26,w:800})}${op(130,44,'=')}${T(210,44,'10 dl',{size:26,w:800,fill:'#1f4fd6'})}`,'1 liter egyenlő 10 deciliterrel.'));
+put('m1urt','Próbáld ki!',W('0 0 300 70',`${T(70,44,'1 l',{size:26,w:800})}${op(130,44,'=')}${tile(170,14,'?',{w:50,h:46,dash:1,z:26,c:'#e8590c'})}${T(250,44,'dl',{size:26,w:800,fill:'#1f4fd6'})}`,'1 liter hány deciliter?'));
 
 /* ===== Idő ===== */
 const NAPOK=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
@@ -19466,7 +19472,7 @@ put('m1szam20','Páros számok',W('0 0 300 70',`${[0,1,2].map(i=>dot(30+i*50,18,
 put('m1szam20','Páratlan számok',W('0 0 320 70',`${[0,1,2].map(i=>dot(24+i*46,18,'#4dabf7',9)+dot(24+i*46,44,'#4dabf7',9)+ring(24+i*46,31,16,24,'#4dabf7')).join('')}${dot(162,31,'#e8590c',9)}${T(250,40,'7 – páratlan',{size:15,w:800,fill:'#e8590c'})}`,'7 pötty: egy pár nélkül marad.'));
 put('m1szam20','Nézd az utolsó számjegyet!',W('0 0 300 74',`${T(58,46,'1',{size:36,w:800})}${T(96,46,'2',{size:36,w:800,fill:'#2f9e44'})}<circle cx="96" cy="34" r="20" fill="none" stroke="#2f9e44" stroke-width="3"/>${T(83,70,'páros',{size:12,fill:'#2f9e44'})}${T(184,46,'1',{size:36,w:800})}${T(222,46,'5',{size:36,w:800,fill:'#e8590c'})}<circle cx="222" cy="34" r="20" fill="none" stroke="#e8590c" stroke-width="3"/>${T(209,70,'páratlan',{size:12,fill:'#e8590c'})}`,'A 12 utolsó jegye 2, a 15 utolsó jegye 5.'));
 put('m1szam20','Betűvel',W('0 0 320 70',`${ten(10,6,10)}${op(136,36,'+')}${ten(154,6,3,'#4dabf7','#4dabf7')}${T(160,66,'tizen-három = 10 és még 3',{size:12,fill:'#5c677d'})}`,'Tizenhárom: tíz és még három.'));
-put('m1szam20','Próbáld ki!',W('0 0 320 70',`${ten(10,6,10)}${op(136,36,'+')}${ten(154,6,7,'#4dabf7','#4dabf7')}${T(160,66,'1 tízes és 7 egyes',{size:12,fill:'#5c677d'})}`,'A 17: egy tízes és hét egyes.'));
+put('m1szam20','Próbáld ki!',W('0 0 320 66',`${ten(10,6,10)}${op(136,36,'+')}${ten(154,6,7,'#4dabf7','#4dabf7')}`,'A 17 pöttyökkel.'));
 
 /* ===== Számszomszédok ===== */
 const hz=(x,y,n,c)=>`<path d="M${x} ${y+24} L${x+30} ${y} L${x+60} ${y+24} V${y+70} H${x} Z" fill="${c}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>`+T(x+30,y+56,n,{size:22,w:800});
@@ -19482,7 +19488,7 @@ put('m1as20','Tízes párok segítenek',W('0 0 300 70',`${ten(70,6,10,'#e03131',
 put('m1as20','Ellenőrzés',W('0 0 300 130',`${bond(150,24,'13','8','5')}${T(30,60,'8 + 5 = 13',{size:14,w:800,anchor:'start'})}${T(196,60,'13 − 5 = 8',{size:14,w:800,anchor:'start',fill:'#2f9e44'})}`,'A 13, a 8 és az 5 összetartozik.'));
 put('m1as20','Tíz fölött könnyű',W('0 0 320 70',`${ten(10,6,10,'#e03131','#e03131')}${dots(2,150,20,'#4dabf7',22,8)}${op(214,30,'+')}${dots(3,236,20,'#2f9e44',22,8)}${T(160,66,'12 + 3 = 15',{size:14,w:800})}`,'12 meg 3: a tízes marad, 2 + 3 = 5, így 15.'));
 put('m1as20','Számlánc',W('0 0 330 60',`${[['4','#fff'],['9','#fff'],['6','#d0ebff']].map(([n,c],i)=>`<circle cx="${30+i*136}" cy="30" r="22" fill="${c}" stroke="${OL}" stroke-width="2.4"/>`+T(30+i*136,38,n,{size:20,w:800})).join('')}${arr(56,30,138,30)}${T(97,22,'+5',{size:14,w:800,fill:'#2f9e44'})}${arr(192,30,274,30)}${T(233,22,'−3',{size:14,w:800,fill:'#c92a2a'})}`,'Számlánc: 4, plusz 5 az 9, mínusz 3 az 6.'));
-put('m1as20','Próbáld ki!',W('0 0 320 96',`${nl(20,44,8,13,56)}${curv(76,132,40,'+1','#2f9e44')}${curv(132,244,40,'+2','#1f4fd6')}`,'9-ről először 10-ig, aztán még 2: 12.'));
+put('m1as20','Próbáld ki!',W('0 0 320 96',`${nl(20,44,8,13,56,{12:'#e8590c'},{q:12})}${curv(76,132,40,'+1','#2f9e44')}${curv(132,244,40,'+2','#1f4fd6')}`,'9-ről először 10-ig, aztán tovább.'));
 
 /* ===== Dupla, fele ===== */
 put('m1dupla','A katica szárnya',W('0 0 200 120',`${p('katica',44,4,112,{n:3})}`,'A katica mindkét szárnyán 3 pötty: összesen 6.',200));
@@ -19499,7 +19505,7 @@ put('m1tagok','A kivonás részei',W('0 0 320 90',`${T(50,40,'9',{size:32,w:800,
 put('m1tagok','Hiányzó tag',W('0 0 300 130',`${bond(150,24,'7','3','?',{fr:'#fff5f5'})}${T(250,104,'= 4',{size:18,w:800,fill:'#2f9e44'})}`,'A 7-ből 3 megvan, a hiányzó tag 4.'));
 put('m1tagok','Összetartoznak',W('0 0 320 128',`<path d="M110 40 L160 6 L210 40 Z" fill="#ffd8a8" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>${T(160,34,'7',{size:20,w:800})}<rect x="110" y="40" width="100" height="84" fill="#fff" stroke="${OL}" stroke-width="2.4"/>${['3 + 4 = 7','4 + 3 = 7','7 − 3 = 4','7 − 4 = 3'].map((t,i)=>T(160,60+i*19,t,{size:14,w:800,fill:i<2?'#1f4fd6':'#e8590c'})).join('')}`,'A 7-es számcsalád háza.'));
 put('m1tagok','Felcserélhető?',W('0 0 320 100',`${rod(10,20,4,'#e03131',16)}${rod(74,20,3,'#4dabf7',16)}${op(140,34,'=')}${rod(164,20,3,'#4dabf7',16)}${rod(212,20,4,'#e03131',16)}${T(296,34,'✓',{size:22,w:800,fill:'#2f9e44'})}${T(76,86,'7 − 3',{size:18,w:800})}${T(152,86,'≠',{size:22,w:800,fill:'#c92a2a'})}${T(226,86,'3 − 7',{size:18,w:800})}`,'Az összeadásban a tagok felcserélhetők, a kivonásban nem.'));
-put('m1tagok','Próbáld ki!',W('0 0 300 86',`${T(62,42,'12',{size:30,w:800})}${T(110,42,'−',{size:30,w:800})}${T(152,42,'5',{size:30,w:800,fill:'#9c36b5'})}<circle cx="152" cy="32" r="21" fill="none" stroke="#9c36b5" stroke-width="3"/>${T(196,42,'=',{size:30,w:800})}${T(240,42,'7',{size:30,w:800})}${T(152,78,'kivonandó',{size:13,fill:'#9c36b5'})}`,'A 12 − 5 = 7-ben az 5 a kivonandó.'));
+put('m1tagok','Próbáld ki!',W('0 0 300 86',`${T(62,42,'12',{size:30,w:800})}${T(110,42,'−',{size:30,w:800})}${T(152,42,'5',{size:30,w:800})}${T(196,42,'=',{size:30,w:800})}${T(240,42,'7',{size:30,w:800})}${T(150,78,'Melyik a kivonandó?',{size:13,fill:'#e8590c',w:800})}`,'12 − 5 = 7.'));
 
 /* ===== Szöveges feladatok 20-ig ===== */
 put('m1szov20','Hallgasd meg!',W('0 0 300 120',`${ch('kovecske',70,114,96,'think')}${bubble(140,6,150,74,T(215,52,'? ? ?',{size:24,w:800,fill:'#1f4fd6'}),128,90)}`,'Kövecske figyel: milyen számok vannak a történetben?'));
@@ -19560,6 +19566,7 @@ const {swap,p,W,T,OL,row,op,X,arr,tile,dash,ring,tray,bubble,put}=K1;
 const ch=RZ.chB,OR='#e8590c',BL='#1f4fd6',GR='#2f9e44',RD='#c92a2a';
 const ok=(x,y,z=22)=>T(x,y,'✓',{size:z,w:800,fill:GR}),no=(x,y,z=22)=>T(x,y,'✗',{size:z,w:800,fill:RD});
 const lab=(x,y,s,c=OL,z=13)=>T(x,y,s,{size:z,w:800,fill:c});
+const fl=(n,x,y,sz,o)=>`<g transform="translate(${2*x+sz} 0) scale(-1 1)">${p(n,x,y,sz,o)}</g>`;
 const hl=(x,y,a,b,c,z=18)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${OL}" font-family="Nunito,system-ui,sans-serif">${a}<tspan fill="${OR}">${b}</tspan>${c}</text>`;
 const tiles=(x,y,arr_,o={})=>arr_.map((t,i)=>tile(x+i*((o.w||40)+6),y,t,{w:o.w||40,h:o.h||40,z:o.z||22,f:(o.f&&o.f[i])||'#fff3bf',c:(o.c&&o.c[i])||BL})).join('');
 const claps=(x,y,n,g=40)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x+i*g} ${y})"><g transform="rotate(-20 15 20)">${RZ.p('kez',0,0,30)}</g><g transform="translate(34 0) scale(-1 1) rotate(-20 15 20)">${RZ.p('kez',0,0,30)}</g></g>`).join('');
@@ -19574,12 +19581,12 @@ put('o1hol','Próbáld ki!',W('0 0 260 96',`${p('tojas',40,4,80)}${tile(150,26,'
 
 /* ===== Kis- és nagybetű ===== */
 put('o1kisnagy','Kis- és nagybetű',W('0 0 320 76',`${[['a','A'],['m','M'],['sz','Sz']].map(([k,n],i)=>tile(6+i*106,10,k,{w:48,h:56,z:k.length>1?24:30,f:'#fff3bf'})+tile(56+i*106,10,n,{w:48,h:56,z:n.length>1?24:30,f:'#d0ebff'})).join('')}`,'Kis- és nagybetű párok: a A, m M, sz Sz.'));
-put('o1kisnagy','Mikor írunk nagybetűt?',W('0 0 320 136',`${RZ.ground(10,310,104)}${ch('kavics',58,104,78)}${ch('papa',160,104,78)}${ch('kovecske',262,104,66)}${hl(58,128,'','K','avics',15)}${hl(160,128,'','K','avics papa',15)}${hl(262,128,'','K','övecske',15)}`,'Nevek nagybetűvel: Kavics, Kavics papa, Kövecske.'));
+put('o1kisnagy','Mikor írunk nagybetűt?',W('0 0 320 136',`${RZ.ground(10,310,104)}${ch('kavics',58,104,78)}${ch('papa',160,104,78)}${ch('kovecske',262,104,50)}${hl(58,128,'','K','avics',15)}${hl(160,128,'','K','avics papa',15)}${hl(262,128,'','K','övecske',15)}`,'Nevek nagybetűvel: Kavics, Kavics papa, Kövecske.'));
 put('o1kisnagy','Párosítsd!',W('0 0 320 96',`${[['o','O'],['s','S'],['c','C']].map(([k,n],i)=>T(30+i*64,40,k,{size:30,w:800,fill:BL})+T(30+i*64,84,n,{size:30,w:800,fill:BL})+`<path d="M${30+i*64} 48 V60" stroke="${GR}" stroke-width="2.4"/>`).join('')}${T(260,40,'a',{size:30,w:800,fill:OR})}${T(260,84,'A',{size:30,w:800,fill:OR})}<path d="M260 48 V60" stroke="${OR}" stroke-width="2.4"/>${lab(94,14,'hasonló',GR,12)}${lab(260,14,'más',OR,12)}`,'Hasonló és különböző kis- és nagybetűk.'));
 put('o1kisnagy','Városok, folyók',W('0 0 300 130',`<rect x="4" y="4" width="292" height="122" rx="12" fill="#ebfbee" stroke="${OL}" stroke-width="2"/><path d="M90 6 C 70 40, 110 70, 96 124" fill="none" stroke="#4dabf7" stroke-width="7" stroke-linecap="round"/><path d="M230 6 C 250 40, 210 80, 236 124" fill="none" stroke="#4dabf7" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="56" r="7" fill="${RD}" stroke="${OL}" stroke-width="2"/>${hl(150,60,'','B','udapest',16)}${hl(66,108,'','D','una',16)}${hl(262,108,'','T','isza',16)}`,'Térkép: Budapest, a Duna és a Tisza.'));
 put('o1kisnagy','Állatnevek',W('0 0 300 110',`${p('kutya',30,4,96)}<path d="M78 92 L150 60" stroke="${OL}" stroke-width="1.6"/><rect x="146" y="40" width="96" height="38" rx="10" fill="#ffd43b" stroke="${OL}" stroke-width="2.2"/>${hl(194,66,'','B','odri',20)}${lab(78,108,'kutya')}`,'A kutya neve Bodri.'));
 put('o1kisnagy','Írott és nyomtatott',W('0 0 320 124',`${p('konyv',4,14,110,{c:'#4dabf7'})}${T(60,16,'alma',{size:20,w:800})}<rect x="170" y="8" width="140" height="90" rx="6" fill="#fff" stroke="${OL}" stroke-width="2"/>${[[34,'#d0ebff',1.4],[51,'#74c0fc',1.6],[68,'#1c7ed6',2.4],[85,'#d0ebff',1.4]].map(([y,c,w])=>`<path d="M170 ${y} H310" stroke="${c}" stroke-width="${w}"/>`).join('')}<text x="240" y="68" text-anchor="middle" font-size="34" fill="${BL}" font-family="'LoriIras',cursive">alma</text>${lab(60,122,'nyomtatott',OL,12)}${lab(240,122,'írott',OL,12)}`,'Nyomtatott és írott betűk.'));
-put('o1kisnagy','Próbáld ki!',W('0 0 300 70',`${T(70,42,'budapest',{size:22,w:800,fill:'#adb5bd'})}${arr(130,36,160,36)}${hl(226,42,'','B','udapest',24)}`,'budapest helyett Budapest.'));
+put('o1kisnagy','Próbáld ki!',W('0 0 300 70',`${tile(60,12,'b',{w:50,h:46,z:28})}${T(150,46,'?',{size:28,w:800,fill:OR})}${tile(190,12,'B',{w:50,h:46,z:28})}`,'budapest: kis- vagy nagybetűvel?'));
 
 /* ===== Hasonló betűk ===== */
 put('o1hasonlo','Nézd meg jól!',W('0 0 320 80',`${[['b','d'],['n','m'],['a','e'],['t','l']].map(([a,b],i)=>tray(6+i*79,6,72,64,'#fff')+T(26+i*79,50,a,{size:32,w:800,fill:BL})+T(58+i*79,50,b,{size:32,w:800,fill:OR})).join('')}`,'Hasonló betűpárok: b-d, n-m, a-e, t-l.'));
@@ -19588,21 +19595,21 @@ put('o1hasonlo','Mondd ki, írd le!',W('0 0 300 100',`${p('szaj',10,6,90)}${T(15
 put('o1hasonlo','b és d',W('0 0 300 100',`${T(90,72,'b',{size:72,w:800,fill:BL})}${arr(104,54,140,54,BL)}${T(210,72,'d',{size:72,w:800,fill:OR})}${arr(196,54,160,54,OR)}${lab(90,96,'hasa jobbra',BL,12)}${lab(210,96,'hasa balra',OR,12)}`,'A b hasa jobbra, a d hasa balra néz.'));
 put('o1hasonlo','p és b',W('0 0 300 118',`${T(90,62,'p',{size:72,w:800,fill:BL})}${arr(70,70,70,106,BL)}${T(210,74,'b',{size:72,w:800,fill:OR})}${arr(190,30,190,4,OR)}${lab(120,112,'lefelé',BL,12)}${lab(240,16,'felfelé',OR,12)}`,'A p pálcája lefelé, a b pálcája felfelé.'));
 put('o1hasonlo','t és d, k és g',W('0 0 320 110',`${p('tal',4,4,64)}${ok(80,44)}${T(36,92,'tál',{size:15,w:800})}${T(130,44,'dál',{size:18,w:800,fill:'#adb5bd'})}${no(130,80)}${p('kep',172,4,64)}${p('gep',246,4,64)}${T(204,92,'kép',{size:15,w:800})}${T(278,92,'gép',{size:15,w:800})}`,'tál értelmes, dál nem; kép és gép mást jelent.'));
-put('o1hasonlo','Próbáld ki!',W('0 0 300 100',`${tray(10,4,130,92,'#ebfbee')}${p('dob',30,8,62)}${T(110,52,'dob',{size:20,w:800})}${tray(160,4,130,92,'#fff5f5')}${T(225,52,'bod',{size:24,w:800,fill:'#adb5bd'})}${no(225,84,24)}`,'dob értelmes, bod nem.'));
+put('o1hasonlo','Próbáld ki!',W('0 0 300 100',`${tray(10,4,130,92,'#fff')}${T(75,62,'dob',{size:28,w:800})}${tray(160,4,130,92,'#fff')}${T(225,62,'bod',{size:28,w:800})}${T(150,58,'?',{size:26,w:800,fill:OR})}`,'dob vagy bod?'));
 
 /* ===== Szótagok ===== */
 put('o1szotag','Mi a szótag?',W('0 0 320 120',`${p('alma',6,4,56)}${tiles(70,14,['al','ma'],{w:46,h:36,z:18})}${p('ceruza',8,64,50)}${tiles(70,72,['ce','ru','za'],{w:46,h:36,z:18})}${T(270,38,'2 taps',{size:15,w:800,fill:GR})}${T(270,96,'3 taps',{size:15,w:800,fill:GR})}`,'al-ma két szótag, ce-ru-za három.'));
 put('o1szotag','Összeolvasás',W('0 0 320 116',`${tiles(6,6,['ma','ma'],{w:46,h:36,z:18})}${T(118,32,'=',{size:22,w:800})}${T(170,32,'mama',{size:20,w:800,fill:GR})}${p('mama',224,-2,52)}${tiles(6,64,['la','pát'],{w:46,h:36,z:18})}${T(118,90,'=',{size:22,w:800})}${T(170,90,'lapát',{size:20,w:800,fill:GR})}${p('lapat',230,56,56)}`,'ma + ma = mama, la + pát = lapát.'));
 put('o1szotag','Hosszú szó',W('0 0 320 116',`${p('krokodil',2,0,74)}${tiles(84,14,['kro','ko','dil'],{w:56,h:36,z:18})}${p('paradicsom',8,60,54)}${tiles(84,66,['pa','ra','di','csom'],{w:50,h:36,z:16})}`,'kro-ko-dil, pa-ra-di-csom.'));
 put('o1szotag','Ugrálj!',W('0 0 320 120',`${p('bicikli',4,30,80)}${['bi','cik','li'].map((s,i)=>`<path d="M${110+i*70} 100 q35 -60 70 0" fill="none" stroke="${BL}" stroke-width="2.4" stroke-dasharray="6 5"/>`+tile(127+i*70,82,s,{w:36,h:30,z:15})).join('')}${ch('kovecske',250,50,46,'cheer')}`,'bi-cik-li: három ugrás.'));
-put('o1szotag','Próbáld ki!',W('0 0 300 90',`${p('katica',10,4,76,{n:3})}${tiles(110,24,['ka','ti','ca'],{w:52,h:40,z:20})}`,'ka-ti-ca.'));
+put('o1szotag','Próbáld ki!',W('0 0 300 90',`${p('katica',30,4,80,{n:3})}${T(196,56,'? szótag',{size:24,w:800,fill:OR})}`,'Katica – hány szótag?'));
 
 /* ===== Értelmes szó ===== */
 put('o1ertelmes','Van ilyen szó?',W('0 0 320 118',`${tray(6,6,186,106,'#ebfbee')}${tray(200,6,114,106,'#fff5f5')}${p('alma',14,14,52)}${p('haz',72,14,54)}${p('labda',132,16,50,{c:'#4dabf7'})}${lab(99,96,'értelmes',GR)}${T(257,44,'malap',{size:17,w:800,fill:'#868e96'})}${T(257,70,'tika',{size:17,w:800,fill:'#868e96'})}${lab(257,100,'halandzsa',RD)}`,'Értelmes szavak és halandzsa.'));
 put('o1ertelmes','Tipp',W('0 0 300 120',`${ch('kovecske',64,112,90,'think')}${p('konyv',130,20,90,{c:'#ffd43b'})}${ok(250,60,34)}`,'Kövecske hangosan olvas, és érti a szót.'));
 put('o1ertelmes','Egy betű is számít',W('0 0 300 100',`${tray(8,4,136,92,'#ebfbee')}${p('sas',14,10,66)}${hl(110,52,'s','a','s',24)}${ok(110,82)}${tray(156,4,136,92,'#fff5f5')}${hl(224,52,'s','o','s',24)}${no(224,82)}`,'sas értelmes, sos halandzsa.'));
 put('o1ertelmes','Fordítsd meg!',W('0 0 320 100',`${p('lo',6,8,74)}${T(110,44,'ló',{size:24,w:800})}<path d="M128 30 q30 -24 60 0" fill="none" stroke="${GR}" stroke-width="2.6"/><path d="M188 30 l-8 -2 M188 30 l-2 -8" stroke="${GR}" stroke-width="2.6"/>${T(206,44,'ól',{size:24,w:800})}${p('ol',236,4,78)}${lab(160,92,'visszafelé is értelmes!',GR,12)}`,'ló visszafelé ól.'));
-put('o1ertelmes','Próbáld ki!',W('0 0 300 96',`${T(70,52,'mok',{size:28,w:800,fill:'#adb5bd'})}${no(70,84)}${p('mak',150,4,84)}${T(262,56,'mák',{size:22,w:800})}${ok(262,86)}`,'mok nem értelmes, a mák igen.'));
+put('o1ertelmes','Próbáld ki!',W('0 0 260 90',`${tile(50,18,'mok',{w:110,h:54,z:28})}${T(200,56,'?',{size:34,w:800,fill:OR})}`,'Értelmes szó-e: mok?',260));
 
 /* ===== Mondat és kép ===== */
 put('o1mondat','Mondat és kép',W('0 0 320 100',`<rect x="8" y="6" width="100" height="88" rx="8" fill="#fff" stroke="${OL}" stroke-width="2.4"/>${p('kor',28,20,60,{c:'#e03131'})}${arr(118,50,146,50)}${tile(156,14,'A kör piros.',{w:150,h:34,z:15,f:'#d3f9d8',c:'#2b8a3e'})}${tile(156,56,'A kör kék.',{w:150,h:34,z:15,f:'#fff',c:'#adb5bd'})}`,'Kép: piros kör. A hozzá illő mondat: A kör piros.'));
@@ -19621,17 +19628,20 @@ put('o1kepolv','A mondat vége',W('0 0 300 80',`${[['.','pont'],['?','kérdőjel
 put('o1kepolv','Rajzold le!',W('0 0 300 110',`<rect x="10" y="6" width="280" height="98" rx="6" fill="#fff" stroke="${OL}" stroke-width="2"/>${[36,66,96].map(y=>`<path d="M10 ${y} H290" stroke="#d0ebff" stroke-width="1.4"/>`).join('')}${T(90,58,'A nap süt.',{size:22,w:800,fill:BL})}${p('nap',190,14,80)}`,'Mondat a füzetben: A nap süt. Mellette a nap rajza.'));
 put('o1kepolv','Egy szó is számít',W('0 0 320 104',`${tray(6,4,150,96,'#fff')}${tray(164,4,150,96,'#fff')}${p('cica',24,14,64)}${p('zzz',84,6,50)}${lab(81,92,'alszik',BL,14)}${p('cica',180,10,60)}${p('tanyer',232,40,62)}${p('hal',246,34,34)}${lab(205,92,'eszik',OR,14)}`,'A cica alszik – a cica eszik.'));
 put('o1kepolv','Színek a mondatban',W('0 0 300 90',`<path d="M20 70 h70 M30 56 h50 M40 42 h36" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>${p('labda',100,8,72,{c:'#e03131'})}${RZ.ground(80,290,82)}${hl(230,48,'A ','piros',' labda',16)}`,'A piros labda gurul.'));
-put('o1kepolv','Próbáld ki!',W('0 0 260 96',`<path d="M4 60 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V94 H4 Z" fill="#a5d8ff" stroke="${OL}" stroke-width="2"/>${p('hal',80,30,90)}`,'A hal úszik a vízben.',260));
+put('o1kepolv','Próbáld ki!',W('0 0 320 110',`${tile(60,4,'A hal úszik.',{w:200,h:36,z:17,f:'#d0ebff'})}${[0,1,2].map(i=>`<rect x="${34+i*92}" y="52" width="72" height="54" rx="8" fill="#fff" stroke="${OL}" stroke-width="2" stroke-dasharray="6 5"/>`+T(70+i*92,88,'?',{size:24,w:800,fill:OR})).join('')}`,'Melyik kép illik a mondathoz?'));
 
 /* ===== Mesék ===== */
 put('o1mesek','Mese, mese, mátka',W('0 0 240 120',`${p('mesekonyv',50,4,130)}`,'Nyitott mesekönyv várral és csillagokkal.',240));
 put('o1mesek','A ravasz róka',W('0 0 320 110',`${p('roka',10,6,80)}${p('nyul',118,6,80)}${p('medve',226,6,80)}${lab(50,102,'ravasz',OR)}${lab(158,102,'gyors',BL)}${lab(266,102,'erős',GR)}`,'Róka, nyúl, medve.'));
 put('o1mesek','Két kecske',W('0 0 320 120',`<path d="M4 100 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V120 H4 Z" fill="#74c0fc" stroke="${OL}" stroke-width="2"/><path d="M0 70 H40 V120 M280 70 H320 M280 70 V120" fill="#a0785a" stroke="${OL}" stroke-width="2"/><rect x="36" y="64" width="248" height="10" rx="3" fill="#c9954f" stroke="${OL}" stroke-width="2.2"/>${p('kecske',96,4,62)}<g transform="translate(320 0) scale(-1 1)">${RZ.p('kecske',96,4,62)}</g>`,'Két kecske a keskeny pallón, egyik sem enged.'));
-put('o1mesek','Savanyú a szőlő',W('0 0 300 130',`<path d="M20 20 Q150 0 280 20" fill="none" stroke="#2f9e44" stroke-width="5"/>${p('szolo',180,10,60)}${p('roka',60,50,80)}${T(240,110,'Nem is kellett!',{size:14,w:800,fill:OR})}`,'A róka nem éri el a szőlőt.'));
+put('o1mesek','Savanyú a szőlő',W('0 0 300 130',`<path d="M20 20 Q150 0 280 20" fill="none" stroke="#2f9e44" stroke-width="5"/>${p('szolo',180,10,60)}${fl('rokateljes',60,30,100)}${T(240,110,'Nem is kellett!',{size:14,w:800,fill:OR})}`,'A róka nem éri el a szőlőt.'));
 put('o1mesek','Figyelj a végére!',W('0 0 300 120',`${p('konyv',20,30,90,{c:'#9c36b5'})}${ch('kavics',190,112,90,'think')}${p('ugyes',236,0,46)}`,'A mese végén Kavics elgondolkodik a tanulságon.'));
-put('o1mesek','Mesélj te is!',W('0 0 300 120',`${ch('kovecske',70,112,90,'wave')}${bubble(130,6,160,74,p('roka',140,14,52)+p('nyul',196,14,52)+T(256,52,'…',{size:26,w:800}),118,88)}`,'Kövecske elmeséli a mesét.'));
+put('o1mesek','Mesélj te is!',W('0 0 330 150',`${[['1. Ki volt benne?',BL],['2. Mi történt?',GR],['3. Hogyan végződött?',OR]].map(([t,c],k)=>tray(4+k*110,4,104,120,'#fff')+lab(56+k*110,142,t,c,11)).join('')}
+ <path d="M14 20 Q56 10 98 20" fill="none" stroke="#2f9e44" stroke-width="3"/>${p('szolo',66,14,32)}${fl('rokateljes',12,38,80)}
+ <path d="M124 20 Q166 10 208 20" fill="none" stroke="#2f9e44" stroke-width="3"/>${p('szolo',150,14,34)}${fl('rokateljes',120,36,78,{ugrik:1})}<path d="M132 116 q6 -8 12 0 M150 116 q6 -8 12 0" fill="none" stroke="#adb5bd" stroke-width="2.4" stroke-linecap="round"/>
+ ${p('rokateljes',232,40,80)}<rect x="232" y="16" width="80" height="30" rx="10" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M262 46 l-4 10 l10 -10" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>${lab(272,36,'Savanyú!',OR,12)}`,'Mesélj képről képre: ki volt benne, mi történt, hogyan végződött – például a róka és a szőlő meséje.'));
 put('o1mesek','Az okos kicsi',W('0 0 300 120',`<rect x="10" y="10" width="140" height="100" rx="6" fill="#e9c46a" stroke="${OL}" stroke-width="2.4"/><path d="M60 110 V80 Q80 60 100 80 V110 Z" fill="#3d2817" stroke="${OL}" stroke-width="2.4"/>${p('eger',62,72,36)}${p('cica',180,30,90)}`,'Az egér okosan az odújában marad, a cica kint vár.'));
-put('o1mesek','Próbáld ki!',W('0 0 300 100',`${p('mesekonyv',4,0,100)}${T(204,48,'Egyszer volt,',{size:17,w:800,fill:'#9c36b5'})}${T(204,74,'hol nem volt…',{size:17,w:800,fill:'#9c36b5'})}`,'Egyszer volt, hol nem volt…'));
+put('o1mesek','Próbáld ki!',W('0 0 300 120',`${ch('kovecske',70,112,90,'think')}${p('mesekonyv',100,46,70)}${bubble(170,8,120,60,T(230,46,'?',{size:30,w:800,fill:'#9c36b5'}),162,72)}`,'Hogyan kezdődik a mese?'));
 
 /* ===== Állatok ===== */
 put('o1allatok','A baromfiudvar',W('0 0 330 90',`${['tyuk','kakas','kacsa','liba','pulyka'].map((n,i)=>p(n,4+i*66,4,62)+lab(35+i*66,86,['tyúk','kakas','kacsa','liba','pulyka'][i],OL,12)).join('')}`,'Tyúk, kakas, kacsa, liba, pulyka.'));
@@ -19641,17 +19651,17 @@ put('o1allatok','Hol laknak?',W('0 0 320 210',`${[['lo','istallo'],['meh','kapta
 put('o1allatok','A jegesmedve',W('0 0 300 110',`<path d="M4 80 Q60 66 120 78 Q190 64 296 78 V106 H4 Z" fill="#f8f9fa" stroke="#3b3650" stroke-width="2.4"/>${p('jegesmedve',96,2,100)}`,'Jegesmedve a havon.'));
 put('o1allatok','Ebihalból béka',W('0 0 320 90',`${p('ebihal',4,10,70)}${arr(80,46,104,46)}${p('ebihal',110,10,64)}<path d="M150 54 l-6 12 M164 54 l4 12" stroke="${OL}" stroke-width="3"/>${arr(184,46,208,46)}${p('beka',216,6,80)}`,'Ebihal, lábas ebihal, béka.'));
 put('o1allatok','Az erdő lakói',W('0 0 330 130',`${p('erdo',0,0,90)}${p('erdo',240,0,90)}${p('oz',70,10,70)}${p('szarvas',150,0,74)}${p('roka',224,62,58)}${p('vaddiszno',10,70,66)}${p('mokus',90,80,46)}${p('bagoly',150,74,52)}`,'Az erdő lakói: őz, szarvas, róka, vaddisznó, mókus, bagoly.'));
-put('o1allatok','Próbáld ki!',W('0 0 300 100',`${p('liba',40,8,88)}${bubble(150,10,130,56,T(215,46,'gá-gá-gá',{size:18,w:800,fill:OR}),140,62)}`,'A liba gágog.'));
+put('o1allatok','Próbáld ki!',W('0 0 300 100',`${p('liba',40,8,88)}${bubble(150,10,130,56,T(215,48,'?',{size:28,w:800,fill:OR}),140,62)}`,'Hogy szól a liba?'));
 
 /* ===== Család ===== */
-put('o1csalad','A családom',W('0 0 320 120',`${RZ.ground(6,314,104)}<path d="M160 6 C 150 -6, 136 4, 160 22 C 184 4, 170 -6, 160 6 Z" fill="#e03131" stroke="${OL}" stroke-width="2"/>${ch('papa',46,104,80)}${ch('mama',122,104,80)}${ch('kavics',202,104,72,'wave')}${ch('kovecske',274,104,60,'cheer')}`,'Kavicsék családja együtt.'));
+put('o1csalad','A családom',W('0 0 320 120',`${RZ.ground(6,314,104)}<path d="M160 6 C 150 -6, 136 4, 160 22 C 184 4, 170 -6, 160 6 Z" fill="#e03131" stroke="${OL}" stroke-width="2"/>${ch('papa',46,104,80)}${ch('mama',122,104,80)}${ch('kavics',204,104,80,'wave')}${ch('kovecske',276,104,52,'cheer')}`,'Kavicsék családja együtt.'));
 swap('o1csalad','Szüleink munkája',W('0 0 330 104',`${[['orvos','orvos'],['szakacs','szakács'],['tuzolto','tűzoltó'],['tanito','tanító']].map(([n,s],i)=>tray(4+i*82,4,78,96,'#fff')+p(n,13+i*82,10,60)+lab(43+i*82,92,s,OL,13)).join('')}`,'Orvos, szakács, tűzoltó, tanító.'));
 put('o1csalad','Én is segítek!',W('0 0 320 116',`${ch('kovecske',80,108,80,'cheer')}${p('locsolo',126,40,56)}${p('virag',176,36,60)}${p('tanyer',236,64,70)}${p('maci',24,64,42)}`,'Kövecske segít: locsol, terít, elpakol.'));
 put('o1csalad','Iskolás vagyok',W('0 0 300 110',`${p('iskola',10,4,100)}${ch('kovecske',170,104,74,'wave')}${p('taska',214,40,60)}`,'Kövecske táskával az iskola előtt.'));
 put('o1csalad','Családi naptár',W('0 0 260 104',`${p('naptar',30,4,96)}${p('torta',140,12,86)}`,'Naptár és születésnapi torta.',260));
 put('o1csalad','Esti mese',W('0 0 300 110',`<rect x="4" y="4" width="292" height="102" rx="12" fill="#1c2559" stroke="${OL}" stroke-width="2"/>${p('hold',20,10,50)}${[[90,20],[260,30],[230,80],[120,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}${ch('mama',170,100,84)}${p('mesekonyv',196,40,64)}${ch('kovecske',268,100,56)}`,'Este Kavics mama mesét olvas Kövecskének.'));
 put('o1csalad','Varázsszavak',W('0 0 320 100',`${[['Kérem',BL],['Köszönöm',GR],['Bocsánat',OR],['Jó reggelt!','#9c36b5']].map(([s,c],i)=>`<rect x="${6+(i%2)*158}" y="${6+Math.floor(i/2)*48}" width="150" height="40" rx="14" fill="#fff" stroke="${c}" stroke-width="2.6"/>`+lab(81+(i%2)*158,32+Math.floor(i/2)*48,s,c,16)).join('')}`,'Kérem, köszönöm, bocsánat, jó reggelt!'));
-put('o1csalad','Próbáld ki!',W('0 0 260 100',`${p('szakacs',30,0,70)}${p('kenyer',120,24,100)}${T(64,96,'?',{size:22,w:800,fill:OR})}`,'Ki süti a kenyeret?',260));
+put('o1csalad','Próbáld ki!',W('0 0 300 110',`${p('kenyer',20,20,110)}${ch('kovecske',200,104,80,'think')}${bubble(236,4,60,46,T(266,36,'?',{size:24,w:800,fill:OR}),236,52)}`,'Ki süti a kenyeret?'));
 }
 
 /* ---- 1. osztály: a kártyák szövegében maradt emojik helyett saját rajz (a felolvasás az emojit és az svg-t is kihagyja) ---- */
