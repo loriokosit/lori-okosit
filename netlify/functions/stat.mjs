@@ -12,7 +12,7 @@ const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: 
 const day = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Budapest" }).format(d); // ÉÉÉÉ-HH-NN
 const num = (x, max) => { x = Math.floor(Number(x) || 0); return x < 0 ? 0 : x > max ? max : x; };
 const empty = () => ({ dev: 0, visits: 0, tasks: 0, ok: 0, tests: 0, g: {}, pv: {}, pd: {} });
-const PLATS = ["pc", "android", "iphone", "tablet"];   // számítógép, Android telefon, iPhone, tablet (Android/iPad)
+const PLATS = ["pc", "android", "iphone", "tablet", "old"];   // számítógép, Android telefon, iPhone, tablet (Android/iPad)
 // Budapesti idő szerinti óra, hónap és ISO-hét
 const bp = (d = new Date()) => { const o = {}; for (const x of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Budapest", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(d)) o[x.type] = x.value; return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24 }; };
 const month = (d = new Date()) => { const t = bp(d); return t.y + "-" + String(t.m).padStart(2, "0"); };
@@ -25,7 +25,7 @@ async function countActive(act, prune) {
   const vals = await Promise.all(blobs.map(b => act.get(b.key).then(v => [b.key, String(v || "")])));
   for (const [k, v] of vals) {
     const [ts, p] = v.split("|"), t = Number(ts) || 0;
-    if (now - t < ACTIVE_MS) { n++; const q = PLATS.includes(p) ? p : "pc"; by[q] = (by[q] || 0) + 1; }
+    if (now - t < ACTIVE_MS) { n++; const q = PLATS.includes(p) ? p : "old"; by[q] = (by[q] || 0) + 1; }
     else if (prune && now - t > DROP_MS) act.delete(k).catch(() => {});
   }
   return { n, by };
@@ -54,7 +54,7 @@ export default async (req) => {
     try { b = JSON.parse(await req.text()); } catch { return J({ ok: false }, 400); }
     const sid = String(b.sid || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
     if (sid.length < 8) return J({ ok: false }, 400);
-    const plat = PLATS.includes(b.p) ? b.p : "pc";
+    const plat = PLATS.includes(b.p) ? b.p : "old";   // régi (2.1 előtti) oldalverzió: nem küld eszköztípust
     await act.set(sid, Date.now() + "|" + plat);
     const g = {};
     for (const [k, v] of Object.entries(b.g || {})) if (/^[1-4]$/.test(k)) g[k] = num(v, 100);

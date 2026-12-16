@@ -45,6 +45,7 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
 .hl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mut);text-align:center;margin:4px 0 6px}
 #hbest{font-size:14px;margin:6px 0 4px}
 .by{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--mut)}.by b{color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin:8px 2px 6px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -70,7 +71,7 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
       <div class="tile"><b id="ptest">–</b><span>kitöltött dolgozat</span></div>
     </div>
     <h2>Milyen eszközön? <small id="plh"></small></h2>
-    <div class="card"><table id="pt"></table></div>
+    <div class="card"><table id="pt"></table><p class="note">Az eszköz szerinti bontás 2026. december 15-én 20:55 óta gyűlik, ezért a „Ma” és „Ez a hét” számai itt kisebbek lehetnek, mint fent.</p></div>
     <h2>Mikor aktívak? <small>(az utolsó 30 nap, óránként)</small></h2>
     <div class="card"><div class="hsw"><button data-h="visits" class="on">Megnyitás</button><button data-h="tasks">Feladat</button></div>
       <div class="hrs" id="hrs"></div><div class="hl" id="hl"></div></div>
@@ -89,7 +90,7 @@ const $=id=>document.getElementById(id),fmt=n=>(n||0).toLocaleString('hu-HU');
 let key='';try{key=localStorage.getItem('lo_admin')||''}catch(e){}
 let D=null,PER='today',HM='visits';
 const PDEV={today:'különböző készülék ma',thisWeek:'különböző készülék a héten',lastWeek:'különböző készülék a múlt héten',thisMonth:'különböző készülék a hónapban',lastMonth:'különböző készülék a múlt hónapban',total:'különböző készülék összesen'};
-const PL=[['pc','💻 Számítógép'],['android','🤖 Android telefon'],['iphone','🍏 iPhone'],['tablet','📱 Tablet (Android, iPad)']];
+const PL=[['pc','💻 Számítógép'],['android','🤖 Android telefon'],['iphone','🍏 iPhone'],['tablet','📱 Tablet (Android, iPad)'],['old','⏳ Régi oldalverzió (még nem frissült)']];
 const HUM=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
 function showLogin(msg){$('dash').hidden=true;$('login').hidden=false;$('err').textContent=msg||''}
 function period(){const p=(D&&D[PER])||{};
@@ -97,13 +98,13 @@ function period(){const p=(D&&D[PER])||{};
   $('pok').textContent=p.tasks?Math.round(100*p.ok/p.tasks)+'%':'–';$('ptest').textContent=fmt(p.tests);
   const pv=p.pv||{},pd=p.pd||{},pm=Math.max(1,...PL.map(x=>pv[x[0]]||0));
   $('plh').textContent='('+$('seg').querySelector(`[data-p=${PER}]`).textContent.toLowerCase()+')';
-  $('pt').innerHTML='<tr><th>Eszköz</th><th>Készülék</th><th>Megnyitás</th></tr>'+PL.map(([k,l])=>`<tr><td>${l}</td><td>${(pd[k]||!pv[k])?fmt(pd[k]):'–'}</td><td><span class="bar" style="width:${Math.round(50*(pv[k]||0)/pm)}px"></span>${fmt(pv[k])}</td></tr>`).join('');
+  $('pt').innerHTML='<tr><th>Eszköz</th><th>Készülék</th><th>Megnyitás</th></tr>'+PL.filter(([k])=>k!=='old'||pv[k]||pd[k]).map(([k,l])=>`<tr><td>${l}</td><td>${(pd[k]||!pv[k])?fmt(pd[k]):'–'}</td><td><span class="bar" style="width:${Math.round(50*(pv[k]||0)/pm)}px"></span>${fmt(pv[k])}</td></tr>`).join('');
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===PER))}
 function hours(){const a=(D&&D.hours&&D.hours[HM])||Array(24).fill(0),mx=Math.max(1,...a),best=a.indexOf(Math.max(...a));
   $('hrs').innerHTML=a.map((n,h)=>`<div class="${n&&h===best?'top':''}" style="height:${Math.round(100*n/mx)}%" title="${h}–${h+1} óra: ${fmt(n)}"></div>`).join('');
   $('hl').innerHTML=a.map((_,h)=>`<span>${h%3===0?h:''}</span>`).join('')+`<span id="hbest" style="grid-column:1/-1;text-align:left;color:var(--ink)">${Math.max(...a)?`Legaktívabb: <b>${best}–${best+1} óra</b> (${fmt(a[best])} ${HM==='visits'?'megnyitás':'feladat'})`:'Még nincs elég adat.'}</span>`;
   document.querySelectorAll('.hsw button').forEach(b=>b.classList.toggle('on',b.dataset.h===HM))}
-function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.activeBy||{};$('actby').innerHTML=PL.map(([k,l])=>`<span>${l.split(' ')[0]} ${l.split(' ').slice(1).join(' ').replace(/ \(.*\)/,'')}: <b>${fmt(ab[k])}</b></span>`).join('');period();hours();
+function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.activeBy||{};$('actby').innerHTML=PL.filter(([k])=>k!=='old'||ab[k]).map(([k,l])=>`<span>${l.split(' ')[0]} ${l.split(' ').slice(1).join(' ').replace(/ \(.*\)/,'')}: <b>${fmt(ab[k])}</b></span>`).join('');period();hours();
   const a=j.total||{},gm=Math.max(1,...[1,2,3,4].map(g=>(a.g||{})[g]||0));
   $('gt').innerHTML='<tr><th>Évfolyam</th><th>Feladat</th></tr>'+[1,2,3,4].map(g=>{const n=(a.g||{})[g]||0;return`<tr><td>${g}. osztály</td><td><span class="bar" style="width:${Math.round(90*n/gm)}px"></span>${fmt(n)}</td></tr>`}).join('');
   const ms=(j.months||[]).filter((m,i)=>i===0||m.visits||m.tasks),mm=Math.max(1,...ms.map(m=>m.tasks||0));
