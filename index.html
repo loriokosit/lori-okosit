@@ -336,11 +336,21 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
   .subjc .go{display:inline-flex;margin-top:auto;padding:12px 26px;border-radius:999px;color:#fff;font:800 17px Poppins,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
   .subjc.s-matek .go{background:#2552c4}.subjc.s-magyar .go{background:#f58a2b}.subjc.s-kornyezet .go{background:#2f9a5a}.subjc.s-olvasas .go{background:#d6455b}
 }
+
+/* ===== Üzenősáv (az adminból állítható) ===== */
+#hirsav{max-width:1180px;margin:10px auto 0;padding:0 14px;box-sizing:border-box}
+#hirsav .hs{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#fff4d6,#ffe9b0);border:2px solid #f5c542;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #e8c25a;color:#4a3500;font-weight:700}
+#hirsav .hs span{font-size:22px;flex:0 0 auto}
+#hirsav .hs p{margin:0;flex:1;line-height:1.4}
+#hirsav .hs a{color:#2552c4;text-decoration:underline;font-weight:800;white-space:nowrap}
+#hirsav .hs button{flex:0 0 auto;border:0;background:transparent;font-size:20px;cursor:pointer;color:#7a5a00;padding:4px 6px;border-radius:8px}
+@media (prefers-color-scheme:dark){#hirsav .hs{background:linear-gradient(90deg,#3a2f10,#4a3a12);color:#ffe9a8;border-color:#8a6d1c;box-shadow:0 3px 0 #6b5414}#hirsav .hs a{color:#9cc2ff}}
 </style></head><body>
 <header><button id="hlogo" class="hlogo" aria-label="Kezdőlap"><img class="logo" src="img/logo.png" alt=""><h1>Lóri <b>okosít</b> <small>Feladatok Kaviccsal</small></h1></button><button class="chip" id="who" data-act="naplo">Napló</button></header>
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
+<div id="hirsav" hidden></div>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.2 · 2026.12.16.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.3 · 2026.12.16.</span></footer>
 <script>
 {
 
@@ -18869,7 +18879,7 @@ function flContext(){
     body=[`Hely: ${X.hol||''}`,`Kérdés: ${flTxt(q.q)}${q.big!==undefined?' — '+flTxt(typeof q.big==='number'?fmt(q.big):q.big):''}`,opts?`Válaszok: ${opts}`:`Jó válasz: ${flTxt(txt(q,q.ans))}`,ua?`A gyerek válasza: ${flTxt(ua)}`:'',q.ex?`Magyarázat: ${flTxt(q.ex)}`:'',`Feladattípus: ${q.t||'?'}${q.l?' (szint '+q.l+')':''}`];
     key=id+'|'+flTxt(q.q)+'|'+flTxt(q.big)+'|'+(q.opts?flTxt(q.opts[q.ans]):'')}
   else if(X.c){const c=X.c;body=[`Hely: ${X.hol||'okosító kártya'}`,`Kártya: ${flTxt(c.h)}`,`Szöveg: ${flTxt(c.t)}`];key=id+'|card|'+flTxt(c.h)}
-  return{key:flHash(key||Math.random()+''),text:[...head,...body.filter(Boolean),`Oldal: ${location.href.split('?')[0]}`,`${(document.querySelector('.ver')||{}).textContent||'Verzió: ?'} · ${new Date().toLocaleString('hu-HU')}`].join('\n')}
+  return{id:id||'',key:flHash(key||Math.random()+''),text:[...head,...body.filter(Boolean),`Oldal: ${location.href.split('?')[0]}`,`${(document.querySelector('.ver')||{}).textContent||'Verzió: ?'} · ${new Date().toLocaleString('hu-HU')}`].join('\n')}
 }
 function flagOpen(){
   const ctx=flContext();if(!ctx)return;
@@ -18890,7 +18900,7 @@ function flagOpen(){
     if(b.dataset.f==='close')flClose(el);
     else if(b.dataset.f==='r'){el.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('sel',x===b));reason=b.textContent;el.querySelector('.fsend').disabled=false}
     else if(b.dataset.f==='send'){if(el.querySelector('.fhp').value){flClose(el);return}
-      flSubmit({ok:reason,uzenet:el.querySelector('.fta').value.trim(),reszletek:ctx.text});
+      flSubmit({ok:reason,uzenet:el.querySelector('.fta').value.trim(),reszletek:ctx.text,topic:ctx.id});
       done.push(ctx.key);flLS.set('lo_flagged',done.slice(-300));flLS.set('lo_flagday',{d:day,n:(cnt.d===day?cnt.n:0)+1});
       flThanks(el)}});
 }
@@ -18898,10 +18908,14 @@ function flClose(el){el.classList.remove('on');setTimeout(()=>el.remove(),250)}
 function flSubmit(d){const q=flLS.get('lo_flagq',[]);q.push(d);flLS.set('lo_flagq',q);flFlush()}
 function flFlush(){
   const q=flLS.get('lo_flagq',[]);if(!q.length||(typeof navigator!=='undefined'&&navigator.onLine===false))return;
-  const own=/loriokosit\.netlify\.app$/.test(location.hostname),url=own?'/':'https://loriokosit.netlify.app/';
-  const d=q[0],body=new URLSearchParams({'form-name':'hibajelzes','ok':d.ok,'uzenet':d.uzenet,'reszletek':d.reszletek,'bot-field':''}).toString();
-  fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,mode:own?'same-origin':'no-cors'})
-   .then(r=>{if(own&&!r.ok)throw 0;const rest=flLS.get('lo_flagq',[]).slice(1);flLS.set('lo_flagq',rest);if(rest.length)setTimeout(flFlush,400)}).catch(()=>{});
+  const own=/^(www\.)?loriokosit\.hu$|loriokosit\.netlify\.app$/.test(location.hostname),d=q[0];
+  const next=()=>{const rest=flLS.get('lo_flagq',[]).slice(1);flLS.set('lo_flagq',rest);if(rest.length)setTimeout(flFlush,400)};
+  const form=()=>fetch(own?'/':'https://loriokosit.hu/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},mode:own?'same-origin':'no-cors',
+    body:new URLSearchParams({'form-name':'hibajelzes','ok':d.ok,'uzenet':d.uzenet,'reszletek':d.reszletek,'bot-field':''}).toString()});
+  // 1) az admin oldal hibalistájába (saját szerver), 2) tartalékként a Netlify űrlapba is
+  if(own)fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(r=>{if(!r.ok)throw 0;form().catch(()=>{});next()}).catch(()=>{form().then(r=>{if(!r.ok)throw 0;next()}).catch(()=>{})});
+  else form().then(next).catch(()=>{});
 }
 /* köszönő animáció: Kavics borítékkal suhan, mögötte elúsznak a házak, fák */
 function flThanks(el){
@@ -19022,7 +19036,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst
 // Nem küld nevet, eredményt, témát vagy IP-t tárolásra: csak darabszámokat és egy lapbetöltésenként új, véletlen jelet.
 const STAT=(()=>{
   const on=typeof location!=='undefined'&&/netlify\.app$|^loriokosit\./.test(location.hostname)&&typeof fetch==='function';
-  const P={t:0,c:0,ts:0,g:{}};let first=true,timer=null;
+  // Robotok (keresők, linkelőnézetek, automata böngészők) kiszűrése: őket nem számoljuk.
+  const bot=(()=>{try{return navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pagespeed|inspectiontool|chrome-lighthouse/i.test(navigator.userAgent||'')}catch(e){return true}})();
+  let human=false;   // csak valódi használat után számolunk (koppintás, gépelés, görgetés)
+  const P={t:0,c:0,ts:0,g:{},tp:{}};let first=true,timer=null;
   const sid=(()=>{try{return crypto.randomUUID().replace(/-/g,'')}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}})();
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
   // Eszköztípus (csak a kategória megy el): számítógép, Android telefon, iPhone, tablet (Android tablet / iPad)
@@ -19031,31 +19048,47 @@ const STAT=(()=>{
     if(/iphone|ipod/i.test(ua))return'iphone';
     if(/android/i.test(ua))return/mobile/i.test(ua)?'android':'tablet';
     return'pc'}catch(e){return'pc'}})();
+  // Honnan jött? Csak a forrás fajtája megy el (pl. youtube), a pontos cím soha.
+  const ref=(()=>{try{const u=new URLSearchParams(location.search).get('utm_source')||'',r=document.referrer||'',h=r?new URL(r).hostname:'',x=(u+' '+h).toLowerCase();
+    if(/youtu/.test(x))return'youtube';if(/facebook|fb\.|messenger/.test(x))return'facebook';if(/instagram/.test(x))return'instagram';if(/tiktok/.test(x))return'tiktok';
+    if(/google|bing|duckduckgo|yahoo/.test(x))return'kereso';if(!h||/loriokosit/.test(h))return'kozvetlen';return'mas'}catch(e){return'kozvetlen'}})();
   const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Budapest'}).format(new Date());
   const wkey=()=>{const [y,m,d]=today().split('-').map(Number),u=new Date(Date.UTC(y,m-1,d)),wd=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-wd);
     const y0=new Date(Date.UTC(u.getUTCFullYear(),0,1));return u.getUTCFullYear()+'-W'+Math.ceil(((u-y0)/864e5+1)/7)};
   function send(){
     if(!on||(document.hidden&&!first&&!P.t&&!P.ts))return Promise.resolve();
-    const b={sid,p:plat,t:P.t,c:P.c,ts:P.ts,g:P.g};
-    if(first){b.v=1;const d=today(),w=wkey(),m=d.slice(0,7);if(ls('lo_sd')!==d){b.nv=1;ls('lo_sd',d)}if(ls('lo_sw')!==w){b.nw=1;ls('lo_sw',w)}if(ls('lo_sm')!==m){b.nm=1;ls('lo_sm',m)}if(!ls('lo_sf')){b.nf=1;ls('lo_sf','1')}}
-    const sent={t:P.t,c:P.c,ts:P.ts,g:{...P.g}};
+    const b={sid,p:plat,t:P.t,c:P.c,ts:P.ts,g:P.g,tp:P.tp};
+    if(first){b.v=1;b.r=ref;const d=today(),w=wkey(),m=d.slice(0,7);if(ls('lo_sd')!==d){b.nv=1;ls('lo_sd',d)}if(ls('lo_sw')!==w){b.nw=1;ls('lo_sw',w)}if(ls('lo_sm')!==m){b.nm=1;ls('lo_sm',m)}if(!ls('lo_sf')){b.nf=1;ls('lo_sf','1')}}
+    const sent={t:P.t,c:P.c,ts:P.ts,g:{...P.g},tp:JSON.parse(JSON.stringify(P.tp))};
     return fetch('/api/stat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),keepalive:true}).then(r=>{
-      if(!r.ok)return;first=false;P.t-=sent.t;P.c-=sent.c;P.ts-=sent.ts;for(const g in sent.g){P.g[g]-=sent.g[g];if(!P.g[g])delete P.g[g]}
+      if(!r.ok)return;first=false;P.t-=sent.t;P.c-=sent.c;P.ts-=sent.ts;for(const g in sent.g){P.g[g]-=sent.g[g];if(!P.g[g])delete P.g[g]}for(const k in sent.tp){const a=P.tp[k];if(!a)continue;a[0]-=sent.tp[k][0];a[1]-=sent.tp[k][1];if(a[0]<=0)delete P.tp[k]}
     }).catch(()=>{});
   }
   function live(){
     if(!on)return;const el=document.getElementById('livecnt');if(!el)return;
-    fetch('/api/stat?pub=1').then(r=>r.json()).then(j=>{const n=j.active|0;
+    fetch('/api/stat?pub=1').then(r=>r.json()).then(j=>{const n=j.active|0;hir(j.banner);if(j.epoch&&ls('lo_ep')!==j.epoch){['lo_sd','lo_sw','lo_sm','lo_sf'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});ls('lo_ep',j.epoch)}
       el.textContent=n>1?`🟢 Most éppen ${n} gyerek gyakorol az oldalon.`:n===1?'🟢 Most éppen 1 gyerek gyakorol az oldalon.':''}).catch(()=>{});
   }
-  function start(){
-    if(!on||timer)return;send().then(live);
-    timer=setInterval(()=>send().then(live),60000);
+  // Üzenősáv: az adminban beállított rövid hír; a gyerek bezárhatja (az adott hírt többet nem mutatjuk neki)
+  function hir(bn){const el=document.getElementById('hirsav');if(!el)return;
+    if(!bn||!bn.text||ls('lo_hir_x')===String(bn.id)){el.hidden=true;el.innerHTML='';return}
+    if(el.dataset.id===String(bn.id))return;el.dataset.id=bn.id;
+    const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const lk=bn.link&&/^https?:\/\//.test(bn.link)?` <a href="${e(bn.link)}" target="_blank" rel="noopener">${e(bn.linkText||'Megnézem ›')}</a>`:'';
+    el.innerHTML=`<div class="hs" role="status"><span>${e(bn.icon||'📣')}</span><p>${e(bn.text)}${lk}</p><button type="button" aria-label="Bezárás" title="Bezárás">✕</button></div>`;el.hidden=false;
+    el.querySelector('button').onclick=()=>{ls('lo_hir_x',String(bn.id));el.hidden=true}}
+  function begin(){if(human||bot)return;human=true;
+    ['pointerdown','keydown','touchstart','wheel','scroll'].forEach(e=>removeEventListener(e,begin,true));
+    send().then(live);timer=setInterval(()=>send().then(live),60000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden){send().then(live)}else if(P.t||P.ts)send()});
   }
+  function start(){
+    if(!on)return;live();if(bot)return;
+    ['pointerdown','keydown','touchstart','wheel','scroll'].forEach(e=>addEventListener(e,begin,{capture:true,passive:true}));
+  }
   return{
-    task(ok,topic){if(!on)return;P.t++;if(ok)P.c++;const w=topic&&where(topic);if(w)P.g[w.g]=(P.g[w.g]||0)+1;if(P.t>=20)send()},
-    test(){if(on)P.ts++},
+    task(ok,topic){if(!on||bot)return;begin();P.t++;if(ok)P.c++;const w=topic&&where(topic);if(w)P.g[w.g]=(P.g[w.g]||0)+1;if(topic&&/^[a-z0-9]{2,24}$/.test(topic)){const a=P.tp[topic]||(P.tp[topic]=[0,0]);a[0]++;if(ok)a[1]++}if(P.t>=20)send()},
+    test(){if(on&&!bot)P.ts++},
     start,live
   };
 })();

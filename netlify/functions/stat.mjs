@@ -37,6 +37,8 @@ async function bump(st, key, d, hour) {
   cur.g = cur.g || {};
   for (const [g, n] of Object.entries(d.g || {})) cur.g[g] = (cur.g[g] || 0) + n;
   if (d.p) { cur.pv = cur.pv || {}; cur.pd = cur.pd || {}; cur.pv[d.p] = (cur.pv[d.p] || 0) + (d.visits || 0); cur.pd[d.p] = (cur.pd[d.p] || 0) + (d.dev || 0); }
+  if (d.tp) { cur.tp = cur.tp || {}; for (const [k, [n, o]] of Object.entries(d.tp)) { const a = cur.tp[k] || (cur.tp[k] = [0, 0]); a[0] += n; a[1] += o; } }
+  if (d.r && d.visits) { cur.pr = cur.pr || {}; cur.pr[d.r] = (cur.pr[d.r] || 0) + d.visits; }
   if (hour !== undefined) {                      // napi kulcsnál óránkénti bontás is
     cur.hv = cur.hv || Array(24).fill(0); cur.ht = cur.ht || Array(24).fill(0);
     cur.hv[hour] += d.visits || 0; cur.ht[hour] += d.tasks || 0;
@@ -49,7 +51,23 @@ export default async (req) => {
   const st = getStore({ name: "lori-stat", consistency: "strong" });
   const url = new URL(req.url);
 
+  if (req.method === "POST" && url.searchParams.has("key")) {   // admin: üzenősáv beállítása
+    if (createHash("sha256").update(url.searchParams.get("key") || "").digest("hex") !== ADMIN_HASH) return J({ error: "Hibás kulcs" }, 403);
+    let b = {}; try { b = JSON.parse(await req.text()); } catch { return J({ ok: false }, 400); }
+    const cfg = getStore({ name: "lori-cfg", consistency: "strong" });
+    if (b.reset === "NULLÁZ") {   // minden statisztika törlése (a hibajelzések és az üzenősáv megmarad)
+      const st = getStore({ name: "lori-stat", consistency: "strong" }), act = getStore({ name: "lori-active", consistency: "strong" });
+      for (const store of [st, act]) { const { blobs } = await store.list(); await Promise.all(blobs.map(x => store.delete(x.key))); }
+      const epoch = Date.now(); await cfg.set("epoch", String(epoch));
+      return J({ ok: true, epoch });
+    }
+    if (!b.banner || !String(b.banner.text || "").trim()) { await cfg.delete("banner"); return J({ ok: true, banner: null }); }
+    const x = b.banner, bn = { id: Date.now(), text: String(x.text).trim().slice(0, 200), icon: String(x.icon || "📣").slice(0, 4),
+      link: /^https?:\/\//.test(x.link || "") ? String(x.link).slice(0, 300) : "", linkText: String(x.linkText || "").slice(0, 40) };
+    await cfg.setJSON("banner", bn); return J({ ok: true, banner: bn });
+  }
   if (req.method === "POST") {
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|inspectiontool/i.test(req.headers.get("user-agent") || "")) return J({ ok: true, skip: "bot" });
     let b = {};
     try { b = JSON.parse(await req.text()); } catch { return J({ ok: false }, 400); }
     const sid = String(b.sid || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
@@ -58,7 +76,10 @@ export default async (req) => {
     await act.set(sid, Date.now() + "|" + plat);
     const g = {};
     for (const [k, v] of Object.entries(b.g || {})) if (/^[1-4]$/.test(k)) g[k] = num(v, 100);
-    const d = { visits: num(b.v, 1), dev: num(b.nv, 1), tasks: num(b.t, 100), ok: num(b.c, 100), tests: num(b.ts, 10), g, p: plat };
+    const tp = {}; let tn = 0;   // témánkénti [feladat, helyes] – legfeljebb 30 téma egy jelben
+    for (const [k, v] of Object.entries(b.tp || {})) { if (tn >= 30 || !/^[a-z0-9]{2,24}$/.test(k) || !Array.isArray(v)) continue; const n = num(v[0], 100); if (!n) continue; tp[k] = [n, Math.min(n, num(v[1], 100))]; tn++; }
+    const REFS = ["youtube", "facebook", "instagram", "tiktok", "kereso", "kozvetlen", "mas"];
+    const d = { visits: num(b.v, 1), dev: num(b.nv, 1), tasks: num(b.t, 100), ok: num(b.c, 100), tests: num(b.ts, 10), g, p: plat, tp, r: REFS.includes(b.r) ? b.r : (b.v ? "kozvetlen" : "") };
     d.ok = Math.min(d.ok, d.tasks);
     if (d.visits || d.dev || d.tasks || d.tests) {
       const now = new Date();
@@ -70,7 +91,8 @@ export default async (req) => {
     return J({ ok: true });
   }
 
-  if (url.searchParams.get("pub")) return J({ active: (await countActive(act, Math.random() < 0.2)).n });
+  const cfg = getStore({ name: "lori-cfg", consistency: "strong" });
+  if (url.searchParams.get("pub")) return J({ active: (await countActive(act, Math.random() < 0.2)).n, banner: (await cfg.get("banner", { type: "json" })) || null, epoch: (await cfg.get("epoch")) || "" });
 
   const key = url.searchParams.get("key") || "";
   if (createHash("sha256").update(key).digest("hex") !== ADMIN_HASH) return J({ error: "Hibás kulcs" }, 403);
@@ -81,13 +103,14 @@ export default async (req) => {
   const t = bp(), mk = [month()]; for (let i = 1; i < 12; i++) { const m = new Date(Date.UTC(t.y, t.m - 1 - i, 15)); mk.push(m.getUTCFullYear() + "-" + String(m.getUTCMonth() + 1).padStart(2, "0")); }
   const [w0, w1, months, total, active] = await Promise.all([get("w/" + wk[0]), get("w/" + wk[1]), Promise.all(mk.map(async k => ({ month: k, ...(await get("m/" + k)) }))), get("total"), countActive(act, true)]);
   // A heti/havi darabszámokat a napi adatokból adjuk össze (így a bevezetés előtti napok is számítanak); a különböző készülék a heti/havi kulcsból jön.
-  const sumDays = (f, base) => { const r = { ...empty(), dev: base.dev || 0, pd: base.pd || {} }; for (const d of days) if (f(d.day)) { for (const k of ["visits", "tasks", "ok", "tests"]) r[k] += d[k] || 0; for (const [g, n] of Object.entries(d.g || {})) r.g[g] = (r.g[g] || 0) + n; for (const [q, n] of Object.entries(d.pv || {})) r.pv[q] = (r.pv[q] || 0) + n; } return r; };
+  const sumDays = (f, base) => { const r = { ...empty(), dev: base.dev || 0, pd: base.pd || {} }; for (const d of days) if (f(d.day)) { for (const k of ["visits", "tasks", "ok", "tests"]) r[k] += d[k] || 0; for (const [g, n] of Object.entries(d.g || {})) r.g[g] = (r.g[g] || 0) + n; for (const [q, n] of Object.entries(d.pv || {})) r.pv[q] = (r.pv[q] || 0) + n; r.pr = r.pr || {}; for (const [q, n] of Object.entries(d.pr || {})) r.pr[q] = (r.pr[q] || 0) + n; r.tp = r.tp || {}; for (const [k, [n, o]] of Object.entries(d.tp || {})) { const a = r.tp[k] || (r.tp[k] = [0, 0]); a[0] += n; a[1] += o; } } return r; };
   const wOf = k => week(new Date(k + "T12:00:00Z"));
   Object.assign(w0, sumDays(k => wOf(k) === wk[0], w0)); Object.assign(w1, sumDays(k => wOf(k) === wk[1], w1));
   Object.assign(months[0], sumDays(k => k.slice(0, 7) === mk[0], months[0]));
   const hv = Array(24).fill(0), ht = Array(24).fill(0);
   for (const d of days) for (let h = 0; h < 24; h++) { hv[h] += (d.hv || [])[h] || 0; ht[h] += (d.ht || [])[h] || 0; }
-  return J({ active: active.n, activeBy: active.by, today: days[0], thisWeek: { key: wk[0], ...w0 }, lastWeek: { key: wk[1], ...w1 }, thisMonth: months[0], lastMonth: months[1], months, total, days, hours: { visits: hv, tasks: ht }, now: new Date().toISOString() });
+  const banner = (await cfg.get("banner", { type: "json" })) || null;
+  return J({ banner, active: active.n, activeBy: active.by, today: days[0], thisWeek: { key: wk[0], ...w0 }, lastWeek: { key: wk[1], ...w1 }, thisMonth: months[0], lastMonth: months[1], months, total, days, hours: { visits: hv, tasks: ht }, now: new Date().toISOString() });
 };
 
 export const config = { path: "/api/stat" };

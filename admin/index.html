@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Lóri okosít – statisztika</title>
+<title>Lóri okosít – admin</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6fd,#0f1830);--card:light-dark(#fff,#18244a);--ink:light-dark(#1b2440,#e8edfb);--mut:light-dark(#66708a,#9aa6c6);--acc:#2f6fe4;--ok:#1f9d55;--line:light-dark(#e3e8f4,#26345e)}
 *{box-sizing:border-box}
@@ -46,11 +46,32 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
 #hbest{font-size:14px;margin:6px 0 4px}
 .by{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--mut)}.by b{color:var(--ink)}
 .note{font-size:13px;color:var(--mut);margin:8px 2px 6px;line-height:1.45}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 14px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#d6336c;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.cnt:empty{display:none}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.rep.done{opacity:.6}
+.rep h3{margin:0 0 4px;font-size:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:light-dark(#fff1e6,#3a2a1a);color:light-dark(#b4500a,#ffb37a);font-size:13px;font-weight:700}
+.rep .meta{color:var(--mut);font-size:13px}
+.rep .msg{margin:8px 0;padding:8px 10px;border-left:3px solid var(--acc);background:light-dark(#f3f6fd,#121c3a);border-radius:6px;white-space:pre-wrap}
+.rep pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:light-dark(#f6f7fb,#0d1530);padding:8px;border-radius:8px;margin:6px 0 0}
+.rep .row,.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rep .row button,.rep .row a{padding:7px 12px;font-size:14px}
+a.lbtn{display:inline-block;border:1px solid var(--line);border-radius:10px;color:var(--acc);text-decoration:none;font-weight:600}
+.lab{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+#t-hir input{width:100%}
+.prev{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#fff4d6,#ffe9b0);border:2px solid #f5c542;border-radius:14px;padding:10px 12px;color:#4a3500;font-weight:700}
+.prev a{color:#2552c4}
+td.tn{white-space:normal;text-align:left;max-width:230px}
 </style>
 </head>
 <body>
 <main>
-  <h1>Lóri okosít – statisztika</h1>
+  <h1>Lóri okosít – admin</h1>
   <div class="sub" id="sub">Névtelen darabszámok, személyes adat nélkül.</div>
   <div id="login" hidden>
     <p>Add meg az admin kulcsot. Ezen a készüléken megjegyzem, legközelebb nem kell újra beírni.</p>
@@ -58,6 +79,8 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
     <div class="err" id="err"></div>
   </div>
   <div id="dash" hidden>
+    <nav class="tabs" id="tabs"><button data-t="stat" class="on">📊 Statisztika</button><button data-t="rep">⚑ Hibajelzések <span class="cnt" id="repcnt"></span></button><button data-t="hir">📣 Üzenősáv</button></nav>
+    <section id="t-stat">
     <div class="grid"><div class="tile live"><b id="act">–</b><span>aktív most (2 percen belül)</span><div class="by" id="actby"></div></div></div>
     <div class="seg" id="seg">
       <button data-p="today" class="on">Ma</button><button data-p="thisWeek">Ez a hét</button><button data-p="lastWeek">Múlt hét</button>
@@ -72,6 +95,12 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
     </div>
     <h2>Milyen eszközön? <small id="plh"></small></h2>
     <div class="card"><table id="pt"></table><p class="note">Az eszköz szerinti bontás 2026. december 15-én 20:55 óta gyűlik, ezért a „Ma” és „Ez a hét” számai itt kisebbek lehetnek, mint fent.</p></div>
+    <h2>Honnan jönnek? <small id="rlh"></small></h2>
+    <div class="card"><table id="rt"></table><p class="note">Csak a forrás fajtája látszik (pl. YouTube), személyes adat nem. 2026. december 16. óta gyűlik. A „közvetlen” azt jelenti, hogy beírták a címet, könyvjelzőből vagy a telepített ikonról nyitották meg, vagy az alkalmazás (pl. Messenger) nem árulta el a forrást.</p></div>
+    <h2>Népszerű témák <small id="tlh"></small></h2>
+    <div class="card"><table id="tt"></table></div>
+    <h2>Nehéz témák <small>(legalább 20 megoldott feladat, a legkisebb helyes arány elöl)</small></h2>
+    <div class="card"><table id="ht"></table><p class="note">Ha egy témában nagyon kevés a jó válasz, lehet, hogy túl nehéz, vagy hibás benne valamelyik feladat: érdemes megnézni.</p></div>
     <h2>Mikor aktívak? <small>(az utolsó 30 nap, óránként)</small></h2>
     <div class="card"><div class="hsw"><button data-h="visits" class="on">Megnyitás</button><button data-h="tasks">Feladat</button></div>
       <div class="hrs" id="hrs"></div><div class="hl" id="hl"></div></div>
@@ -81,6 +110,28 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
     <div class="card"><table id="dt"></table></div>
     <h2>Feladatok évfolyamonként <small>(összesen)</small></h2>
     <div class="card"><table id="gt"></table></div>
+      <h2>Nullázás</h2>
+      <div class="card" style="padding:12px"><p class="note" style="margin-top:0">Minden statisztikai számot töröl (látogatók, feladatok, órák, eszközök, források, témák), és újrakezdi a számolást. A hibajelzések és az üzenősáv megmarad. Nem vonható vissza!</p>
+        <div class="row" style="margin-top:4px"><input id="rsin" placeholder='Írd be: NULLÁZ' style="max-width:200px"><button id="rsbtn" style="background:#d6336c">Statisztika nullázása</button></div>
+        <div class="err" id="rserr"></div></div>
+    </section>
+    <section id="t-rep" hidden>
+      <div class="seg" id="rseg"><button data-r="open" class="on">Nyitott</button><button data-r="done">Megoldott</button><button data-r="all">Mind</button></div>
+      <div id="rlist"></div>
+    </section>
+    <section id="t-hir" hidden>
+      <p class="note" style="font-size:14px">Rövid hír a feladatoldal tetején, minden látogatónak. A gyerek bezárhatja; egy új hírt újra mindenki lát.</p>
+      <h2>Most kint</h2><div id="hnow" class="card" style="padding:12px"></div>
+      <h2>Új hír</h2>
+      <div class="card" style="padding:12px">
+        <label class="lab">Ikon</label><div class="seg" id="hic"></div>
+        <label class="lab" for="htx">Szöveg <small id="hlen"></small></label><textarea id="htx" maxlength="200" rows="3" placeholder="pl. Új videó: a 9-es szorzótábla trükkje!"></textarea>
+        <label class="lab" for="hlk">Link (nem kötelező)</label><input id="hlk" placeholder="https://www.youtube.com/...">
+        <label class="lab" for="hlt">Link felirata</label><input id="hlt" maxlength="40" placeholder="Megnézem ›">
+        <div class="row"><button id="hpub">Közzététel</button><button class="ghost" id="hdel">Levétel</button></div>
+        <div class="err" id="herr" style="color:var(--ok)"></div>
+      </div>
+    </section>
     <div class="foot" id="upd"></div>
     <form onsubmit="return false"><button class="ghost" type="button" id="out">Kijelentkezés ezen a készüléken</button></form>
   </div>
@@ -104,7 +155,7 @@ function hours(){const a=(D&&D.hours&&D.hours[HM])||Array(24).fill(0),mx=Math.ma
   $('hrs').innerHTML=a.map((n,h)=>`<div class="${n&&h===best?'top':''}" style="height:${Math.round(100*n/mx)}%" title="${h}–${h+1} óra: ${fmt(n)}"></div>`).join('');
   $('hl').innerHTML=a.map((_,h)=>`<span>${h%3===0?h:''}</span>`).join('')+`<span id="hbest" style="grid-column:1/-1;text-align:left;color:var(--ink)">${Math.max(...a)?`Legaktívabb: <b>${best}–${best+1} óra</b> (${fmt(a[best])} ${HM==='visits'?'megnyitás':'feladat'})`:'Még nincs elég adat.'}</span>`;
   document.querySelectorAll('.hsw button').forEach(b=>b.classList.toggle('on',b.dataset.h===HM))}
-function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.activeBy||{};$('actby').innerHTML=PL.filter(([k])=>k!=='old'||ab[k]).map(([k,l])=>`<span>${l.split(' ')[0]} ${l.split(' ').slice(1).join(' ').replace(/ \(.*\)/,'')}: <b>${fmt(ab[k])}</b></span>`).join('');period();hours();
+function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.activeBy||{};$('actby').innerHTML=PL.filter(([k])=>k!=='old'||ab[k]).map(([k,l])=>`<span>${l.split(' ')[0]} ${l.split(' ').slice(1).join(' ').replace(/ \(.*\)/,'')}: <b>${fmt(ab[k])}</b></span>`).join('');period();hours();extra();drawHir();
   const a=j.total||{},gm=Math.max(1,...[1,2,3,4].map(g=>(a.g||{})[g]||0));
   $('gt').innerHTML='<tr><th>Évfolyam</th><th>Feladat</th></tr>'+[1,2,3,4].map(g=>{const n=(a.g||{})[g]||0;return`<tr><td>${g}. osztály</td><td><span class="bar" style="width:${Math.round(90*n/gm)}px"></span>${fmt(n)}</td></tr>`}).join('');
   const ms=(j.months||[]).filter((m,i)=>i===0||m.visits||m.tasks),mm=Math.max(1,...ms.map(m=>m.tasks||0));
@@ -119,9 +170,57 @@ async function load(){
   let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){return fail('Nem sikerült elérni a szervert (nincs internet?).')}
   if(r.status===403){try{localStorage.removeItem('lo_admin')}catch(e){}key='';return showLogin('Hibás kulcs.')}
   if(!r.ok){let t='';try{t=(await r.text()).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}catch(e){}return fail(r.status===404?'A számláló még nincs telepítve a Netlify-on (404).':'A statisztika-szerver hibát adott ('+r.status+'). '+t)}
-  D=await r.json();$('login').hidden=true;$('dash').hidden=false;render();
+  D=await r.json();$('login').hidden=true;$('dash').hidden=false;render();if(!REP.length&&TAB!=='rep')loadRep();
 }
-$('seg').onclick=e=>{const b=e.target.closest('button');if(b){PER=b.dataset.p;period()}};
+
+let TOPN={};fetch('topics.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{TOPN=j;if(D)render()}).catch(()=>{});
+const SUBH={matek:'Matek',magyar:'Magyar',olvasas:'Olvasás',kornyezet:'Környezet'};
+const tname=id=>{const t=TOPN[id];return t?`${t[0]} <small style="color:var(--mut)">(${t[1]}. o. ${SUBH[t[2]]||t[2]})</small>`:id};
+const REFL=[['youtube','▶️ YouTube'],['facebook','📘 Facebook / Messenger'],['instagram','📸 Instagram'],['tiktok','🎵 TikTok'],['kereso','🔎 Kereső (Google stb.)'],['kozvetlen','🔗 Közvetlen / ismeretlen'],['mas','🌐 Más oldal']];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function extra(){const p=(D&&D[PER])||{},pr=p.pr||{},tp=p.tp||{},lab='('+$('seg').querySelector(`[data-p=${PER}]`).textContent.toLowerCase()+')';
+  $('rlh').textContent=lab;$('tlh').textContent=lab;
+  const rs=REFL.filter(([k])=>pr[k]),rm=Math.max(1,...rs.map(([k])=>pr[k]));
+  $('rt').innerHTML=rs.length?'<tr><th>Forrás</th><th>Megnyitás</th></tr>'+rs.sort((a,b)=>pr[b[0]]-pr[a[0]]).map(([k,l])=>`<tr><td>${l}</td><td><span class="bar" style="width:${Math.round(60*pr[k]/rm)}px"></span>${fmt(pr[k])}</td></tr>`).join(''):'<tr><td>Ebben az időszakban még nincs adat.</td></tr>';
+  const T=Object.entries(tp),top=[...T].sort((a,b)=>b[1][0]-a[1][0]).slice(0,10),tm=Math.max(1,...top.map(x=>x[1][0]));
+  $('tt').innerHTML=top.length?'<tr><th>Téma</th><th>Feladat</th><th>Helyes</th></tr>'+top.map(([id,[n,o]])=>`<tr><td class="tn">${tname(id)}</td><td><span class="bar" style="width:${Math.round(40*n/tm)}px"></span>${fmt(n)}</td><td>${Math.round(100*o/n)}%</td></tr>`).join(''):'<tr><td>Ebben az időszakban még nincs adat.</td></tr>';
+  const hard=T.filter(x=>x[1][0]>=20).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]).slice(0,10);
+  $('ht').innerHTML=hard.length?'<tr><th>Téma</th><th>Feladat</th><th>Helyes</th></tr>'+hard.map(([id,[n,o]])=>`<tr><td class="tn">${tname(id)}</td><td>${fmt(n)}</td><td><b style="color:${o/n<.6?'#d6336c':'inherit'}">${Math.round(100*o/n)}%</b></td></tr>`).join(''):'<tr><td>Még nincs olyan téma, amelyben legalább 20 feladatot megoldottak.</td></tr>'}
+/* ---- hibajelzések ---- */
+let REP=[],RF='open';
+async function loadRep(){try{const r=await fetch('/api/report?key='+encodeURIComponent(key),{cache:'no-store'});if(!r.ok)throw r.status;REP=(await r.json()).list||[]}catch(e){$('rlist').innerHTML='<p class="note">A hibajelzéseket most nem sikerült betölteni.</p>';return}
+  const open=REP.filter(x=>!x.done).length;$('repcnt').textContent=open||'';drawRep()}
+function drawRep(){const L=REP.filter(x=>RF==='all'||(RF==='done'?x.done:!x.done));
+  document.querySelectorAll('#rseg button').forEach(b=>b.classList.toggle('on',b.dataset.r===RF));
+  $('rlist').innerHTML=L.length?L.map(x=>`<div class="rep${x.done?' done':''}"><h3><span class="chip">${esc(x.ok||'Jelzés')}</span>${x.topic?tname(x.topic):''}</h3>
+    <div class="meta">${new Date(x.ts).toLocaleString('hu-HU')}${x.done?' · ✓ megoldva':''}</div>
+    ${x.uzenet?`<div class="msg">${esc(x.uzenet)}</div>`:''}
+    <details><summary>Részletek (kérdés, válaszok, magyarázat)</summary><pre>${esc(x.reszletek)}</pre></details>
+    <div class="row"><button data-id="${x.id}" data-a="${x.done?'open':'done'}">${x.done?'↺ Újranyitom':'✓ Megoldva'}</button>${x.topic?`<a class="lbtn" style="padding:7px 12px" href="/#t-${x.topic}" target="_blank">Téma megnyitása ›</a>`:''}<button class="ghost" data-id="${x.id}" data-a="del">Törlés</button></div></div>`).join('')
+    :`<p class="note" style="font-size:15px">${RF==='open'?'Nincs nyitott hibajelzés. 🎉':'Nincs ilyen jelzés.'}</p>`}
+$('rlist').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const a=b.dataset.a;
+  if(a==='del'&&!confirm('Biztosan törlöd ezt a jelzést?'))return;b.disabled=true;
+  await fetch('/api/report?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(a==='del'?{id:b.dataset.id,del:true}:{id:b.dataset.id,done:a==='done'})}).catch(()=>{});loadRep()};
+$('rseg').onclick=e=>{const b=e.target.closest('button');if(b){RF=b.dataset.r;drawRep()}};
+/* ---- üzenősáv ---- */
+const ICS=['📣','🎬','⭐','🎄','🎉','📚','🧠','⚠️'];let HIC='📣';
+$('hic').innerHTML=ICS.map(i=>`<button data-i="${i}" class="${i===HIC?'on':''}">${i}</button>`).join('');
+$('hic').onclick=e=>{const b=e.target.closest('button');if(!b)return;HIC=b.dataset.i;document.querySelectorAll('#hic button').forEach(x=>x.classList.toggle('on',x===b))};
+$('htx').oninput=()=>$('hlen').textContent=`(${$('htx').value.length}/200)`;
+function drawHir(){const bn=D&&D.banner;$('hnow').innerHTML=bn?`<div class="prev"><span style="font-size:22px">${esc(bn.icon)}</span><div>${esc(bn.text)}${bn.link?` <a href="${esc(bn.link)}" target="_blank">${esc(bn.linkText||'Megnézem ›')}</a>`:''}</div></div><div class="meta" style="margin-top:6px;color:var(--mut);font-size:13px">Kint van ${new Date(bn.id).toLocaleString('hu-HU')} óta.</div>`:'<span class="note">Most nincs kint hír.</span>'}
+async function setHir(banner){$('herr').textContent='Mentés…';
+  try{const r=await fetch('/api/stat?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({banner})});const j=await r.json();if(!r.ok)throw 0;D.banner=j.banner;drawHir();$('herr').textContent=banner?'✓ Kint van! Pár percen belül mindenkinél megjelenik.':'✓ Levéve.'}catch(e){$('herr').textContent='Nem sikerült menteni.'}}
+$('hpub').onclick=()=>{const t=$('htx').value.trim();if(!t){$('herr').textContent='Írj be egy rövid szöveget!';return}const l=$('hlk').value.trim();
+  if(l&&!/^https?:\/\//.test(l)){$('herr').textContent='A linknek http:// vagy https:// kezdetűnek kell lennie.';return}setHir({text:t,icon:HIC,link:l,linkText:$('hlt').value.trim()})};
+$('hdel').onclick=()=>setHir(null);
+$('rsbtn').onclick=async()=>{if($('rsin').value.trim()!=='NULLÁZ'){$('rserr').textContent='A nullázáshoz írd be nagybetűkkel: NULLÁZ';return}
+  if(!confirm('Biztosan törlöd az összes statisztikát? Ez nem vonható vissza.'))return;$('rserr').textContent='Nullázás…';
+  try{const r=await fetch('/api/stat?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reset:'NULLÁZ'})});if(!r.ok)throw 0;$('rsin').value='';$('rserr').style.color='var(--ok)';$('rserr').textContent='✓ Kész, a számolás újraindult.';load()}catch(e){$('rserr').textContent='Nem sikerült a nullázás.'}};
+/* ---- fülek ---- */
+let TAB='stat';
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['stat','rep','hir'].forEach(t=>$('t-'+t).hidden=t!==TAB);if(TAB==='rep')loadRep();if(TAB==='hir')drawHir()};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){PER=b.dataset.p;period();extra()}};
 document.querySelector('.hsw').onclick=e=>{const b=e.target.closest('button');if(b){HM=b.dataset.h;hours()}};
 $('f').onsubmit=e=>{e.preventDefault();key=$('k').value.trim();try{localStorage.setItem('lo_admin',key)}catch(e){}load()};
 $('out').onclick=()=>{try{localStorage.removeItem('lo_admin')}catch(e){}key='';showLogin()};
