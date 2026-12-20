@@ -376,7 +376,7 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <div id="hirsav" hidden></div>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.8 · 2026.12.16.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.9 · 2026.12.20.</span></footer>
 <script>
 {
 
@@ -740,7 +740,7 @@ function adventBox(){if(!XMAS||!XNAP)return'';if(XNAP>=31)return ujevBox();const
     <path d="M60 18 L84 52 H72 L94 88 H80 L106 128 H14 L40 88 H26 L48 52 H36 Z" fill="#2f9e44" stroke="#1e6b30" stroke-width="2.6" stroke-linejoin="round"/><path d="M60 18 L48 52 H36 Z M40 88 H26 L48 52 Z M14 128 L40 88 L54 128 Z" fill="#2b8a3e" opacity=".55"/>${full?`<path d="M30 50 Q60 66 84 52 M26 88 Q62 104 94 88 M18 124 Q60 138 104 124" fill="none" stroke="#ffd43b" stroke-width="2" opacity=".8"/>`:''}${lights}${orn}${star}</svg>`;
   /* ---- szöveg ---- */
   const left=24-XNAP;
-  const t1=sun?`Ma advent ${sun}. vasárnapja!`:full?(XNAP===24?'Ma szenteste van!':'Boldog karácsonyt!'):`Advent ${lit}. hetében járunk`;
+  const t1=sun?`Ma van advent ${sun}. vasárnapja!`:full?(XNAP===24?'Ma szenteste van!':'Boldog karácsonyt!'):`Advent ${lit}. hetében járunk`;
   const t2=full?'Teljes pompájában ragyog a karácsonyfa – mind a 24 dísz rajta van, és kigyúlt a csillag is!'
     :`${sun?`Meggyújtottuk a ${sun}. gyertyát a koszorún. `:`${lit} gyertya ég a koszorún. `}Minden nap új dísz kerül a fára: ma már ${n} ragyog rajta. Még ${left} nap, és szenteste!`;
   return`<div class="advent" aria-label="Adventi naptár">${wreath}<div class="adv-t"><b>${t1}</b><span>${t2}</span></div>${tree}</div>`}
