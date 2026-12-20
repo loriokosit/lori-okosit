@@ -261,6 +261,27 @@ svg.mz{overflow:visible}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.garland i{animation:none}}
 body.xmas{background-color:#eef4ff}
 body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 160%)}
+.advent{grid-column:1/-1;order:-1;display:grid;grid-template-columns:170px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,#fff9db,#ebfbee);border:2px solid #ffe8a3}
+.advent svg{display:block;width:100%;height:auto;overflow:visible}
+.adv-t{text-align:center;line-height:1.35;text-wrap:balance}.adv-t b{display:block;font-size:20px;font-weight:800;color:#2b8a3e;margin-bottom:2px}.adv-t span{color:#3b3650;font-size:15px}
+@media (min-width:980px){.adv-t b{font-size:26px}.adv-t span{font-size:18px}}
+.advent .flm{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+.advent .glw{animation:glw 1.6s ease-in-out infinite alternate}
+.advent .uj{animation:ujdisz 1.4s cubic-bezier(.3,1.6,.5,1) .5s both}
+.advent .tw{animation:tw 1.4s ease-in-out infinite alternate}
+.advent .csillag.on{transform-box:fill-box;transform-origin:50% 50%;animation:cs 2.2s ease-in-out infinite;filter:drop-shadow(0 0 5px #ffd43b)}
+.advent.ujev{background:linear-gradient(135deg,#fff9db,#f3f0ff);border-color:#e5dbff}.advent.ujev .adv-t b{color:#7048e8}
+.advent .fw{animation:fw 2.4s ease-out infinite}.advent .kf{animation:kf 2s ease-in-out infinite alternate}.advent .mut{transform-origin:80px 66px;animation:mut 6s steps(60) infinite}
+@keyframes fw{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:0}}
+@keyframes kf{from{transform:translateY(-2px) rotate(-15deg)}to{transform:translateY(3px) rotate(15deg)}}
+@keyframes mut{to{transform:rotate(360deg)}}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.9,1.08) skewX(3deg)}100%{transform:scale(1.05,.94) skewX(-3deg)}}
+@keyframes glw{from{opacity:.15}to{opacity:.38}}
+@keyframes ujdisz{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@keyframes cs{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@media (max-width:620px){.advent{grid-template-columns:1fr 1fr;padding:10px}.advent .adv-t{grid-column:1/-1;order:2}.adv-k{max-width:170px;justify-self:end}.adv-f{max-width:110px;justify-self:start}.adv-t b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.advent *{animation:none!important}}
 .xhello{grid-column:1/-1;order:-2;margin:0;padding:12px 18px;border-radius:18px;background:#fee2e2;color:#991b1b;text-align:center;text-wrap:balance;line-height:1.35}.xhello b{display:block;font-size:20px;font-weight:800}.xhello .mzk{vertical-align:-8px;margin-right:2px}.xhello span{display:block;margin-top:4px;font-size:17px;font-weight:600}
 .mz .m-pom{transform-box:fill-box;transform-origin:center;animation:pom 2.4s ease-in-out infinite}
 @keyframes pom{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}
@@ -355,7 +376,7 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <div id="hirsav" hidden></div>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.7 · 2026.12.16.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.8 · 2026.12.16.</span></footer>
 <script>
 {
 
@@ -649,8 +670,8 @@ def('er_igaz','Igaz vagy hamis (erdő)',()=>{const s=pick(ERI);return{kind:'choi
    pislognak, billegnek, integetnek, ugrálnak. A mozgás CSS-ből jön (.mz …). ---- */
 let MZN=0;
 /* ---- Ünnepi időszak: december 5-től 31-ig téli-karácsonyi téma (próbához: ?tel=1 / ?tel=0) ---- */
-const XMAS=(()=>{try{const q=new URLSearchParams(location.search).get('tel');if(q==='1')return true;if(q==='0')return false}catch(e){}const d=new Date();return d.getMonth()===11&&d.getDate()>=5})();
-const XDAY=(()=>{const d=new Date();return d.getMonth()===11?d.getDate():0})();
+const XMAS=(()=>{try{const q=new URLSearchParams(location.search).get('tel');if(q==='1')return true;if(q==='0')return false}catch(e){}const d=new Date();return (d.getMonth()===11&&d.getDate()>=5)||(d.getMonth()===0&&d.getDate()===1)})();
+const XDAY=(()=>{try{const q=+new URLSearchParams(location.search).get('nap');if(q>=1&&q<=32)return q}catch(e){}const d=new Date();return d.getMonth()===11?d.getDate():d.getMonth()===0&&d.getDate()===1?32:0})();   // 32 = január 1.
 function MASC(kind,pose,o){
   kind=kind||'kavics';pose=pose||'idle';o=o||{};const id='mz'+(++MZN),kid=kind==='kovecske',pap=kind==='papa';
   const C=kid?{g0:'#FDE7BE',g1:'#D9A465',ol:'#92400E',arm:'#A16207',hand:'#B7791F'}:{g0:'#CCD1DB',g1:'#8C94A1',ol:'#4B5563',arm:'#6B7280',hand:'#7C8592'};
@@ -688,7 +709,75 @@ function xmasInit(){if(!XMAS||!document.body||!document.body.classList)return;tr
     const col=['#EF4444','#FACC15','#22C55E','#3B82F6','#F97316'];g.innerHTML=Array.from({length:26},(_,i)=>`<i style="--c:${col[i%5]};--d:${(i%4)*.45}s"></i>`).join('');hd.after(g)}
   if(!document.querySelector('.snow')){const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
     s.innerHTML=Array.from({length:26},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--t:${(7+Math.random()*9).toFixed(1)}s;--dl:-${(Math.random()*14).toFixed(1)}s;--sz:${(8+Math.random()*12).toFixed(0)}px;--sw:${(Math.random()*40-20).toFixed(0)}px">${Math.random()<.5?'❄':'•'}</i>`).join('');document.body.appendChild(s)}}
-const xmasHello=()=>{if(!XMAS)return'';const m=(XDAY===6?'🎅 Ma van Mikulás napja! Remélem, sok finomság került a csizmádba!':XDAY===24?'🎄 Ma van szenteste! Boldog karácsonyt kívánunk!':XDAY>=25&&XDAY<=26?'🎄 Boldog karácsonyt kívánunk!':XDAY===31?'🎆 Ma van szilveszter! Boldog új évet kívánunk!':XDAY<6?'🎅 Ma éjjel jön a Mikulás! Tisztítsd ki a csizmádat, és tedd az ablakba!':XDAY>=27?'☃️ Jó pihenést a szünetben! Ha kedved tartja, oldj meg pár feladatot Kavicsékkal.':XDAY===18?'🎉 Ma van az utolsó iskolai nap! Holnaptól téli szünet – hurrá!':XDAY>=19?'⭐ Itt a szünet, és mindjárt karácsony! Szép készülődést – a bejgli mellé egy kis gyakorlás is belefér.':['🎄 Már nem sok van a szünetig, aztán jön a karácsony! Tarts ki, gyakoroljunk együtt!','{MK} Kavicsék már a mézeskalácsot díszítik! De előtte még gyakorolnak egy kicsit – tarts velük!','⭐ Hurrá, közeleg a téli szünet! Szép karácsonyi készülődést!'][XDAY%3]);const i=m.search(/[!?](\s|$)/);const h=i<0?m:m.slice(0,i+1),r=i<0?'':m.slice(i+2);const MK='<svg class="mzk" viewBox="0 0 40 44" width="30" height="33" aria-label="mézeskalács emberke"><g fill="#b9692c" stroke="#8a4a1c" stroke-width="1.2" stroke-linejoin="round"><circle cx="20" cy="9" r="7.5"/><path d="M14 15h12l9 4.5c2 1 1.4 4-1 3.6L27 21v7l5 9c1 2-1.5 3.6-3 2.2L20 31l-9 8.8c-1.5 1.4-4-.2-3-2.2l5-9v-7l-7 2.1c-2.4.4-3-2.6-1-3.6z"/></g><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M16.5 11.5q3.5 2.5 7 0"/><path d="M7 20.5l2 -.8M31 19.7l2 .8M11 36l2-2M27 34l2 2"/></g><circle cx="17.3" cy="7.5" r="1.2" fill="#fff"/><circle cx="22.7" cy="7.5" r="1.2" fill="#fff"/><circle cx="20" cy="19" r="1.4" fill="#e03131"/><circle cx="20" cy="23.5" r="1.4" fill="#2f9e44"/><circle cx="20" cy="28" r="1.4" fill="#e03131"/></svg>';return`<p class="xhello"><b>${h.replace('{MK}',MK)}</b>${r?`<span>${r}</span>`:''}</p>`};
+const xmasHello=()=>{if(!XMAS)return'';const m=(XDAY===32?'🍀 Boldog új évet kívánunk! Szerencsés, vidám új évet – Kavicsék már alig várják, hogy újra együtt gyakoroljatok.':XDAY===6?'🎅 Ma van Mikulás napja! Remélem, sok finomság került a csizmádba!':XDAY===24?'🎄 Ma van szenteste! Boldog karácsonyt kívánunk!':XDAY>=25&&XDAY<=26?'🎄 Boldog karácsonyt kívánunk!':XDAY===31?'🎆 Ma van szilveszter! Boldog új évet kívánunk!':XDAY<6?'🎅 Ma éjjel jön a Mikulás! Tisztítsd ki a csizmádat, és tedd az ablakba!':XDAY>=27?'☃️ Jó pihenést a szünetben! Ha kedved tartja, oldj meg pár feladatot Kavicsékkal.':XDAY===18?'🎉 Ma van az utolsó iskolai nap! Holnaptól téli szünet – hurrá!':XDAY>=19?'⭐ Itt a szünet, és mindjárt karácsony! Szép készülődést – a bejgli mellé egy kis gyakorlás is belefér.':['🎄 Már nem sok van a szünetig, aztán jön a karácsony! Tarts ki, gyakoroljunk együtt!','{MK} Kavicsék már a mézeskalácsot díszítik! De előtte még gyakorolnak egy kicsit – tarts velük!','⭐ Hurrá, közeleg a téli szünet! Szép karácsonyi készülődést!'][XDAY%3]);const i=m.search(/[!?](\s|$)/);const h=i<0?m:m.slice(0,i+1),r=i<0?'':m.slice(i+2);const MK='<svg class="mzk" viewBox="0 0 40 44" width="30" height="33" aria-label="mézeskalács emberke"><g fill="#b9692c" stroke="#8a4a1c" stroke-width="1.2" stroke-linejoin="round"><circle cx="20" cy="9" r="7.5"/><path d="M14 15h12l9 4.5c2 1 1.4 4-1 3.6L27 21v7l5 9c1 2-1.5 3.6-3 2.2L20 31l-9 8.8c-1.5 1.4-4-.2-3-2.2l5-9v-7l-7 2.1c-2.4.4-3-2.6-1-3.6z"/></g><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M16.5 11.5q3.5 2.5 7 0"/><path d="M7 20.5l2 -.8M31 19.7l2 .8M11 36l2-2M27 34l2 2"/></g><circle cx="17.3" cy="7.5" r="1.2" fill="#fff"/><circle cx="22.7" cy="7.5" r="1.2" fill="#fff"/><circle cx="20" cy="19" r="1.4" fill="#e03131"/><circle cx="20" cy="23.5" r="1.4" fill="#2f9e44"/><circle cx="20" cy="28" r="1.4" fill="#e03131"/></svg>';return`<p class="xhello"><b>${h.replace('{MK}',MK)}</b>${r?`<span>${r}</span>`:''}</p>`};
+
+/* ---- Adventi koszorú és karácsonyfa a kezdőlapon (december 5-től, a karácsonyi díszekkel együtt).
+   A koszorún annyi gyertya ég, ahány adventi vasárnap már elmúlt; a fára minden nap egy új dísz kerül,
+   24-én kigyúl a csúcsdísz és a fényfüzér. Teszteléshez: ?tel=1&nap=NN ---- */
+const XNAP=XDAY;   // 1–31 = december napjai, 32 = január 1.
+const ADVENT=(()=>{const y=new Date().getFullYear(),d24=new Date(y,11,24).getDay(),a4=24-d24;   // advent 4. vasárnapja: 24-e vagy az előtte lévő vasárnap
+  const days=[a4-21,a4-14,a4-7,a4];const lit=days.filter(d=>d<=XNAP).length;return{days,lit,sun:days.indexOf(XNAP)+1}})();
+function adventBox(){if(!XMAS||!XNAP)return'';if(XNAP>=31)return ujevBox();const OL='#3b3650',n=Math.min(XNAP,24),full=XNAP>=24,{lit,sun}=ADVENT;
+  /* ---- koszorú ---- */
+  const cx=80,cy=82,rx=60,ry=22;let back='',front='';
+  for(let i=0;i<88;i++){const t=(i%44)/44*Math.PI*2+(i>=44?.07:0),k=i>=44?.86:1.06,x=cx+rx*k*Math.cos(t),y=cy+ry*k*Math.sin(t),a=Math.atan2(ry*Math.cos(t),-rx*Math.sin(t))*180/Math.PI;
+    const g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"><ellipse rx="14" ry="7.5" fill="${['#2f9e44','#2b8a3e','#37b24d'][i%3]}" stroke="#1e6b30" stroke-width="1.2"/><path d="M-10 0 H10 M-6 -4 l4 4 M0 -5 l4 5 M-6 4 l4 -4 M0 5 l4 -5" stroke="#1e6b30" stroke-width="1" fill="none"/></g>`;
+    if(Math.sin(t)<0)back+=g;else front+=g}
+  [0.5,1.4,2.3,3.1,3.9,4.7,5.6].forEach((t,i)=>{const b=`<circle cx="${(cx+rx*1.02*Math.cos(t)).toFixed(1)}" cy="${(cy+ry*1.1*Math.sin(t)).toFixed(1)}" r="4" fill="#e03131" stroke="#7f1d1d" stroke-width="1"/>`;if(Math.sin(t)<0)back+=b;else front+=b});
+  const cand=[[36,74],[62,66],[98,66],[124,74]].map(([x,y],k)=>{const col=k===2?'#f06595':'#7048e8',on=k<lit,h=34;
+    return`<rect x="${x-7}" y="${y-h}" width="14" height="${h}" rx="3" fill="${col}" stroke="${OL}" stroke-width="2"/><rect x="${x-4}" y="${y-h+3}" width="3" height="${h-8}" rx="1.5" fill="#fff" opacity=".35"/><path d="M${x} ${y-h} v-5" stroke="${OL}" stroke-width="2"/>`+
+      (on?`<circle cx="${x}" cy="${y-h-12}" r="11" fill="#ffd43b" opacity=".25" class="glw"/><path class="flm" style="animation-delay:-${k*.37}s" d="M${x} ${y-h-25} C ${x+7} ${y-h-15}, ${x+6} ${y-h-5}, ${x} ${y-h-4} C ${x-6} ${y-h-5}, ${x-7} ${y-h-15}, ${x} ${y-h-25} Z" fill="#ff922b" stroke="#e8590c" stroke-width="1"/><path class="flm" style="animation-delay:-${k*.37}s" d="M${x} ${y-h-18} C ${x+3.5} ${y-h-12}, ${x+3} ${y-h-7}, ${x} ${y-h-6} C ${x-3} ${y-h-7}, ${x-3.5} ${y-h-12}, ${x} ${y-h-18} Z" fill="#fff3bf"/>`:'')}).join('');
+  const bow=`<g transform="translate(${cx} ${cy+ry+2})"><path d="M0 0 L-18 -9 Q-22 0 -18 9 Z M0 0 L18 -9 Q22 0 18 9 Z" fill="#e03131" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0 L-8 16 M0 0 L8 16" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><circle r="5" fill="#c92a2a" stroke="#7f1d1d" stroke-width="1.4"/></g>`;
+  const wreath=`<svg class="adv-k" viewBox="0 0 160 124" role="img" aria-label="Adventi koszorú, ${lit} gyertya ég"><ellipse cx="${cx}" cy="${cy+ry+10}" rx="${rx+8}" ry="7" fill="#000" opacity=".08"/>${back}${cand}${front}${bow}</svg>`;
+  /* ---- karácsonyfa ---- */
+  const P=[[60,30],[52,44],[69,46],[44,60],[60,57],[76,62],[38,77],[52,72],[68,75],[83,79],[30,95],[45,90],[61,93],[76,90],[90,96],[24,112],[38,107],[53,112],[68,108],[83,112],[97,110],[46,124],[64,126],[81,123]];
+  const COL=['#e03131','#1c7ed6','#fab005','#9c36b5','#f76707','#e64980','#0ca678','#ffd43b'];
+  const ORD=[1,13,7,20,4,16,10,23,0,18,8,14,3,21,11,17,5,22,9,15,2,19,12,6];
+  const orn=ORD.slice(0,n).map((j,i)=>{const [x,y]=P[j];const uj=i===n-1&&!full;return`<g class="${uj?'uj':''}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y-6} v-3" stroke="#868e96" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="5.2" fill="${COL[i%COL.length]}" stroke="${OL}" stroke-width="1.4"/><circle cx="${x-1.8}" cy="${y-1.8}" r="1.6" fill="#fff" opacity=".75"/></g>`}).join('');
+  const lights=full?Array.from({length:22},(_,i)=>{const r=i/21,row=Math.floor(i/5.5);const x=(30+r*60+(row%2?-6:6)).toFixed(1),y=(40+r*86).toFixed(1);return`<circle class="tw" style="animation-delay:-${(i%5)*.3}s" cx="${x}" cy="${y}" r="2.4" fill="${['#fff3bf','#ffd43b','#ff8787','#74c0fc'][i%4]}"/>`}).join(''):'';
+  const star=`<g class="${full?'csillag on':'csillag'}"><path d="M60 2 L64.5 12 L75 13 L67 20 L69.5 30.5 L60 25 L50.5 30.5 L53 20 L45 13 L55.5 12 Z" fill="${full?'#ffd43b':'#e9ecef'}" stroke="${full?'#e67700':'#adb5bd'}" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+  const tree=`<svg class="adv-f" viewBox="0 0 120 160" role="img" aria-label="Karácsonyfa ${n} dísszel"><rect x="52" y="132" width="16" height="14" fill="#8a5a2b" stroke="${OL}" stroke-width="2"/><path d="M38 146 H82 L78 158 H42 Z" fill="#c92a2a" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M60 18 L84 52 H72 L94 88 H80 L106 128 H14 L40 88 H26 L48 52 H36 Z" fill="#2f9e44" stroke="#1e6b30" stroke-width="2.6" stroke-linejoin="round"/><path d="M60 18 L48 52 H36 Z M40 88 H26 L48 52 Z M14 128 L40 88 L54 128 Z" fill="#2b8a3e" opacity=".55"/>${full?`<path d="M30 50 Q60 66 84 52 M26 88 Q62 104 94 88 M18 124 Q60 138 104 124" fill="none" stroke="#ffd43b" stroke-width="2" opacity=".8"/>`:''}${lights}${orn}${star}</svg>`;
+  /* ---- szöveg ---- */
+  const left=24-XNAP;
+  const t1=sun?`Ma advent ${sun}. vasárnapja!`:full?(XNAP===24?'Ma szenteste van!':'Boldog karácsonyt!'):`Advent ${lit}. hetében járunk`;
+  const t2=full?'Teljes pompájában ragyog a karácsonyfa – mind a 24 dísz rajta van, és kigyúlt a csillag is!'
+    :`${sun?`Meggyújtottuk a ${sun}. gyertyát a koszorún. `:`${lit} gyertya ég a koszorún. `}Minden nap új dísz kerül a fára: ma már ${n} ragyog rajta. Még ${left} nap, és szenteste!`;
+  return`<div class="advent" aria-label="Adventi naptár">${wreath}<div class="adv-t"><b>${t1}</b><span>${t2}</span></div>${tree}</div>`}
+
+/* ---- Szilveszter (dec. 31.): óra éjfél előtt + tűzijáték; január 1.: szerencsemalac lóherével + az új évszám ---- */
+const EVRAG=(n,t)=>{const u=n%10;return n+'-'+({tol:['tól','től','től','tól','től','től','tól','től','tól','től'],t:['at','et','t','at','et','öt','ot','et','at','et'],es:['as','es','es','as','es','ös','os','es','as','es']}[t][u])};
+function ujevBox(){const OL='#3b3650',d=new Date(),ev=d.getMonth()===0?d.getFullYear():d.getFullYear()+1,szil=XNAP===31;
+  const fw=(x,y,r,c,dl)=>{let g='';for(let k=0;k<12;k++){const a=k/12*Math.PI*2,c2=Math.cos(a),s2=Math.sin(a);
+      g+=`<path d="M${(x+c2*r*.32).toFixed(1)} ${(y+s2*r*.32).toFixed(1)} L${(x+c2*r*.82).toFixed(1)} ${(y+s2*r*.82).toFixed(1)}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><circle cx="${(x+c2*r).toFixed(1)}" cy="${(y+s2*r).toFixed(1)}" r="2.3" fill="${k%2?'#fff3bf':c}"/>`}
+    return`<g class="fw" style="transform-origin:${x}px ${y}px;animation-delay:-${dl}s">${g}<circle cx="${x}" cy="${y}" r="3" fill="#fff3bf"/></g>`};
+  const konf=Array.from({length:18},(_,i)=>{const x=8+(i*37)%104,y=6+(i*53)%70,c=['#e03131','#1c7ed6','#fab005','#9c36b5','#0ca678','#e64980'][i%6];
+    return i%2?`<rect class="kf" style="animation-delay:-${(i%6)*.4}s;transform-origin:${x}px ${y}px" x="${x}" y="${y}" width="5" height="3" rx="1" fill="${c}" transform="rotate(${i*23} ${x} ${y})"/>`:`<circle class="kf" style="animation-delay:-${(i%6)*.4}s;transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="2" fill="${c}"/>`}).join('');
+  let bal,jobb,t1,t2;
+  if(szil){
+    let tick='';for(let k=0;k<12;k++){const a=k*30;tick+=`<path d="M80 ${k%3?20:18} V${k%3?26:30}" stroke="${OL}" stroke-width="${k%3?2:3.4}" stroke-linecap="round" transform="rotate(${a} 80 66)"/>`}
+    bal=`<svg class="adv-k" viewBox="0 0 160 124" role="img" aria-label="Óra, mindjárt éjfél"><ellipse cx="80" cy="118" rx="46" ry="5" fill="#000" opacity=".08"/>
+      <path d="M44 28 L30 14 M116 28 L130 14" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="12" r="9" fill="#fab005" stroke="${OL}" stroke-width="2.4"/><circle cx="133" cy="12" r="9" fill="#fab005" stroke="${OL}" stroke-width="2.4"/>
+      <path d="M52 104 L44 116 M108 104 L116 116" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="80" cy="66" r="50" fill="#1c7ed6" stroke="${OL}" stroke-width="2.6"/><circle cx="80" cy="66" r="42" fill="#fff" stroke="${OL}" stroke-width="2"/>${tick}
+      <path d="M80 66 L79 42" stroke="${OL}" stroke-width="5" stroke-linecap="round" transform="rotate(-2 80 66)"/><path d="M80 66 L80 30" stroke="${OL}" stroke-width="3.2" stroke-linecap="round" transform="rotate(-12 80 66)"/>
+      <path class="mut" d="M80 72 L80 30" stroke="#e03131" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="#e03131" stroke="${OL}" stroke-width="1.4"/></svg>`;
+    jobb=`<svg class="adv-f" viewBox="0 0 120 160" role="img" aria-label="Tűzijáték"><rect x="4" y="4" width="112" height="152" rx="16" fill="#1b1f4b"/>
+      <circle cx="20" cy="20" r="1.4" fill="#fff"/><circle cx="96" cy="14" r="1.2" fill="#fff"/><circle cx="104" cy="70" r="1.3" fill="#fff"/><circle cx="14" cy="80" r="1.1" fill="#fff"/>
+      ${fw(42,44,26,'#ff6b6b',0)}${fw(84,64,22,'#ffd43b',.8)}${fw(50,96,18,'#74c0fc',1.6)}
+      <path d="M86 150 L86 104" stroke="#ffd43b" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/><path d="M80 112 L86 98 L92 112 Z" fill="#e03131" stroke="#fff" stroke-width="1.2"/>
+      <path d="M8 146 Q30 132 60 140 Q90 130 112 144 V152 H8 Z" fill="#2b2f6b"/></svg>`;
+    t1='Mindjárt éjfél!';t2=`Búcsúzunk ${EVRAG(ev-1,'tol')}: éjfélkor tűzijáték köszönti ${EVRAG(ev,'t')}. Te ébren maradsz éjfélig?`}
+  else{
+    const lh=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q4 16 -2 30" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0 0 C-4 -8 -14 -12 -14 -5 C-14 0 -7 4 0 0 C-4 -8 4 -16 7 -12 C11 -8 6 -2 0 0 Z" fill="#40c057" stroke="#1e6b30" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}</g>`;
+    bal=`<svg class="adv-k" viewBox="0 0 160 124" role="img" aria-label="Szerencsemalac négylevelű lóherével"><ellipse cx="78" cy="116" rx="50" ry="6" fill="#000" opacity=".08"/>
+      <g transform="translate(26 14) scale(1.04)">${RZ.D.malac()}</g>${lh(128,36,1.25)}</svg>`;
+    jobb=`<svg class="adv-f" viewBox="0 0 120 160" role="img" aria-label="Az új év száma: ${ev}">${konf}${fw(60,40,26,'#ffd43b',0)}${fw(26,22,14,'#ff6b6b',.9)}${fw(96,24,14,'#74c0fc',1.7)}
+      <rect x="6" y="84" width="108" height="52" rx="14" fill="#fff" stroke="${OL}" stroke-width="2.6"/>
+      <text x="60" y="122" text-anchor="middle" font-size="36" font-weight="900" fill="#e03131" stroke="${OL}" stroke-width="1" font-family="Poppins,Inter,system-ui,sans-serif">${ev}</text>
+      <path d="M22 148 Q60 158 98 148" fill="none" stroke="#fab005" stroke-width="3" stroke-linecap="round"/></svg>`;
+    t1=`Itt van ${ev}!`;t2=`Kavics, Kövecske és Kavics papa szerencsés, boldog ${EVRAG(ev,'es')} évet kíván! A szerencsemalac és a négylevelű lóhere sok szerencsét hoz.`}
+  return`<div class="advent ujev${szil?' szil':''}" aria-label="${szil?'Szilveszter':'Újév'}">${bal}<div class="adv-t"><b>${t1}</b><span>${t2}</span></div>${jobb}</div>`}
 
 /* ---------- Témák ---------- */
 const TOP={
@@ -19759,7 +19848,7 @@ function nameBox(){const names=Object.keys(DB.profiles);return DB.cur?`<p><b>Szi
 function bindName(){const f=document.getElementById('nf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nm').value.trim().slice(0,20);if(!v)return;DB.cur=v;prof();save();setWho();route()})}
 function home(){
   S={v:'home'};
-  app.innerHTML=`<section class="card hero">${xmasHello()}<div><h2>Gyakorolj velünk, mindig új feladatokkal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
+  app.innerHTML=`<section class="card hero">${xmasHello()}${adventBox()}<div><h2>Gyakorolj velünk, mindig új feladatokkal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
   <div class="grades">${[1,2,3,4].map(g=>CURR[g]?`<a class="grade${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?'':' soon'}" href="#o${g}"><b>${g}.</b><span>osztály</span><em>${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?Object.keys(CURR[g]).length+' tantárgy':'készül'}</em></a>`:`<div class="grade off"><b>${g}.</b><span>osztály</span><em>hamarosan</em></div>`).join('')}</div>`;
   app.innerHTML+=(`<a class="card lapcta" href="#lap"><span>🖨️</span><div><b>Nyomtatható feladatlap</b><small>Válaszd ki a témákat, és nyomtass vagy ments PDF-et – megoldókulccsal.</small></div></a><div id="moveslot"></div><div id="instslot"></div>`);
   bindName();instShow();moveShow();
@@ -20314,7 +20403,7 @@ const STAT=(()=>{
   }
   function live(){
     if(!on)return;const el=document.getElementById('livecnt');if(!el)return;
-    fetch('/api/stat?pub=1').then(r=>r.json()).then(j=>{const n=j.active|0;hir(j.banner);if(j.epoch&&ls('lo_ep')!==j.epoch){['lo_sd','lo_sw','lo_sm','lo_sf'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});ls('lo_ep',j.epoch)}
+    fetch('/api/stat?pub=1&t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{const n=j.active|0;hir(j.banner);if(j.epoch&&ls('lo_ep')!==j.epoch){['lo_sd','lo_sw','lo_sm','lo_sf'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});ls('lo_ep',j.epoch)}
       el.textContent=n>1?`🟢 Most éppen ${n} gyerek gyakorol az oldalon.`:n===1?'🟢 Most éppen 1 gyerek gyakorol az oldalon.':''}).catch(()=>{});
   }
   // Üzenősáv: az adminban beállított rövid hír; a gyerek bezárhatja (az adott hírt többet nem mutatjuk neki)

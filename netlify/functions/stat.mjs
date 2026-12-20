@@ -55,11 +55,19 @@ export default async (req) => {
     if (createHash("sha256").update(url.searchParams.get("key") || "").digest("hex") !== ADMIN_HASH) return J({ error: "Hibás kulcs" }, 403);
     let b = {}; try { b = JSON.parse(await req.text()); } catch { return J({ ok: false }, 400); }
     const cfg = getStore({ name: "lori-cfg", consistency: "strong" });
-    if (b.reset === "NULLÁZ") {   // minden statisztika törlése (a hibajelzések és az üzenősáv megmarad)
-      const st = getStore({ name: "lori-stat", consistency: "strong" }), act = getStore({ name: "lori-active", consistency: "strong" });
-      for (const store of [st, act]) { const { blobs } = await store.list(); await Promise.all(blobs.map(x => store.delete(x.key))); }
+    if (String(b.reset || "").normalize("NFC").toUpperCase() === "NULLÁZ") {   // minden statisztika törlése (a hibajelzések és az üzenősáv megmarad)
+      // Előbb az új „korszak” (epoch): a böngészők ebből tudják, hogy újra kell kezdeniük a számolást.
       const epoch = Date.now(); await cfg.set("epoch", String(epoch));
-      return J({ ok: true, epoch });
+      // A statisztika kulcsait kis adagokban töröljük (egyszerre ezrével törölve a tároló visszadobta a kéréseket).
+      const st = getStore({ name: "lori-stat", consistency: "strong" });
+      const { blobs } = await st.list(); let del = 0, hiba = 0;
+      for (let i = 0; i < blobs.length; i += 8) {
+        const r = await Promise.allSettled(blobs.slice(i, i + 8).map(x => st.delete(x.key)));
+        for (const x of r) x.status === "fulfilled" ? del++ : hiba++;
+      }
+      // A „most aktív” jelek maguktól elévülnek (2 perc), ezeket nem kell egyenként törölni.
+      const left = (await st.list()).blobs.length;
+      return J({ ok: left === 0, epoch, torolve: del, hiba, maradt: left }, left === 0 ? 200 : 500);
     }
     if (!b.banner || !String(b.banner.text || "").trim()) { await cfg.delete("banner"); return J({ ok: true, banner: null }); }
     const x = b.banner, bn = { id: Date.now(), text: String(x.text).trim().slice(0, 200), icon: String(x.icon || "📣").slice(0, 4),

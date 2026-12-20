@@ -163,11 +163,12 @@ function render(){const j=D;$('act').textContent=fmt(j.active);const ab=j.active
   const dm=Math.max(1,...j.days.map(d=>d.tasks||0));
   $('dt').innerHTML='<tr><th>Nap</th><th>Készülék</th><th>Megnyitás</th><th>Feladat</th><th>Dolg.</th></tr>'+j.days.map(d=>{
     const [y,m,dd]=d.day.split('-');return`<tr><td>${m}.${dd}.</td><td>${fmt(d.dev)}</td><td>${fmt(d.visits)}</td><td><span class="bar" style="width:${Math.round(40*(d.tasks||0)/dm)}px"></span>${fmt(d.tasks)}</td><td>${fmt(d.tests)}</td></tr>`}).join('');
-  $('upd').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' (30 másodpercenként magától frissül)'}
+  const sv=D.now?new Date(D.now):null,el=sv?Math.abs(Date.now()-sv)/60000:0;
+  $('upd').innerHTML='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' · szerver ideje: '+(sv?sv.toLocaleString('hu-HU'):'?')+' (30 másodpercenként magától frissül)'+(el>3?'<br><b style="color:#c92a2a">⚠ A kapott adat '+Math.round(el)+' perccel régebbi – valami régi, tárolt példányt mutat. Frissítsd az oldalt!</b>':'')}
 async function load(){
   if(!key)return showLogin();
   const fail=m=>{if($('dash').hidden){$('login').hidden=false;$('err').textContent=m}else $('upd').textContent=m};
-  let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key),{cache:'no-store'})}catch(e){return fail('Nem sikerült elérni a szervert (nincs internet?).')}
+  let r;try{r=await fetch('/api/stat?key='+encodeURIComponent(key)+'&t='+Date.now(),{cache:'no-store'})}catch(e){return fail('Nem sikerült elérni a szervert (nincs internet?).')}
   if(r.status===403){try{localStorage.removeItem('lo_admin')}catch(e){}key='';return showLogin('Hibás kulcs.')}
   if(!r.ok){let t='';try{t=(await r.text()).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}catch(e){}return fail(r.status===404?'A számláló még nincs telepítve a Netlify-on (404).':'A statisztika-szerver hibát adott ('+r.status+'). '+t)}
   D=await r.json();$('login').hidden=true;$('dash').hidden=false;render();if(!REP.length&&TAB!=='rep')loadRep();
@@ -188,7 +189,7 @@ function extra(){const p=(D&&D[PER])||{},pr=p.pr||{},tp=p.tp||{},lab='('+$('seg'
   $('ht').innerHTML=hard.length?'<tr><th>Téma</th><th>Feladat</th><th>Helyes</th></tr>'+hard.map(([id,[n,o]])=>`<tr><td class="tn">${tname(id)}</td><td>${fmt(n)}</td><td><b style="color:${o/n<.6?'#d6336c':'inherit'}">${Math.round(100*o/n)}%</b></td></tr>`).join(''):'<tr><td>Még nincs olyan téma, amelyben legalább 20 feladatot megoldottak.</td></tr>'}
 /* ---- hibajelzések ---- */
 let REP=[],RF='open';
-async function loadRep(){try{const r=await fetch('/api/report?key='+encodeURIComponent(key),{cache:'no-store'});if(!r.ok)throw r.status;REP=(await r.json()).list||[]}catch(e){$('rlist').innerHTML='<p class="note">A hibajelzéseket most nem sikerült betölteni.</p>';return}
+async function loadRep(){try{const r=await fetch('/api/report?key='+encodeURIComponent(key)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;REP=(await r.json()).list||[]}catch(e){$('rlist').innerHTML='<p class="note">A hibajelzéseket most nem sikerült betölteni.</p>';return}
   const open=REP.filter(x=>!x.done).length;$('repcnt').textContent=open||'';drawRep()}
 function drawRep(){const L=REP.filter(x=>RF==='all'||(RF==='done'?x.done:!x.done));
   document.querySelectorAll('#rseg button').forEach(b=>b.classList.toggle('on',b.dataset.r===RF));
@@ -213,9 +214,10 @@ async function setHir(banner){$('herr').textContent='Mentés…';
 $('hpub').onclick=()=>{const t=$('htx').value.trim();if(!t){$('herr').textContent='Írj be egy rövid szöveget!';return}const l=$('hlk').value.trim();
   if(l&&!/^https?:\/\//.test(l)){$('herr').textContent='A linknek http:// vagy https:// kezdetűnek kell lennie.';return}setHir({text:t,icon:HIC,link:l,linkText:$('hlt').value.trim()})};
 $('hdel').onclick=()=>setHir(null);
-$('rsbtn').onclick=async()=>{if($('rsin').value.trim()!=='NULLÁZ'){$('rserr').textContent='A nullázáshoz írd be nagybetűkkel: NULLÁZ';return}
+$('rsbtn').onclick=async()=>{if($('rsin').value.trim().normalize('NFC').toUpperCase()!=='NULLÁZ'){$('rserr').textContent='A nullázáshoz írd be nagybetűkkel: NULLÁZ';return}
   if(!confirm('Biztosan törlöd az összes statisztikát? Ez nem vonható vissza.'))return;$('rserr').textContent='Nullázás…';
-  try{const r=await fetch('/api/stat?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reset:'NULLÁZ'})});if(!r.ok)throw 0;$('rsin').value='';$('rserr').style.color='var(--ok)';$('rserr').textContent='✓ Kész, a számolás újraindult.';load()}catch(e){$('rserr').textContent='Nem sikerült a nullázás.'}};
+  try{const r=await fetch('/api/stat?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reset:'NULLÁZ'})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){$('rserr').style.color='';$('rserr').textContent='Nem sikerült teljesen: '+(j.maradt!=null?j.maradt+' adat maradt meg. Próbáld újra!':'a szerver hibát jelzett ('+r.status+'). Próbáld újra!');load();return}
+  $('rsin').value='';$('rserr').style.color='var(--ok)';$('rserr').textContent='✓ Kész: '+j.torolve+' adat törölve, a számolás újraindult.';load()}catch(e){$('rserr').textContent='Nem sikerült a nullázás (nincs kapcsolat?).'}};
 /* ---- fülek ---- */
 let TAB='stat';
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
