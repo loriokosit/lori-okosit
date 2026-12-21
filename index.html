@@ -376,7 +376,7 @@ body.xmas header{background:linear-gradient(135deg,#1e40af,#1d4ed8 55%,#b91c1c 1
 <form name="hibajelzes" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="ok"><textarea name="uzenet"></textarea><textarea name="reszletek"></textarea><input name="bot-field"></form>
 <div id="hirsav" hidden></div>
 <main id="app"><p>Betöltés…</p></main>
-<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 2.9 · 2026.12.20.</span></footer>
+<footer><div id="livecnt" style="font-weight:700;color:var(--ink,#333);min-height:1px;margin-bottom:6px"></div>Az oldal nem gyűjt személyes adatot. Csak névtelen darabszámokat számol (hányan járnak itt, milyen típusú eszközön, hány feladat készül el), név, IP-cím és süti nélkül. A ⚑ hibajelzés csak a feladat szövegét és a megjegyzésedet küldi el, név nélkül. Az eredmények csak ezen a készüléken, a böngészőben maradnak. A feladatok saját készítésűek, az alsós tananyaghoz igazodnak.<br><span class="ver">Verzió: 3.0 · 2026.12.21.</span></footer>
 <script>
 {
 
@@ -3986,7 +3986,7 @@ add4('m4_ido_kifejez',['m4ido'],'E');add4('m4_ido_kifejez',['m4ido'],'M');add4('
 /* ---- 4. osztály, magyar nyelv: új feladatbankok a munkafüzetek feladattípusai alapján (saját mondatokkal) ---- */
 /* kb2: [kérdés, kiemelt szöveg, jó válasz, [rossz válaszok], magyarázat] */
 const bankQ2=b=>({kind:'choice',q:b[0],big:b[1]||undefined,f:b[1]?1:undefined,...choice([b[2],...b[3]]),ex:b[4]||`Helyesen: <b>${b[2]}</b>.`});
-const kb2=(id,label,bank)=>{let deck=[];const f=()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));return bankQ2(bank[deck.pop()])};f.bank=bank.map(b=>[b[0]+' '+b[1],b[2]]);f.at=i=>bankQ2(bank[i]);def(id,label,f)};
+const kb2=(id,label,bank)=>{let deck=[];const f=()=>{if(!deck.length)deck=shuffle(bank.map((_,i)=>i));return bankQ2(bank[deck.pop()])};const mp=b=>[b[0]+' '+b[1],b[2]];f.bank=bank.map(mp);f.raw=bank;f.add=it=>{bank.push(...it);f.bank.push(...it.map(mp))};f.at=i=>bankQ2(bank[i]);def(id,label,f)};
 /* srt: osztályozás – "elem@kategóriaindex; …" */
 const srt=(id,label,q,cats,list,exf)=>{const items=list.split(';').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf('@');return[s.slice(0,i).trim(),cats[+s.slice(i+1)]]});
   let deck=[];const mk=it=>({kind:'choice',q,big:it[0],f:1,opts:cats,ans:cats.indexOf(it[1]),ex:exf?exf(it):`${it[0]} → <b>${it[1]}</b>.`});
@@ -5518,6 +5518,153 @@ T('o1allatok','Barátaink, az állatok',['o1_hang','o1_kicsi'],['o1_allat','o1_l
 T('o1csalad','Család és iskola',['o1_munka'],['o1_csal','o1_munka'],['o1_csal','o1_munka'],'Kövecske napja, szüleink munkája.','');
 T('o1kepolv','Mondat és kép',['o1_kep'],['o1_kep'],['o1_kep','o1_mondat'],'Olvasd el, és keresd meg a képet!','');
 CURR[1].olvasas.push(['Olvasmányok',['o1kepolv','o1mesek','o1allatok','o1csalad']]);
+
+/* ---- Kérdésbank-bővítés, 1. csomag (2026.12.): a legkisebb 4. osztályos bankok. Saját kérdések, a tankönyv csak iránytű. ---- */
+const ADDQ=(id,items)=>{const f=G[id];if(!f)return;if(f.add)f.add(items);else (KB[id]||f.bank).push(...items)};
+const ADDL=(id,q,txt)=>ADDQ(id,txt.trim().split('\n').map(l=>{const p=l.split('|').map(x=>x.trim());return[q,p[0],p[1],p[2].split('/').map(x=>x.trim()),p[3]||'']}));
+
+ADDQ('k4_np',[
+ ['Melyik nemzeti parkban áll a Kilenclyukú híd?','a Hortobágyi Nemzeti Parkban',['a Bükki Nemzeti Parkban','az Őrségi Nemzeti Parkban','a Duna–Ipoly Nemzeti Parkban'],'A kőhíd a Hortobágy folyó fölött ível át, a puszta híres látnivalója.'],
+ ['Melyik régi magyar háziállatot látni a Hortobágyon?','a szürke marhát és a racka juhot',['a zebrát és a zsiráfot','a jegesmedvét','a kengurut'],'Ezeket az ősi háziállatokat a pusztán ma is legeltetik.'],
+ ['Melyik nemzeti parkunk a legfiatalabb (2002)?','az Őrségi Nemzeti Park',['a Hortobágyi Nemzeti Park','a Kiskunsági Nemzeti Park','a Bükki Nemzeti Park'],'Az Őrség lett a tizedik nemzeti parkunk.'],
+ ['Melyik nemzeti parkban van a Szalajka-völgy és a Fátyol-vízesés?','a Bükki Nemzeti Parkban',['a Kiskunsági Nemzeti Parkban','a Fertő–Hanság Nemzeti Parkban','a Körös–Maros Nemzeti Parkban'],'A Fátyol-vízesés mésztufa lépcsőin csobog le a patak.'],
+ ['Melyik nemzeti parkban látható a Tapolcai-tavasbarlang?','a Balaton-felvidéki Nemzeti Parkban',['az Aggteleki Nemzeti Parkban','a Hortobágyi Nemzeti Parkban','a Duna–Dráva Nemzeti Parkban'],'A barlang vizében csónakázni is lehet.'],
+ ['Hol látható a Bugaci-puszta lovasbemutatója?','a Kiskunsági Nemzeti Parkban',['az Őrségi Nemzeti Parkban','a Bükki Nemzeti Parkban','a Duna–Ipoly Nemzeti Parkban'],'Bugac a Kiskunság füves pusztája.'],
+ ['Melyik ritka madár él a Kiskunságban és a Körös–Maros vidékén is?','a túzok',['a pingvin','a flamingó','a papagáj'],'A túzok Európa egyik legnehezebb repülő madara, fokozottan védett.'],
+ ['Melyik nemzeti parkban él sok gímszarvas és fekete gólya az ártéri erdőben?','a Duna–Dráva Nemzeti Parkban',['a Hortobágyi Nemzeti Parkban','a Fertő–Hanság Nemzeti Parkban','a Kiskunsági Nemzeti Parkban'],'Gemenc ártéri erdeje a gímszarvasairól is híres.'],
+ ['Melyik nemzeti parkhoz tartozik a Tihanyi-félsziget?','a Balaton-felvidéki Nemzeti Parkhoz',['a Duna–Dráva Nemzeti Parkhoz','az Őrségi Nemzeti Parkhoz','a Bükki Nemzeti Parkhoz'],'A félszigeten régi vulkánok nyomait is látni.'],
+ ['Melyik vidék jellegzetes települései a „szerek”?','az Őrségé',['a Hortobágyé','a Kiskunságé','a Bükké'],'Az Őrségben a házak kis csoportokban, szerekben épültek.'],
+ ['Melyik mesterség híres az Őrségben?','a fazekasság',['a halászhajó-építés','a bányászat','a hajózás'],'Az őrségi fazekasok agyagedényei ma is népszerűek.'],
+ ['Melyik nemzeti park a Budapesthez legközelebbi?','a Duna–Ipoly Nemzeti Park',['a Hortobágyi Nemzeti Park','az Őrségi Nemzeti Park','a Körös–Maros Nemzeti Park'],'A Pilis, a Visegrádi-hegység és a Börzsöny is hozzá tartozik.'],
+ ['Melyik madarak húznak át ősszel nagy csapatokban a Hortobágy fölött?','a darvak',['a pingvinek','a papagájok','a struccok'],'Ősszel több tízezer daru pihen meg a pusztán.'],
+ ['Mit védenek a nemzeti parkok a növényeken és az állatokon kívül?','a tájat, a barlangokat, a népi hagyományokat is',['a bevásárlóközpontokat','az autópályákat','a gyárakat'],'A természeti és a kulturális értékeket is megőrzik.'],
+ ['Mit jelent az, hogy egy hely a világörökség része?','az egész emberiség számára fontos érték, amelyet meg kell őrizni',['ott mindenki lakhat','ott bármit szabad építeni','csak egy ember tulajdona'],'Világörökség például a Hortobágy és az Aggteleki-karszt barlangjai.'],
+ ['Mire való a tanösvény?','útjelző táblákkal mutatja be a terület növényeit, állatait',['autóverseny-pálya','focipálya','vásártér'],'A tanösvényen sétálva sokat tanulhatunk a természetről.'],
+ ['Mit tegyél a szeméttel egy kirándulás végén?','hazaviszem vagy a kijelölt gyűjtőbe dobom',['eldugom egy bokor alá','a patakba dobom','elásom a földbe'],'Az erdő nem szemétlerakó: amit vittél, hozd is haza!'],
+ ['Hogyan viselkedj egy erdei tanösvényen?','csendben, hogy ne zavarjam az állatokat',['kiabálva, hogy visszhangozzon','zenét bömböltetve','kövekkel dobálózva'],'A csendes kirándulók több állatot is megláthatnak.'],
+ ['Az Aggteleki Nemzeti Park barlangjai a világörökség részei.',true,'Az Aggteleki-karszt barlangjai 1995 óta világörökségi helyszínek.'],
+ ['A nemzeti parkban a vadállatokat etetni kell.',false,'A vadon élő állatokat nem etetjük: megtalálják a maguk táplálékát.'],
+ ['A Fertő tó egy része Ausztriához tartozik.',true,'A Fertő határtó: nagyobbik része Ausztriában van.'],
+ ['A Hortobágy hegyes-völgyes, erdős vidék.',false,'A Hortobágy sík, füves puszta.'],
+]);
+
+ADDQ('k4_elfog',[
+ ['Mire szolgál a járdán a bordázott, érdes sáv?','a vak és gyengénlátó emberek botjukkal, talpukkal kitapintják, így tájékozódnak',['díszítés','biciklisáv','a hó elolvasztására'],'Ezt vezetősávnak hívják.'],
+ ['Miért ad hangjelzést (ketyeg) néhány közlekedési lámpa?','hogy a vak emberek is tudják, mikor mehetnek át',['hogy felébressze az alvókat','mert elromlott','zenei díszként'],'A gyorsabb ketyegés jelzi, hogy most szabad átkelni.'],
+ ['Mit NE tegyél, ha egy vakvezető kutya dolgozik?','ne simogasd és ne hívogasd',['ne nézz rá','ne lépj a járdára','ne beszélj a gazdájával'],'Munka közben a kutyának a gazdájára kell figyelnie.'],
+ ['Mit segít a hallókészülék?','a nagyothallók jobban hallják a hangokat',['jobban lehet vele látni','gyorsabban lehet vele futni','zenét játszik le magától'],'A fülbe vagy a fül mögé helyezett kis eszköz felerősíti a hangot.'],
+ ['Hogyan beszélj egy nagyothalló emberrel?','felé fordulok, érthetően, nyugodtan beszélek',['háttal állok neki','suttogok','eltakarom a számat'],'Sokan szájról is olvasnak, ezért fontos, hogy lássák az arcodat.'],
+ ['Hogyan segíthetsz udvariasan egy kerekesszékes társadnak?','megkérdezem, kell-e segítség, és úgy segítek, ahogy kéri',['szó nélkül megtolom','elveszem a táskáját','nem állok szóba vele'],'Mindig kérdezz előbb: ő tudja legjobban, mire van szüksége.'],
+ ['Mire való a rámpa egy épület bejáratánál?','kerekesszékkel, babakocsival is be lehet jutni',['csúszdaként játszani','biciklisek versenyezhetnek rajta','a hó gyűjtésére'],'A rámpa a lépcső mellett enyhe lejtő.'],
+ ['Mi az előítélet?','amikor ismeretség nélkül, előre rosszat gondolunk valakiről',['egy finom sütemény','egy sportág neve','egy ünnep'],'Ismerd meg előbb az embert, és csak utána alkoss véleményt!'],
+ ['Kövecske új osztálytársa egy másik országból jött, még kevéssé beszél magyarul. Mit tehet Kövecske?','segít neki, megmutatja az iskolát, lassan beszél vele',['kineveti a kiejtését','nem áll vele szóba','csúfnevet ad neki'],'Egy barátságos szó sokat segít az újonnan érkezőnek.'],
+ ['Hány nemzetiség él elismerten Magyarországon a magyarok mellett?','13',['2','5','30'],'Például németek, szlovákok, horvátok, romák, románok, szerbek.'],
+ ['Mit jelent a tolerancia?','türelemmel és tisztelettel elfogadjuk a másokat',['mindig nekem van igazam','csak a barátaimra figyelek','kiabálva vitatkozom'],'A tolerancia segít, hogy békében éljünk egymással.'],
+ ['Mit érezhet az, akit kirekesztenek a játékból?','szomorúságot, magányt',['örömöt','büszkeséget','unalmat a sok játéktól'],'Képzeld magad a helyébe – ez az empátia.'],
+ ['Mi az empátia?','beleérzés: megpróbálom átérezni, hogyan érez a másik',['egy betegség','egy sporteszköz','egy hangszer'],'Az empatikus ember figyel mások érzéseire.'],
+ ['Hogyan oldjatok meg egy vitát a barátoddal?','meghallgatjuk egymást, és közös megoldást keresünk',['verekedéssel','sértegetéssel','egymás kerülésével örökre'],'Beszélgetéssel szinte minden vita megoldható.'],
+ ['Kavics papa már lassabban jár, és nehezen lát apró betűket. Mit tehet Kavics?','türelmes vele, segít felolvasni, alkalmazkodik a tempójához',['siettet, és rászól','kineveti','egyedül hagyja'],'Az idősek tapasztalata kincs; a türelem a mi ajándékunk nekik.'],
+ ['Mi segít egy diszlexiás gyereknek az olvasásban?','több idő, nagyobb betűk, türelmes segítség',['kinevetés','sietés','büntetés'],'A diszlexiás gyerekek is ügyesek, csak más módon tanulnak.'],
+ ['Ha valaki másképp öltözik, eszik vagy ünnepel, mint mi, akkor…','érdeklődéssel megismerhetjük a szokásait',['biztosan rossz ember','ki kell nevetni','nem lehet vele barátkozni'],'A különböző szokások megismerése izgalmas és tanulságos.'],
+ ['Melyik mondat a kedves?','„Gyere, játssz velünk!”',['„Te nem jöhetsz!”','„Úgysem tudod!”','„Menj innen!”'],'Egy hívogató mondattal valaki napját szebbé teheted.'],
+ ['Mit tegyél, ha az interneten csúfolnak valakit?','nem adom tovább, és szólok egy felnőttnek',['én is írok egy csúnya megjegyzést','megosztom a barátaimmal','nevetek rajta'],'Az interneten is bántás a csúfolás – és ott is meg lehet állítani.'],
+ ['A siket emberek is járhatnak iskolába, és dolgozhatnak.',true,'Jelnyelvvel, feliratokkal, segítőkkel ugyanúgy tanulnak és dolgoznak.'],
+ ['A kerekesszékes ember nem sportolhat.',false,'Sok kerekesszékes sportoló van, például a paralimpián is versenyeznek.'],
+ ['A vicc is lehet bántó, ha valakin gúnyolódunk vele.',true,'Akkor jó a vicc, ha mindenki nevet rajta – az is, akiről szól.'],
+ ['Csak az lehet a barátom, aki pont olyan, mint én.',false,'A különböző barátok új dolgokat tanítanak nekünk.'],
+ ['Mindenkinek joga van ahhoz, hogy tisztelettel bánjanak vele.',true,'Ez minden emberre igaz, bárhonnan jött és bármilyen is.'],
+]);
+
+ADDQ('k4_gazd',[
+ ['Mi a magyar pénz neve?','forint',['euró','dollár','korona'],'Rövidítése: Ft.'],
+ ['Melyik NEM magyar fémpénz (érme)?','500 forintos',['100 forintos','200 forintos','50 forintos'],'Az 500 forintos ma papírpénz, vagyis bankjegy.'],
+ ['Melyik a legkisebb magyar bankjegy (papírpénz)?','500 forintos',['1000 forintos','100 forintos','200 forintos'],'Bankjegyek: 500, 1000, 2000, 5000, 10 000, 20 000 Ft.'],
+ ['Melyik a legnagyobb magyar bankjegy?','20 000 forintos',['10 000 forintos','50 000 forintos','5000 forintos'],'A legnagyobb címletű bankjegyünk a 20 000 forintos.'],
+ ['Mi a vágy?','amit szeretnénk, de nélküle is jól megvagyunk',['ami nélkül nem tudunk élni','a víz és az étel','a lakás'],'Egy új játékkonzol vágy, a meleg kabát télen szükséglet.'],
+ ['Melyik szükséglet?','meleg kabát télen',['egy tizedik plüssmaci','egy csillogó matrica','a legújabb videójáték'],'Ami az egészséghez, a biztonsághoz kell: szükséglet.'],
+ ['Melyik vágy?','egy újabb távirányítós autó',['kenyér','gyógyszer, ha beteg vagyok','tiszta ivóvíz'],'Kellemes, de nem létfontosságú.'],
+ ['Mi a költségvetés?','terv arról, mennyi pénzünk lesz, és mire költjük',['egy bolti nyugta','a bankkártya színe','egy reklámfilm'],'A családok is terveznek: mennyi a bevétel, és mennyi menjen lakásra, ételre, félretételre.'],
+ ['Mit kapunk vásárlás után a pénztárnál?','blokkot (nyugtát)',['bizonyítványt','útlevelet','jegyzőkönyvet'],'A blokk megmutatja, mit és mennyiért vettünk.'],
+ ['Mire valók a reklámok?','arra, hogy kedvet csináljanak a vásárláshoz',['arra, hogy mindig igazat mondjanak','arra, hogy ingyen adjanak mindent','arra, hogy megtanítsanak olvasni'],'Gondold át: tényleg szükséged van rá, vagy csak a reklám tetszik?'],
+ ['Hol őrizhetjük biztonságban a nagyobb összeget?','a bankban',['a párna alatt','a zsebünkben','a kertben elásva'],'A bankban a pénzünk biztonságban van, és kamatot is kaphatunk rá.'],
+ ['Mi a kamat?','pénz, amit a bank ad, ha nála tartjuk a megtakarításunkat',['büntetés a rossz jegyért','a bolt kedvezménye','egy pénzérme neve'],'Ha kölcsönt veszünk fel, nekünk kell kamatot fizetni.'],
+ ['Mit jelent a „70% kedvezmény” vagy „akció”?','ideiglenesen olcsóbban kapható valami',['drágább lett','ingyen elvihető','csak felnőtteknek szól'],'Akkor is csak azt vegyük meg, amire szükségünk van!'],
+ ['Mi a zsebpénz okos felhasználása?','egy részét elköltöm, egy részét félreteszem',['az első nap mindet elköltöm','kölcsönadom mindig az egészet','eldobom'],'Így egy nagyobb célra is összegyűlhet a pénz.'],
+ ['Hogyan lehet pénzt spórolni az uzsonnán?','otthonról viszek uzsonnát és vizet kulacsban',['minden nap üdítőt veszek','minden szünetben a büfébe megyek','eldobom az otthoni szendvicset'],'Egy kulacs és egy dobozos uzsonna pénzt és csomagolást is spórol.'],
+ ['Hogyan lesz a régi ruhából még hasznos dolog?','továbbadom a kisebbeknek vagy adományozom',['kidobom a kukába','elégetem','elásom'],'Az újrahasznosítás pénzt és környezetet is kímél.'],
+ ['Egy füzet 250 Ft. Mennyibe kerül 4 füzet?','1000 Ft',['750 Ft','1250 Ft','900 Ft'],'4 · 250 = 1000 Ft.'],
+ ['Kavics 2000 Ft-tal fizet egy 1350 Ft-os könyvért. Mennyit kap vissza?','650 Ft',['750 Ft','550 Ft','1350 Ft'],'2000 – 1350 = 650 Ft.'],
+ ['Kövecskének 800 Ft-ja van. Egy fagyi 450 Ft, egy matrica 300 Ft. Megveheti mindkettőt?','igen, és 50 Ft-ja marad',['nem, 100 Ft hiányzik','igen, és 150 Ft-ja marad','nem, 50 Ft hiányzik'],'450 + 300 = 750 Ft, 800 – 750 = 50 Ft.'],
+ ['Egy játék 6000 Ft. Kavics havonta 1500 Ft-ot tesz félre. Hány hónap alatt gyűjti össze?','4 hónap',['3 hónap','5 hónap','6 hónap'],'6000 : 1500 = 4.'],
+ ['Melyik a jobb vétel: 1 kg alma 600 Ft-ért, vagy 2 kg alma 1000 Ft-ért?','a 2 kg 1000 Ft-ért',['az 1 kg 600 Ft-ért','egyforma','nem lehet eldönteni'],'2 kg 600 Ft-ért 1200 Ft lenne, így a 2 kg-os csomag olcsóbb kilónként (500 Ft).'],
+ ['Kavics mama havi bevétele 300 000 Ft, kiadása 260 000 Ft. Mennyi marad meg?','40 000 Ft',['60 000 Ft','30 000 Ft','560 000 Ft'],'300 000 – 260 000 = 40 000 Ft.'],
+ ['Ha kölcsönkérünk pénzt, azt vissza kell adni.',true,'A kölcsönt mindig meg kell adni – a bankoknál kamattal együtt.'],
+ ['A drágább dolog mindig jobb minőségű.',false,'Nem mindig: érdemes összehasonlítani a termékeket.'],
+ ['A villany lekapcsolásával pénzt takarítunk meg.',true,'Kevesebb áramot fogyasztunk, így kisebb lesz a számla.'],
+]);
+
+ADDQ('n4_szovfaj',[
+ ['Milyen szövegfajta ez?','Elveszett egy fekete-fehér cica a Rózsa utcában. Neve: Pamacs. Aki látta, hívja: 06 20 765 4321','hirdetés',['hír','meghívó','elbeszélés'],'Keresett dolgot vagy állatot hirdetésben adunk tudtul, elérhetőséggel.'],
+ ['Milyen szövegfajta ez?','Ma reggel leesett az első hó a Mátrában. A Kékestetőn 10 cm-es hóréteg borítja a tájat.','hír',['levél','felhívás','meghívó'],'Friss eseményről szól, tárgyilagosan: mi, hol, mikor.'],
+ ['Milyen szövegfajta ez?','Kedves Szülők! Szeretettel várjuk Önöket a karácsonyi műsorunkra december 19-én 17 órakor az iskola tornatermében. A 4. b osztály','meghívó',['hír','hirdetés','tudósítás'],'Alkalom, időpont, helyszín, a meghívó neve – minden benne van.'],
+ ['Milyen szövegfajta ez?','Óvjuk a madarakat! Tegyetek ki télen madáretetőt, és töltsétek meg rendszeresen napraforgóval!','felhívás',['hír','meghívó','levél'],'A felhívás arra kér, hogy tegyünk meg valamit.'],
+ ['Milyen szövegfajta ez?','Kedves Kövecske! Köszönöm a születésnapi ajándékot, nagyon tetszik a könyv. Mikor jössz hozzánk? Ölel: Lili','levél',['hirdetés','hír','felhívás'],'Megszólítás, szöveg, elköszönés és aláírás: ez levél.'],
+ ['Milyen szövegfajta ez?','Az iskolai sportnapon reggel kilenckor kezdődött a futóverseny. Utána a kötélhúzás következett, végül az eredményhirdetés…','tudósítás',['hirdetés','meghívó','felhívás'],'Egy eseményről számol be, időrendben, részletesen.'],
+ ['Milyen szövegfajta ez?','Cserélnék Lego-figurát társasjátékra. Keress az 5. a osztályban: Bence','hirdetés',['meghívó','hír','elbeszélés'],'Rövid, lényegre törő, elérhetőség is van benne.'],
+ ['Milyen szövegfajta ez?','Egyszer egy esős délutánon Kövecske a padláson egy régi ládát talált. Ahogy felnyitotta…','elbeszélés',['hír','felhívás','hirdetés'],'Történetet mesél el – ez elbeszélés.'],
+ ['Mi a hír legfontosabb tulajdonsága?','','friss és igaz eseményről szól, röviden',['kitalált történet','versben íródik','mindig vicces'],'A hír tényeket közöl, nem véleményt.'],
+ ['Melyik NEM kell a hirdetésbe?','','a hirdető kedvenc színe',['mit kínálnak vagy keresnek','az elérhetőség','esetleg az ár'],'A hirdetés rövid: csak a lényeg kell bele.'],
+ ['Mivel kezdjük a hivatalosabb levelet egy felnőttnek?','','Tisztelt Igazgató Úr!',['Szió!','Helló, haver!','Na, mi újság?'],'Hivatalos levélben tisztelettudóan szólítunk meg.'],
+ ['Hogyan köszönhetünk el egy baráti levél végén?','','Sok puszi: Kövecske',['Tisztelettel: Kövecske','Ügyiratszám: 12','Eladó: Kövecske'],'Barátnak, rokonnak közvetlenebbül köszönünk el.'],
+ ['Mire való az utóirat (Ui.) a levélben?','','a már aláírt levélhez utólag hozzáírunk valamit',['a megszólítás helyett áll','ez a levél címe','az ár feltüntetése'],'Például: Ui.: Hozd el a labdádat is!'],
+ ['Mi kerül a boríték közepére, jobbra lent?','','a címzett neve és címe',['a feladó kedvenc állata','a levél szövege','a dátum'],'A feladó adatai a boríték bal felső sarkába kerülnek.'],
+ ['Melyik szövegfajtában szerepel bevezetés, tárgyalás és befejezés?','','elbeszélés',['hirdetés','meghívó','plakát'],'Az elbeszélésnek eleje, közepe és vége van.'],
+ ['Mi a különbség a hír és a tudósítás között?','','a tudósítás részletesebben, időrendben számol be az eseményről',['a hír mindig hosszabb','a tudósítás kitalált','nincs különbség'],'A hír röviden közli, a tudósítás részletezi.'],
+ ['Melyik mondat illik egy felhívásba?','','Csatlakozz te is a faültetéshez szombaton!',['Tegnap esett az eső.','Kedves Mama!','Egyszer volt, hol nem volt…'],'A felhívás buzdít, kér valamit.'],
+ ['Melyik mondat illik egy hírbe?','','Szerdán új játszótér nyílt a Fő téren.',['Ölel: Kavics','Eladó egy szánkó.','Gyertek el a bulimra!'],'Tárgyilagosan közli, mi történt, hol és mikor.'],
+ ['Hol jelenhet meg egy hirdetés?','','újságban, hirdetőtáblán, az interneten',['csak a mesekönyvben','csak a bizonyítványban','csak a levél végén'],'A hirdetést sokan látják ezeken a helyeken.'],
+ ['Milyen legyen a meghívó?','','rövid, kedves, és minden fontos adat benne legyen',['minél hosszabb','titkos, időpont nélküli','csúnya betűkkel írt'],'Ha hiányzik az időpont vagy a helyszín, a vendég nem tud odaérni.'],
+]);
+
+ADDL('n4_igekoto','Melyik igekötő illik a mondatba?',`
+Kövecske ___ette az egész tányér levest.|meg|fel/át|Az egészet megette.
+A mókus ___szaladt a fa tetejére.|fel|le/ki|A tetejére felszalad.
+A levél ___hullott a fáról.|le|fel/be|A fáról lehull.
+A diák ___lépett az osztályterembe.|be|ki/fel|A terembe belépünk.
+Kavics ___vitte a szemetet a kukához.|ki|be/fel|A szemetet kivisszük.
+A kenyeret ___vágtuk két részre.|ketté|össze/vissza|Két részre kettévágjuk.
+A kirándulók ___úsztak a folyó túlpartjára.|át|be/le|A túlpartra átúszunk.
+A gyerekek ___ragasztották a papírdarabokat.|össze|szét/ki|Egybe összeragasztjuk.
+Kövecske ___szórta a gyöngyöket a padlón.|szét|össze/vissza|Mindenfelé szétszórta.
+Kavics ___hívta a barátját, mert valamit elfelejtett mondani.|vissza|ki/össze|Még egyszer visszahívta.
+A hajó lassan ___süllyedt a víz alá.|el|fel/ki|A víz alá elsüllyed.
+Kavics mama ___takarította a szobát.|ki|be/fel|A szobát kitakarítjuk.
+A nap ___kelt a hegyek mögül.|fel|le/be|Reggel felkel a nap.
+Este a nap ___nyugszik.|le|fel/ki|Este lenyugszik a nap.
+A gyerekek ___futottak az udvarra a szünetben.|ki|be/le|Az udvarra kifutnak.
+A hóember ___olvadt a napsütésben.|el|fel/be|A meleg miatt elolvad.
+Kavics ___írta a házi feladatot a füzetébe.|be|ki/fel|A füzetbe beírjuk.
+A versenyzők ___futották a pályát.|körbe|össze/vissza|Körben körbefutják.
+Kövecske ___ugrotta a pocsolyát.|át|be/le|A pocsolya fölött átugrik.
+A cica ___bújt a takaró alá.|be|ki/fel|A takaró alá bebújik.`);
+
+ADDL('n4_igekirasm','Melyik a helyes írásmód?',`
+A hó egész éjjel ___.|leesett|le esett/le-esett|Igekötő elöl: egybe.
+Kavics nem ___ a padlást.|takarította ki|kitakarította nem/takarítottaki|Tagadásnál az igekötő hátra kerül: külön.
+___ a levest!|Edd meg|Megedd/Eddmeg|Felszólításnál az igekötő az ige után állhat: külön.
+Kövecske ___ a vonatra.|felszállt|fel szállt/fel-szállt|Igekötő elöl: egybe.
+Holnap ___ a nagyihoz.|elmegyünk|el megyünk/el-megyünk|Igekötő elöl: egybe.
+Csak akkor ___ a moziba, ha elkészül a lecke.|megyünk el|elmegyünk/megyünkel|A „csak akkor” után az igekötő hátra kerül: külön.
+Kavics ___ fogja hívni a nagypapát.|fel|felfogja/fel-fogja|„fel fogja hívni” – az igekötő és a „fogja” külön.
+Ki ___ a tortát?|ette meg|megette-e/ettemeg|Kérdésben az igekötő hátra kerülhet: külön.
+A kutya ___ a labdát.|visszahozta|vissza hozta/vissza-hozta|Igekötő elöl: egybe.
+Nem ___ a lámpát.|kapcsoltad fel|felkapcsoltad nem/kapcsoltadfel|Tagadásnál: külön.
+A gyerekek ___ a teremben.|összegyűltek|össze gyűltek/össze-gyűltek|Igekötő elöl: egybe.
+Kövecske ___ akar menni a boltba.|el|elakar/el-akar|„el akar menni” – külön.
+Mama ___ a mosogatást.|befejezte|be fejezte/be-fejezte|Igekötő elöl: egybe.
+___ a kabátodat!|Vedd fel|Felvedd/Veddfel|Felszólításnál hátul: külön.
+Kövecske holnap ___ az új könyvet.|elolvassa|el olvassa/el-olvassa|Igekötő elöl: egybe.
+Kövecske gyorsan ___ a fogát.|megmosta|meg mosta/meg-mosta|Igekötő elöl: egybe.`);
 
 /* ---- automatikus témakörzárók ---- */
 for(const g in CURR)for(const s in CURR[g])CURR[g][s].forEach((u,i)=>{const ids=u[1].filter(x=>TOP[x]&&!TOP[x].zaro);if(ids.length>=2&&!u[1].some(x=>TOP[x]&&TOP[x].zaro)){const id=`z${g}${s}${i}`;TOP[id]=zaro(ids,'Témakörzáró: '+u[0]);u[1].push(id)}});
@@ -19848,7 +19995,7 @@ function nameBox(){const names=Object.keys(DB.profiles);return DB.cur?`<p><b>Szi
 function bindName(){const f=document.getElementById('nf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nm').value.trim().slice(0,20);if(!v)return;DB.cur=v;prof();save();setWho();route()})}
 function home(){
   S={v:'home'};
-  app.innerHTML=`<section class="card hero">${xmasHello()}${adventBox()}<div><h2>Gyakorolj velünk, mindig új feladatokkal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
+  app.innerHTML=`<section class="card hero">${xmasHello()}${adventBox()}<div><h2>Gyakorolj velünk, több ezer feladattal!</h2><p>Válaszd ki az osztályodat, aztán a tantárgyat és a témát.</p>${nameBox()}</div><div class="fam">${pebble('papa','wave')}${pebble('kavics','wave')}${pebble('kovecske','cheer')}</div></section>
   <div class="grades">${[1,2,3,4].map(g=>CURR[g]?`<a class="grade${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?'':' soon'}" href="#o${g}"><b>${g}.</b><span>osztály</span><em>${Object.values(CURR[g]).flat().some(u=>u[1].some(x=>TOP[x]))?Object.keys(CURR[g]).length+' tantárgy':'készül'}</em></a>`:`<div class="grade off"><b>${g}.</b><span>osztály</span><em>hamarosan</em></div>`).join('')}</div>`;
   app.innerHTML+=(`<a class="card lapcta" href="#lap"><span>🖨️</span><div><b>Nyomtatható feladatlap</b><small>Válaszd ki a témákat, és nyomtass vagy ments PDF-et – megoldókulccsal.</small></div></a><div id="moveslot"></div><div id="instslot"></div>`);
   bindName();instShow();moveShow();
@@ -19951,6 +20098,8 @@ function learnCheck(){
   if(isVoice()){say(fbParts(q,ok,'Semmi baj – lapozz vissza a kártyákhoz, vagy gyakorolj!'))}
   const g=document.getElementById('lgo');g.textContent='Gyakorolj!';g.dataset.act='prac';
 }
+const LAT=(()=>{try{return JSON.parse(localStorage.getItem('lo_lat')||'{}')||{}}catch(e){return{}}})();
+const latSave=()=>{try{localStorage.setItem('lo_lat',JSON.stringify(LAT))}catch(e){}};
 function buildQueue(){
   const T=TOP[CUR],all=[...new Set([...T.E,...T.M,...T.H])],q=[];const seen=new Set();
   const banks=all.filter(g=>G[g]&&G[g].bank),gens=all.filter(g=>!(G[g]&&G[g].bank));
@@ -19958,6 +20107,8 @@ function buildQueue(){
     /* majdnem azonos kérdés (más szavakkal ugyanaz) csak egyszer kerüljön a sorba */
     let x=null;try{x=G[g].at(i)}catch(e){}if(x&&nearAny(x,bq,CUR))return;if(x)bq.push(x);q.push({g,i})}));
   /* csak generátoros téma: 20 kérdés; témakörzáró: résztémánként 8, 30–40 kérdés */
+  /* nagy kérdésbank: egy menetbe csak BC kérdés kerül – előbb azok, amelyeket ezen a készüléken még nem, vagy legrégebben kapott meg */
+  const BC=T.zaro?30:15;if(q.length>BC){LAT._n=(+LAT._n||0)+1;const r=q.map(x=>[(LAT[x.g+':'+x.i]||0)+Math.random()*.5,x]).sort((a,b)=>a[0]-b[0]).slice(0,BC).map(a=>a[1]);q.length=0;q.push(...r);latSave()}
   const subs=T.zaro&&T.ids?T.ids.filter(k=>TOP[k]&&[...TOP[k].E,...TOP[k].M,...TOP[k].H].some(g=>G[g]&&!G[g].bank)):[];
   const nGen=!gens.length?0:T.zaro?Math.max(30-q.length,Math.min(40,subs.length*8)):Math.max(20-q.length,banks.length?Math.min(10,gens.length*3):20);
   const room=nGen?Math.max(5,Math.floor(capOf(gens)*.8)):0;
@@ -20002,7 +20153,8 @@ function nextPrac(){
   S.slot=S.queue.shift();let q,i=0;
   if(S.slot.g&&G[S.slot.g].at){q=Object.assign(G[S.slot.g].at(S.slot.i),{t:S.slot.g,l:S.lvl});
     /* ha egy korábbi kérdés más szavakkal ugyanezt kérdezte, ezt kihagyjuk */
-    if(!S.slot.failed&&nearAny(q,S.hist,CUR)){S.total=Math.max(1,S.total-1);return nextPrac()}}
+    if(!S.slot.failed&&nearAny(q,S.hist,CUR)){S.total=Math.max(1,S.total-1);return nextPrac()}
+    LAT[S.slot.g+':'+S.slot.i]=+LAT._n||0;latSave()}
   else if(S.slot.failed&&S.slot.q)q=S.slot.q;
   else{do{const t=(S.slot.gg&&i<10)?S.slot.gg:i<20?genSlot(S.slot.sub):(()=>{const X=TOP[S.slot.sub||CUR];return pick([...new Set([...X.E,...X.M,...X.H])].filter(g=>!(G[g]&&G[g].bank)))})();q=gen(t,S.lvl)}while((S.seen.has(sig(q))||sig(q)===S.last||nearAny(q,S.hist,CUR))&&++i<40);S.slot.gg=q.t}
   S.slot.q=q;if(!S.slot.failed)S.hist.push(q);S.seen.add(sig(q));S.q=q;S.last=sig(q);S.done=false;drawPrac();
